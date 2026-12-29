@@ -1,76 +1,76 @@
 ---
 slug: four-and-five-axis
-title: Mecanizado en 4 y 5 ejes
-summary: Ejes rotativos, configuraciones de máquina, 3+2 con plano inclinado y 5 ejes continuos con TCP.
+title: 4- and 5-axis machining
+summary: Rotary axes, machine configurations, 3+2 with a tilted plane and continuous 5-axis with TCP.
 order: 4
 minutes: 18
 ---
 
-## Más ejes, menos amarres
+## More axes, fewer setups
 
-Una fresadora de 3 ejes solo ataca la pieza desde arriba. Cada cara nueva exige desmontar, girar y volver a referenciar, y cada amarre añade error. Los ejes rotativos permiten orientar la pieza o la herramienta y mecanizar varias caras en un solo amarre.
+A 3-axis mill only reaches the part from above. Each new face means unclamping, turning and re-referencing, and every setup adds error. Rotary axes let you orient the part or the tool and machine several faces in a single setup.
 
-### Los ejes rotativos
+### Rotary axes
 
-Según ISO 841, **A gira alrededor de X, B alrededor de Y y C alrededor de Z**. El sentido positivo sigue la regla de la mano derecha: con el pulgar en el sentido positivo del eje lineal, los dedos indican el giro positivo.
+Under ISO 841, **A rotates around X, B around Y and C around Z**. The positive direction follows the right-hand rule: with the thumb pointing in the positive direction of the linear axis, the fingers show the positive rotation.
 
 ```widget
 diagram
 five-axis
 ```
 
-### Configuraciones de máquina
+### Machine configurations
 
-| Configuración | Ejes rotativos | Puntos fuertes | Limitaciones |
+| Configuration | Rotary axes | Strengths | Limitations |
 | --- | --- | --- | --- |
-| Mesa-mesa (mesa basculante) | A + C o B + C en la mesa | Rígida, compacta, buena para piezas pequeñas | La pieza debe caber y pesar poco |
-| Cabezal-cabezal | B + C en el cabezal | Piezas grandes y pesadas que no se mueven | Cabezal más complejo y menos rígido |
-| Mesa-cabezal | Uno en la mesa y otro en el cabezal | Compromiso entre ambas | Cinemática más difícil de programar a mano |
+| Table-table (trunnion) | A + C or B + C on the table | Rigid, compact, good for small parts | The part must fit and be light |
+| Head-head | B + C on the head | Large, heavy parts that do not move | More complex and less rigid head |
+| Table-head | One on the table and one on the head | A compromise between both | Kinematics harder to program by hand |
 
-Un **cuarto eje** (normalmente A, con un divisor sobre la mesa) ya permite mecanizar todas las caras laterales de una pieza alargada.
+A **fourth axis** (usually A, with an indexer on the table) is already enough to machine every side face of a long part.
 
-### 3+2: posicionado
+### 3+2: positional
 
-Los ejes rotativos **se colocan y se bloquean**; después se mecaniza en 3 ejes sobre un plano inclinado. El control define un sistema de coordenadas sobre ese plano: en Fanuc, `G68.2` (plano inclinado) y `G53.1` (orientar la herramienta perpendicular a él); en Siemens, `CYCLE800`; en Heidenhain, `PLANE SPATIAL`. Así se programan las cotas del plano como si la cara estuviera horizontal.
+The rotary axes **are positioned and locked**; then the machining is done in 3 axes on a tilted plane. The control defines a coordinate system on that plane: on Fanuc, `G68.2` (tilted plane) and `G53.1` (orient the tool perpendicular to it); on Siemens, `CYCLE800`; on Heidenhain, `PLANE SPATIAL`. That way the plane's dimensions are programmed as if the face were horizontal.
 
-Es la forma más usada de los 5 ejes: más rígida, sencilla de verificar y suficiente para piezas prismáticas con caras inclinadas.
+It is the most widely used form of 5-axis: more rigid, easy to verify and enough for prismatic parts with inclined faces.
 
-### 5 ejes continuos y TCP
+### Continuous 5-axis and TCP
 
-En **5 ejes continuos** los rotativos se mueven durante el corte (álabes, impulsores, moldes con paredes profundas). Al girar la herramienta, su punta se desplazaría si el control no compensara: la función **TCP** (*Tool Center Point*: `G43.4` en Fanuc, `TRAORI` en Siemens, `M128` o `FUNCTION TCPM` en Heidenhain) recalcula los ejes lineales para que la punta siga la trayectoria programada sea cual sea la orientación.
+In **continuous 5-axis** the rotary axes move during the cut (blades, impellers, moulds with deep walls). As the tool tilts, its tip would move if the control did not compensate: the **TCP** function (*Tool Center Point*: `G43.4` on Fanuc, `TRAORI` on Siemens, `M128` or `FUNCTION TCPM` on Heidenhain) recalculates the linear axes so the tip follows the programmed path whatever the orientation.
 
-Estos programas siempre salen del CAM, y la simulación con el modelo real de la máquina (cabezal, mesa, amarres) es obligatoria: las colisiones aparecen donde un programa de 3 ejes nunca llegaría.
+These programs always come from CAM, and simulation with the real machine model (head, table, fixtures) is mandatory: collisions appear where a 3-axis program would never reach.
 
-### Por qué compensa
+### Why it pays off
 
-- **Menos amarres**: menos tiempo de preparación y menos error acumulado entre caras.
-- **Herramientas más cortas**: inclinando la herramienta se alcanzan zonas profundas sin alargarla. La flexión de una herramienta en voladizo crece con el **cubo** de su longitud: reducirla un tercio deja la flexión en menos de un tercio.
-- **Mejor corte** con fresas esféricas: inclinando unos grados se evita cortar con el centro de la fresa, donde la velocidad de corte es casi cero.
+- **Fewer setups**: less setup time and less accumulated error between faces.
+- **Shorter tools**: tilting the tool reaches deep areas without lengthening it. The deflection of an overhanging tool grows with the **cube** of its length: cutting it by a third leaves less than a third of the deflection.
+- **Better cutting** with ball-nose cutters: tilting a few degrees avoids cutting with the centre of the cutter, where the cutting speed is almost zero.
 
-### Riesgos
+### Risks
 
-- Colisiones del cabezal o del portaherramientas con la pieza y los amarres.
-- **Singularidades**: orientaciones en las que un eje rotativo tendría que girar de golpe 180° (por ejemplo, herramienta casi vertical en una mesa A + C).
-- Errores de cinemática: el control debe conocer con precisión los centros de giro; se calibran periódicamente.
+- Collisions of the head or the toolholder with the part and the fixtures.
+- **Singularities**: orientations in which a rotary axis would have to swing 180° suddenly (for example, an almost vertical tool on an A + C table).
+- Kinematic errors: the control must know the centres of rotation precisely; they are calibrated periodically.
 
-### Comprueba
+### Check yourself
 
 ```widget
 exercise
-question: Gracias al 3+2 puedes acortar la longitud libre de una fresa de 60 a 40 mm. La flexión es proporcional a L³. ¿Qué porcentaje de la flexión inicial queda?
+question: Thanks to 3+2 you can shorten a cutter's stick-out from 60 to 40 mm. Deflection is proportional to L³. What percentage of the original deflection is left?
 answer: 29.6
 tolerance: 2
 unit: %
-hint: Calcula (40 / 60)³.
-solution: (40 / 60)³ = 0,296: queda un 29,6 % de la flexión, menos de un tercio.
+hint: Calculate (40 / 60)³.
+solution: (40 / 60)³ = 0.296: 29.6 % of the deflection is left, less than a third.
 ```
 
 ```widget
 exercise
-question: Una pieza prismática necesita mecanizar 5 caras. En 3 ejes cada cara exige un amarre; en 5 ejes, un solo amarre basta para las cinco. Si cada amarre extra cuesta 12 minutos, ¿cuántos minutos de preparación ahorras por pieza?
+question: A prismatic part needs 5 faces machined. On 3 axes each face needs a setup; on 5 axes, a single setup covers all five. If each extra setup costs 12 minutes, how many minutes of setup do you save per part?
 answer: 48
 tolerance: 0
 unit: min
-hint: Compara 5 amarres con 1.
-solution: (5 − 1) · 12 = 48 minutos por pieza.
+hint: Compare 5 setups with 1.
+solution: (5 − 1) · 12 = 48 minutes per part.
 ```

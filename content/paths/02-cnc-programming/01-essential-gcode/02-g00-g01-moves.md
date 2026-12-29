@@ -1,61 +1,61 @@
 ---
 slug: g00-g01-moves
-title: Movimientos G00 y G01
-summary: Rápido para posicionar, avance para cortar.
+title: G00 and G01 moves
+summary: Rapid to position, feed to cut.
 order: 2
 minutes: 11
 ---
 
-## Los dos movimientos básicos
+## The two basic moves
 
-### G00: posicionamiento rápido
+### G00: rapid positioning
 
-Mueve la herramienta a la velocidad máxima de la máquina. **Nunca se usa para cortar**: sirve para aproximarse y retirarse.
+Moves the tool at the machine's maximum speed. **It is never used to cut**: it is for approaching and retracting.
 
-Ojo: según el control y sus parámetros, en G00 cada eje puede moverse a su propia velocidad máxima de forma independiente. La trayectoria **no es necesariamente una recta**: el eje más corto llega antes y el recorrido forma un "codo". Por eso se separan los movimientos: primero se sube Z, luego se mueve en XY y al final se baja.
+Watch out: depending on the control and its parameters, in G00 each axis may move at its own maximum speed independently. The path **is not necessarily a straight line**: the shorter axis arrives first and the path forms a "dog-leg". That is why moves are separated: first Z goes up, then the tool moves in XY and finally it goes down.
 
-### G01: interpolación lineal con avance
+### G01: linear interpolation with feed
 
-Se desplaza en línea recta, con todos los ejes coordinados, a la velocidad `F` programada. Es el movimiento de corte.
+Moves in a straight line, with all axes coordinated, at the programmed speed `F`. It is the cutting move.
 
 ```gcode
 G01 Z-2. F120.
 G01 X120. F450.
 ```
 
-### Modal y heredado
+### Modal and inherited
 
 ```gcode
 G90 G01 X10. Y0. F300.
-G91 X20.        (incremental: 20 mm más, a F300)
-X20.            (otros 20 mm: X final = 50)
-G90             (vuelve a absoluto)
+G91 X20.        (incremental: 20 mm more, at F300)
+X20.            (another 20 mm: final X = 50)
+G90             (back to absolute)
 ```
 
-### Errores habituales
+### Common mistakes
 
-- Usar G00 dentro del material.
-- Olvidar `F` y heredar un avance inadecuado.
-- Dejar G91 activo y leer las cotas siguientes como absolutas.
-- Mover en XY sin haber subido Z.
+- Using G00 inside the material.
+- Forgetting `F` and inheriting an unsuitable feed.
+- Leaving G91 active and reading the following values as absolute.
+- Moving in XY without having raised Z.
 
-### Calcular tiempos
+### Calculating times
 
-El tiempo de un movimiento G01 es su longitud dividida por F. Una pasada de 100 mm a F500 dura 100 / 500 = 0,2 min = 12 s. Los rápidos también cuentan: en un programa con muchos taladros, el tiempo en G00 puede ser una parte importante del ciclo, y acortar recorridos (ordenar bien los taladros, retirar solo lo necesario con G99) reduce el ciclo sin tocar los parámetros de corte.
+The time of a G01 move is its length divided by F. A 100 mm pass at F500 takes 100 / 500 = 0.2 min = 12 s. Rapids count too: in a program with many holes, the time in G00 can be a large share of the cycle, and shortening moves (ordering the holes well, retracting only as far as needed with G99) reduces the cycle without touching the cutting parameters.
 
 ```widget
 exercise
-question: Una pasada de corte de 150 mm se programa a F600. ¿Cuántos segundos dura?
+question: A 150 mm cutting pass is programmed at F600. How many seconds does it take?
 answer: 15
 tolerance: 0
 unit: s
-hint: t = longitud / F, con F en mm/min. Pasa los minutos a segundos.
-solution: 150 / 600 = 0,25 min = 15 s.
+hint: t = length / F, with F in mm/min. Convert the minutes to seconds.
+solution: 150 / 600 = 0.25 min = 15 s.
 ```
 
-### Visualiza la trayectoria
+### Visualise the toolpath
 
-Mueve el deslizador para recorrer el programa paso a paso. Gris discontinuo es G00; ámbar, corte dentro del material. El programa debe fresar a 1 mm de profundidad el rectángulo completo de X10 a X60 y de Y10 a Y40, pero contiene **un error a propósito**: busca el aviso, corrígelo y pulsa *Comprobar programa*. El servidor ejecuta tu versión y comprueba que corta el rectángulo entero: borrar la línea del aviso no basta.
+Move the slider to step through the program. Dashed grey is G00; amber, cutting inside the material. The program should mill the complete rectangle from X10 to X60 and from Y10 to Y40 at a depth of 1 mm, but it contains **a deliberate mistake**: find the warning, fix it and click *Check program*. The server runs your version and checks that it cuts the whole rectangle: deleting the line with the warning is not enough.
 
 ```widget
 gcode-viewer
@@ -81,22 +81,22 @@ G01 Y10.
 G00 Z10.
 ```
 
-### Escribe tu primer contorno
+### Write your first contour
 
-Ahora el programa lo escribes tú. Con la cara superior de la pieza en Z0, fresa a **1 mm de profundidad** el contorno de un rectángulo de **50 × 30 mm** con la esquina inferior izquierda en **X0 Y0**:
+Now you write the program. With the top face of the part at Z0, mill the outline of a **50 × 30 mm** rectangle at a **depth of 1 mm**, with the lower-left corner at **X0 Y0**:
 
-- Entra en X0 Y0 bajando con G01 a F150.
-- Recorre los cuatro lados a F400, en el sentido que prefieras.
-- Retira la herramienta con G00 al terminar.
+- Enter at X0 Y0 moving down with G01 at F150.
+- Cut the four sides at F400, in whichever direction you prefer.
+- Retract the tool with G00 when you finish.
 
-El trazo verde del visor es el plano. El servidor da por buena cualquier forma de escribirlo (absoluto o incremental, en un sentido o en otro) siempre que corte exactamente eso y no deje avisos.
+The green path in the viewer is the drawing. The server accepts any way of writing it (absolute or incremental, in one direction or the other) as long as it cuts exactly that and leaves no warnings.
 
 ```widget
 gcode-viewer
 @objective toolpath
 G21 G90 G17
 G00 X0 Y0 Z5.
-(escribe aquí la entrada y el contorno)
+(write the plunge and the contour here)
 @solution
 G21 G90 G17
 G00 X0 Y0 Z5.

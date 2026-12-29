@@ -1,144 +1,144 @@
 {
-  "title": "Examen final: Programación CNC",
-  "description": "Casos de programación y puesta a punto en fresadora y torno, de G-code esencial a macros y 5 ejes. Se desbloquea al superar las evaluaciones de los cuatro cursos.",
+  "title": "Final exam: CNC programming",
+  "description": "Programming and setup cases on the mill and the lathe, from essential G-code to macros and 5-axis. It unlocks once you pass the assessments of all four courses.",
   "passingScore": 75,
   "timeLimitMinutes": 30,
   "questionsPerAttempt": 12,
   "questions": [
     {
-      "prompt": "Caso: en un programa aparece `G01 X80. F600.` y la línea siguiente es `G00 Y40.` con la herramienta en Z−2. ¿Qué ocurre?",
+      "prompt": "Case: a program contains `G01 X80. F600.` and the next line is `G00 Y40.` with the tool at Z−2. What happens?",
       "options": [
-        "Movimiento en rápido dentro del material",
-        "Corte en recta a F600 hasta Y40",
-        "El control ignora la línea por estar en Z−2",
-        "Se activa un ciclo fijo de taladrado"
+        "A rapid move inside the material",
+        "A straight cut at F600 to Y40",
+        "The control ignores the line because it is at Z−2",
+        "A canned drilling cycle is switched on"
       ],
       "correct": 0,
-      "explanation": "G00 cambia el modo a rápido: con la herramienta dentro del material, es una colisión segura."
+      "explanation": "G00 switches the mode to rapid: with the tool inside the material, a crash is certain."
     },
     {
-      "prompt": "Caso: tras `T3 M06` el programa baja con `G00 Z2.` sin `G43 H3`. ¿Cuál es el riesgo?",
+      "prompt": "Case: after `T3 M06` the program moves down with `G00 Z2.` without `G43 H3`. What is the risk?",
       "options": [
-        "El control no compensa la longitud de T3",
-        "La herramienta gira en sentido contrario",
-        "Se pierde el cero de pieza G54",
-        "El avance pasa a ser por vuelta"
+        "The control does not compensate T3's length",
+        "The tool rotates in the opposite direction",
+        "The G54 work zero is lost",
+        "The feed becomes per revolution"
       ],
       "correct": 0,
-      "explanation": "Sin corrector de longitud, la punta no llega a la cota programada o choca con la pieza."
+      "explanation": "Without a length offset, the tip does not reach the programmed height or crashes into the part."
     },
     {
-      "prompt": "Caso: un programa escrito para un control con punto decimal obligatorio tiene `X25` en lugar de `X25.` y la máquina se mueve solo 0,025 mm. ¿Por qué?",
+      "prompt": "Case: a program written for a control that requires a decimal point has `X25` instead of `X25.` and the machine only moves 0.025 mm. Why?",
       "options": [
-        "Sin punto se lee en la unidad mínima",
-        "El control está en pulgadas",
-        "El programa está en G91",
-        "La máquina está en prueba en vacío"
+        "It is read in the least increment",
+        "The control is set to inches mode",
+        "The program is running in G91",
+        "The machine is set to dry run"
       ],
       "correct": 0,
-      "explanation": "En muchos Fanuc una cota sin punto se interpreta en micras (0,001 mm)."
+      "explanation": "On many Fanuc controls a value without a point is read in microns (0.001 mm)."
     },
     {
-      "prompt": "Caso: quieres un arco de 270° con R y el control dibuja el de 90°. ¿Qué has olvidado?",
+      "prompt": "Case: you want a 270° arc with R and the control draws the 90° one. What did you forget?",
       "options": [
-        "Poner R en negativo",
-        "Cambiar G02 por G03",
-        "Añadir I y J además de R",
-        "Activar G17"
+        "To make R negative",
+        "To change G02 to G03",
+        "To add I and J as well as R",
+        "To switch on G17"
       ],
       "correct": 0,
-      "explanation": "Con R positivo el control elige el arco de 180° o menos; para más de 180°, R negativo."
+      "explanation": "With a positive R the control picks the arc of 180° or less; for over 180°, R must be negative."
     },
     {
-      "prompt": "Caso: entre dos agujeros de un patrón hay un amarre más alto que el plano R. ¿Qué programas para pasar de uno a otro?",
+      "prompt": "Case: between two holes in a pattern there is a clamp taller than the R plane. What do you program to move from one to the other?",
       "options": [
-        "G98: retirada al plano inicial",
-        "G99: retirada al plano R",
-        "G80 y G00 en XY a Z−5",
-        "G83 con picadas más cortas"
+        "G98: retract to the initial plane",
+        "G99: retract to the R plane",
+        "G80 and G00 in XY at Z−5",
+        "G83 with shorter pecks"
       ],
       "correct": 0,
-      "explanation": "G98 retira al plano inicial, por encima del amarre; G99 solo sube hasta R."
+      "explanation": "G98 retracts to the initial plane, above the clamp; G99 only rises to R."
     },
     {
-      "prompt": "Caso: un contorno exterior mide 0,06 mm de más en diámetro. ¿Qué corrección haces en el desgaste de radio D?",
+      "prompt": "Case: an outside contour measures 0.06 mm oversize on the diameter. What correction do you make to the D radius wear?",
       "options": [
-        "−0,03 mm",
-        "−0,06 mm",
-        "+0,03 mm",
-        "+0,06 mm"
+        "−0.03 mm",
+        "−0.06 mm",
+        "+0.03 mm",
+        "+0.06 mm"
       ],
       "correct": 0,
-      "explanation": "El error se reparte en dos lados; si sobra material, la herramienta debe acercarse: −0,06 / 2."
+      "explanation": "The error is split over two sides; if there is extra material, the tool must move closer: −0.06 / 2."
     },
     {
-      "prompt": "Caso: con dos mordazas en la mesa, el operario arranca el programa de la mordaza 1 y la herramienta va a la mordaza 2. ¿Qué es lo más probable?",
+      "prompt": "Case: with two vices on the table, the operator starts the program for vice 1 and the tool goes to vice 2. What is most likely?",
       "options": [
-        "Está activo G55 en lugar de G54",
-        "El corrector H es el de otra herramienta",
-        "Falta G43 tras el cambio",
-        "El programa está en G91"
+        "G55 is active instead of G54",
+        "The H offset belongs to another tool",
+        "G43 is missing after the change",
+        "The program is in G91"
       ],
       "correct": 0,
-      "explanation": "Cambiar de cero de pieza desplaza todo el programa a la otra referencia."
+      "explanation": "Switching work zero shifts the whole program to the other reference."
     },
     {
-      "prompt": "Caso: activas G41 directamente en un G02 sobre el contorno y el control da alarma. ¿Por qué?",
+      "prompt": "Case: you switch on G41 directly in a G02 on the contour and the control alarms. Why?",
       "options": [
-        "Necesita un movimiento lineal de entrada",
-        "G41 solo funciona con G18",
-        "Falta cancelar antes el ciclo fijo",
-        "G41 exige avance en mm/rev"
+        "It needs a linear lead-in move",
+        "G41 only works with G18",
+        "The canned cycle must be cancelled first",
+        "G41 requires feed in mm/rev"
       ],
       "correct": 0,
-      "explanation": "La compensación se activa en un tramo lineal fuera del contorno, para desplazarse el radio antes de tocar la pieza."
+      "explanation": "Compensation is switched on during a linear move outside the contour, to shift by the radius before touching the part."
     },
     {
-      "prompt": "Caso: la primera ejecución real de un programa nuevo. ¿Cómo la configuras?",
+      "prompt": "Case: the first real run of a new program. How do you set it up?",
       "options": [
-        "Bloque a bloque y overrides reducidos",
-        "Ejecución continua al 100 %",
-        "Prueba en vacío con la pieza montada en Z0",
-        "Saltar el primer cambio de herramienta"
+        "Single block and reduced overrides",
+        "Continuous run at 100 %",
+        "Dry run with the part mounted at Z0",
+        "Skip the first tool change"
       ],
       "correct": 0,
-      "explanation": "Una línea cada vez, rápidos y avances reducidos, la mano cerca de la parada y la vista en la cota restante."
+      "explanation": "One line at a time, reduced rapids and feeds, a hand near the stop and eyes on the distance-to-go."
     },
     {
-      "prompt": "Caso: al refrentar en torno con `G96 S200` y sin G50, la máquina se acelera peligrosamente cerca del centro. ¿Qué falta?",
+      "prompt": "Case: facing on the lathe with `G96 S200` and no G50, the machine speeds up dangerously near the centre. What is missing?",
       "options": [
-        "Un límite de rpm con G50 S…",
-        "Un avance por minuto con G98",
-        "La compensación de punta G42",
-        "Un ciclo de desbaste G71"
+        "An rpm limit with G50 S…",
+        "Feed per minute with G98",
+        "G42 nose compensation",
+        "A G71 roughing cycle"
       ],
       "correct": 0,
-      "explanation": "Con Vc constante, las rpm tienden a infinito al acercarse a D = 0: G50 las limita."
+      "explanation": "With constant Vc, the rpm tend to infinity as D approaches 0: G50 caps them."
     },
     {
-      "prompt": "Caso: una rosca M20×1,5 sale con el paso mal en las últimas pasadas porque las rpm cambiaban. ¿Qué error tiene el programa?",
+      "prompt": "Case: an M20×1.5 thread comes out with the wrong pitch on the last passes because the rpm were changing. What is wrong with the program?",
       "options": [
-        "Roscar en G96 en lugar de G97",
-        "Usar F1.5 como paso de rosca",
-        "Programar G76 en varias pasadas",
-        "Sincronizar el avance con el husillo"
+        "Threading in G96 instead of G97",
+        "Using F1.5 as the thread pitch",
+        "Programming G76 over several passes",
+        "Synchronising the feed with the spindle"
       ],
       "correct": 0,
-      "explanation": "El roscado exige rpm constantes (G97) para que cada pasada entre en el mismo surco."
+      "explanation": "Threading needs constant rpm (G97) so that every pass enters the same groove."
     },
     {
-      "prompt": "Caso: un chaflán a 45° sale con la cota desplazada aunque cilindros y caras están perfectos. ¿Qué falta?",
+      "prompt": "Case: a 45° chamfer comes out with its size shifted even though cylinders and faces are perfect. What is missing?",
       "options": [
-        "La compensación del radio de punta",
-        "El corrector de longitud G43",
-        "Un límite G50 de rpm",
-        "El sobremetal W en el G71"
+        "Nose radius compensation",
+        "The G43 length offset",
+        "A G50 rpm limit",
+        "The W stock in the G71"
       ],
       "correct": 0,
-      "explanation": "El radio de la plaquita solo afecta a chaflanes, conos y radios: hay que activar G41/G42 con radio y orientación."
+      "explanation": "The insert radius only affects chamfers, tapers and radii: G41/G42 must be switched on with radius and orientation."
     },
     {
-      "prompt": "Caso: en `G71 P10 Q20 U0.4 W0.1 F0.25` quieres dejar 0,3 mm por el radio para acabar. ¿Qué valor de U programas?",
+      "prompt": "Case: in `G71 P10 Q20 U0.4 W0.1 F0.25` you want to leave 0.3 mm on the radius for finishing. What U value do you program?",
       "options": [
         "U0.6",
         "U0.3",
@@ -146,119 +146,119 @@
         "U1.2"
       ],
       "correct": 0,
-      "explanation": "El U del segundo bloque va en diámetro: 0,3 mm por el radio son 0,6 en diámetro."
+      "explanation": "The U in the second block is on the diameter: 0.3 mm on the radius is 0.6 on the diameter."
     },
     {
-      "prompt": "Caso: un subprograma que baja en G91 recorre el contorno desplazado cada vez más. ¿Qué falta en él?",
+      "prompt": "Case: a subprogram that moves down in G91 cuts the contour further off each time. What is missing from it?",
       "options": [
-        "Volver a G90 antes del contorno",
-        "Un M30 en lugar de M99",
-        "Un G43 antes de cada llamada",
-        "La llamada con G65"
+        "Going back to G90 first",
+        "An M30 in place of M99",
+        "A G43 before every call",
+        "A call made with G65"
       ],
       "correct": 0,
-      "explanation": "Si el contorno se ejecuta en incremental, sus cotas se suman a la posición de cada llamada."
+      "explanation": "If the contour runs in incremental, its values are added to the position of each call."
     },
     {
-      "prompt": "Caso: una macro de círculo de taladros recibe `H0` por error. ¿Qué buena práctica evita un comportamiento imprevisto?",
+      "prompt": "Case: a bolt-circle macro receives `H0` by mistake. Which good practice avoids unexpected behaviour?",
       "options": [
-        "Validar #11 y generar alarma con #3000",
-        "Usar variables #500 en lugar de #11",
-        "Cambiar WHILE por GOTO",
-        "Llamar a la macro con M98"
+        "Check #11 and alarm with #3000",
+        "Use #500 variables in place of #11",
+        "Replace the WHILE loop with GOTO",
+        "Call the macro with M98 instead"
       ],
       "correct": 0,
-      "explanation": "Comprobar los argumentos al principio y parar con un mensaje claro."
+      "explanation": "Check the arguments at the start and stop with a clear message."
     },
     {
-      "prompt": "Caso: el mismo detalle se repite a 0°, 120° y 240° alrededor de un centro. ¿Qué herramienta de programación encaja mejor?",
+      "prompt": "Case: the same feature repeats at 0°, 120° and 240° around a centre. Which programming tool fits best?",
       "options": [
-        "Subprograma con giro G68",
-        "Simetría G51.1",
-        "Cero local G52 por cada ángulo",
-        "Tres programas independientes"
+        "A subprogram with G68 rotation",
+        "G51.1 mirroring",
+        "A G52 local zero for each angle",
+        "Three separate programs"
       ],
       "correct": 0,
-      "explanation": "G68 gira el sistema de coordenadas: se programa el detalle una vez a 0°."
+      "explanation": "G68 rotates the coordinate system: the feature is programmed once at 0°."
     },
     {
-      "prompt": "Caso: programas una pieza simétrica con G51.1 y la mitad espejada sale con peor acabado. ¿Por qué?",
+      "prompt": "Case: you program a symmetrical part with G51.1 and the mirrored half comes out with a worse finish. Why?",
       "options": [
-        "La simetría convierte concordancia en oposición",
-        "G51.1 reduce el avance programado a la mitad",
-        "La simetría anula el corrector de longitud H",
-        "El espejo desactiva la refrigeración del husillo"
+        "Mirroring turns climb into conventional milling",
+        "G51.1 halves the programmed feed rate",
+        "Mirroring cancels the H length offset",
+        "The mirror switches off the spindle coolant"
       ],
       "correct": 0,
-      "explanation": "La imagen especular invierte G02/G03 y G41/G42, y con ellos el sentido de fresado."
+      "explanation": "The mirror image swaps G02/G03 and G41/G42, and with them the milling direction."
     },
     {
-      "prompt": "Caso: el CAM genera un desbaste con pasadas paralelas y la fresa rompe en las esquinas interiores. ¿Qué estrategia cambia el problema?",
+      "prompt": "Case: CAM generates roughing with parallel passes and the cutter breaks in the inside corners. Which strategy changes the problem?",
       "options": [
-        "Desbaste adaptativo con ae pequeño",
-        "Más profundidad y el mismo ae",
-        "Bajar la tolerancia del CAM",
-        "Cambiar a una fresa esférica"
+        "Adaptive roughing with a small ae",
+        "More depth with the same ae",
+        "Lowering the CAM tolerance",
+        "Switching to a ball nose"
       ],
       "correct": 0,
-      "explanation": "Las estrategias trocoidales mantienen constante el contacto y evitan los picos de carga en las esquinas."
+      "explanation": "Trochoidal strategies keep the engagement constant and avoid load peaks in the corners."
     },
     {
-      "prompt": "Caso: tras pasar a un desbaste con ae = 10 % del diámetro, la herramienta se gasta antes aunque la carga es baja. ¿Qué ajuste falta?",
+      "prompt": "Case: after switching to roughing with ae = 10 % of the diameter, the tool wears faster even though the load is low. What adjustment is missing?",
       "options": [
-        "Subir fz por el adelgazamiento de viruta",
-        "Bajar la velocidad de corte a la mitad",
-        "Bajar fz para no romper la herramienta",
-        "Aumentar el ancho de corte ae al 50 %"
+        "Raising fz to allow for chip thinning",
+        "Halving the cutting speed",
+        "Lowering fz so the tool does not break",
+        "Increasing the width of cut ae to 50 %"
       ],
       "correct": 0,
-      "explanation": "Con ae pequeño la viruta real es mucho más fina que fz: el filo frota."
+      "explanation": "With a small ae the real chip is much thinner than fz: the edge rubs."
     },
     {
-      "prompt": "Caso: una pieza prismática tiene caras inclinadas a 30°. ¿Qué forma de 5 ejes es la más sencilla y rígida?",
+      "prompt": "Case: a prismatic part has faces inclined at 30°. Which form of 5-axis is the simplest and most rigid?",
       "options": [
-        "3+2 con plano inclinado",
-        "5 ejes continuos con TCP",
-        "Un cuarto eje en continuo",
-        "Tres amarres en 3 ejes"
+        "3+2 with a tilted plane",
+        "Continuous 5-axis with TCP",
+        "A continuous fourth axis",
+        "Three setups on 3 axes"
       ],
       "correct": 0,
-      "explanation": "Se orientan los rotativos, se bloquean y se mecaniza en 3 ejes sobre el plano inclinado."
+      "explanation": "The rotary axes are oriented and locked, and the machining is done in 3 axes on the tilted plane."
     },
     {
-      "prompt": "Caso: en 5 ejes continuos la punta se separa de la superficie al girar el cabezal. ¿Qué función no está activa?",
+      "prompt": "Case: in continuous 5-axis the tip moves away from the surface as the head tilts. Which function is not active?",
       "options": [
-        "El control del punto central (TCP)",
-        "La compensación de radio G41",
-        "El plano inclinado G68.2",
-        "El ciclo de taladrado G81"
+        "Tool centre point (TCP)",
+        "G41 radius compensation",
+        "The G68.2 tilted plane",
+        "The G81 drilling cycle"
       ],
       "correct": 0,
-      "explanation": "TCP (G43.4, TRAORI, M128) recalcula los lineales para que la punta siga la trayectoria."
+      "explanation": "TCP (G43.4, TRAORI, M128) recalculates the linear axes so the tip follows the toolpath."
     },
     {
       "generator": "gcode-incremental",
-      "description": "Posición final con G90/G91 modal"
+      "description": "Final position with modal G90/G91"
     },
     {
       "generator": "arc-center",
-      "description": "Centro de un arco con I y J"
+      "description": "Centre of an arc with I and J"
     },
     {
       "generator": "work-offset",
-      "description": "Posición de máquina con el cero de pieza"
+      "description": "Machine position with the work zero"
     },
     {
       "generator": "wear-offset",
-      "description": "Corrección de desgaste de radio"
+      "description": "Radius wear correction"
     },
     {
       "generator": "lathe-css-rpm",
-      "description": "rpm con G96 y límite G50"
+      "description": "rpm with G96 and a G50 limit"
     },
     {
       "generator": "bolt-circle",
-      "description": "Coordenada en un círculo de taladros"
+      "description": "Coordinate on a bolt circle"
     }
   ]
 }

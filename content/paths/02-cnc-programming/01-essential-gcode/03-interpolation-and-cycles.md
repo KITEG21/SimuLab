@@ -1,42 +1,42 @@
 ---
 slug: interpolation-and-cycles
-title: Interpolación circular y ciclos fijos
-summary: Arcos con I/J y R, taladrado con G81/G83 y subprogramas.
+title: Circular interpolation and canned cycles
+summary: Arcs with I/J and R, drilling with G81/G83 and subprograms.
 order: 3
 minutes: 13
 ---
 
-## Interpolación circular
+## Circular interpolation
 
-**G02** describe un arco en sentido horario y **G03**, antihorario, mirando el plano de trabajo desde el lado positivo del tercer eje (en G17, desde arriba). El arco se define con el **punto final** y, además:
+**G02** describes a clockwise arc and **G03** a counterclockwise one, looking at the working plane from the positive side of the third axis (in G17, from above). The arc is defined by its **end point** plus:
 
-- **I, J**: distancias *incrementales* desde el punto de inicio hasta el centro (en X e Y).
-- **R**: el radio. Con R positivo el control elige el arco de 180° o menos; con **R negativo**, el de más de 180°. Una circunferencia completa no puede programarse con R: necesita I/J.
+- **I, J**: *incremental* distances from the start point to the centre (in X and Y).
+- **R**: the radius. With a positive R the control picks the arc of 180° or less; with a **negative R**, the one over 180°. A full circle cannot be programmed with R: it needs I/J.
 
-Las dos formas siguientes describen el **mismo** semicírculo partiendo de X0 Y0 (son alternativas, no un programa):
+The two blocks below describe the **same** semicircle starting from X0 Y0 (they are alternatives, not a program):
 
 ```gcode
-G02 X50. Y0. I25. J0. F300.   (centro en X25 Y0)
-G02 X50. Y0. R25. F300.       (mismo arco con radio)
+G02 X50. Y0. I25. J0. F300.   (centre at X25 Y0)
+G02 X50. Y0. R25. F300.       (same arc with a radius)
 ```
 
-### Ejemplo resuelto
+### Worked example
 
-La herramienta está en X40 Y10 y el bloque es `G03 X20. Y30. I-20. J0`. El centro está en (40 − 20, 10 + 0) = X20 Y10. El radio es la distancia del inicio al centro (20 mm) y el final (X20 Y30) está también a 20 mm del centro: el arco es coherente. Si las dos distancias no coinciden, el control da alarma.
+The tool is at X40 Y10 and the block is `G03 X20. Y30. I-20. J0`. The centre is at (40 − 20, 10 + 0) = X20 Y10. The radius is the distance from the start to the centre (20 mm) and the end (X20 Y30) is also 20 mm from the centre: the arc is consistent. If the two distances do not match, the control raises an alarm.
 
 ```widget
 exercise
-question: La herramienta está en X50 Y20 y programas G02 … I-15. J10. ¿Cuál es la coordenada X del centro?
+question: The tool is at X50 Y20 and you program G02 … I-15. J10. What is the X coordinate of the centre?
 answer: 35
 tolerance: 0
 unit: mm
-hint: I es la distancia en X desde el punto de inicio hasta el centro.
-solution: X del centro = 50 + (−15) = 35.
+hint: I is the distance in X from the start point to the centre.
+solution: Centre X = 50 + (−15) = 35.
 ```
 
-### Dibuja un arco
+### Draw an arc
 
-Un cuarto de circunferencia en sentido antihorario con centro en el origen. Cambia G03 por G02 y comprueba por qué el arco da la vuelta larga (270°).
+A counterclockwise quarter circle centred on the origin. Change G03 to G02 and see why the arc goes the long way round (270°).
 
 ```widget
 gcode-viewer
@@ -49,9 +49,9 @@ G01 X0 Y0
 G00 Z5.
 ```
 
-### Programa una esquina redondeada
+### Program a rounded corner
 
-Fresa a 1 mm de profundidad (Z−1) el contorno de una placa de 60 × 40 mm con la esquina inferior izquierda en X0 Y0 y la **esquina inferior derecha redondeada con R10**. Entra en X0 Y0 con G01 a F150 y recorre el contorno a F400. Puedes usar R o I/J, y el sentido que quieras: piensa si el arco es G02 o G03 según el sentido en que lo recorras.
+Mill at a depth of 1 mm (Z−1) the outline of a 60 × 40 mm plate with the lower-left corner at X0 Y0 and the **lower-right corner rounded with R10**. Enter at X0 Y0 with G01 at F150 and cut the contour at F400. You may use R or I/J, and whichever direction you like: think about whether the arc is G02 or G03 for the direction you cut it in.
 
 ```widget
 gcode-viewer
@@ -71,18 +71,18 @@ G01 Y0
 G00 Z5.
 ```
 
-## Ciclos fijos de taladrado
+## Canned drilling cycles
 
-Un ciclo fijo resume en un bloque una secuencia repetitiva. Mientras está activo, cada nueva posición XY repite el ciclo; `G80` lo cancela.
+A canned cycle sums up a repetitive sequence in a single block. While it is active, each new XY position repeats the cycle; `G80` cancels it.
 
-| Ciclo | Uso |
+| Cycle | Use |
 | --- | --- |
-| G81 | Taladrado simple |
-| G82 | Taladrado con espera en el fondo (avellanados) |
-| G83 | Taladrado con picoteo (Q = profundidad de cada picada) para evacuar viruta |
-| G84 | Roscado con macho (avance sincronizado con el husillo) |
+| G81 | Simple drilling |
+| G82 | Drilling with a dwell at the bottom (countersinks) |
+| G83 | Peck drilling (Q = depth of each peck) to clear chips |
+| G84 | Tapping (feed synchronised with the spindle) |
 
-En `G81 X20. Y20. Z-12. R2. F100.`, **Z** es el fondo del taladro y **R** el plano desde el que empieza a avanzar. **G98** retira al plano inicial entre taladros (para saltar amarres); **G99** solo hasta R (más rápido).
+In `G81 X20. Y20. Z-12. R2. F100.`, **Z** is the bottom of the hole and **R** the plane from which it starts feeding. **G98** retracts to the initial plane between holes (to clear clamps); **G99** only to R (faster).
 
 ```widget
 diagram
@@ -100,9 +100,9 @@ G80
 G00 Z20.
 ```
 
-### Programa un patrón de taladros
+### Program a hole pattern
 
-Tras cambiar a la broca (T2), taladra **tres agujeros de 8 mm de profundidad** (fondo en Z−8) en X15, X30 y X45, todos en Y20, con un ciclo G81, plano R a 2 mm y F120. No olvides el corrector de longitud de la nueva herramienta antes de bajar.
+After changing to the drill (T2), drill **three holes 8 mm deep** (bottom at Z−8) at X15, X30 and X45, all at Y20, with a G81 cycle, an R plane at 2 mm and F120. Do not forget the length offset of the new tool before moving down.
 
 ```widget
 gcode-viewer
@@ -111,7 +111,7 @@ G21 G90 G17
 T2 M06
 S1500 M03
 G00 X15. Y20.
-(completa el programa)
+(complete the program)
 @solution
 G21 G90 G17
 T2 M06
@@ -125,6 +125,6 @@ G80
 G00 Z50.
 ```
 
-### Subprogramas
+### Subprograms
 
-Las operaciones que se repiten (un patrón de taladros, un contorno en varias piezas) se escriben una vez en un subprograma que se llama con `M98 P…` y termina con `M99`. Menos líneas, menos errores de copia.
+Repeated operations (a hole pattern, a contour on several parts) are written once in a subprogram that is called with `M98 P…` and ends with `M99`. Fewer lines, fewer copy-paste mistakes.

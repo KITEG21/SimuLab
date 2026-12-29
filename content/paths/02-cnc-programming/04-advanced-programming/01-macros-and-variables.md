@@ -1,47 +1,47 @@
 ---
 slug: macros-and-variables
-title: Macros y variables
-summary: Variables, operaciones, saltos y bucles en Fanuc Custom Macro B; un círculo de taladros paramétrico.
+title: Macros and variables
+summary: Variables, operations, jumps and loops in Fanuc Custom Macro B; a parametric bolt circle.
 order: 1
 minutes: 20
 ---
 
-## Programas que calculan
+## Programs that calculate
 
-Un programa normal tiene todas las cotas escritas. Un **programa paramétrico** (macro) las calcula: el mismo código sirve para una familia de piezas cambiando unos pocos valores. En Fanuc se llama *Custom Macro B*; Siemens lo resuelve con variables R y parámetros de usuario, y Heidenhain con parámetros Q. Aquí usamos la sintaxis Fanuc, la más extendida en taller.
+An ordinary program has every value written out. A **parametric program** (macro) calculates them: the same code serves a whole family of parts by changing a few values. On Fanuc it is called *Custom Macro B*; Siemens solves it with R variables and user parameters, and Heidenhain with Q parameters. Here we use the Fanuc syntax, the most widespread on the shop floor.
 
 ### Variables
 
-| Rango | Tipo | Vida |
+| Range | Type | Lifetime |
 | --- | --- | --- |
-| `#1`–`#33` | Locales | Solo dentro de la macro que las recibe |
-| `#100`–`#199` | Comunes | Se borran al apagar el control |
-| `#500`–`#999` | Comunes retenidas | Se conservan al apagar |
-| `#1000` en adelante | De sistema | Posiciones, correctores, alarmas, estado del control |
+| `#1`–`#33` | Local | Only inside the macro that receives them |
+| `#100`–`#199` | Common | Cleared when the control is switched off |
+| `#500`–`#999` | Retained common | Kept when the control is switched off |
+| `#1000` and up | System | Positions, offsets, alarms, control state |
 
-Una variable sin valor está **vacía**, que no es lo mismo que cero. Las cotas pueden ser expresiones entre corchetes: `G01 X[#24 + 10] F#9`.
+A variable with no value is **empty**, which is not the same as zero. Values can be expressions in square brackets: `G01 X[#24 + 10] F#9`.
 
-### Operaciones y funciones
+### Operations and functions
 
-`+ − * /`, `SIN[ ]`, `COS[ ]`, `TAN[ ]`, `ATAN[ ]`, `SQRT[ ]`, `ABS[ ]`, `ROUND[ ]`, `FIX[ ]` (trunca) y `FUP[ ]` (redondea hacia arriba). Los ángulos van en **grados**. Los corchetes agrupan; los paréntesis siguen siendo comentarios.
+`+ − * /`, `SIN[ ]`, `COS[ ]`, `TAN[ ]`, `ATAN[ ]`, `SQRT[ ]`, `ABS[ ]`, `ROUND[ ]`, `FIX[ ]` (truncates) and `FUP[ ]` (rounds up). Angles are in **degrees**. Square brackets group; round brackets are still comments.
 
-### Saltos y bucles
+### Jumps and loops
 
 ```gcode
-IF [#1 GT 10.] GOTO 100      (salto condicional a N100)
-IF [#2 EQ 0] THEN #3 = 1     (asignación condicional)
-WHILE [#30 LT #11] DO 1      (bucle mientras se cumpla)
+IF [#1 GT 10.] GOTO 100      (conditional jump to N100)
+IF [#2 EQ 0] THEN #3 = 1     (conditional assignment)
+WHILE [#30 LT #11] DO 1      (loop while the condition holds)
   ...
 END 1
 ```
 
-Comparadores: `EQ` (igual), `NE` (distinto), `GT` (mayor), `GE` (mayor o igual), `LT` (menor) y `LE` (menor o igual).
+Comparators: `EQ` (equal), `NE` (not equal), `GT` (greater than), `GE` (greater or equal), `LT` (less than) and `LE` (less or equal).
 
-### Llamar a una macro con argumentos
+### Calling a macro with arguments
 
-`G65 P9010 X50. Y40. R30. H6. A0` llama al programa O9010 y le pasa argumentos: cada letra se carga en una variable local fija. Las más usadas:
+`G65 P9010 X50. Y40. R30. H6. A0` calls program O9010 and passes it arguments: each letter is loaded into a fixed local variable. The most used ones:
 
-| Letra | Variable | Letra | Variable |
+| Letter | Variable | Letter | Variable |
 | --- | --- | --- | --- |
 | A | #1 | H | #11 |
 | B | #2 | R | #18 |
@@ -49,11 +49,11 @@ Comparadores: `EQ` (igual), `NE` (distinto), `GT` (mayor), `GE` (mayor o igual),
 | D | #7 | Y | #25 |
 | F | #9 | Z | #26 |
 
-### Ejemplo: círculo de taladros
+### Example: bolt circle
 
 ```gcode
-O9010 (CIRCULO DE TALADROS)
-(X=#24 Y=#25 CENTRO, R=#18 RADIO, H=#11 AGUJEROS, A=#1 ANGULO INICIAL)
+O9010 (BOLT CIRCLE)
+(X=#24 Y=#25 CENTRE, R=#18 RADIUS, H=#11 HOLES, A=#1 START ANGLE)
 #30 = 0
 WHILE [#30 LT #11] DO 1
   #31 = #1 + #30 * 360 / #11
@@ -63,27 +63,27 @@ END 1
 M99
 ```
 
-El programa principal prepara el ciclo fijo y llama a la macro:
+The main program sets up the canned cycle and calls the macro:
 
 ```gcode
-G90 G99 G81 Z-10. R2. F120. L0   (ciclo preparado, sin taladrar todavía)
+G90 G99 G81 Z-10. R2. F120. L0   (cycle set up, no drilling yet)
 G65 P9010 X50. Y40. R30. H6. A0
 G80
 ```
 
-`L0` (o `K0`, según el control) deja el ciclo activo sin taladrar en ese bloque; cada posición X Y que escribe la macro taladra un agujero. Para seis agujeros a 60° se cambia `H6`; para un círculo mayor, `R`. El programa no se toca.
+`L0` (or `K0`, depending on the control) leaves the cycle active without drilling in that block; each X Y position the macro writes drills a hole. For six holes at 60° you change `H6`; for a larger circle, `R`. The program stays untouched.
 
-### Seguridad con macros
+### Safety with macros
 
-- Comprueba los argumentos al principio: `IF [#11 LE 0] GOTO 900` con `N900 #3000 = 1 (FALTA H)` genera una alarma clara en lugar de un movimiento imprevisto.
-- Las variables de sistema que escriben correctores o posiciones son potentes y peligrosas: documenta cuáles usa cada macro.
-- Una macro se verifica igual que cualquier programa: simulación, vacío y primera pieza.
+- Check the arguments at the start: `IF [#11 LE 0] GOTO 900` with `N900 #3000 = 1 (H MISSING)` raises a clear alarm instead of an unexpected move.
+- System variables that write offsets or positions are powerful and dangerous: document which ones each macro uses.
+- A macro is verified like any other program: simulation, dry run and first part.
 
-### Comprueba
+### Check yourself
 
 ```widget
 exercise
-question: Con la llamada G65 P9010 X50. Y40. R30. H6. A0, ¿cuál es la coordenada X del segundo agujero (#30 = 1)?
+question: With the call G65 P9010 X50. Y40. R30. H6. A0, what is the X coordinate of the second hole (#30 = 1)?
 answer: 65
 tolerance: 0
 unit: mm
@@ -93,10 +93,10 @@ solution: X = 50 + 30 · cos 60° = 50 + 15 = 65.
 
 ```widget
 exercise
-question: Un bucle WHILE [#5 LE 12.] DO 1 empieza con #5 = 0 y suma 1,5 en cada vuelta. ¿Cuántas veces se ejecuta el cuerpo del bucle?
+question: A WHILE [#5 LE 12.] DO 1 loop starts with #5 = 0 and adds 1.5 on each pass. How many times does the loop body run?
 answer: 9
 tolerance: 0
-unit: vueltas
-hint: Se ejecuta con #5 = 0; 1,5; 3; … mientras #5 ≤ 12.
-solution: Valores 0, 1,5, 3, 4,5, 6, 7,5, 9, 10,5 y 12: nueve vueltas. Con 13,5 la condición ya no se cumple.
+unit: passes
+hint: It runs with #5 = 0, 1.5, 3, … while #5 ≤ 12.
+solution: Values 0, 1.5, 3, 4.5, 6, 7.5, 9, 10.5 and 12: nine passes. At 13.5 the condition no longer holds.
 ```

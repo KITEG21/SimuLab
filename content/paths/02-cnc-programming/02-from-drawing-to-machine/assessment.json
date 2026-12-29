@@ -1,159 +1,159 @@
 {
-  "title": "Evaluación: Del plano a la máquina",
-  "description": "Correctores, compensaciones y verificación.",
+  "title": "Assessment: From drawing to machine",
+  "description": "Offsets, compensations and verification.",
   "passingScore": 70,
   "timeLimitMinutes": 10,
   "questions": [
     {
-      "prompt": "El programa usa G54 y se activa por error G55, registrado para otra mordaza. ¿Qué ocurre?",
+      "prompt": "The program uses G54 and G55, stored for another vice, is switched on by mistake. What happens?",
       "options": [
-        "Todo el programa se desplaza al otro cero",
-        "El control da una alarma y no ejecuta",
-        "Solo cambia la cota Z del programa",
-        "Nada: G54 y G55 son equivalentes"
+        "The whole program shifts to the other zero",
+        "The control raises an alarm and does not run",
+        "Only the Z height of the program changes",
+        "Nothing: G54 and G55 are equivalent"
       ],
       "correct": 0,
-      "explanation": "Cada G5x guarda un cero distinto."
+      "explanation": "Each G5x stores a different zero."
     },
     {
-      "prompt": "El corrector H1 vale 120,500 mm. ¿Qué representa?",
+      "prompt": "Offset H1 holds 120.500 mm. What does it represent?",
       "options": [
-        "La longitud de la herramienta 1",
-        "El radio de la herramienta 1",
-        "La distancia al cero de pieza",
-        "El desgaste acumulado del filo"
+        "The length of tool 1",
+        "The radius of tool 1",
+        "The distance to the work zero",
+        "The accumulated wear of the edge"
       ],
       "correct": 0,
-      "explanation": "H guarda la longitud que G43 suma para que la punta llegue a la cota."
+      "explanation": "H stores the length that G43 adds so the tip reaches the programmed height."
     },
     {
-      "prompt": "¿Qué hace G41?",
+      "prompt": "What does G41 do?",
       "options": [
-        "Herramienta a la izquierda, según el avance",
-        "Herramienta a la izquierda, vista desde el operario",
-        "Activa el corrector de longitud de la herramienta",
-        "Invierte el sentido de giro del husillo"
+        "Tool to the left, relative to the feed direction",
+        "Tool to the left, seen from the operator",
+        "Switches on the tool length offset",
+        "Reverses the direction of spindle rotation"
       ],
       "correct": 0,
-      "explanation": "Izquierda o derecha se definen mirando en el sentido de avance."
+      "explanation": "Left or right is defined looking in the feed direction."
     },
     {
-      "prompt": "¿Por qué la compensación de radio necesita un movimiento de entrada?",
+      "prompt": "Why does radius compensation need a lead-in move?",
       "options": [
-        "Para desplazarse el radio antes del contorno",
-        "Porque G41 solo funciona dentro de un G00",
-        "Porque así el control mide el radio real",
-        "No lo necesita: se activa en mitad de un arco"
+        "To shift by the radius before the contour",
+        "Because G41 only works inside a G00",
+        "Because that way the control measures the radius",
+        "It does not: it can be switched on mid-arc"
       ],
       "correct": 0,
-      "explanation": "Activarla en el propio contorno deja marcas o da alarma de interferencia."
+      "explanation": "Switching it on on the contour itself leaves marks or raises an interference alarm."
     },
     {
-      "prompt": "¿En qué consiste la prueba en vacío (dry run)?",
+      "prompt": "What is a dry run?",
       "options": [
-        "Ejecutar con avance de prueba, en el aire",
-        "Ejecutar sin herramientas a avance real",
-        "Simular el programa solo en el CAM",
-        "Cortar una pieza de material blando"
+        "Running at a test feed, in the air",
+        "Running without tools at the real feed",
+        "Simulating the program only in CAM",
+        "Cutting a part in soft material"
       ],
       "correct": 0,
-      "explanation": "El dry run sustituye los avances programados por uno de prueba."
+      "explanation": "A dry run replaces the programmed feeds with a test feed."
     },
     {
-      "prompt": "¿Qué hace el modo bloque a bloque?",
+      "prompt": "What does single-block mode do?",
       "options": [
-        "Ejecuta una línea y espera a Marcha",
-        "Ejecuta el programa sin mover ejes",
-        "Salta todos los bloques comentados",
-        "Ejecuta solo los movimientos G00"
+        "Runs one line and waits for Cycle Start",
+        "Runs the program without moving the axes",
+        "Skips all the commented blocks",
+        "Runs only the G00 moves"
       ],
       "correct": 0,
-      "explanation": "Permite revisar cada movimiento antes de que ocurra."
+      "explanation": "It lets you review each move before it happens."
     },
     {
-      "prompt": "El programa está verificado pero la herramienta 3 no se ha medido. ¿Qué haces?",
+      "prompt": "The program is verified but tool 3 has not been measured. What do you do?",
       "options": [
-        "Medirla y registrar su corrector",
-        "Ejecutar con el override al 50 %",
-        "Usar el corrector de la herramienta 2",
-        "Confiar en la longitud que da el CAM"
+        "Measure it and store its offset",
+        "Run with the override at 50 %",
+        "Use the offset of tool 2",
+        "Trust the length given by CAM"
       ],
       "correct": 0,
-      "explanation": "Un corrector incorrecto provoca una colisión aunque el programa sea perfecto."
+      "explanation": "A wrong offset causes a crash even if the program is perfect."
     },
     {
-      "prompt": "¿Dónde se guarda la posición del cero de pieza?",
+      "prompt": "Where is the position of the work zero stored?",
       "options": [
-        "En la tabla G54–G59",
-        "En el corrector H",
-        "En el corrector D",
-        "En el propio programa"
+        "In the G54–G59 table",
+        "In the H offset",
+        "In the D offset",
+        "In the program itself"
       ],
       "correct": 0,
-      "explanation": "Los G5x guardan la distancia del cero de pieza al cero de máquina."
+      "explanation": "The G5x offsets store the distance from the work zero to the machine zero."
     },
     {
-      "prompt": "¿Con qué se mide habitualmente la longitud de una herramienta fuera de la máquina?",
+      "prompt": "What is usually used to measure a tool's length outside the machine?",
       "options": [
-        "Con un presetter",
-        "Con un comparador",
-        "Con un micrómetro",
-        "Con una galga"
+        "A presetter",
+        "A dial indicator",
+        "A micrometer",
+        "A feeler gauge"
       ],
       "correct": 0,
-      "explanation": "El presetter mide longitud y radio y los pasa al control."
+      "explanation": "The presetter measures length and radius and sends them to the control."
     },
     {
-      "prompt": "¿Qué conviene vigilar en el control durante la primera ejecución real?",
+      "prompt": "What should you watch on the control during the first real run?",
       "options": [
-        "La cota restante del movimiento",
-        "El número de línea del CAM",
-        "La temperatura del armario",
-        "El contador de piezas del turno"
+        "The move's distance-to-go",
+        "The CAM line number",
+        "The cabinet temperature",
+        "The shift's part counter"
       ],
       "correct": 0,
-      "explanation": "La distancia por recorrer avisa de un error antes de que la herramienta llegue a la pieza."
+      "explanation": "The distance-to-go warns of a mistake before the tool reaches the part."
     },
     {
-      "prompt": "¿Qué cancela G40?",
+      "prompt": "What does G40 cancel?",
       "options": [
-        "La compensación de radio",
-        "La compensación de longitud",
-        "Los ciclos fijos",
-        "El modo incremental"
+        "Radius compensation",
+        "Length compensation",
+        "Canned cycles",
+        "Incremental mode"
       ],
       "correct": 0,
-      "explanation": "G40 radio, G49 longitud, G80 ciclos."
+      "explanation": "G40 radius, G49 length, G80 cycles."
     },
     {
-      "prompt": "¿Qué debe comprobarse antes de la serie aunque el programa esté simulado?",
+      "prompt": "What must be checked before the series even if the program has been simulated?",
       "options": [
-        "El primer artículo, medido entero",
-        "Solo la cota de la primera cara",
-        "El tiempo de ciclo del CAM",
-        "Que el refrigerante esté frío"
+        "The first article, fully measured",
+        "Only the size of the first face cut",
+        "The cycle time reported by CAM",
+        "That the coolant is cold enough"
       ],
       "correct": 0,
-      "explanation": "El primer artículo valida todo el sistema: programa, herramientas, correctores y amarre."
+      "explanation": "The first article validates the whole system: program, tools, offsets and clamping."
     },
     {
-      "prompt": "Un buscabordes sirve para…",
+      "prompt": "An edge finder is used to…",
       "options": [
-        "localizar el cero de pieza",
-        "medir la rugosidad",
-        "medir la vida de la fresa",
-        "equilibrar la herramienta"
+        "locate the work zero",
+        "measure roughness",
+        "measure cutter life",
+        "balance the tool"
       ],
       "correct": 0,
-      "explanation": "Se toca cada borde para registrar el cero de pieza en G54."
+      "explanation": "Each edge is touched to store the work zero in G54."
     },
     {
       "generator": "work-offset",
-      "description": "Posición de máquina a partir del G54 y la cota programada"
+      "description": "Machine position from G54 and the programmed value"
     },
     {
       "generator": "wear-offset",
-      "description": "Corrección del desgaste de radio tras medir una pieza"
+      "description": "Radius wear correction after measuring a part"
     }
   ]
 }

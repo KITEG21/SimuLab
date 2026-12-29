@@ -1,83 +1,83 @@
 ---
 slug: cam-and-strategies
-title: CAM y estrategias de mecanizado
-summary: Del modelo 3D al programa: estrategias de desbaste y acabado, adelgazamiento de viruta, altura de cresta y postprocesador.
+title: CAM and machining strategies
+summary: From 3D model to program: roughing and finishing strategies, chip thinning, scallop height and the post-processor.
 order: 3
 minutes: 20
 ---
 
-## Cuando las trayectorias no se escriben a mano
+## When toolpaths are not written by hand
 
-Una cajera con islas o una superficie de molde tienen miles de puntos: nadie las programa a mano. El **CAM** calcula las trayectorias sobre el modelo 3D y un **postprocesador** las traduce al dialecto concreto del control (Fanuc, Siemens, Heidenhain…) y de la máquina (ejes, límites, cambio de herramienta).
+A pocket with islands or a mould surface has thousands of points: nobody programs them by hand. **CAM** calculates the toolpaths on the 3D model and a **post-processor** translates them into the specific dialect of the control (Fanuc, Siemens, Heidenhain…) and of the machine (axes, limits, tool change).
 
-### El flujo de trabajo
+### The workflow
 
-1. **Modelo y bruto**: la pieza final y el material de partida.
-2. **Sistema de coordenadas**: el mismo cero de pieza que usará el operario.
-3. **Herramientas**: biblioteca con geometría real (diámetro, longitud libre, radio de punta) y portaherramientas, para detectar colisiones.
-4. **Operaciones**: desbaste, semiacabado y acabado, cada una con su estrategia y parámetros.
-5. **Simulación** con eliminación de material y detección de colisiones.
-6. **Postprocesado** y revisión del código: primeras líneas, cambios de herramienta y cierre.
+1. **Model and stock**: the final part and the starting material.
+2. **Coordinate system**: the same work zero the operator will use.
+3. **Tools**: a library with the real geometry (diameter, stick-out, nose radius) and toolholders, to detect collisions.
+4. **Operations**: roughing, semi-finishing and finishing, each with its strategy and parameters.
+5. **Simulation** with material removal and collision detection.
+6. **Post-processing** and code review: first lines, tool changes and ending.
 
-### Desbaste: carga constante
+### Roughing: constant load
 
-El desbaste clásico (pasadas paralelas o *offset* del contorno) hace entrar la fresa con todo el diámetro en las esquinas: la carga se dispara y la herramienta sufre. Las estrategias **adaptativas o trocoidales** (*HSM*, *Dynamic*, *Adaptive*, según el fabricante del CAM) mantienen constante el ángulo de contacto:
+Classic roughing (parallel passes or contour *offset*) makes the cutter engage its full diameter in the corners: the load shoots up and the tool suffers. **Adaptive or trochoidal** strategies (*HSM*, *Dynamic*, *Adaptive*, depending on the CAM vendor) keep the engagement angle constant:
 
-- **ae pequeño** (5–15 % del diámetro) y **ap grande** (toda la longitud de corte).
-- Avances altos, porque la viruta es fina.
-- Se usa todo el filo y no solo la punta: la herramienta dura más y el caudal de viruta Q sube.
+- **Small ae** (5–15 % of the diameter) and **large ap** (the whole cutting length).
+- High feeds, because the chip is thin.
+- The whole flute is used, not just the tip: the tool lasts longer and the chip volume Q goes up.
 
-### Adelgazamiento de viruta
+### Chip thinning
 
-Con un ancho de corte pequeño, el filo apenas entra en el material y la viruta real es mucho más fina que el avance por diente programado. Para ae menor que la mitad del diámetro:
+With a small width of cut, the edge barely enters the material and the real chip is much thinner than the programmed feed per tooth. For ae less than half the diameter:
 
 ```text
 hex = fz · √(1 − (1 − 2·ae/D)²)
 ```
 
-Con una fresa de Ø10 y ae = 1 mm, hex = 0,6 · fz. Si el catálogo pide una viruta de 0,05 mm, hay que programar fz ≈ 0,083 mm: con 0,05 el filo frotaría y se gastaría antes.
+With a Ø10 cutter and ae = 1 mm, hex = 0.6 · fz. If the catalogue asks for a 0.05 mm chip, you must program fz ≈ 0.083 mm: with 0.05 the edge would rub and wear out sooner.
 
-### Acabado 3D y altura de cresta
+### 3D finishing and scallop height
 
-Una fresa de punta esférica deja entre pasada y pasada una pequeña cresta. Su altura depende del radio R de la fresa y del paso lateral s:
+A ball-nose end mill leaves a small scallop between one pass and the next. Its height depends on the cutter radius R and the stepover s:
 
 ```text
 h = R − √(R² − (s/2)²)  ≈  s² / (8·R)
 ```
 
-Con una esférica de Ø10 (R = 5) y s = 0,5 mm, h ≈ 0,006 mm. Reducir el paso a la mitad divide la cresta entre cuatro, pero duplica el tiempo: el acabado se decide por la rugosidad que pide el plano.
+With a Ø10 ball nose (R = 5) and s = 0.5 mm, h ≈ 0.006 mm. Halving the stepover divides the scallop by four but doubles the time: the finish is decided by the roughness the drawing calls for.
 
-### Tolerancia del CAM
+### CAM tolerance
 
-El CAM aproxima las curvas con segmentos rectos. La **tolerancia de cálculo** (por ejemplo, 0,01 mm) fija cuánto se pueden separar de la superficie. Muy grande, la pieza sale facetada; muy pequeña, el programa crece y el control puede no procesar los bloques a tiempo, con lo que el avance real cae.
+CAM approximates curves with straight segments. The **calculation tolerance** (for example, 0.01 mm) sets how far they may stray from the surface. Too large and the part comes out faceted; too small and the program grows so much that the control may not process the blocks in time, so the real feed drops.
 
-### Revisar lo que sale del postprocesador
+### Review what comes out of the post-processor
 
-- La cabecera de seguridad, el cero y las unidades.
-- Que cada cambio de herramienta lleva su corrector de longitud.
-- Que no hay avances desmesurados ni rápidos dentro del material.
-- Que el programa termina con la máquina en una posición segura.
+- The safety header, the zero and the units.
+- That every tool change carries its length offset.
+- That there are no excessive feeds and no rapids inside the material.
+- That the program ends with the machine in a safe position.
 
-El CAM no sustituye al criterio: una estrategia mal elegida produce un programa perfectamente válido que rompe herramientas.
+CAM does not replace judgement: a badly chosen strategy produces a perfectly valid program that breaks tools.
 
-### Comprueba
+### Check yourself
 
 ```widget
 exercise
-question: Acabas con una esférica de Ø8 mm (R = 4) y quieres una cresta de 0,01 mm. ¿Qué paso lateral s programas? Usa h ≈ s² / (8·R).
+question: You finish with a Ø8 mm ball nose (R = 4) and want a 0.01 mm scallop. What stepover s do you program? Use h ≈ s² / (8·R).
 answer: 0.566
 tolerance: 2
 unit: mm
-hint: Despeja s = √(8 · R · h).
-solution: s = √(8 · 4 · 0,01) = √0,32 ≈ 0,566 mm.
+hint: Solve for s = √(8 · R · h).
+solution: s = √(8 · 4 · 0.01) = √0.32 ≈ 0.566 mm.
 ```
 
 ```widget
 exercise
-question: Fresa de Ø10 mm con ae = 1 mm. El catálogo pide un espesor de viruta de 0,06 mm. ¿Qué fz programas?
+question: A Ø10 mm end mill with ae = 1 mm. The catalogue asks for a chip thickness of 0.06 mm. What fz do you program?
 answer: 0.1
 tolerance: 2
-unit: mm/diente
-hint: Con ae = 1 y D = 10, el factor √(1 − (1 − 2·ae/D)²) vale 0,6. fz = hex / factor.
-solution: fz = 0,06 / 0,6 = 0,10 mm por diente.
+unit: mm/tooth
+hint: With ae = 1 and D = 10, the factor √(1 − (1 − 2·ae/D)²) is 0.6. fz = hex / factor.
+solution: fz = 0.06 / 0.6 = 0.10 mm per tooth.
 ```

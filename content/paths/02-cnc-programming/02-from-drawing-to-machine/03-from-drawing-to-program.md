@@ -1,59 +1,59 @@
 ---
 slug: from-drawing-to-program
-title: Del plano al programa
-summary: Leer un plano sencillo, ordenar las operaciones y escribir el programa completo.
+title: From drawing to program
+summary: Read a simple drawing, order the operations and write the complete program.
 order: 3
 minutes: 20
 ---
 
-## Un método para no empezar por el G-code
+## A method so you do not start with G-code
 
-Escribir un programa empieza mucho antes de la primera línea. Sigue siempre el mismo orden:
+Writing a program starts long before the first line. Always follow the same order:
 
-1. **Lee el plano entero.** Cotas, tolerancias, acabados, material y cantidad. Marca lo que es crítico.
-2. **Elige el cero de pieza.** Un punto fácil de palpar y del que salgan las cotas del plano: si el plano se acota desde la esquina inferior izquierda, el cero va ahí. Así no hay que recalcular cotas (y no se cometen errores al hacerlo).
-3. **Ordena las operaciones.** Primero lo que quita más material y después lo que necesita precisión; agrupa por herramienta para reducir cambios.
-4. **Elige herramientas y parámetros.** Diámetro, tipo, Vc y avance del catálogo; calcula S y F.
-5. **Calcula las coordenadas** de cada punto de la trayectoria y apúntalas en una tabla.
-6. **Escribe el programa** con la estructura de siempre: cabecera de seguridad, una sección por herramienta y cierre.
-7. **Verifica**: simulación, prueba en vacío y primer artículo.
+1. **Read the whole drawing.** Dimensions, tolerances, finishes, material and quantity. Mark what is critical.
+2. **Choose the work zero.** A point that is easy to probe and that the drawing dimensions start from: if the drawing is dimensioned from the lower-left corner, the zero goes there. That way you do not have to recalculate dimensions (and you do not make mistakes doing it).
+3. **Order the operations.** First what removes the most material, then what needs precision; group by tool to reduce changes.
+4. **Choose tools and parameters.** Diameter, type, Vc and feed from the catalogue; calculate S and F.
+5. **Calculate the coordinates** of each point of the toolpath and write them down in a table.
+6. **Write the program** with the usual structure: safety header, one section per tool and an ending.
+7. **Verify**: simulation, dry run and first article.
 
-### Hoja de proceso
+### Process sheet
 
-Una tabla sencilla evita olvidos y sirve de documentación para el operario:
+A simple table avoids omissions and serves as documentation for the operator:
 
-| Op. | Herramienta | Operación | S (rpm) | F (mm/min) | Profundidad |
+| Op. | Tool | Operation | S (rpm) | F (mm/min) | Depth |
 | --- | --- | --- | --- | --- | --- |
-| 10 | T1 fresa Ø6, corte al centro | Ranura perimetral | 4000 | 600 | Z−2 |
-| 20 | T2 broca Ø6,8 | Dos taladros | 1800 | 150 | Z−12 |
+| 10 | T1 Ø6 centre-cutting end mill | Perimeter slot | 4000 | 600 | Z−2 |
+| 20 | T2 Ø6.8 drill | Two holes | 1800 | 150 | Z−12 |
 
-### El plano
+### The drawing
 
-Placa de **80 × 50 mm**, cero de pieza en la esquina inferior izquierda de la cara superior (Z0):
+An **80 × 50 mm** plate, work zero at the lower-left corner of the top face (Z0):
 
-- **Op. 10**: una ranura de 2 mm de profundidad que sigue el contorno de la placa: de X0 Y0 a X80 Y0, sube hasta Y42, redondea la esquina superior derecha con **R8** hasta X72 Y50, va hasta X8 Y50, redondea la esquina superior izquierda con **R8** hasta X0 Y42 y vuelve a X0 Y0. La fresa corta al centro, así que puede entrar en vertical en X0 Y0 (a F200).
-- **Op. 20**: dos taladros de fondo Z−12 en **X20 Y25** y **X60 Y25**, con G81, plano R a 2 mm.
+- **Op. 10**: a 2 mm deep slot that follows the outline of the plate: from X0 Y0 to X80 Y0, up to Y42, rounds the top-right corner with **R8** to X72 Y50, goes to X8 Y50, rounds the top-left corner with **R8** to X0 Y42 and returns to X0 Y0. The cutter is centre-cutting, so it can plunge vertically at X0 Y0 (at F200).
+- **Op. 20**: two holes with their bottom at Z−12 at **X20 Y25** and **X60 Y25**, with G81 and an R plane at 2 mm.
 
-### Programa la placa completa
+### Program the complete plate
 
-Escribe el programa con los dos cambios de herramienta. El visor no simula la compensación de radio, así que la fresa sigue exactamente la línea del plano (en una ranura es lo que quieres). Recuerda:
+Write the program with both tool changes. The viewer does not simulate radius compensation, so the cutter follows the drawing line exactly (which is what you want in a slot). Remember:
 
-- G43 con su H tras **cada** cambio de herramienta, antes de bajar en Z.
-- Arcos con G02 o G03 según el sentido en que recorras el contorno.
-- Cancelar el ciclo con G80 y retirar antes del segundo cambio.
+- G43 with its H after **every** tool change, before moving down in Z.
+- Arcs with G02 or G03 depending on the direction you cut the contour in.
+- Cancel the cycle with G80 and retract before the second change.
 
 ```widget
 gcode-viewer
 @objective toolpath
 %
-O2001 (PLACA 80X50)
+O2001 (PLATE 80X50)
 G21 G17 G40 G49 G80 G90
-(OP 10 - T1 FRESA D6 RANURA)
+(OP 10 - T1 END MILL D6 SLOT)
 @solution
 %
-O2001 (PLACA 80X50)
+O2001 (PLATE 80X50)
 G21 G17 G40 G49 G80 G90
-(OP 10 - T1 FRESA D6 RANURA)
+(OP 10 - T1 END MILL D6 SLOT)
 T1 M06
 G54
 S4000 M03
@@ -68,7 +68,7 @@ G01 X8.
 G03 X0 Y42. R8.
 G01 Y0
 G00 Z50.
-(OP 20 - T2 BROCA D6.8)
+(OP 20 - T2 DRILL D6.8)
 T2 M06
 S1800 M03
 G00 X20. Y25.
@@ -84,11 +84,11 @@ M30
 %
 ```
 
-### Errores típicos al pasar del plano al programa
+### Typical mistakes when going from drawing to program
 
-- **Cotas encadenadas mal sumadas.** Si el plano acota de agujero a agujero, suma desde el cero antes de escribir; o usa G91 solo en ese tramo y vuelve a G90.
-- **Arco con el sentido cambiado.** Recorre el contorno con el dedo sobre el plano: si al girar en la esquina vas en sentido antihorario visto desde arriba, es G03.
-- **Olvidar el corrector de la segunda herramienta.** El primer G43 no sirve para la T2.
-- **Profundidad con signo equivocado.** Con el cero en la cara superior, todo lo que está dentro del material es Z negativa.
+- **Chained dimensions added up wrongly.** If the drawing dimensions from hole to hole, add up from the zero before writing; or use G91 only for that stretch and return to G90.
+- **Arc in the wrong direction.** Trace the contour on the drawing with your finger: if you turn counterclockwise at the corner, seen from above, it is G03.
+- **Forgetting the second tool's offset.** The first G43 does not work for T2.
+- **Depth with the wrong sign.** With the zero on the top face, everything inside the material is negative Z.
 
-> En una pieza real añadirías refrigerante (M08/M09), entrada y salida tangenciales en los contornos y, si el contorno es exterior, compensación G41 con una entrada lineal fuera de la pieza.
+> On a real part you would add coolant (M08/M09), tangential lead-in and lead-out on the contours and, if the contour is outside, G41 compensation with a linear lead-in outside the part.

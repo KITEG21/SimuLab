@@ -1,99 +1,99 @@
 {
-  "title": "Evaluación: Torneado CNC",
-  "description": "Diámetro, G96/G50, avance por vuelta y ciclos.",
+  "title": "Assessment: CNC turning",
+  "description": "Diameter, G96/G50, feed per revolution and cycles.",
   "passingScore": 70,
   "timeLimitMinutes": 10,
   "questions": [
     {
-      "prompt": "¿Qué significa `G96 S180`?",
+      "prompt": "What does `G96 S180` mean?",
       "options": [
-        "Vc constante de 180 m/min",
-        "180 rpm fijas",
-        "Avance de 180 mm/min",
-        "Límite de 180 rpm"
+        "Constant Vc, 180 m/min",
+        "Fixed speed of 180 rpm",
+        "A feed of 180 mm/min",
+        "A limit of 180 rpm"
       ],
       "correct": 0,
-      "explanation": "G96 mantiene Vc constante recalculando las rpm según el diámetro."
+      "explanation": "G96 keeps Vc constant by recalculating the rpm from the diameter."
     },
     {
-      "prompt": "¿Por qué se programa `G50 S2500` antes de activar G96?",
+      "prompt": "Why is `G50 S2500` programmed before switching on G96?",
       "options": [
-        "Para limitar las rpm cerca del centro",
-        "Para fijar el cero de la pieza en Z",
-        "Para activar el avance por vuelta",
-        "Para seleccionar la herramienta 25"
+        "To cap the rpm near the centre",
+        "To set the work zero in Z",
+        "To switch on feed per revolution",
+        "To select tool 25"
       ],
       "correct": 0,
-      "explanation": "Con G96 las rpm tienden a infinito en el centro; G50 S fija el máximo."
+      "explanation": "With G96 the rpm tend to infinity at the centre; G50 S sets the maximum."
     },
     {
-      "prompt": "Con G99 activo, ¿qué significa `F0.2`?",
+      "prompt": "With G99 active, what does `F0.2` mean?",
       "options": [
-        "0,2 mm por vuelta",
-        "0,2 mm por minuto",
-        "0,2 m/min de Vc",
-        "20 % del avance"
+        "0.2 mm per revolution",
+        "0.2 mm per minute",
+        "0.2 m/min of Vc",
+        "20 % of the feed"
       ],
       "correct": 0,
-      "explanation": "G99 es avance por vuelta."
+      "explanation": "G99 is feed per revolution."
     },
     {
-      "prompt": "¿Por qué se rosca con G97 y no con G96?",
+      "prompt": "Why is threading done with G97 and not G96?",
       "options": [
-        "Cada pasada debe entrar a las mismas rpm",
-        "Porque G96 no permite el giro a derechas",
-        "Porque G97 activa el avance por vuelta",
-        "Porque con G96 el paso sale el doble"
+        "Every pass must enter at the same rpm",
+        "Because G96 does not allow clockwise rotation",
+        "Because G97 switches on feed per revolution",
+        "Because with G96 the pitch comes out double"
       ],
       "correct": 0,
-      "explanation": "El ciclo de roscado necesita la misma velocidad para entrar siempre en el mismo hilo."
+      "explanation": "The threading cycle needs the same speed to always pick up the same thread."
     },
     {
-      "prompt": "En un Fanuc de torno (sistema A), ¿cómo se programa un incremental en X?",
+      "prompt": "On a Fanuc lathe (system A), how is an incremental move in X programmed?",
       "options": [
-        "Con U",
-        "Con G91 X",
-        "Con W",
-        "Con I"
+        "With U",
+        "With G91 X",
+        "With W",
+        "With I"
       ],
       "correct": 0,
-      "explanation": "U es incremental en X y W en Z; en ese sistema G90 es un ciclo de cilindrado."
+      "explanation": "U is incremental in X and W in Z; in that system G90 is a turning cycle."
     },
     {
-      "prompt": "¿Qué hace `G71 P10 Q20 U0.4 W0.1 F0.25`?",
+      "prompt": "What does `G71 P10 Q20 U0.4 W0.1 F0.25` do?",
       "options": [
-        "Desbasta N10–N20 y deja sobremetal",
-        "Acaba el perfil entre N10 y N20",
-        "Rosca de N10 a N20 con paso 0,25",
-        "Ranura con picoteo de 0,4 mm"
+        "Roughs N10–N20 and leaves finishing stock",
+        "Finishes the profile between N10 and N20",
+        "Threads from N10 to N20 with a 0.25 pitch",
+        "Grooves with 0.4 mm pecks"
       ],
       "correct": 0,
-      "explanation": "G71 reparte el desbaste; luego G70 P10 Q20 acaba."
+      "explanation": "G71 shares out the roughing; then G70 P10 Q20 finishes."
     },
     {
-      "prompt": "Sin compensación del radio de punta, ¿dónde aparecen errores de forma?",
+      "prompt": "Without nose radius compensation, where do form errors appear?",
       "options": [
-        "En chaflanes, conos y radios",
-        "En cilindros y caras planas",
-        "Solo en las roscas exteriores",
-        "En ninguna si el radio es pequeño"
+        "On chamfers, tapers and radii",
+        "On cylinders and flat faces",
+        "Only on outside threads",
+        "Nowhere if the radius is small"
       ],
       "correct": 0,
-      "explanation": "En movimientos paralelos a los ejes el radio no altera la cota; en los oblicuos y curvos sí."
+      "explanation": "On moves parallel to the axes the radius does not change the size; on oblique and curved ones it does."
     },
     {
-      "prompt": "En roscado con G76, ¿qué indica F?",
+      "prompt": "In G76 threading, what does F give?",
       "options": [
-        "El paso de la rosca",
-        "La Vc del roscado",
-        "El número de pasadas",
-        "La profundidad del hilo"
+        "The thread pitch",
+        "The threading Vc",
+        "The number of passes",
+        "The thread depth"
       ],
       "correct": 0,
-      "explanation": "Para una rosca de una entrada, F es el paso: F1.5 para M20×1,5."
+      "explanation": "For a single-start thread, F is the pitch: F1.5 for M20×1.5."
     },
     {
-      "prompt": "¿Qué ciclo acaba el perfil definido para el desbaste con G71?",
+      "prompt": "Which cycle finishes the profile defined for G71 roughing?",
       "options": [
         "G70",
         "G72",
@@ -101,52 +101,52 @@
         "G76"
       ],
       "correct": 0,
-      "explanation": "G70 P Q recorre el perfil con los avances de acabado."
+      "explanation": "G70 P Q follows the profile with the finishing feeds."
     },
     {
-      "prompt": "¿Qué requisito tiene el perfil de un G71 tipo I?",
+      "prompt": "What does a type I G71 profile require?",
       "options": [
-        "Variar en X de forma monótona",
-        "Empezar siempre con un G02",
-        "Programarse solo en radio",
-        "Llevar G96 en cada bloque"
+        "To change monotonically in X",
+        "To always start with a G02",
+        "To be programmed in radius only",
+        "To carry G96 in every block"
       ],
       "correct": 0,
-      "explanation": "Un perfil con retrocesos en X (cajeras) no admite el tipo I: da alarma o deja material."
+      "explanation": "A profile that goes back in X (pockets) does not allow type I: it alarms or leaves material."
     },
     {
-      "prompt": "¿Qué es el sobremetal U0.4 en G71?",
+      "prompt": "What is the U0.4 stock in G71?",
       "options": [
-        "0,4 mm en diámetro para acabar",
-        "0,4 mm de profundidad por pasada",
-        "0,4 mm de retirada entre pasadas",
-        "0,4 mm/rev de avance de desbaste"
+        "0.4 mm on diameter for finishing",
+        "0.4 mm depth per roughing pass",
+        "0.4 mm retract between passes",
+        "0.4 mm/rev of roughing feed"
       ],
       "correct": 0,
-      "explanation": "En el segundo bloque, U y W son el sobremetal de acabado (U en diámetro)."
+      "explanation": "In the second block, U and W are the finishing stock (U on the diameter)."
     },
     {
-      "prompt": "¿Qué plano de trabajo usa normalmente el torno?",
+      "prompt": "Which working plane does the lathe normally use?",
       "options": [
         "G18 (XZ)",
         "G17 (XY)",
         "G19 (YZ)",
-        "Ninguno"
+        "None"
       ],
       "correct": 0,
-      "explanation": "El torno trabaja en el plano XZ."
+      "explanation": "The lathe works in the XZ plane."
     },
     {
       "generator": "lathe-depth",
-      "description": "Profundidad de pasada por el radio en programación en diámetro"
+      "description": "Depth of cut on the radius with diameter programming"
     },
     {
       "generator": "lathe-css-rpm",
-      "description": "rpm con G96 y límite G50 en un diámetro dado"
+      "description": "rpm with G96 and a G50 limit at a given diameter"
     },
     {
       "generator": "turning-time",
-      "description": "Tiempo de una pasada de cilindrado con avance por vuelta"
+      "description": "Time of a turning pass with feed per revolution"
     }
   ]
 }

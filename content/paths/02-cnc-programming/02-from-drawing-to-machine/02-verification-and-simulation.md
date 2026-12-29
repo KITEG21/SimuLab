@@ -1,34 +1,34 @@
 ---
 slug: verification-and-simulation
-title: Verificación y primer corte
-summary: Simulación, prueba en vacío, bloque a bloque y primer artículo.
+title: Verification and the first cut
+summary: Simulation, dry run, single block and first article.
 order: 2
 minutes: 7
 ---
 
-## Verificar no es opcional
+## Verifying is not optional
 
-### Simulación gráfica
+### Graphic simulation
 
-El CAM o el propio control muestran la trayectoria y el material eliminado. Busca colisiones con el amarre, recorridos fuera de la pieza, entradas en rápido y profundidades excesivas.
+The CAM system or the control itself shows the toolpath and the material removed. Look for collisions with the clamping, moves outside the part, rapid entries and excessive depths.
 
-### Prueba en vacío (*dry run*)
+### Dry run
 
-El control sustituye los avances programados por un avance de prueba regulable. Se suele combinar con un desplazamiento del cero en Z hacia arriba, para que el programa se ejecute **en el aire** y se pueda comprobar el orden de operaciones y los correctores sin cortar. No sustituye a la simulación completa.
+The control replaces the programmed feeds with an adjustable test feed. It is usually combined with shifting the Z zero upwards, so that the program runs **in the air** and you can check the order of operations and the offsets without cutting. It does not replace a full simulation.
 
-### Bloque a bloque y overrides
+### Single block and overrides
 
-En la primera ejecución real se activa **bloque a bloque** (el control ejecuta una línea y espera a que pulses Marcha) y se reducen los *overrides* de rápido y de avance. La mano, cerca de la parada de avance o de la parada de emergencia, y la vista, en la cota restante a recorrer que muestra el control.
+On the first real run you switch on **single block** (the control runs one line and waits for you to press Cycle Start) and lower the rapid and feed *overrides*. Keep your hand near the feed hold or the emergency stop, and your eyes on the distance-to-go the control displays.
 
-### Checklist mínimo
+### Minimum checklist
 
-- La versión del programa coincide con la revisión del plano.
-- Todas las herramientas están montadas, medidas y con su corrector.
-- El cero de pieza está registrado y comprobado.
-- La trayectoria no colisiona con el amarre.
-- Refrigerante y evacuación de viruta listos.
-- Primer artículo medido completamente antes de la serie.
+- The program version matches the drawing revision.
+- Every tool is mounted, measured and has its offset.
+- The work zero is stored and checked.
+- The toolpath does not collide with the clamping.
+- Coolant and chip evacuation are ready.
+- First article fully measured before the series.
 
-### En la planta virtual
+### In the virtual plant
 
-Cada lote tiene un objetivo de piezas y una ventana planificada. Paradas, cambios de herramienta y piezas defectuosas se registran y alimentan el OEE, igual que en una fábrica.
+Each batch has a target number of parts and a planned window. Stops, tool changes and defective parts are recorded and feed into OEE, just as in a factory.

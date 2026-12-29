@@ -1,8 +1,8 @@
 {
   "slug": "cnc-turning",
-  "title": "Torneado CNC",
-  "description": "Programación del torno: diámetro, velocidad de corte constante, compensación de punta y ciclos de desbaste y roscado.",
+  "title": "CNC turning",
+  "description": "Lathe programming: diameter, constant surface speed, nose compensation and roughing and threading cycles.",
   "order": 3,
   "estimatedMinutes": 50,
-  "level": "Intermedio"
+  "level": "Intermediate"
 }

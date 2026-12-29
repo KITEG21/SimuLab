@@ -1,28 +1,28 @@
 ---
 slug: program-structure
-title: Estructura de un programa
-summary: Cabecera, operaciones, cambios de herramienta y cierre seguro.
+title: Program structure
+summary: Header, operations, tool changes and a safe ending.
 order: 1
 minutes: 7
 ---
 
-## Anatomía de un programa
+## Anatomy of a program
 
-Un programa profesional se organiza en tres zonas.
+A professional program is organised in three zones.
 
-### Cabecera de seguridad
+### Safety header
 
-Fija unidades, plano, cancelaciones y modo de coordenadas, para no heredar nada de un programa anterior:
+It sets units, plane, cancellations and coordinate mode, so nothing is inherited from a previous program:
 
 ```gcode
 G21 G17 G40 G49 G80 G90
 ```
 
-`G40` cancela la compensación de radio, `G49` la de longitud y `G80` cualquier ciclo fijo.
+`G40` cancels radius compensation, `G49` length compensation and `G80` any canned cycle.
 
-### Cada operación
+### Each operation
 
-Una operación empieza siempre igual: herramienta, cero de pieza, husillo, aproximación en XY y **corrector de longitud con una cota Z segura**:
+An operation always starts the same way: tool, work zero, spindle, approach in XY and **length offset with a safe Z height**:
 
 ```gcode
 T3 M06
@@ -33,11 +33,11 @@ G43 H3 Z50.
 M08
 ```
 
-Repetir esta secuencia en cada operación permite rearrancar el programa desde cualquier herramienta.
+Repeating this sequence in every operation lets you restart the program from any tool.
 
-### Cierre
+### Ending
 
-Retira la herramienta, apaga refrigerante y husillo, lleva Z a referencia y termina:
+Retract the tool, switch off coolant and spindle, send Z to reference and end:
 
 ```gcode
 G00 Z50.
@@ -48,11 +48,11 @@ G90
 M30
 ```
 
-`G91 G28 Z0.` manda Z a la referencia *directamente desde donde está*: en incremental, "0" significa "sin punto intermedio". Con `G90 G28 Z0.` pasaría antes por Z0 de la pieza.
+`G91 G28 Z0.` sends Z to reference *directly from where it is*: in incremental, "0" means "no intermediate point". With `G90 G28 Z0.` it would first pass through the part's Z0.
 
-### Convenciones que ahorran errores
+### Conventions that save mistakes
 
-- Un comentario por operación: `(T3 FRESA D10 CONTORNO)`.
-- Mismo número de herramienta, de H y de D.
-- Punto decimal en todas las cotas.
-- Simulación del programa completo antes de enviarlo a la máquina.
+- One comment per operation: `(T3 END MILL D10 CONTOUR)`.
+- The same number for the tool, H and D.
+- A decimal point on every value.
+- Simulate the complete program before sending it to the machine.

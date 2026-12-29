@@ -1,41 +1,41 @@
 ---
 slug: lathe-programming
-title: Programar un torno
-summary: Diámetro, G96/G97, G50, avance por vuelta y radio de punta.
+title: Programming a lathe
+summary: Diameter, G96/G97, G50, feed per revolution and nose radius.
 order: 1
 minutes: 13
 ---
 
-## Lo que cambia respecto a la fresadora
+## What changes compared with the mill
 
-### Ejes y diámetro
+### Axes and diameter
 
-El torno trabaja en el plano **XZ** (G18). Z sigue el eje de la pieza (Z+ se aleja del plato) y X es radial. **X se programa en diámetro**: `X30.` es un diámetro de 30 mm.
+The lathe works in the **XZ** plane (G18). Z follows the axis of the part (Z+ moves away from the chuck) and X is radial. **X is programmed in diameter**: `X30.` is a 30 mm diameter.
 
 ```widget
 diagram
 lathe-axes
 ```
 
-En los Fanuc de torno (sistema A) el incremental no se escribe con G91, sino con **U** (en X, también en diámetro) y **W** (en Z). Cuidado: en ese sistema **G90 es un ciclo de cilindrado**, no "modo absoluto".
+On Fanuc lathes (system A) incremental moves are not written with G91 but with **U** (in X, also in diameter) and **W** (in Z). Careful: in that system **G90 is a turning cycle**, not "absolute mode".
 
-### Velocidad de corte constante: G96 y G50
+### Constant surface speed: G96 and G50
 
-Al refrentar, el diámetro cambia continuamente. Con **G96 S180** el control mantiene Vc = 180 m/min recalculando las rpm en cada punto (n = 1000 · Vc / (π · D)). Al acercarse al centro, D tiende a cero y las rpm se dispararían: por eso **antes de G96 se limita la velocidad con G50 S…** (rpm máximas).
+When facing, the diameter changes continuously. With **G96 S180** the control keeps Vc = 180 m/min by recalculating the rpm at every point (n = 1000 · Vc / (π · D)). Near the centre, D tends to zero and the rpm would shoot up: that is why **the speed is capped with G50 S… (maximum rpm) before G96**.
 
-**G97 S…** fija las rpm. Se usa para taladrar en el centro y para roscar.
+**G97 S…** sets fixed rpm. It is used for centre drilling and for threading.
 
-### Avance por vuelta
+### Feed per revolution
 
-En torno lo habitual es **G99** (avance en mm/rev): `F0.2` significa 0,2 mm por vuelta, sea cual sea la velocidad. G98 vuelve a mm/min.
+On the lathe the norm is **G99** (feed in mm/rev): `F0.2` means 0.2 mm per revolution, whatever the speed. G98 returns to mm/min.
 
-### Compensación del radio de punta
+### Nose radius compensation
 
-La plaquita no es un punto: tiene un radio (0,4 / 0,8 / 1,2 mm). En cilindros y caras planas no importa, pero en **chaflanes, conos y radios** la forma sale mal si no se compensa. **G41/G42** activan la compensación del radio de punta; el control necesita conocer el radio y la orientación de la punta de cada herramienta.
+The insert is not a point: it has a radius (0.4 / 0.8 / 1.2 mm). On cylinders and flat faces it does not matter, but on **chamfers, tapers and radii** the shape comes out wrong if it is not compensated. **G41/G42** switch on nose radius compensation; the control needs to know the radius and the tip orientation of each tool.
 
-### Un perfil de acabado
+### A finishing profile
 
-Cilindrado con chaflán y cono. El visor dibuja Z en horizontal y el radio en vertical, con el eje de la pieza en la línea inferior; incluye una estimación de tiempo calculada con G96 y G50. Prueba a borrar la línea `G50 S3000` y observa el aviso.
+Turning with a chamfer and a taper. The viewer draws Z horizontally and the radius vertically, with the part axis on the bottom line; it includes a time estimate calculated with G96 and G50. Try deleting the `G50 S3000` line and watch the warning.
 
 ```widget
 gcode-viewer
@@ -54,19 +54,19 @@ G01 X42.
 G00 Z2.
 ```
 
-### Programa un perfil
+### Program a profile
 
-Escribe el perfil de acabado de este eje, con la cara frontal en Z0:
+Write the finishing profile of this shaft, with the front face at Z0:
 
-| Tramo | Desde | Hasta |
+| Section | From | To |
 | --- | --- | --- |
-| Chaflán 1 × 45° | Ø18 en Z0 | Ø20 en Z−1 |
-| Cilindro | Ø20 en Z−1 | Ø20 en Z−15 |
-| Escalón (refrentado) | Ø20 en Z−15 | Ø28 en Z−15 |
-| Cilindro | Ø28 en Z−15 | Ø28 en Z−30 |
-| Cono | Ø28 en Z−30 | Ø34 en Z−40 |
+| 1 × 45° chamfer | Ø18 at Z0 | Ø20 at Z−1 |
+| Cylinder | Ø20 at Z−1 | Ø20 at Z−15 |
+| Shoulder (facing) | Ø20 at Z−15 | Ø28 at Z−15 |
+| Cylinder | Ø28 at Z−15 | Ø28 at Z−30 |
+| Taper | Ø28 at Z−30 | Ø34 at Z−40 |
 
-Aproxima en G00 hasta X18. Z2., entra con G01 hasta la cara y recorre el perfil con avances por vuelta (F0.1 en el chaflán, F0.15 en el resto). Termina en Ø34 Z−40 y retira con G00. Recuerda que X es diámetro.
+Approach in G00 to X18. Z2., feed in with G01 to the face and cut the profile with feeds per revolution (F0.1 on the chamfer, F0.15 on the rest). Finish at Ø34 Z−40 and retract with G00. Remember that X is a diameter.
 
 ```widget
 gcode-viewer
@@ -93,26 +93,26 @@ G00 X40.
 G00 Z2.
 ```
 
-### Comprueba
+### Check yourself
 
 ```widget
 exercise
-question: Con G50 S3000 y G96 S200, ¿a cuántas rpm gira el husillo en Ø40 mm?
+question: With G50 S3000 and G96 S200, how many rpm does the spindle turn at Ø40 mm?
 answer: 1592
 tolerance: 1
 unit: rpm
-hint: n = 1000 · Vc / (π · D), y luego comprueba si supera el límite de G50.
-solution: 1000 · 200 / (π · 40) ≈ 1592 rpm, por debajo de 3000.
+hint: n = 1000 · Vc / (π · D), then check whether it exceeds the G50 limit.
+solution: 1000 · 200 / (π · 40) ≈ 1592 rpm, below 3000.
 ```
 
 ```widget
 exercise
-question: Y en Ø15 mm, ¿a cuántas rpm?
+question: And at Ø15 mm, how many rpm?
 answer: 3000
 tolerance: 0
 unit: rpm
-hint: Calcula las rpm de G96 y compáralas con G50.
-solution: G96 pediría ≈ 4244 rpm; G50 lo limita a 3000 rpm.
+hint: Calculate the G96 rpm and compare them with G50.
+solution: G96 would ask for ≈ 4244 rpm; G50 caps it at 3000 rpm.
 ```
 
-> El sentido G02/G03 en torno se define mirando el plano desde Y+. En un torno con torreta delantera X+ apunta hacia el operario, así que los arcos parecen invertidos respecto a un dibujo con X hacia arriba. Comprueba siempre en la simulación del control.
+> On the lathe, the G02/G03 direction is defined looking at the plane from Y+. On a front-turret lathe X+ points towards the operator, so the arcs look reversed compared with a drawing with X pointing up. Always check in the control's simulation.

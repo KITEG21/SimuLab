@@ -1,75 +1,75 @@
 ---
 slug: coordinates-and-offsets
-title: Ceros y correctores
-summary: Cero de pieza, longitud y radio de herramienta, y desgaste.
+title: Zeros and offsets
+summary: Work zero, tool length and radius, and wear.
 order: 1
 minutes: 11
 ---
 
-## Referencias que lo cambian todo
+## References that change everything
 
-Un programa correcto solo es seguro si la máquina sabe dónde está la pieza y cómo es cada herramienta.
+A correct program is only safe if the machine knows where the part is and what each tool is like.
 
-### Cero de pieza (G54–G59)
+### Work zero (G54–G59)
 
-Guarda la posición del cero de la pieza respecto al cero de máquina. Cada amarre puede tener el suyo: con dos mordazas en la mesa, G54 para una y G55 para la otra. Cambiar de G54 a G55 desplaza todo el programa.
+Stores the position of the part's zero relative to the machine zero. Each setup can have its own: with two vices on the table, G54 for one and G55 for the other. Switching from G54 to G55 shifts the whole program.
 
 ```widget
 diagram
 machine-work-zero
 ```
 
-### Longitud de herramienta (G43 H)
+### Tool length (G43 H)
 
-Cada herramienta sobresale una longitud distinta del husillo. Se mide (con presetter, palpador de herramientas o tocando una referencia) y se guarda en el corrector **H**. `G43 H5` suma esa longitud para que la punta llegue a la cota programada. `G49` la cancela.
+Each tool sticks out of the spindle by a different length. It is measured (with a presetter, a tool probe or by touching off a reference) and stored in the **H** offset. `G43 H5` adds that length so the tip reaches the programmed height. `G49` cancels it.
 
-### Radio de herramienta (G41/G42 D)
+### Tool radius (G41/G42 D)
 
-La compensación de radio permite programar **el contorno de la pieza** y que el control desplace la trayectoria el radio real de la fresa:
+Radius compensation lets you program **the contour of the part** and have the control offset the toolpath by the real radius of the cutter:
 
-- **G41**: herramienta a la izquierda del contorno, mirando en el sentido de avance.
-- **G42**: a la derecha.
-- **G40**: cancela.
+- **G41**: tool to the left of the contour, looking in the feed direction.
+- **G42**: to the right.
+- **G40**: cancels.
 
-La compensación se activa y se cancela en un **movimiento lineal de entrada y salida** fuera del contorno: el control necesita ese tramo para desplazarse el radio antes de tocar la pieza.
+Compensation is switched on and off on a **linear lead-in and lead-out move** outside the contour: the control needs that segment to shift by the radius before touching the part.
 
 ```widget
 diagram
 cutter-compensation
 ```
 
-### Correctores de desgaste
+### Wear offsets
 
-Además de la geometría, el control guarda un **desgaste** para cada H y cada D. Si un contorno exterior sale 0,03 mm grande, se ajusta el desgaste de radio en −0,015 mm (la mitad, porque el error en diámetro es el doble del de radio) sin tocar el programa.
+As well as the geometry, the control stores a **wear** value for each H and each D. If an outside contour comes out 0.03 mm oversize, the radius wear is adjusted by −0.015 mm (half, because the error on the diameter is twice the error on the radius) without touching the program.
 
-### Puesta a punto
+### Setup
 
-1. Montar y apretar la pieza; comprobar que el amarre no interfiere con las trayectorias.
-2. Localizar el cero de pieza con palpador o con un buscabordes y registrarlo en G54.
-3. Medir la longitud de cada herramienta y registrarla.
-4. Revisar que H y D coinciden con lo que pide el programa.
-5. Simular, probar en vacío y mecanizar el primer artículo con precaución.
+1. Mount and clamp the part; check that the clamping does not interfere with the toolpaths.
+2. Locate the work zero with a probe or an edge finder and store it in G54.
+3. Measure the length of each tool and store it.
+4. Check that H and D match what the program calls for.
+5. Simulate, dry run and machine the first article carefully.
 
-Un corrector equivocado provoca una colisión aunque el programa sea perfecto.
+A wrong offset causes a crash even if the program is perfect.
 
-### Comprueba
+### Check yourself
 
 ```widget
 exercise
-question: Un contorno exterior sale 0,04 mm grande en diámetro. ¿Cuánto cambias el desgaste de radio de la fresa? (con signo)
+question: An outside contour comes out 0.04 mm oversize on the diameter. How much do you change the cutter's radius wear? (with sign)
 answer: -0.02
 tolerance: 0
 unit: mm
-hint: El error en diámetro se reparte en dos lados. Si sobra material, la herramienta debe acercarse.
-solution: −0,04 / 2 = −0,02 mm.
+hint: The error on the diameter is split over two sides. If there is extra material, the tool must move closer.
+solution: −0.04 / 2 = −0.02 mm.
 ```
 
 ```widget
 exercise
-question: G54 tiene X-312.500. El programa manda G00 X40. ¿En qué X de máquina queda la herramienta?
+question: G54 holds X-312.500. The program commands G00 X40. At which machine X does the tool stop?
 answer: -272.5
 tolerance: 0
 unit: mm
-hint: Posición de máquina = offset + cota programada.
-solution: −312,5 + 40 = −272,5.
+hint: Machine position = offset + programmed value.
+solution: −312.5 + 40 = −272.5.
 ```

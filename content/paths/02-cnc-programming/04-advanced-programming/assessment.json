@@ -1,11 +1,11 @@
 {
-  "title": "Evaluación: Programación avanzada",
-  "description": "Macros, subprogramas, transformaciones, CAM y 5 ejes.",
+  "title": "Assessment: Advanced programming",
+  "description": "Macros, subprograms, transformations, CAM and 5-axis.",
   "passingScore": 70,
   "timeLimitMinutes": 12,
   "questions": [
     {
-      "prompt": "En Fanuc Custom Macro B, ¿qué variables conservan su valor al apagar el control?",
+      "prompt": "In Fanuc Custom Macro B, which variables keep their value when the control is switched off?",
       "options": [
         "#500–#999",
         "#1–#33",
@@ -13,180 +13,180 @@
         "#5001–#5005"
       ],
       "correct": 0,
-      "explanation": "Las comunes retenidas (#500–#999) sobreviven al apagado; #100–#199 se borran y #1–#33 son locales."
+      "explanation": "Retained common variables (#500–#999) survive power-off; #100–#199 are cleared and #1–#33 are local."
     },
     {
-      "prompt": "En la llamada `G65 P9010 R30. H6.`, ¿en qué variables recibe la macro el radio y el número de agujeros?",
+      "prompt": "In the call `G65 P9010 R30. H6.`, in which variables does the macro receive the radius and the number of holes?",
       "options": [
-        "#18 y #11",
-        "#30 y #6",
-        "#1 y #2",
-        "#24 y #25"
+        "#18 and #11",
+        "#30 and #6",
+        "#1 and #2",
+        "#24 and #25"
       ],
       "correct": 0,
-      "explanation": "Cada letra de argumento va a una variable local fija: R → #18 y H → #11."
+      "explanation": "Each argument letter goes into a fixed local variable: R → #18 and H → #11."
     },
     {
-      "prompt": "¿Qué hace `IF [#1 GT 10.] GOTO 100`?",
+      "prompt": "What does `IF [#1 GT 10.] GOTO 100` do?",
       "options": [
-        "Salta a N100 si #1 es mayor que 10",
-        "Repite el bloque 100 veces",
-        "Asigna 10 a #1 y salta a N100",
-        "Salta a N100 si #1 vale exactamente 10"
+        "Jumps to N100 if #1 is greater than 10",
+        "Repeats the block 100 times",
+        "Assigns 10 to #1 and jumps to N100",
+        "Jumps to N100 if #1 is exactly 10"
       ],
       "correct": 0,
-      "explanation": "GT significa «mayor que»; si la condición se cumple, el programa sigue en el bloque N100."
+      "explanation": "GT means “greater than”; if the condition holds, the program continues at block N100."
     },
     {
-      "prompt": "Una macro recibe un número de agujeros vacío o negativo. ¿Qué conviene programar?",
+      "prompt": "A macro receives an empty or negative number of holes. What should be programmed?",
       "options": [
-        "Una alarma con #3000 y un mensaje",
-        "Un valor por defecto de 1000 agujeros",
-        "Un salto al final sin avisar",
-        "Nada: el control lo detecta solo"
+        "An alarm with #3000 and a message",
+        "A default value of 1000 holes",
+        "A silent jump to the end",
+        "Nothing: the control detects it"
       ],
       "correct": 0,
-      "explanation": "Validar argumentos y parar con una alarma clara evita movimientos imprevistos."
+      "explanation": "Validating arguments and stopping with a clear alarm avoids unexpected moves."
     },
     {
-      "prompt": "Un subprograma baja en G91 Z-1.5 y recorre un contorno. ¿Qué error típico provoca colisiones?",
+      "prompt": "A subprogram moves down G91 Z-1.5 and cuts a contour. Which typical mistake causes collisions?",
       "options": [
-        "No volver a G90 antes de mover en XY",
-        "Usar M99 al final del subprograma",
-        "Llamarlo con M98 en lugar de G65",
-        "Repetirlo más de dos veces"
+        "Not returning to G90 before moving in XY",
+        "Using M99 at the end of the subprogram",
+        "Calling it with M98 instead of G65",
+        "Repeating it more than twice"
       ],
       "correct": 0,
-      "explanation": "Si el contorno se ejecuta en incremental, las cotas XY se suman a la posición actual en cada llamada."
+      "explanation": "If the contour runs in incremental, the XY values are added to the current position on every call."
     },
     {
-      "prompt": "¿Para qué sirve `G52 X100. Y0`?",
+      "prompt": "What is `G52 X100. Y0` for?",
       "options": [
-        "Desplaza el cero temporalmente sin tocar G54",
-        "Gira el sistema de coordenadas 100° en el plano",
-        "Guarda X100 como nuevo valor del corrector G54",
-        "Activa la imagen especular respecto a X = 100"
+        "Shifts the zero temporarily without touching G54",
+        "Rotates the coordinate system 100° in the plane",
+        "Stores X100 as the new value of the G54 offset",
+        "Switches on mirroring about X = 100"
       ],
       "correct": 0,
-      "explanation": "G52 es un cero local que se suma al cero de pieza activo; G52 X0 Y0 lo cancela."
+      "explanation": "G52 is a local zero added to the active work zero; G52 X0 Y0 cancels it."
     },
     {
-      "prompt": "Al activar una simetría con G51.1, ¿qué cambia en el mecanizado?",
+      "prompt": "When mirroring is switched on with G51.1, what changes in the machining?",
       "options": [
-        "Se invierten G02/G03 y G41/G42",
-        "Solo cambia el signo de las cotas Z",
-        "Los avances se reducen a la mitad",
-        "No cambia nada en la trayectoria"
+        "G02/G03 and G41/G42 are swapped",
+        "Only the sign of the Z values changes",
+        "The feeds are halved",
+        "Nothing changes in the toolpath"
       ],
       "correct": 0,
-      "explanation": "La imagen especular invierte el sentido de giro: una pasada en concordancia pasa a ser en oposición."
+      "explanation": "The mirror image reverses the direction of rotation: a climb-milling pass becomes conventional."
     },
     {
-      "prompt": "¿Qué caracteriza a un desbaste trocoidal o adaptativo?",
+      "prompt": "What characterises trochoidal or adaptive roughing?",
       "options": [
-        "ae pequeño, ap grande y carga constante",
-        "ae del 100 % del diámetro y ap mínimo",
-        "Avances muy bajos para no romper el filo",
-        "Que solo se emplea en el acabado 3D"
+        "Small ae, large ap and constant load",
+        "ae of 100 % of the diameter and minimum ap",
+        "Very low feeds so the edge does not break",
+        "It is only used for 3D finishing"
       ],
       "correct": 0,
-      "explanation": "Mantiene constante el contacto y aprovecha toda la longitud del filo."
+      "explanation": "It keeps the engagement constant and uses the whole length of the flute."
     },
     {
-      "prompt": "Con ae muy pequeño, ¿qué pasa si programas el fz del catálogo sin corregirlo?",
+      "prompt": "With a very small ae, what happens if you program the catalogue fz without correcting it?",
       "options": [
-        "La viruta real es fina y el filo frota",
-        "La viruta es más gruesa y rompe el filo",
-        "El acabado mejora sin desventajas",
-        "La máquina reduce las rpm sola"
+        "The real chip is thin and the edge rubs",
+        "The chip is thicker and breaks the edge",
+        "The finish improves with no downside",
+        "The machine lowers the rpm on its own"
       ],
       "correct": 0,
-      "explanation": "Por el adelgazamiento de viruta hay que subir fz para mantener el espesor recomendado."
+      "explanation": "Because of chip thinning, fz must be raised to keep the recommended thickness."
     },
     {
-      "prompt": "En acabado con fresa esférica, si reduces el paso lateral a la mitad, la altura de cresta…",
+      "prompt": "When finishing with a ball nose, if you halve the stepover, the scallop height…",
       "options": [
-        "baja a la cuarta parte",
-        "baja exactamente a la mitad",
-        "se mantiene sin cambios",
-        "se duplica por el roce"
+        "drops to a quarter",
+        "drops to exactly half",
+        "stays unchanged",
+        "doubles from rubbing"
       ],
       "correct": 0,
-      "explanation": "h ≈ s² / (8·R): depende del cuadrado del paso."
+      "explanation": "h ≈ s² / (8·R): it depends on the square of the stepover."
     },
     {
-      "prompt": "¿Qué hace el postprocesador de un CAM?",
+      "prompt": "What does a CAM post-processor do?",
       "options": [
-        "Traduce las trayectorias al dialecto del control",
-        "Calcula las trayectorias sobre el modelo",
-        "Mide las herramientas en la máquina",
-        "Simula la eliminación de material"
+        "Turns toolpaths into the control's dialect",
+        "Calculates the toolpaths on the 3D model",
+        "Measures the tools on the machine itself",
+        "Simulates the removal of the material"
       ],
       "correct": 0,
-      "explanation": "El mismo cálculo de trayectorias sale distinto para Fanuc, Siemens o Heidenhain gracias al postprocesador."
+      "explanation": "The same toolpath calculation comes out differently for Fanuc, Siemens or Heidenhain thanks to the post-processor."
     },
     {
-      "prompt": "Una tolerancia de cálculo del CAM demasiado pequeña puede provocar…",
+      "prompt": "A CAM calculation tolerance that is too small can cause…",
       "options": [
-        "bloques tan cortos que el avance real cae",
-        "una pieza facetada y fuera de cota",
-        "que el control ignore la compensación",
-        "que las rpm superen el máximo"
+        "blocks so short that the real feed drops",
+        "a faceted part that is out of size",
+        "the control to ignore compensation",
+        "the rpm to exceed the maximum"
       ],
       "correct": 0,
-      "explanation": "Programas enormes con segmentos diminutos que el control no procesa a la velocidad programada."
+      "explanation": "Huge programs with tiny segments that the control cannot process at the programmed speed."
     },
     {
-      "prompt": "Según ISO 841, ¿alrededor de qué eje gira el eje C?",
+      "prompt": "Under ISO 841, around which axis does the C axis rotate?",
       "options": [
         "Z",
         "X",
         "Y",
-        "Ninguno: es lineal"
+        "None: it is linear"
       ],
       "correct": 0,
-      "explanation": "A gira alrededor de X, B de Y y C de Z."
+      "explanation": "A rotates around X, B around Y and C around Z."
     },
     {
-      "prompt": "¿Qué es el mecanizado 3+2?",
+      "prompt": "What is 3+2 machining?",
       "options": [
-        "Orientar los rotativos y cortar en 3 ejes",
-        "Mover los cinco ejes a la vez",
-        "Usar dos husillos y tres mesas",
-        "Mecanizar 3 piezas con 2 herramientas"
+        "Orient the rotary axes and cut in 3 axes",
+        "Move all five axes at the same time",
+        "Use two spindles and three tables",
+        "Machine 3 parts with 2 tools"
       ],
       "correct": 0,
-      "explanation": "Los rotativos se posicionan y bloquean; el corte se hace en un plano inclinado."
+      "explanation": "The rotary axes are positioned and locked; the cut is made on a tilted plane."
     },
     {
-      "prompt": "¿Qué hace la función TCP (G43.4 en Fanuc) en 5 ejes continuos?",
+      "prompt": "What does the TCP function (G43.4 on Fanuc) do in continuous 5-axis?",
       "options": [
-        "Mantiene la punta en la trayectoria al girar",
-        "Compensa el radio de la fresa en XY",
-        "Bloquea los ejes rotativos durante el corte",
-        "Calcula el desgaste de la herramienta"
+        "Keeps the tip on the path while tilting",
+        "Compensates the cutter radius in XY",
+        "Locks the rotary axes during the cut",
+        "Calculates the wear of the tool"
       ],
       "correct": 0,
-      "explanation": "Recalcula los ejes lineales según la orientación para que la punta siga lo programado."
+      "explanation": "It recalculates the linear axes from the orientation so the tip follows the program."
     },
     {
-      "prompt": "¿Por qué el 5 ejes permite usar herramientas más cortas?",
+      "prompt": "Why does 5-axis allow shorter tools?",
       "options": [
-        "Inclinando se alcanzan zonas profundas",
-        "Los husillos de 5 ejes son más cortos",
-        "El CAM acorta las herramientas",
-        "Porque giran a más rpm"
+        "Tilting reaches deep areas",
+        "5-axis spindles are shorter",
+        "CAM shortens the tools",
+        "Because they spin faster"
       ],
       "correct": 0,
-      "explanation": "Una herramienta más corta flexiona mucho menos: la flexión crece con L³."
+      "explanation": "A shorter tool deflects much less: deflection grows with L³."
     },
     {
       "generator": "scallop",
-      "description": "Paso lateral para una altura de cresta con fresa esférica"
+      "description": "Stepover for a given scallop height with a ball nose"
     },
     {
       "generator": "bolt-circle",
-      "description": "Coordenada de un agujero en un círculo de taladros"
+      "description": "Coordinate of a hole on a bolt circle"
     }
   ]
 }

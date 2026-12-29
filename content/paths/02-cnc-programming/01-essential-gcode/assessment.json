@@ -1,77 +1,77 @@
 {
-  "title": "Evaluación: G-code esencial",
-  "description": "Movimientos, modos, interpolación circular y ciclos fijos.",
+  "title": "Assessment: Essential G-code",
+  "description": "Moves, modes, circular interpolation and canned cycles.",
   "passingScore": 70,
   "timeLimitMinutes": 10,
   "questions": [
     {
-      "prompt": "¿Para qué se usa G00?",
+      "prompt": "What is G00 used for?",
       "options": [
-        "Posicionar sin cortar",
-        "Cortar a avance máximo",
-        "Hacer un arco horario",
-        "Cambiar de herramienta"
+        "Positioning without cutting",
+        "Cutting at maximum feed",
+        "Making a clockwise arc",
+        "Changing the tool"
       ],
       "correct": 0,
-      "explanation": "G00 posiciona a velocidad máxima; nunca debe cortar material."
+      "explanation": "G00 positions at maximum speed; it must never cut material."
     },
     {
-      "prompt": "¿Por qué se sube Z antes de un G00 largo en XY?",
+      "prompt": "Why is Z raised before a long G00 move in XY?",
       "options": [
-        "Porque G00 puede no ir en línea recta",
-        "Porque G00 solo mueve un eje cada vez",
-        "Porque G00 baja Z por sí solo al final",
-        "Para activar la compensación de radio"
+        "Because G00 may not travel in a straight line",
+        "Because G00 only moves one axis at a time",
+        "Because G00 lowers Z on its own at the end",
+        "To switch on radius compensation"
       ],
       "correct": 0,
-      "explanation": "En G00 los ejes pueden moverse de forma independiente y formar un codo."
+      "explanation": "In G00 the axes can move independently and form a dog-leg."
     },
     {
-      "prompt": "Quieres programar un arco de 270° con R. ¿Cómo debe ser R?",
+      "prompt": "You want to program a 270° arc with R. What must R be?",
       "options": [
-        "Negativo",
-        "Positivo",
-        "Cero",
-        "Igual al diámetro"
+        "Negative",
+        "Positive",
+        "Zero",
+        "Equal to the diameter"
       ],
       "correct": 0,
-      "explanation": "R positivo da el arco de 180° o menos; R negativo, el de más de 180°."
+      "explanation": "A positive R gives the arc of 180° or less; a negative R, the one over 180°."
     },
     {
-      "prompt": "En `G81 X20. Y20. Z-12. R2. F100.`, ¿qué es R?",
+      "prompt": "In `G81 X20. Y20. Z-12. R2. F100.`, what is R?",
       "options": [
-        "El plano desde el que empieza a avanzar",
-        "El radio de la broca que se está usando",
-        "El número de veces que se repite el ciclo",
-        "La cota obligatoria de retirada final"
+        "The plane from which it starts feeding",
+        "The radius of the drill being used",
+        "The number of times the cycle repeats",
+        "The mandatory final retract height"
       ],
       "correct": 0,
-      "explanation": "La broca baja en rápido hasta R2 y taladra a F100 hasta Z-12."
+      "explanation": "The drill rapids down to R2 and drills at F100 to Z-12."
     },
     {
-      "prompt": "En un patrón de taladros con un amarre alto entre agujeros, ¿qué programas?",
+      "prompt": "In a hole pattern with a tall clamp between holes, what do you program?",
       "options": [
-        "G98, retirada al plano inicial",
-        "G99, retirada solo al plano R",
-        "G80 entre un taladro y otro",
-        "G91 para que el ciclo sea incremental"
+        "G98, retract to the initial plane",
+        "G99, retract only to the R plane",
+        "G80 between one hole and the next",
+        "G91 so the cycle is incremental"
       ],
       "correct": 0,
-      "explanation": "G98 vuelve a la cota inicial y salta el obstáculo; G99 es más rápido pero solo sube hasta R."
+      "explanation": "G98 returns to the initial height and clears the obstacle; G99 is faster but only rises to R."
     },
     {
-      "prompt": "Tras `G01 X50. F600.`, la línea siguiente es `X80. Y20.`. ¿Cómo se mueve?",
+      "prompt": "After `G01 X50. F600.`, the next line is `X80. Y20.`. How does it move?",
       "options": [
-        "En recta a F600: G01 y F son modales",
-        "En rápido, porque no lleva código G",
-        "Con el avance por defecto de la máquina",
-        "Da alarma por falta de código G"
+        "Straight line at F600: G01 and F are modal",
+        "At rapid speed, because it has no G code",
+        "At the default feed set in the machine",
+        "It raises an alarm: the G code is missing"
       ],
       "correct": 0,
-      "explanation": "G01 y F siguen activos hasta que otro código los cambia."
+      "explanation": "G01 and F stay active until another code changes them."
     },
     {
-      "prompt": "¿Qué ciclo usarías para taladrar un agujero profundo evacuando la viruta?",
+      "prompt": "Which cycle would you use to drill a deep hole while clearing the chips?",
       "options": [
         "G83",
         "G81",
@@ -79,65 +79,65 @@
         "G80"
       ],
       "correct": 0,
-      "explanation": "G83 taladra con picoteo: sube para romper y evacuar la viruta."
+      "explanation": "G83 peck drills: it retracts to break and clear the chips."
     },
     {
-      "prompt": "¿Qué hace `M98 P2000`?",
+      "prompt": "What does `M98 P2000` do?",
       "options": [
-        "Llama al subprograma O2000",
-        "Para el husillo 2000 ms",
-        "Pone el avance a 2000",
-        "Termina el programa"
+        "Calls subprogram O2000",
+        "Stops the spindle for 2000 ms",
+        "Sets the feed to 2000",
+        "Ends the program"
       ],
       "correct": 0,
-      "explanation": "M98 llama a un subprograma que termina con M99."
+      "explanation": "M98 calls a subprogram that ends with M99."
     },
     {
-      "prompt": "¿Cómo se define el sentido de G02 en el plano G17?",
+      "prompt": "How is the direction of G02 defined in the G17 plane?",
       "options": [
-        "Horario visto desde Z+",
-        "Horario visto desde abajo",
-        "Antihorario visto desde Z+",
-        "Depende del cero de pieza"
+        "Clockwise seen from Z+",
+        "Clockwise seen from below",
+        "Counterclockwise seen from Z+",
+        "It depends on the work zero"
       ],
       "correct": 0,
-      "explanation": "Se mira el plano desde el lado positivo del tercer eje: en G17, desde arriba."
+      "explanation": "The plane is viewed from the positive side of the third axis: in G17, from above."
     },
     {
-      "prompt": "¿Por qué no puede programarse una circunferencia completa con R?",
+      "prompt": "Why can a full circle not be programmed with R?",
       "options": [
-        "Inicio y fin coinciden: hay infinitos centros",
-        "Porque el valor de R solo admite números enteros",
-        "Porque el control limita R a un máximo de 180 mm",
-        "Sí se puede, siempre que R sea un valor negativo"
+        "Start and end coincide: there are infinite centres",
+        "Because the value of R only accepts whole numbers",
+        "Because the control limits R to a maximum of 180 mm",
+        "It can, as long as R is given a negative value"
       ],
       "correct": 0,
-      "explanation": "Con el mismo punto de inicio y fin, el radio no determina el centro; hacen falta I/J."
+      "explanation": "With the same start and end point, the radius does not determine the centre; I/J are needed."
     },
     {
-      "prompt": "¿Qué cancela `G80`?",
+      "prompt": "What does `G80` cancel?",
       "options": [
-        "Los ciclos fijos",
-        "La compensación de radio",
-        "El modo absoluto",
-        "El refrigerante"
+        "Canned cycles",
+        "Radius compensation",
+        "Absolute mode",
+        "Coolant"
       ],
       "correct": 0,
-      "explanation": "G40 cancela el radio, G49 la longitud y G80 los ciclos fijos."
+      "explanation": "G40 cancels radius, G49 length and G80 canned cycles."
     },
     {
-      "prompt": "¿Qué hace `G91 G28 Z0.` al final del programa?",
+      "prompt": "What does `G91 G28 Z0.` do at the end of the program?",
       "options": [
-        "Lleva Z a referencia desde donde está",
-        "Lleva Z al cero de pieza y luego a referencia",
-        "Pone Z a cero en el cero de pieza",
-        "Desactiva el eje Z hasta el próximo ciclo"
+        "Sends Z to reference from where it is",
+        "Sends Z to the work zero and then to reference",
+        "Sets Z to zero at the work zero",
+        "Disables the Z axis until the next cycle"
       ],
       "correct": 0,
-      "explanation": "En incremental, Z0 significa «sin punto intermedio»: sube directamente a la referencia."
+      "explanation": "In incremental, Z0 means “no intermediate point”: it goes straight up to the reference."
     },
     {
-      "prompt": "¿Qué ciclo fijo usarías para roscar con macho?",
+      "prompt": "Which canned cycle would you use for tapping?",
       "options": [
         "G84",
         "G83",
@@ -145,15 +145,15 @@
         "G76"
       ],
       "correct": 0,
-      "explanation": "G84 sincroniza avance y giro para el macho. G76 es el ciclo de roscado de torno."
+      "explanation": "G84 synchronises feed and rotation for the tap. G76 is the lathe threading cycle."
     },
     {
       "generator": "gcode-incremental",
-      "description": "Posición final tras mezclar G90 y G91"
+      "description": "Final position after mixing G90 and G91"
     },
     {
       "generator": "arc-center",
-      "description": "Centro de un arco a partir de I y J"
+      "description": "Centre of an arc from I and J"
     }
   ]
 }
