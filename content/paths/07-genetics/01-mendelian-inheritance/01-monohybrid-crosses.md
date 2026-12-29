@@ -1,50 +1,50 @@
 ---
 slug: monohybrid-crosses
-title: Cruces monohíbridos
-summary: Segregación de un gen y la proporción 3:1.
+title: Monohybrid crosses
+summary: Segregation of one gene and the 3:1 ratio.
 order: 1
 minutes: 9
 ---
 
-## Un gen, dos alelos
+## One gene, two alleles
 
-Cada individuo lleva **dos alelos** de cada gen. Un alelo **dominante** (A) se expresa aunque haya otro **recesivo** (a). Por eso `AA` y `Aa` tienen el mismo **fenotipo**, aunque distinto **genotipo**.
+Each individual carries **two alleles** of each gene. A **dominant** allele (A) is expressed even when there is a **recessive** one (a). That is why `AA` and `Aa` have the same **phenotype** but a different **genotype**.
 
-### El cuadro de Punnett
+### The Punnett square
 
-Cada progenitor aporta un gameto con un solo alelo. El cuadro cruza todos los gametos posibles:
+Each parent contributes a gamete with a single allele. The square crosses every possible gamete:
 
 | | A | a |
 | --- | --- | --- |
 | **A** | AA | Aa |
 | **a** | Aa | aa |
 
-Resultado: genotipos 1 AA : 2 Aa : 1 aa y fenotipos **3 dominantes : 1 recesivo**.
+Result: genotypes 1 AA : 2 Aa : 1 aa and phenotypes **3 dominant : 1 recessive**.
 
-### Las leyes de Mendel
+### Mendel's laws
 
-- **Segregación**: los dos alelos de un gen se separan al formar los gametos; cada gameto lleva uno solo.
-- **Uniformidad**: al cruzar dos líneas puras (AA × aa), toda la primera generación es igual (Aa).
+- **Segregation**: the two alleles of a gene separate when gametes form; each gamete carries only one.
+- **Uniformity**: crossing two pure lines (AA × aa) gives a first generation that is all the same (Aa).
 
-Mendel trabajó con guisantes y caracteres claros (semilla lisa o rugosa, amarilla o verde) y contó miles de semillas: en la F2 obtuvo 5474 lisas y 1850 rugosas, una proporción de 2,96 : 1, muy cerca del 3 : 1 teórico.
+Mendel worked with peas and clear-cut traits (smooth or wrinkled seed, yellow or green) and counted thousands of seeds: in the F2 he got 5474 smooth and 1850 wrinkled, a ratio of 2.96 : 1, very close to the theoretical 3 : 1.
 
-### Experimenta
+### Experiment
 
-Prueba `Aa × Aa`, `AA × aa` y `Aa × aa`. Anticipa la proporción antes de mirar el cuadro.
+Try `Aa × Aa`, `AA × aa` and `Aa × aa`. Predict the ratio before looking at the square.
 
 ```widget
 simulator
 genetics
 ```
 
-### Comprueba
+### Check yourself
 
 ```widget
 exercise
-question: En un cruce Aa × aa con 80 descendientes, ¿cuántos esperas con el fenotipo recesivo?
+question: In an Aa × aa cross with 80 offspring, how many do you expect with the recessive phenotype?
 answer: 40
 tolerance: 0
-unit: descendientes
-hint: Aa × aa da la mitad Aa y la mitad aa.
+unit: offspring
+hint: Aa × aa gives half Aa and half aa.
 solution: 80 · 1/2 = 40.
 ```

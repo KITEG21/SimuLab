@@ -1,7 +1,7 @@
 {
   "slug": "genetics",
-  "title": "Genética mendeliana",
-  "description": "Herencia de caracteres con cuadros de Punnett, proporciones y probabilidad.",
+  "title": "Mendelian genetics",
+  "description": "Inheritance of traits with Punnett squares, ratios and probability.",
   "icon": "leaf",
   "accent": "violet",
   "order": 7

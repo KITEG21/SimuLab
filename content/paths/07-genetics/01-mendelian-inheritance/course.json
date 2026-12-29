@@ -1,8 +1,8 @@
 {
   "slug": "mendelian-inheritance",
-  "title": "Herencia mendeliana",
-  "description": "De un gen a dos genes: dominancia, segregación y asociación independiente.",
+  "title": "Mendelian inheritance",
+  "description": "From one gene to two: dominance, segregation and independent assortment.",
   "order": 1,
   "estimatedMinutes": 30,
-  "level": "Principiante"
+  "level": "Beginner"
 }
