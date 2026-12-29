@@ -1,9 +1,9 @@
 # SimuLab · Aprende simulando
 
-Plataforma full-stack para aprender con simuladores. Su área principal es la **fabricación**: mecanizado CNC, programación, metrología, automatización e Industria 4.0, con tres máquinas CNC simuladas, OEE en tiempo real, un laboratorio IIoT sobre MQTT y retos evaluados con los resultados de producción. Incluye además un área de **biología** (genética, ecología y cinética enzimática) con simuladores en el navegador. (El código y los paquetes conservan el nombre técnico `CncAcademy`.)
+Plataforma full-stack para aprender con simuladores. Su área principal es la **fabricación**: mecanizado CNC, programación, metrología, automatización e Industria 4.0, con tres máquinas CNC simuladas, OEE en tiempo real, un laboratorio IIoT sobre MQTT y retos evaluados con los resultados de producción. Incluye además un área de **biología** (genética, ecología y cinética enzimática) con simuladores en el navegador. (El código y los paquetes conservan el nombre técnico `SimuLab`.)
 
 > Demo lista para revisar: `docker compose up --build` y abre <http://localhost:8080>.
-> Usuario demo: **demo@cnc-academy.dev** / **Demo1234!**
+> Usuario demo: **demo@simulab.dev** / **Demo1234!**
 
 ## Qué incluye
 
@@ -75,10 +75,10 @@ Servicios:
 | API | <http://localhost:5080> |
 | Documentación Scalar | <http://localhost:5080/docs> |
 | Health check | <http://localhost:5080/health> |
-| PostgreSQL | `127.0.0.1:5432` (solo local) · base `cnc_academy` · usuario `cnc` · contraseña `cnc_academy_dev` |
+| PostgreSQL | `127.0.0.1:5432` (solo local) · base `simulab` · usuario `simulab` · contraseña `simulab_dev` |
 | Mosquitto | `127.0.0.1:1883` (solo local, con autenticación; cuenta de solo lectura `lab` / `lab`) |
 
-La primera ejecución aplica migraciones y siembra la academia, las máquinas, los retos, la cuenta demo de alumno (`demo@cnc-academy.dev` / `Demo1234!`) y una de profesora (`profesor@cnc-academy.dev` / `Profe1234!`).
+La primera ejecución aplica migraciones y siembra la academia, las máquinas, los retos, la cuenta demo de alumno (`demo@simulab.dev` / `Demo1234!`) y una de profesora (`profesor@simulab.dev` / `Profe1234!`).
 
 El contenido de la academia está en [`content/`](content/README.md): se edita sin tocar el código y basta con `docker compose restart api`.
 
@@ -102,17 +102,17 @@ docker compose down -v
 ### 1. Base de datos
 
 ```bash
-docker run --name cnc-postgres -d \
-  -e POSTGRES_DB=cnc_academy \
-  -e POSTGRES_USER=cnc \
-  -e POSTGRES_PASSWORD=cnc_academy_dev \
+docker run --name simulab-postgres -d \
+  -e POSTGRES_DB=simulab \
+  -e POSTGRES_USER=simulab \
+  -e POSTGRES_PASSWORD=simulab_dev \
   -p 5432:5432 postgres:16-alpine
 ```
 
 ### 2. API
 
 ```bash
-dotnet run --project backend/src/CncAcademy.Api
+dotnet run --project backend/src/SimuLab.Api
 ```
 
 - API: <http://localhost:5080>
@@ -134,7 +134,7 @@ Abre <http://localhost:5173>. Vite redirige `/api` y `/hubs` a `http://localhost
 Solo necesario si quieres usar el broker MQTT en lugar del modo embedded.
 
 ```bash
-docker run --name cnc-mosquitto -d -p 1883:1883 \
+docker run --name simulab-mosquitto -d -p 1883:1883 \
   -v "$PWD/infra/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro" \
   eclipse-mosquitto:2
 
@@ -153,17 +153,17 @@ Después arranca la API con el modo MQTT:
 ```powershell
 $env:Simulation__Mode="Mqtt"
 $env:Mqtt__Host="localhost"
-dotnet run --project backend/src/CncAcademy.Api
+dotnet run --project backend/src/SimuLab.Api
 ```
 
 ```bash
 # macOS/Linux
-Simulation__Mode=Mqtt Mqtt__Host=localhost dotnet run --project backend/src/CncAcademy.Api
+Simulation__Mode=Mqtt Mqtt__Host=localhost dotnet run --project backend/src/SimuLab.Api
 ```
 
 ## Configuración relevante
 
-`backend/src/CncAcademy.Api/appsettings.json`:
+`backend/src/SimuLab.Api/appsettings.json`:
 
 | Clave | Descripción |
 | --- | --- |
@@ -212,7 +212,7 @@ Contrato detallado en [`docs/api.md`](docs/api.md) o en Scalar: <http://localhos
 
 ```bash
 # Backend: 68 tests (integración, dominio, simulador embebido, intérprete de G-code y reglas de contenido)
-dotnet test backend/CncAcademy.slnx
+dotnet test backend/SimuLab.slnx
 
 # Simulador: 21 tests del motor de simulación
 cd simulator
@@ -230,10 +230,10 @@ npm run lint
 
 ```text
 backend/
-  src/CncAcademy.Domain/          Entidades, reglas de negocio, OEE y retos
-  src/CncAcademy.Infrastructure/  EF Core, servicios, semillas, simulación, MQTT
-  src/CncAcademy.Api/             Controllers, DTOs, JWT, SignalR, OpenAPI
-  tests/CncAcademy.Tests/         Tests de integración de la API
+  src/SimuLab.Domain/          Entidades, reglas de negocio, OEE y retos
+  src/SimuLab.Infrastructure/  EF Core, servicios, semillas, simulación, MQTT
+  src/SimuLab.Api/             Controllers, DTOs, JWT, SignalR, OpenAPI
+  tests/SimuLab.Tests/         Tests de integración de la API
 simulator/
   cnc_simulator/                  Motor de simulación CNC y runner MQTT
   tests/                          Tests del simulador

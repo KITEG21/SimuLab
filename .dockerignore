@@ -10,7 +10,7 @@
 # Local configuration and secrets
 .env
 .env.local
-backend/src/CncAcademy.Api/appsettings.Local.json
+backend/src/SimuLab.Api/appsettings.Local.json
 frontend/.env.local
 
 # IDE and OS

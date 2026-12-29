@@ -110,12 +110,12 @@ Cada intento sortea 5 preguntas del banco; el servidor baraja las opciones. Los 
 }
 ```
 
-Los generadores disponibles están en `backend/src/CncAcademy.Infrastructure/Services/QuestionGenerators.cs` (`rpm`, `table-feed`, `availability`, `cp`, `mm-velocity`…).
+Los generadores disponibles están en `backend/src/SimuLab.Infrastructure/Services/QuestionGenerators.cs` (`rpm`, `table-feed`, `availability`, `cp`, `mm-velocity`…).
 
 ## Comprobar los cambios
 
 ```bash
-dotnet test backend/CncAcademy.slnx --filter ContentRulesTests
+dotnet test backend/SimuLab.slnx --filter ContentRulesTests
 ```
 
 Si un fichero está mal formado, la API no arranca y el error indica el fichero y el problema.

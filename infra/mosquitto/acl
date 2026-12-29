@@ -1,10 +1,10 @@
 # The API consumes machine events and sends commands.
-user cnc-api
+user simulab-api
 topic read cnc/+/events
 topic write cnc/+/commands
 
 # The simulator receives commands and publishes events.
-user cnc-simulator
+user simulab-simulator
 topic read cnc/+/commands
 topic write cnc/+/events
 

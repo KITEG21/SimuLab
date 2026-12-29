@@ -1,6 +1,6 @@
 """Educational cutting-process model.
 
-Mirror of ``CncAcademy.Domain.Machines.CuttingProcess`` in the .NET API: keep both in sync so the embedded and
+Mirror of ``SimuLab.Domain.Machines.CuttingProcess`` in the .NET API: keep both in sync so the embedded and
 the MQTT simulators behave identically (``tests/test_machine.py`` checks the shared constants).
 
 * Cutting speed and feed (% of the catalogue's nominal values) set rpm, feed rate and the real cycle time.

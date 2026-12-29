@@ -5,14 +5,14 @@
 La solución separa el dominio educativo-industrial de la infraestructura y de la API HTTP, manteniendo la simulación detrás de una interfaz para poder ejecutarla en proceso o sobre MQTT.
 
 ```text
-CncAcademy.Domain
+SimuLab.Domain
   ├─ Learning: LearningPath, Course, Lesson, LessonProgress, Assessment...
   ├─ Machines: Machine, SimulationSession, MachineEvent, Alarm, Downtime...
   ├─ Oee: OeeCalculator
   ├─ Challenges: Challenge, ChallengeAttempt, ChallengeEvaluator
   └─ Users: User, UserRoles
 
-CncAcademy.Infrastructure
+SimuLab.Infrastructure
   ├─ Persistence: AppDbContext, configuraciones EF, semillas y migraciones
   ├─ Auth: BCrypt + JWT
   ├─ Services: Auth, Academy, Simulation, Oee, Challenge, Progress
@@ -20,13 +20,13 @@ CncAcademy.Infrastructure
   ├─ Ingestion: EventIngestionService
   └─ Hosted: OeeMonitorService, SessionWatchdogService
 
-CncAcademy.Api
+SimuLab.Api
   ├─ Controllers REST
   ├─ SignalR FactoryHub + SignalRRealtimePublisher
   ├─ DTOs + mapping
   └─ JWT, CORS, ProblemDetails, Scalar/OpenAPI
 
-CncAcademy.Tests
+SimuLab.Tests
   └─ Tests de integración con WebApplicationFactory + InMemory
 ```
 

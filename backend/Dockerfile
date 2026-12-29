@@ -3,11 +3,11 @@
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 
-COPY backend/CncAcademy.slnx ./
+COPY backend/SimuLab.slnx ./
 COPY backend/src ./src
 
-RUN dotnet restore src/CncAcademy.Api/CncAcademy.Api.csproj
-RUN dotnet publish src/CncAcademy.Api/CncAcademy.Api.csproj \
+RUN dotnet restore src/SimuLab.Api/SimuLab.Api.csproj
+RUN dotnet publish src/SimuLab.Api/SimuLab.Api.csproj \
     --configuration Release \
     --output /app/publish \
     --no-restore \
@@ -26,4 +26,4 @@ ENV Content__Path=/app/content
 EXPOSE 8080
 
 USER $APP_UID
-ENTRYPOINT ["dotnet", "CncAcademy.Api.dll"]
+ENTRYPOINT ["dotnet", "SimuLab.Api.dll"]

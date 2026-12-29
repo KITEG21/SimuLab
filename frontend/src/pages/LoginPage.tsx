@@ -17,7 +17,7 @@ import { Spinner } from '../components/ui'
 
 type Mode = 'login' | 'register'
 
-const demoEmail = 'demo@cnc-academy.dev'
+const demoEmail = 'demo@simulab.dev'
 const demoPassword = 'Demo1234!'
 
 export function LoginPage() {

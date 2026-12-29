@@ -1,5 +1,5 @@
 /**
- * Planning helpers that mirror the backend cutting-process model (CncAcademy.Domain.Machines.CuttingProcess).
+ * Planning helpers that mirror the backend cutting-process model (SimuLab.Domain.Machines.CuttingProcess).
  * The machine's ideal cycle is defined at the catalogue's maximum speed and feed; only the cutting share of the
  * cycle scales, with 1/(Vc·f).
  */

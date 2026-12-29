@@ -3,9 +3,9 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "cnc-academy-simulator"
+name = "simulab-simulator"
 version = "1.0.0"
-description = "Virtual CNC factory simulator publishing MQTT events for CNC Academy"
+description = "Virtual CNC factory simulator publishing MQTT events for SimuLab"
 requires-python = ">=3.12"
 dependencies = ["paho-mqtt==2.1.0"]
 

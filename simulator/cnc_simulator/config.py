@@ -26,7 +26,7 @@ class Settings:
     mqtt_port: int = 1883
     mqtt_username: str | None = None
     mqtt_password: str | None = None
-    client_id: str = "cnc-academy-simulator"
+    client_id: str = "simulab-simulator"
     topic_prefix: str = "cnc"
     machines: tuple[str, ...] = ("mill-01", "mill-02", "lathe-01")
     tick_seconds: float = 1.0
@@ -42,7 +42,7 @@ class Settings:
             mqtt_port=_env_int("MQTT_PORT", 1883),
             mqtt_username=os.getenv("MQTT_USERNAME") or None,
             mqtt_password=os.getenv("MQTT_PASSWORD") or None,
-            client_id=os.getenv("MQTT_CLIENT_ID", "cnc-academy-simulator"),
+            client_id=os.getenv("MQTT_CLIENT_ID", "simulab-simulator"),
             topic_prefix=os.getenv("TOPIC_PREFIX", "cnc"),
             machines=machines or ("mill-01", "mill-02", "lathe-01"),
             tick_seconds=max(0.25, _env_float("TICK_SECONDS", 1.0)),

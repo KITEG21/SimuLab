@@ -1,33 +1,33 @@
-name: cnc-academy
+name: simulab
 
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: cnc-postgres
+    container_name: simulab-postgres
     restart: unless-stopped
     environment:
-      POSTGRES_DB: cnc_academy
-      POSTGRES_USER: cnc
-      POSTGRES_PASSWORD: cnc_academy_dev
+      POSTGRES_DB: simulab
+      POSTGRES_USER: simulab
+      POSTGRES_PASSWORD: simulab_dev
     # Only reachable from this computer: the database is not exposed to the network.
     ports:
       - "127.0.0.1:5432:5432"
     volumes:
-      - cnc-postgres-data:/var/lib/postgresql/data
+      - simulab-postgres-data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U cnc -d cnc_academy"]
+      test: ["CMD-SHELL", "pg_isready -U simulab -d simulab"]
       interval: 5s
       timeout: 5s
       retries: 12
 
   mosquitto:
     image: eclipse-mosquitto:2
-    container_name: cnc-mosquitto
+    container_name: simulab-mosquitto
     restart: unless-stopped
     entrypoint: ["/bin/sh", "/mosquitto/config/entrypoint.sh"]
     environment:
-      MQTT_API_PASSWORD: ${MQTT_API_PASSWORD:-cnc-api-dev-password}
-      MQTT_SIMULATOR_PASSWORD: ${MQTT_SIMULATOR_PASSWORD:-cnc-simulator-dev-password}
+      MQTT_API_PASSWORD: ${MQTT_API_PASSWORD:-simulab-api-dev-password}
+      MQTT_SIMULATOR_PASSWORD: ${MQTT_SIMULATOR_PASSWORD:-simulab-simulator-dev-password}
       MQTT_LAB_PASSWORD: ${MQTT_LAB_PASSWORD:-lab}
     # Local only; authenticated, with a read-only "lab" account for mosquitto_sub.
     ports:
@@ -41,23 +41,23 @@ services:
     build:
       context: .
       dockerfile: backend/Dockerfile
-    container_name: cnc-api
+    container_name: simulab-api
     restart: unless-stopped
     environment:
       ASPNETCORE_ENVIRONMENT: Production
       ASPNETCORE_URLS: http://+:8080
-      ConnectionStrings__Default: Host=postgres;Port=5432;Database=cnc_academy;Username=cnc;Password=cnc_academy_dev
-      Jwt__Issuer: cnc-academy
-      Jwt__Audience: cnc-academy-web
-      Jwt__SigningKey: ${JWT_SIGNING_KEY:-cnc-academy-compose-signing-key-change-me-2026-please}
+      ConnectionStrings__Default: Host=postgres;Port=5432;Database=simulab;Username=simulab;Password=simulab_dev
+      Jwt__Issuer: simulab
+      Jwt__Audience: simulab-web
+      Jwt__SigningKey: ${JWT_SIGNING_KEY:-simulab-compose-signing-key-change-me-2026-please}
       Simulation__Mode: Mqtt
       Simulation__TopicPrefix: cnc
       Simulation__IngestApiKey: ${INGEST_API_KEY:-dev-ingest-key}
       Mqtt__Host: mosquitto
       Mqtt__Port: 1883
-      Mqtt__Username: cnc-api
-      Mqtt__Password: ${MQTT_API_PASSWORD:-cnc-api-dev-password}
-      Mqtt__ClientIdPrefix: cnc-academy-api
+      Mqtt__Username: simulab-api
+      Mqtt__Password: ${MQTT_API_PASSWORD:-simulab-api-dev-password}
+      Mqtt__ClientIdPrefix: simulab-api
       Content__Path: /app/content
       Cors__AllowedOrigins__0: http://localhost:8080
       Cors__AllowedOrigins__1: http://localhost:5173
@@ -76,14 +76,14 @@ services:
     build:
       context: ./simulator
       dockerfile: Dockerfile
-    container_name: cnc-simulator
+    container_name: simulab-simulator
     restart: unless-stopped
     environment:
       MQTT_HOST: mosquitto
       MQTT_PORT: 1883
-      MQTT_USERNAME: cnc-simulator
-      MQTT_PASSWORD: ${MQTT_SIMULATOR_PASSWORD:-cnc-simulator-dev-password}
-      MQTT_CLIENT_ID: cnc-academy-simulator
+      MQTT_USERNAME: simulab-simulator
+      MQTT_PASSWORD: ${MQTT_SIMULATOR_PASSWORD:-simulab-simulator-dev-password}
+      MQTT_CLIENT_ID: simulab-simulator
       TOPIC_PREFIX: cnc
       MACHINES: mill-01,mill-02,lathe-01
       TICK_SECONDS: 1.0
@@ -97,7 +97,7 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
-    container_name: cnc-frontend
+    container_name: simulab-frontend
     restart: unless-stopped
     ports:
       - "8080:80"
@@ -106,4 +106,4 @@ services:
         condition: service_started
 
 volumes:
-  cnc-postgres-data:
+  simulab-postgres-data:

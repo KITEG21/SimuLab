@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SimuLab.Api/SimuLab.Api.csproj" />
+    <Project Path="src/SimuLab.Domain/SimuLab.Domain.csproj" />
+    <Project Path="src/SimuLab.Infrastructure/SimuLab.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SimuLab.Tests/SimuLab.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,4 +1,4 @@
-export const TOKEN_STORAGE_KEY = 'cnc-academy.token'
+export const TOKEN_STORAGE_KEY = 'simulab.token'
 
 export const API_BASE = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/$/, '')
 

@@ -30,7 +30,7 @@ Respuesta `201`:
 
 ```http
 POST /api/auth/login
-{ "email": "demo@cnc-academy.dev", "password": "Demo1234!" }
+{ "email": "demo@simulab.dev", "password": "Demo1234!" }
 ```
 
 El resto de endpoints requieren:
@@ -165,7 +165,7 @@ Respuestas: `202` aceptado, `200` duplicado, `400` inválido, `401` clave incorr
 
 ## Profesorado
 
-Requiere el rol `Instructor` (o `Admin`). Una cuenta recibe ese rol al registrarse con un correo listado en `Auth:InstructorEmails`; la semilla crea `profesor@cnc-academy.dev` / `Profe1234!`.
+Requiere el rol `Instructor` (o `Admin`). Una cuenta recibe ese rol al registrarse con un correo listado en `Auth:InstructorEmails`; la semilla crea `profesor@simulab.dev` / `Profe1234!`.
 
 | Método | Ruta | Descripción |
 | --- | --- | --- |

@@ -114,7 +114,7 @@ Las dos implementaciones (`CuttingProcess` en .NET y `cnc_simulator/process.py`)
 mosquitto_sub -h localhost -u lab -P lab -t 'cnc/+/events' -v
 
 # Publicar un evento manual: solo la cuenta del simulador puede hacerlo
-mosquitto_pub -h localhost -u cnc-simulator -P "$MQTT_SIMULATOR_PASSWORD" -t 'cnc/mill-01/events' -q 1 -m '{
+mosquitto_pub -h localhost -u simulab-simulator -P "$MQTT_SIMULATOR_PASSWORD" -t 'cnc/mill-01/events' -q 1 -m '{
   "eventId": "11111111-1111-1111-1111-111111111111",
   "machineCode": "mill-01",
   "sessionId": "b0f4e0c5-4a32-4c31-8c2a-9f0a8f8a7a11",
@@ -132,8 +132,8 @@ mosquitto_pub -h localhost -u cnc-simulator -P "$MQTT_SIMULATOR_PASSWORD" -t 'cn
 | --- | --- | --- |
 | `MQTT_HOST` | `localhost` | Host del broker |
 | `MQTT_PORT` | `1883` | Puerto |
-| `MQTT_USERNAME` / `MQTT_PASSWORD` | vacío | Credenciales (en Docker Compose, `cnc-simulator` y `MQTT_SIMULATOR_PASSWORD`) |
-| `MQTT_CLIENT_ID` | `cnc-academy-simulator` | Client ID |
+| `MQTT_USERNAME` / `MQTT_PASSWORD` | vacío | Credenciales (en Docker Compose, `simulab-simulator` y `MQTT_SIMULATOR_PASSWORD`) |
+| `MQTT_CLIENT_ID` | `simulab-simulator` | Client ID |
 | `TOPIC_PREFIX` | `cnc` | Prefijo de tópicos |
 | `MACHINES` | `mill-01,mill-02,lathe-01` | Máquinas a simular |
 | `TICK_SECONDS` | `1.0` | Intervalo del bucle |
@@ -157,8 +157,8 @@ El broker incluido **no admite clientes anónimos**. Las contraseñas se generan
 
 | Cuenta | Lee | Escribe |
 | --- | --- | --- |
-| `cnc-api` | `cnc/+/events` | `cnc/+/commands` |
-| `cnc-simulator` | `cnc/+/commands` | `cnc/+/events` |
+| `simulab-api` | `cnc/+/events` | `cnc/+/commands` |
+| `simulab-simulator` | `cnc/+/commands` | `cnc/+/events` |
 | `lab` | `cnc/+/events` | — |
 
 La cuenta `lab` es para el laboratorio IIoT: los alumnos pueden observar el tráfico, pero no inyectar eventos ni detener sesiones ajenas. En Docker Compose, el puerto 1883 solo escucha en `127.0.0.1`.

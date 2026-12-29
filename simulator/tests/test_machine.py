@@ -215,7 +215,7 @@ def test_stop_emits_idle_and_terminates() -> None:
     assert events[-1][1] == {"state": "Idle"}
 
 
-DOTNET_MODEL = Path(__file__).resolve().parents[2] / "backend/src/CncAcademy.Domain/Machines/CuttingProcess.cs"
+DOTNET_MODEL = Path(__file__).resolve().parents[2] / "backend/src/SimuLab.Domain/Machines/CuttingProcess.cs"
 
 SHARED_CONSTANTS = {
     "MinPct": "MIN_PCT",
