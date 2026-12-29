@@ -1,44 +1,44 @@
 {
-  "title": "Evaluación: Fábrica conectada",
-  "description": "MQTT, telemetría, alarmas y OEE.",
+  "title": "Assessment: Connected factory",
+  "description": "MQTT, telemetry, alarms and OEE.",
   "passingScore": 70,
   "timeLimitMinutes": 10,
   "questions": [
     {
-      "prompt": "¿Qué fórmula corresponde al OEE?",
+      "prompt": "Which formula corresponds to OEE?",
       "options": [
-        "Disponibilidad × Rendimiento × Calidad",
-        "Disponibilidad + Rendimiento + Calidad",
-        "Piezas buenas / Tiempo planificado",
-        "Media de disponibilidad, rendimiento y calidad"
+        "Availability × Performance × Quality",
+        "Availability + Performance + Quality",
+        "Good parts / Planned time",
+        "Average of availability, performance and quality"
       ],
       "correct": 0,
-      "explanation": "Es el producto: basta con que un factor caiga para hundirlo."
+      "explanation": "It is the product: one factor dropping is enough to sink it."
     },
     {
-      "prompt": "En MQTT, ¿qué componente distribuye los mensajes?",
+      "prompt": "In MQTT, which component distributes the messages?",
       "options": [
-        "El broker",
-        "El suscriptor prioritario",
-        "El publicador",
-        "El PLC de la célula"
+        "The broker",
+        "The priority subscriber",
+        "The publisher",
+        "The cell PLC"
       ],
       "correct": 0,
-      "explanation": "Publicadores y suscriptores no se conocen; el broker reparte."
+      "explanation": "Publishers and subscribers do not know each other; the broker delivers."
     },
     {
-      "prompt": "Con QoS 1, ¿qué debe hacer el consumidor de eventos de producción?",
+      "prompt": "With QoS 1, what must the consumer of production events do?",
       "options": [
-        "Ser idempotente ante duplicados",
-        "Nada: QoS 1 entrega una sola vez",
-        "Confirmar cada mensaje dos veces",
-        "Descartar mensajes de más de 1 s"
+        "Be idempotent to duplicates",
+        "Nothing: QoS 1 delivers only once",
+        "Acknowledge each message twice",
+        "Discard messages older than 1 s"
       ],
       "correct": 0,
-      "explanation": "QoS 1 es «al menos una vez»: sin idempotencia, un duplicado sumaría piezas."
+      "explanation": "QoS 1 is “at least once”: without idempotency, a duplicate would add parts."
     },
     {
-      "prompt": "¿Qué tema recibe un suscriptor de `cnc/+/events`?",
+      "prompt": "Which topic does a subscriber to `cnc/+/events` receive?",
       "options": [
         "cnc/mill-01/events",
         "cnc/mill-01/telemetry/temp",
@@ -46,76 +46,76 @@
         "plant/cnc/mill-01/events"
       ],
       "correct": 0,
-      "explanation": "+ coincide con exactamente un nivel."
+      "explanation": "+ matches exactly one level."
     },
     {
-      "prompt": "Microparadas de 20 s que nadie registra, ¿qué factor reducen?",
+      "prompt": "Which factor do 20 s minor stops that nobody records reduce?",
       "options": [
-        "Rendimiento",
-        "Disponibilidad",
-        "Calidad",
-        "Ninguno"
+        "Performance",
+        "Availability",
+        "Quality",
+        "None"
       ],
       "correct": 0,
-      "explanation": "Cuentan como tiempo operativo sin piezas."
+      "explanation": "They count as operating time without parts."
     },
     {
-      "prompt": "Trabajar por debajo de la velocidad de corte de referencia es una pérdida de…",
+      "prompt": "Running below the reference cutting speed is a loss of…",
       "options": [
-        "rendimiento",
-        "disponibilidad",
-        "calidad",
-        "ninguna"
+        "performance",
+        "availability",
+        "quality",
+        "nothing"
       ],
       "correct": 0,
-      "explanation": "Es la pérdida por velocidad reducida."
+      "explanation": "It is the reduced-speed loss."
     },
     {
-      "prompt": "La vibración del husillo pasa de 1,1 a 3,2 mm/s RMS en una máquina pequeña. Según ISO 20816-1, ¿qué indica?",
+      "prompt": "Spindle vibration goes from 1.1 to 3.2 mm/s RMS on a small machine. Under ISO 20816-1, what does it indicate?",
       "options": [
-        "Zona C: planificar intervención",
-        "Zona A: máquina recién revisada",
-        "Zona B: aceptable sin límite",
-        "Zona D: parada inmediata"
+        "Zone C: plan an intervention",
+        "Zone A: recently serviced machine",
+        "Zone B: acceptable without limit",
+        "Zone D: stop immediately"
       ],
       "correct": 0,
-      "explanation": "Para máquinas pequeñas, la zona C va de 1,8 a 4,5 mm/s."
+      "explanation": "For small machines, zone C runs from 1.8 to 4.5 mm/s."
     },
     {
-      "prompt": "Según ISA-18.2, un mensaje que no requiere acción del operario…",
+      "prompt": "Under ISA-18.2, a message that requires no action from the operator…",
       "options": [
-        "no debería ser una alarma",
-        "es una alarma de prioridad baja",
-        "debe ser una alarma crítica",
-        "debe repetirse hasta reconocerse"
+        "should not be an alarm",
+        "is a low-priority alarm",
+        "must be a critical alarm",
+        "must repeat until acknowledged"
       ],
       "correct": 0,
-      "explanation": "Una alarma exige una respuesta; los mensajes sin acción generan fatiga."
+      "explanation": "An alarm demands a response; messages with no action cause fatigue."
     },
     {
-      "prompt": "Una falta de material que detiene la máquina se clasifica como…",
+      "prompt": "A material shortage that stops the machine is classified as…",
       "options": [
-        "parada no planificada",
-        "velocidad reducida",
-        "defecto de calidad",
-        "pérdida de arranque"
+        "an unplanned stop",
+        "reduced speed",
+        "a quality defect",
+        "a start-up loss"
       ],
       "correct": 0,
-      "explanation": "Es tiempo parado sin planificar: pérdida de disponibilidad."
+      "explanation": "It is unplanned stopped time: an availability loss."
     },
     {
-      "prompt": "¿Qué publica el broker por un cliente que se desconecta sin avisar?",
+      "prompt": "What does the broker publish for a client that disconnects without warning?",
       "options": [
-        "Su testamento (last will)",
-        "Su último mensaje retenido",
-        "Un mensaje con QoS 2",
-        "Nada: no hay aviso"
+        "Its last will",
+        "Its last retained message",
+        "A QoS 2 message",
+        "Nothing: no warning"
       ],
       "correct": 0,
-      "explanation": "El testamento permite marcar la máquina como desconectada."
+      "explanation": "The last will lets the machine be marked as disconnected."
     },
     {
-      "prompt": "¿Qué tema coincide con `cnc/#`?",
+      "prompt": "Which topic matches `cnc/#`?",
       "options": [
         "cnc/mill-01/telemetry/temp",
         "plant/cnc/mill-01/events",
@@ -123,23 +123,23 @@
         "cncx/mill-01/events/raw"
       ],
       "correct": 0,
-      "explanation": "# coincide con todos los niveles restantes."
+      "explanation": "# matches all the remaining levels."
     },
     {
       "generator": "availability",
-      "description": "Disponibilidad con paradas planificadas y no planificadas"
+      "description": "Availability with planned and unplanned stops"
     },
     {
       "generator": "performance",
-      "description": "Rendimiento a partir del ciclo ideal"
+      "description": "Performance from the ideal cycle"
     },
     {
       "generator": "oee",
-      "description": "OEE a partir de los tres factores"
+      "description": "OEE from the three factors"
     },
     {
       "generator": "quality",
-      "description": "Calidad a partir del scrap"
+      "description": "Quality from the scrap"
     }
   ]
 }

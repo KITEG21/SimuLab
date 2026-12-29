@@ -1,27 +1,27 @@
 ---
 slug: mqtt-on-the-shop-floor
-title: MQTT en planta
-summary: Broker, temas, calidad de servicio e idempotencia.
+title: MQTT on the shop floor
+summary: Broker, topics, quality of service and idempotency.
 order: 2
 minutes: 7
 ---
 
-## Publicar y suscribir
+## Publish and subscribe
 
-MQTT usa un modelo **publicación/suscripción** con un **broker** central.
+MQTT uses a **publish/subscribe** model with a central **broker**.
 
-- **Publicador**: publica mensajes en un tema.
-- **Suscriptor**: se suscribe a los temas que le interesan.
-- **Broker**: recibe, filtra y distribuye. Publicadores y suscriptores no se conocen entre sí.
+- **Publisher**: publishes messages on a topic.
+- **Subscriber**: subscribes to the topics it is interested in.
+- **Broker**: receives, filters and distributes. Publishers and subscribers do not know each other.
 
 ```widget
 diagram
 mqtt-pubsub
 ```
 
-### Temas
+### Topics
 
-Son jerárquicos y se separan con barras:
+They are hierarchical and separated by slashes:
 
 ```text
 cnc/mill-01/events
@@ -30,20 +30,20 @@ cnc/+/events
 cnc/#
 ```
 
-`+` coincide con exactamente un nivel; `#` con todos los niveles restantes y solo puede ir al final. Un suscriptor de `cnc/+/events` recibe los eventos de todas las máquinas, pero no `cnc/mill-01/telemetry/temp`.
+`+` matches exactly one level; `#` matches all remaining levels and can only go at the end. A subscriber to `cnc/+/events` receives the events of every machine, but not `cnc/mill-01/telemetry/temp`.
 
-### Calidad de servicio (QoS)
+### Quality of service (QoS)
 
-- **0**: como mucho una vez (puede perderse).
-- **1**: al menos una vez (puede **duplicarse**).
-- **2**: exactamente una vez (más intercambio de mensajes).
+- **0**: at most once (it may be lost).
+- **1**: at least once (it may be **duplicated**).
+- **2**: exactly once (more message exchanges).
 
-Con QoS 1 el consumidor debe ser **idempotente**: en esta plataforma cada evento lleva un `eventId` único y los duplicados no vuelven a sumar producción.
+With QoS 1 the consumer must be **idempotent**: on this platform every event carries a unique `eventId` and duplicates do not add production again.
 
-### Retenidos y última voluntad
+### Retained messages and last will
 
-Un mensaje **retenido** entrega el último valor a quien se suscribe después. El **testamento** (*last will*) lo publica el broker si un cliente se desconecta sin avisar: sirve para marcar una máquina como desconectada.
+A **retained** message delivers the last value to anyone who subscribes later. The **last will** is published by the broker if a client disconnects without warning: it is used to mark a machine as disconnected.
 
-### Seguridad
+### Security
 
-TLS, autenticación por usuario o certificado y ACL por tema. En el laboratorio el broker es local y educativo.
+TLS, authentication by user or certificate and per-topic ACLs. In the lab the broker is local and for teaching.

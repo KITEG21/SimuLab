@@ -1,54 +1,54 @@
 ---
 slug: telemetry-and-alarms
-title: Telemetría y alarmas
-summary: Vigilancia de estado y alarmas que piden una acción.
+title: Telemetry and alarms
+summary: Condition monitoring and alarms that call for an action.
 order: 3
 minutes: 8
 ---
 
-## Telemetría
+## Telemetry
 
-La telemetría es la medición continua de variables: revoluciones, temperatura, vibración, carga, contadores, estados.
+Telemetry is the continuous measurement of variables: speed, temperature, vibration, load, counters, states.
 
-### Buenas prácticas
+### Good practice
 
-- Muestrear con una frecuencia justificada por la dinámica de la variable.
-- Incluir siempre marca de tiempo y unidad.
-- Filtrar y agregar en el edge para no saturar la red.
-- Guardar histórico para tendencias y auditoría.
-- Versionar el esquema de los mensajes.
+- Sample at a rate justified by the dynamics of the variable.
+- Always include a timestamp and a unit.
+- Filter and aggregate at the edge so the network is not flooded.
+- Keep history for trends and audits.
+- Version the message schema.
 
-### Vigilancia de estado
+### Condition monitoring
 
-Muchas averías avisan antes de ocurrir. En el mecanizado, una herramienta que se gasta **aumenta la vibración, la carga del husillo y la temperatura**. Como referencia de severidad se usan las zonas de ISO 10816-1 para máquinas pequeñas (clase I); la norma fue sustituida en 2016 por ISO 20816-1, que conserva el mismo sistema de zonas A–D y recoge estos límites como valores orientativos:
+Many failures give warning before they happen. In machining, a tool that is wearing out **increases vibration, spindle load and temperature**. The ISO 10816-1 zones for small machines (class I) are used as a severity reference; the standard was replaced in 2016 by ISO 20816-1, which keeps the same A–D zone system and lists these limits as guidance values:
 
-| Zona | Velocidad RMS | Interpretación |
+| Zone | RMS velocity | Interpretation |
 | --- | --- | --- |
-| A | ≤ 0,71 mm/s | Máquina nueva o recién revisada |
-| B | ≤ 1,8 mm/s | Aceptable sin restricciones |
-| C | ≤ 4,5 mm/s | No apta a largo plazo: planificar intervención |
-| D | > 4,5 mm/s | Riesgo de daño |
+| A | ≤ 0.71 mm/s | New or recently serviced machine |
+| B | ≤ 1.8 mm/s | Acceptable without restrictions |
+| C | ≤ 4.5 mm/s | Not fit for the long term: plan an intervention |
+| D | > 4.5 mm/s | Risk of damage |
 
-En la planta virtual la vibración del husillo crece con el desgaste real de la herramienta. Como cada herramienta tiene su propia vida, el contador de **piezas desde el último cambio** solo orienta: dos herramientas pueden llegar a zona C con 15 o con 30 piezas. La señal que avisa a tiempo es la vibración.
+In the virtual plant spindle vibration grows with the real wear of the tool. Because each tool has its own life, the **parts since the last change** counter is only a guide: two tools may reach zone C after 15 or after 30 parts. The signal that warns you in time is the vibration.
 
-### Alarmas
+### Alarms
 
-Según ISA-18.2, una alarma es una indicación que **exige una respuesta del operario**. Si no hay nada que hacer, no es una alarma: es un evento o un mensaje informativo y se registra como tal. Cada alarma define código, prioridad, mensaje, causa probable y **acción esperada**.
+Under ISA-18.2, an alarm is an indication that **requires a response from the operator**. If there is nothing to do, it is not an alarm: it is an event or an informational message and is logged as such. Each alarm defines a code, priority, message, probable cause and **expected action**.
 
-En la plataforma verás dos niveles:
+On the platform you will see two levels:
 
-- **Aviso** (*Warning*): la máquina sigue produciendo, pero hay que actuar pronto (por ejemplo, vibración alta → cambiar herramienta).
-- **Crítica**: la máquina se ha detenido y requiere intervención.
+- **Warning**: the machine keeps producing, but action is needed soon (for example, high vibration → change the tool).
+- **Critical**: the machine has stopped and needs intervention.
 
-### Ciclo de vida
+### Lifecycle
 
-1. La condición aparece y la alarma se activa.
-2. El operario la **reconoce**.
-3. Se corrige la causa.
-4. La condición desaparece y la alarma vuelve a normal.
+1. The condition appears and the alarm goes active.
+2. The operator **acknowledges** it.
+3. The cause is corrected.
+4. The condition clears and the alarm returns to normal.
 
-Una alarma puede volver a normal antes de ser reconocida; el registro conserva ambos hechos.
+An alarm can return to normal before it is acknowledged; the log keeps both facts.
 
-### Avalancha de alarmas
+### Alarm floods
 
-Demasiadas alarmas hacen que el operario ignore las importantes. Se eliminan duplicados, se priorizan y se revisan las más frecuentes con un Pareto.
+Too many alarms make the operator ignore the important ones. Duplicates are removed, alarms are prioritised and the most frequent ones are reviewed with a Pareto.

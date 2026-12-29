@@ -1,30 +1,30 @@
 ---
 slug: industry-4-0-pillars
-title: Pilares de la Industria 4.0
-summary: Datos, conectividad y decisiones.
+title: Pillars of Industry 4.0
+summary: Data, connectivity and decisions.
 order: 1
 minutes: 5
 ---
 
-## La fábrica como sistema de información
+## The factory as an information system
 
-La Industria 4.0 conecta equipos, personas y sistemas para tomar mejores decisiones. Sus pilares más citados:
+Industry 4.0 connects equipment, people and systems to make better decisions. Its most cited pillars:
 
-- **IoT industrial**: sensores y equipos conectados.
-- **Edge y nube**: procesar cerca de la máquina lo urgente y centralizar lo histórico.
-- **Analítica de datos**: patrones de producción, calidad y mantenimiento.
-- **Inteligencia artificial**: predicción y optimización.
-- **Gemelo digital**: modelo virtual para simular y validar antes de tocar la planta.
-- **Ciberseguridad** (IEC 62443): proteger disponibilidad e integridad.
+- **Industrial IoT**: connected sensors and equipment.
+- **Edge and cloud**: process what is urgent close to the machine and centralise history.
+- **Data analytics**: production, quality and maintenance patterns.
+- **Artificial intelligence**: prediction and optimisation.
+- **Digital twin**: a virtual model to simulate and validate before touching the plant.
+- **Cybersecurity** (IEC 62443): protecting availability and integrity.
 
-### Casos de uso reales
+### Real use cases
 
-Mantenimiento predictivo, control de calidad en línea, gestión de vida de herramienta, optimización energética, trazabilidad de lote y planificación dinámica.
+Predictive maintenance, in-line quality control, tool life management, energy optimisation, batch traceability and dynamic scheduling.
 
-### Un principio sano
+### A sound principle
 
-Conectar no es el objetivo; **medir para decidir** sí lo es. Una planta con miles de señales sin contexto genera ruido. Cada indicador y cada alarma deben responder a una pregunta concreta.
+Connecting is not the goal; **measuring in order to decide** is. A plant with thousands of signals without context generates noise. Every indicator and every alarm must answer a specific question.
 
-### En la planta virtual
+### In the virtual plant
 
-Cada máquina genera eventos y telemetría. El sistema los persiste, calcula el OEE y los muestra en tiempo real: datos → información → decisión.
+Each machine generates events and telemetry. The system stores them, calculates OEE and displays it in real time: data → information → decision.
