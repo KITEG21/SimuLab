@@ -1,0 +1,34 @@
+# Render blueprint for the SimuLab API (free plan). The database lives on Neon and the UI on Vercel;
+# see docs/deployment.md. Values marked `sync: false` are asked for when the blueprint is applied.
+services:
+  - type: web
+    name: simulab-api
+    runtime: docker
+    plan: free
+    dockerContext: .
+    dockerfilePath: ./backend/Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      # The container listens on 8080 (see backend/Dockerfile); PORT tells Render where to route traffic.
+      - key: PORT
+        value: "8080"
+      # Render's proxy passes the client IP in X-Forwarded-For; the login rate limit needs it.
+      - key: ASPNETCORE_FORWARDEDHEADERS_ENABLED
+        value: "true"
+      # Neon connection string. Both the postgresql:// URL and the keyword form are accepted.
+      - key: ConnectionStrings__Default
+        sync: false
+      - key: Jwt__SigningKey
+        generateValue: true
+      # The Vercel URL of the UI, e.g. https://simulab.vercel.app (no trailing slash).
+      - key: Cors__AllowedOrigins__0
+        sync: false
+      # No broker on the free plan: the simulation runs inside the API.
+      - key: Simulation__Mode
+        value: Embedded
+      # Telemetry is still streamed live; not storing it keeps the free database small.
+      - key: Simulation__PersistTelemetryEvents
+        value: "false"
