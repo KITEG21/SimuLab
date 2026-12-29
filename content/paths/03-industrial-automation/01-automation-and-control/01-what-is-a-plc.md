@@ -1,62 +1,62 @@
 ---
 slug: what-is-a-plc
-title: ¿Qué es un PLC?
-summary: El ciclo de scan y la lógica que controla la planta.
+title: What is a PLC?
+summary: The scan cycle and the logic that controls the plant.
 order: 1
 minutes: 7
 ---
 
-## Controladores lógicos programables
+## Programmable logic controllers
 
-Un **PLC** (*Programmable Logic Controller*) es un ordenador industrial que lee entradas, ejecuta lógica y escribe salidas de forma cíclica y determinista.
+A **PLC** (*Programmable Logic Controller*) is an industrial computer that reads inputs, runs logic and writes outputs cyclically and deterministically.
 
-### Ciclo de scan
+### The scan cycle
 
-1. **Leer entradas** (sensores, pulsadores, estados) y guardarlas en una imagen de proceso.
-2. **Ejecutar el programa** sobre esa imagen.
-3. **Actualizar salidas** (contactores, válvulas, señales).
-4. **Diagnóstico y comunicaciones**.
+1. **Read inputs** (sensors, push buttons, states) and store them in a process image.
+2. **Run the program** on that image.
+3. **Update outputs** (contactors, valves, signals).
+4. **Diagnostics and communications**.
 
-El ciclo dura unos milisegundos y se repite sin fin. Esa repetición predecible es lo que hace al PLC adecuado para controlar máquinas.
+The cycle lasts a few milliseconds and repeats forever. That predictable repetition is what makes the PLC suitable for controlling machines.
 
 ```widget
 diagram
 plc-scan
 ```
 
-En el peor caso, una entrada que cambia justo después de ser leída espera un ciclo completo hasta la lectura siguiente y otro hasta que se escribe la salida: el tiempo de respuesta máximo ronda **dos ciclos de scan más el filtro de la entrada**.
+In the worst case, an input that changes right after it is read waits a full cycle until the next read and another until the output is written: the maximum response time is about **two scan cycles plus the input filter**.
 
 ```widget
 exercise
-question: Un PLC tiene un ciclo de scan de 12 ms y la entrada un filtro de 3 ms. ¿Cuál es el peor tiempo de respuesta entrada → salida?
+question: A PLC has a 12 ms scan cycle and the input has a 3 ms filter. What is the worst-case input → output response time?
 answer: 27
 tolerance: 0
 unit: ms
-hint: Dos ciclos de scan más el filtro.
+hint: Two scan cycles plus the filter.
 solution: 2 · 12 + 3 = 27 ms.
 ```
 
-### Lenguajes (IEC 61131-3)
+### Languages (IEC 61131-3)
 
-Diagrama de contactos (**LD**, *ladder*), bloques de función (**FBD**), texto estructurado (**ST**) y diagrama secuencial (**SFC**).
+Ladder diagram (**LD**), function block diagram (**FBD**), structured text (**ST**) and sequential function chart (**SFC**).
 
-### PLC y CNC
+### PLC and CNC
 
-El CNC controla trayectorias e interpolación de ejes. El PLC de la máquina (en Fanuc, el PMC) gobierna lo que rodea al mecanizado: puertas, cambiador de herramientas, refrigerante, transportador de viruta, engrase. En una célula, otro PLC coordina robots, cintas y máquinas.
+The CNC controls toolpaths and axis interpolation. The machine's PLC (on Fanuc, the PMC) handles everything around the machining: doors, tool changer, coolant, chip conveyor, lubrication. In a cell, another PLC coordinates robots, conveyors and machines.
 
-### Ejemplo de lógica
+### Example logic
 
 ```text
-SI puerta_cerrada Y pieza_presente Y pulsador_marcha
-ENTONCES permitir_ciclo
+IF door_closed AND part_present AND start_button
+THEN allow_cycle
 ```
 
-### Seguridad aparte
+### Safety is separate
 
-Las funciones de seguridad (paradas de emergencia, barreras, puertas con enclavamiento) no se confían a la lógica estándar: se implementan con **relés o PLC de seguridad** certificados según ISO 13849 o IEC 62061. La lógica estándar puede *leer* su estado, pero no sustituirla.
+Safety functions (emergency stops, light curtains, interlocked doors) are not entrusted to standard logic: they are implemented with **safety relays or safety PLCs** certified to ISO 13849 or IEC 62061. Standard logic may *read* their state, but never replace them.
 
-### Buenas prácticas
+### Good practice
 
-- Documentar variables y direcciones.
-- Incluir diagnóstico y recuperación ante fallos.
-- Versionar el programa del PLC como cualquier otro software.
+- Document variables and addresses.
+- Include diagnostics and fault recovery.
+- Version the PLC program like any other software.

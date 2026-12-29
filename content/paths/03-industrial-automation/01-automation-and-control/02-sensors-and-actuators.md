@@ -1,49 +1,49 @@
 ---
 slug: sensors-and-actuators
-title: Sensores y actuadores
-summary: Del mundo físico a la señal y de la señal al movimiento.
+title: Sensors and actuators
+summary: From the physical world to a signal, and from a signal to motion.
 order: 2
 minutes: 7
 ---
 
-## Percibir y actuar
+## Sensing and acting
 
-### Sensores discretos
+### Discrete sensors
 
-Entregan un estado todo/nada:
+They deliver an on/off state:
 
-- **Inductivos**: detectan metal sin contacto a pocos milímetros.
-- **Capacitivos**: detectan casi cualquier material, incluidos líquidos y plásticos.
-- **Fotoeléctricos**: barrera, réflex o difuso; distancias mayores.
-- **Finales de carrera**: contacto mecánico, robustos y sencillos.
+- **Inductive**: detect metal without contact at a few millimetres.
+- **Capacitive**: detect almost any material, including liquids and plastics.
+- **Photoelectric**: through-beam, retro-reflective or diffuse; longer distances.
+- **Limit switches**: mechanical contact, robust and simple.
 
-Son la base de los enclavamientos y de la detección de pieza.
+They are the basis of interlocks and part detection.
 
-### Sensores analógicos
+### Analogue sensors
 
-Entregan un valor continuo: temperatura, presión, caudal, vibración. La señal más común es **4–20 mA**: 4 mA es el inicio de escala y 20 mA el final, así que 0 mA delata un cable roto. Un transmisor de 0–10 bar que marca 12 mA indica 5 bar.
+They deliver a continuous value: temperature, pressure, flow, vibration. The most common signal is **4–20 mA**: 4 mA is the bottom of the scale and 20 mA the top, so 0 mA gives away a broken wire. A 0–10 bar transmitter reading 12 mA indicates 5 bar.
 
 ```widget
 exercise
-question: Un transmisor de temperatura de 0–150 °C (4–20 mA) marca 10 mA. ¿Qué temperatura indica?
+question: A 0–150 °C temperature transmitter (4–20 mA) reads 10 mA. What temperature does it indicate?
 answer: 56.25
 tolerance: 1
 unit: °C
-hint: Valor = (I − 4) / 16 · rango.
-solution: (10 − 4) / 16 · 150 = 56,25 °C.
+hint: Value = (I − 4) / 16 · range.
+solution: (10 − 4) / 16 · 150 = 56.25 °C.
 ```
 
-### Medida de posición
+### Position measurement
 
-Los **encóders** (rotativos en los motores) y las **reglas ópticas** (lineales en los ejes) dicen al CNC dónde está cada eje. Las reglas miden la posición real de la mesa y eliminan los errores del husillo de bolas.
+**Encoders** (rotary, on the motors) and **linear scales** (on the axes) tell the CNC where each axis is. Scales measure the real position of the table and remove the ball screw errors.
 
-### Actuadores
+### Actuators
 
-- **Servomotores** con su accionamiento: movimiento controlado de los ejes.
-- **Variadores de frecuencia**: velocidad de motores asíncronos (bombas, cintas).
-- **Contactores**: conmutan la potencia de un motor a partir de una salida del PLC.
-- **Cilindros y válvulas** neumáticas o hidráulicas: amarres, puertas, expulsores.
+- **Servo motors** with their drive: controlled axis motion.
+- **Variable frequency drives**: speed of induction motors (pumps, conveyors).
+- **Contactors**: switch a motor's power from a PLC output.
+- **Pneumatic or hydraulic cylinders and valves**: clamps, doors, ejectors.
 
-### Del sensor a la decisión
+### From sensor to decision
 
-Una vibración creciente en el husillo puede indicar una herramienta desgastada. En la planta virtual verás cómo la vibración, la carga y la temperatura suben con el desgaste antes de que la herramienta rompa: son señales para decidir *antes* de la parada.
+Increasing spindle vibration can indicate a worn tool. In the virtual plant you will see vibration, load and temperature rise with wear before the tool breaks: they are signals for deciding *before* the stop.

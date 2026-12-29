@@ -1,82 +1,82 @@
 ---
 slug: ladder-logic
-title: Lógica ladder
-summary: Contactos, bobinas, serie y paralelo, y el circuito marcha-paro con enclavamiento.
+title: Ladder logic
+summary: Contacts, coils, series and parallel, and the latched start-stop circuit.
 order: 4
 minutes: 18
 ---
 
-## El lenguaje de los electricistas
+## The electricians' language
 
-El **diagrama de contactos** (*ladder*, LD) nació para que los técnicos que montaban cuadros de relés pudieran programar un PLC sin aprender un lenguaje nuevo. Se lee como un esquema eléctrico: dos barras verticales (la de la izquierda «da corriente») y escalones horizontales entre ellas. Cada escalón calcula una condición y la escribe en una variable.
+The **ladder diagram** (LD) was created so that the technicians who wired relay panels could program a PLC without learning a new language. It reads like an electrical schematic: two vertical rails (the left one "supplies current") and horizontal rungs between them. Each rung calculates a condition and writes it to a variable.
 
-### Los tres símbolos básicos
+### The three basic symbols
 
-| Símbolo | Nombre | Qué hace |
+| Symbol | Name | What it does |
 | --- | --- | --- |
-| `–\| \|–` | Contacto normalmente abierto (NA) | Deja pasar la corriente si su variable vale 1 |
-| `–\|/\|–` | Contacto normalmente cerrado (NC) | Deja pasar la corriente si su variable vale 0 |
-| `–( )–` | Bobina | Escribe 1 en su variable si le llega corriente; 0 si no |
+| `–\| \|–` | Normally open (NO) contact | Lets current through if its variable is 1 |
+| `–\|/\|–` | Normally closed (NC) contact | Lets current through if its variable is 0 |
+| `–( )–` | Coil | Writes 1 to its variable if current reaches it; 0 if not |
 
-Ojo: «abierto» y «cerrado» describen el contacto **en el programa**, no el botón físico. Un contacto NC no es un botón NC: es una condición «si vale 0».
+Watch out: "open" and "closed" describe the contact **in the program**, not the physical button. An NC contact is not an NC button: it is an "if it is 0" condition.
 
-### Serie es Y, paralelo es O
+### Series is AND, parallel is OR
 
-- Dos contactos **en serie**: la corriente solo pasa si los dos dejan pasar → **Y** lógica.
-- Dos contactos **en paralelo** (dos ramas): basta con que pase por una → **O** lógica.
+- Two contacts **in series**: current only passes if both let it through → logical **AND**.
+- Two contacts **in parallel** (two branches): it is enough for one to let it through → logical **OR**.
 
-Cualquier condición combinacional se escribe así. «El husillo puede girar si la puerta está cerrada **y** hay pieza **y** (se pulsa marcha **o** ya estaba girando)».
+Any combinational condition is written this way. "The spindle may turn if the door is closed **and** a part is present **and** (start is pressed **or** it was already turning)".
 
-### El circuito marcha-paro
+### The start-stop circuit
 
-Es el escalón más famoso de la automatización. Un pulsador de marcha es **momentáneo**: vale 1 mientras lo pulsas y 0 al soltarlo. Si la bobina del motor dependiera solo de él, el motor se pararía al soltar. La solución es el **enclavamiento** (o autorretención): un contacto del propio motor en paralelo con marcha.
+It is the most famous rung in automation. A start button is **momentary**: it is 1 while you press it and 0 when you release it. If the motor coil depended only on it, the motor would stop on release. The solution is the **latch** (or seal-in): a contact of the motor itself in parallel with start.
 
 ```widget
 diagram
 ladder-start-stop
 ```
 
-Léelo en orden:
+Read it in order:
 
-1. Al pulsar MARCHA, la rama superior deja pasar, PARO (NC) deja pasar porque vale 0, la puerta está cerrada: **MOTOR = 1**.
-2. Al soltar MARCHA, la rama inferior sigue dejando pasar porque MOTOR ya vale 1: el motor **se mantiene**.
-3. Al pulsar PARO (vale 1), su contacto NC se abre y corta todo el escalón: MOTOR = 0. Al soltarlo, ninguna rama deja pasar (ni MARCHA ni MOTOR valen 1): el motor sigue parado.
+1. When START is pressed, the upper branch lets current through, STOP (NC) lets it through because it is 0, the door is closed: **MOTOR = 1**.
+2. When START is released, the lower branch still lets current through because MOTOR is already 1: the motor **stays on**.
+3. When STOP is pressed (it is 1), its NC contact opens and cuts the whole rung: MOTOR = 0. On release, neither branch lets current through (neither START nor MOTOR is 1): the motor stays off.
 
-Si se pulsan MARCHA y PARO a la vez, gana PARO porque está en serie con todo. Es lo que se quiere: **la parada tiene prioridad**.
+If START and STOP are pressed at the same time, STOP wins because it is in series with everything. That is what you want: **stopping has priority**.
 
-### Pruébalo
+### Try it
 
-El simulador ejecuta este programa en un PLC con ciclo de scan real. Arranca, suelta, abre la puerta y espera a la bomba de taladrina. Después carga los escenarios con fallo: cada uno reproduce un error típico de puesta en marcha.
+The simulator runs this program on a PLC with a real scan cycle. Start, release, open the door and wait for the coolant pump. Then load the faulty scenarios: each one reproduces a typical commissioning mistake.
 
 ```widget
 simulator
 plc-ladder
 ```
 
-### Del botón físico al contacto
+### From the physical button to the contact
 
-En una máquina real el pulsador de paro se cablea **normalmente cerrado**: la entrada del PLC vale 1 en reposo y 0 al pulsar. Así, si se rompe el cable, la entrada cae a 0 y la máquina para (fallo seguro). En el programa se usa entonces un contacto **NA** de esa entrada. El simulador usa el convenio didáctico «pulsado = 1» para que el esquema se lea más fácil; lo importante es que la lógica para el motor cuando se pulsa PARO **y** cuando falla el cable.
+On a real machine the stop button is wired **normally closed**: the PLC input is 1 at rest and 0 when pressed. That way, if the wire breaks, the input drops to 0 and the machine stops (fail-safe). In the program an **NO** contact of that input is then used. The simulator uses the teaching convention "pressed = 1" so the diagram is easier to read; what matters is that the logic stops the motor when STOP is pressed **and** when the wire fails.
 
-Recuerda además lo visto en la primera lección: la parada de emergencia y los enclavamientos de puerta de una máquina real no dependen de este programa, sino de un circuito o PLC de seguridad. Lo que ves aquí es la lógica funcional.
+Remember too what you saw in the first lesson: the emergency stop and door interlocks of a real machine do not depend on this program, but on a safety circuit or safety PLC. What you see here is the functional logic.
 
-### Comprueba
+### Check yourself
 
 ```widget
 exercise
-question: Un PLC tiene un ciclo de scan de 8 ms y la entrada no tiene filtro. ¿Cuánto debe durar como mínimo un pulso para que el PLC lo lea con seguridad?
+question: A PLC has an 8 ms scan cycle and the input has no filter. What is the minimum length of a pulse for the PLC to read it reliably?
 answer: 8
 tolerance: 0
 unit: ms
-hint: Las entradas solo se leen una vez por ciclo. ¿Qué pulso no puede «caer» entre dos lecturas?
-solution: El pulso debe durar al menos un ciclo completo (8 ms); uno más corto puede empezar justo después de una lectura y terminar antes de la siguiente.
+hint: Inputs are only read once per cycle. Which pulse cannot "fall" between two reads?
+solution: The pulse must last at least a full cycle (8 ms); a shorter one can start right after a read and end before the next one.
 ```
 
 ```widget
 exercise
-question: En el escalón marcha-paro, el motor está en marcha y se pulsan a la vez MARCHA y PARO. ¿Qué valor tendrá MOTOR tras el ciclo? (1 o 0)
+question: In the start-stop rung, the motor is running and START and STOP are pressed at the same time. What value will MOTOR have after the cycle? (1 or 0)
 answer: 0
 tolerance: 0
 unit: 
-hint: PARO está en serie con las dos ramas en paralelo.
-solution: 0: el contacto NC de PARO se abre y corta el escalón entero, venga la corriente por MARCHA o por el enclavamiento. La parada tiene prioridad.
+hint: STOP is in series with both parallel branches.
+solution: 0: STOP's NC contact opens and cuts the whole rung, whether the current comes through START or through the latch. Stopping has priority.
 ```

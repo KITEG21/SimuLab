@@ -1,55 +1,55 @@
 {
-  "title": "Evaluación: Automatización y control",
-  "description": "PLC, sensores, actuadores y protocolos.",
+  "title": "Assessment: Automation and control",
+  "description": "PLCs, sensors, actuators and protocols.",
   "passingScore": 70,
   "timeLimitMinutes": 10,
   "questions": [
     {
-      "prompt": "¿Cuál es el orden del ciclo de scan de un PLC?",
+      "prompt": "What is the order of a PLC scan cycle?",
       "options": [
-        "Entradas → programa → salidas",
-        "Programa → entradas → salidas",
-        "Salidas → entradas → programa",
-        "Entradas → salidas → programa"
+        "Inputs → program → outputs",
+        "Program → inputs → outputs",
+        "Outputs → inputs → program",
+        "Inputs → outputs → program"
       ],
       "correct": 0,
-      "explanation": "El programa trabaja sobre la imagen de entradas leída al principio del ciclo."
+      "explanation": "The program works on the input image read at the start of the cycle."
     },
     {
-      "prompt": "¿Qué sensor detecta una pieza metálica sin contacto a pocos milímetros?",
+      "prompt": "Which sensor detects a metal part without contact at a few millimetres?",
       "options": [
-        "Inductivo",
-        "Final de carrera",
-        "Termopar",
-        "Encóder"
+        "Inductive",
+        "Limit switch",
+        "Thermocouple",
+        "Encoder"
       ],
       "correct": 0,
-      "explanation": "El inductivo detecta metal por variación de un campo magnético."
+      "explanation": "The inductive sensor detects metal through a change in a magnetic field."
     },
     {
-      "prompt": "¿Qué ventaja tiene 4–20 mA frente a 0–20 mA?",
+      "prompt": "What advantage does 4–20 mA have over 0–20 mA?",
       "options": [
-        "Detecta un cable roto (0 mA)",
-        "Ofrece bastante más resolución",
-        "Consume menos energía en campo",
-        "No necesita escalado en el PLC"
+        "It detects a broken wire (0 mA)",
+        "It offers much more resolution",
+        "It uses less energy in the field",
+        "It needs no scaling in the PLC"
       ],
       "correct": 0,
-      "explanation": "Con cero vivo en 4 mA, una lectura de 0 mA es un fallo."
+      "explanation": "With a live zero at 4 mA, a 0 mA reading is a fault."
     },
     {
-      "prompt": "¿Qué conmuta la potencia de un motor trifásico desde una salida del PLC?",
+      "prompt": "What switches the power of a three-phase motor from a PLC output?",
       "options": [
-        "Un contactor",
-        "Un encóder",
-        "Un sensor inductivo",
-        "Un final de carrera"
+        "A contactor",
+        "An encoder",
+        "An inductive sensor",
+        "A limit switch"
       ],
       "correct": 0,
-      "explanation": "La salida acciona la bobina del contactor, que conmuta el circuito de potencia."
+      "explanation": "The output drives the contactor coil, which switches the power circuit."
     },
     {
-      "prompt": "¿Qué protocolo elegirías para sincronizar servos con ciclos inferiores a 1 ms?",
+      "prompt": "Which protocol would you choose to synchronise servos with cycles under 1 ms?",
       "options": [
         "EtherCAT",
         "MQTT",
@@ -57,10 +57,10 @@
         "Modbus TCP"
       ],
       "correct": 0,
-      "explanation": "EtherCAT está pensado para control de movimiento determinista."
+      "explanation": "EtherCAT is designed for deterministic motion control."
     },
     {
-      "prompt": "¿Qué estándar está pensado para leer datos de máquinas herramienta CNC?",
+      "prompt": "Which standard is designed for reading data from CNC machine tools?",
       "options": [
         "MTConnect",
         "Modbus RTU",
@@ -68,202 +68,202 @@
         "Sparkplug B"
       ],
       "correct": 0,
-      "explanation": "Define un vocabulario común para ejecución, alarmas, ejes y contadores."
+      "explanation": "It defines a common vocabulary for execution, alarms, axes and counters."
     },
     {
-      "prompt": "¿Por qué la parada de emergencia no se programa en la lógica estándar del PLC?",
+      "prompt": "Why is the emergency stop not programmed in the PLC's standard logic?",
       "options": [
-        "Exige hardware certificado (ISO 13849)",
-        "El PLC estándar no tiene entradas",
-        "La seta funciona sin electricidad",
-        "Lo prohíbe expresamente ISA-95"
+        "It needs certified hardware (ISO 13849)",
+        "The standard PLC has no inputs",
+        "The mushroom button works without power",
+        "ISA-95 expressly forbids it"
       ],
       "correct": 0,
-      "explanation": "Se usan relés o PLC de seguridad; la lógica estándar solo lee su estado."
+      "explanation": "Safety relays or safety PLCs are used; standard logic only reads their state."
     },
     {
-      "prompt": "¿Qué lenguaje IEC 61131-3 se parece a un esquema eléctrico de relés?",
+      "prompt": "Which IEC 61131-3 language looks like a relay wiring diagram?",
       "options": [
         "Ladder (LD)",
-        "Texto estructurado (ST)",
+        "Structured text (ST)",
         "SFC",
         "C++"
       ],
       "correct": 0,
-      "explanation": "El diagrama de contactos imita los esquemas de relés."
+      "explanation": "The ladder diagram mimics relay schematics."
     },
     {
-      "prompt": "¿Qué aporta OPC UA frente a Modbus?",
+      "prompt": "What does OPC UA add compared with Modbus?",
       "options": [
-        "Modelo de información y seguridad",
-        "Ciclos de microsegundos para servos",
-        "Control directo de los ejes del CNC",
-        "Que ya no hace falta un PLC"
+        "An information model and security",
+        "Microsecond cycles for servos",
+        "Direct control of the CNC axes",
+        "No longer needing a PLC"
       ],
       "correct": 0,
-      "explanation": "OPC UA describe tipos y relaciones e incluye cifrado y certificados."
+      "explanation": "OPC UA describes types and relationships and includes encryption and certificates."
     },
     {
-      "prompt": "¿Qué controla un variador de frecuencia?",
+      "prompt": "What does a variable frequency drive control?",
       "options": [
-        "La velocidad de un motor asíncrono",
-        "La posición de un eje con regla",
-        "La seguridad de la puerta",
-        "El ciclo de scan del PLC"
+        "The speed of an induction motor",
+        "The position of an axis with a scale",
+        "The safety of the door",
+        "The PLC scan cycle"
       ],
       "correct": 0,
-      "explanation": "Varía frecuencia y tensión para regular la velocidad de bombas, cintas o ventiladores."
+      "explanation": "It varies frequency and voltage to regulate the speed of pumps, conveyors or fans."
     },
     {
-      "prompt": "En ISA-95, ¿en qué nivel está el MES?",
+      "prompt": "In ISA-95, at which level is the MES?",
       "options": [
-        "Nivel 3",
-        "Nivel 1",
-        "Nivel 2",
-        "Nivel 4"
+        "Level 3",
+        "Level 1",
+        "Level 2",
+        "Level 4"
       ],
       "correct": 0,
-      "explanation": "0 proceso, 1 sensores, 2 control/SCADA, 3 MES, 4 ERP."
+      "explanation": "0 process, 1 sensors, 2 control/SCADA, 3 MES, 4 ERP."
     },
     {
-      "prompt": "¿Qué sensor detecta casi cualquier material, incluidos líquidos?",
+      "prompt": "Which sensor detects almost any material, including liquids?",
       "options": [
-        "Capacitivo",
-        "Inductivo",
-        "Encóder",
-        "Termopar"
+        "Capacitive",
+        "Inductive",
+        "Encoder",
+        "Thermocouple"
       ],
       "correct": 0,
-      "explanation": "El capacitivo responde a cambios de constante dieléctrica."
+      "explanation": "The capacitive sensor responds to changes in the dielectric constant."
     },
     {
-      "prompt": "¿Qué gobierna el PMC (PLC) de una máquina CNC?",
+      "prompt": "What does the PMC (PLC) of a CNC machine control?",
       "options": [
-        "Puertas, refrigerante y cambiador",
-        "La interpolación de los ejes",
-        "El cálculo de trayectorias CAM",
-        "La red MQTT de la planta"
+        "Doors, coolant and tool changer",
+        "The interpolation of the axes",
+        "The CAM toolpath calculation",
+        "The plant's MQTT network"
       ],
       "correct": 0,
-      "explanation": "El CNC interpola; el PMC gestiona lo que rodea al mecanizado."
+      "explanation": "The CNC interpolates; the PMC handles everything around the machining."
     },
     {
       "generator": "ma-scaling",
-      "description": "Escalado de una señal 4–20 mA"
+      "description": "Scaling a 4–20 mA signal"
     },
     {
       "generator": "scan-time",
-      "description": "Peor tiempo de respuesta de un PLC"
+      "description": "Worst-case response time of a PLC"
     },
     {
-      "prompt": "En ladder, dos contactos en paralelo equivalen a…",
+      "prompt": "In ladder, two contacts in parallel are equivalent to…",
       "options": [
-        "una O lógica",
-        "una Y lógica",
-        "una negación",
-        "un temporizador"
+        "a logical OR",
+        "a logical AND",
+        "a negation",
+        "a timer"
       ],
       "correct": 0,
-      "explanation": "Basta con que la corriente pase por una de las dos ramas."
+      "explanation": "It is enough for current to pass through one of the two branches."
     },
     {
-      "prompt": "¿Cuándo deja pasar la corriente un contacto NC del programa?",
+      "prompt": "When does an NC contact in the program let current through?",
       "options": [
-        "Cuando su variable vale 0",
-        "Cuando su variable vale 1",
-        "Solo en el primer ciclo",
-        "Cuando la bobina está activa"
+        "When its variable is 0",
+        "When its variable is 1",
+        "Only on the first cycle",
+        "When the coil is active"
       ],
       "correct": 0,
-      "explanation": "NC es una condición «si vale 0», independiente de cómo esté cableado el botón."
+      "explanation": "NC is an “if it is 0” condition, regardless of how the button is wired."
     },
     {
-      "prompt": "El motor se para al soltar MARCHA. ¿Qué falta en el escalón?",
+      "prompt": "The motor stops when START is released. What is missing from the rung?",
       "options": [
-        "El contacto de enclavamiento",
-        "Un contacto NC de MARCHA",
-        "Un temporizador TOF",
-        "Otra bobina de MOTOR"
+        "The latching contact",
+        "An NC contact for START",
+        "A TOF timer",
+        "A second MOTOR coil"
       ],
       "correct": 0,
-      "explanation": "Un contacto del propio MOTOR en paralelo con MARCHA mantiene el escalón al soltar el pulsador."
+      "explanation": "A contact of MOTOR itself in parallel with START holds the rung when the button is released."
     },
     {
-      "prompt": "¿Por qué el pulsador de paro se cablea normalmente cerrado?",
+      "prompt": "Why is the stop button wired normally closed?",
       "options": [
-        "Un cable roto también para la máquina",
-        "Así consume menos corriente",
-        "Porque el PLC no lee contactos NA",
-        "Para que la marcha tenga prioridad"
+        "A broken wire also stops the machine",
+        "That way it draws less current",
+        "Because the PLC cannot read NO contacts",
+        "So that start has priority"
       ],
       "correct": 0,
-      "explanation": "Con el paro NC, la entrada cae a 0 al pulsar y también si se corta el cable: fallo seguro."
+      "explanation": "With an NC stop, the input drops to 0 when pressed and also if the wire is cut: fail-safe."
     },
     {
-      "prompt": "Se pulsan MARCHA y PARO a la vez en el circuito marcha-paro clásico. ¿Qué ocurre?",
+      "prompt": "START and STOP are pressed at the same time in the classic start-stop circuit. What happens?",
       "options": [
-        "El motor para: PARO tiene prioridad",
-        "El motor arranca: gana MARCHA",
-        "El PLC entra en fallo",
-        "Depende del orden de pulsación"
+        "The motor stops: STOP has priority",
+        "The motor starts: START wins",
+        "The PLC goes into fault",
+        "It depends on the order of pressing"
       ],
       "correct": 0,
-      "explanation": "PARO está en serie con las dos ramas: si se abre, corta el escalón entero."
+      "explanation": "STOP is in series with both branches: if it opens, it cuts the whole rung."
     },
     {
-      "prompt": "¿Qué hace un temporizador TON?",
+      "prompt": "What does a TON timer do?",
       "options": [
-        "Activa Q tras PT con la entrada activa",
-        "Mantiene Q PT segundos tras caer la entrada",
-        "Da un pulso fijo de duración PT",
-        "Cuenta flancos hasta llegar a PT"
+        "Turns Q on after PT with the input on",
+        "Keeps Q on PT seconds after the input drops",
+        "Gives a fixed pulse of length PT",
+        "Counts edges until it reaches PT"
       ],
       "correct": 0,
-      "explanation": "Retardo a la conexión: si la entrada cae antes de PT, se reinicia."
+      "explanation": "On-delay: if the input drops before PT, it resets."
     },
     {
-      "prompt": "¿Por qué un contador CTU cuenta flancos de subida y no el nivel?",
+      "prompt": "Why does a CTU counter count rising edges and not the level?",
       "options": [
-        "Una pieza contaría en cada ciclo",
-        "Los flancos se leen más rápido",
-        "El nivel no llega a la imagen",
-        "Por exigencia de la norma ISA-95"
+        "A part would be counted every cycle",
+        "Edges are read faster",
+        "The level does not reach the image",
+        "Because the ISA-95 standard requires it"
       ],
       "correct": 0,
-      "explanation": "Mientras la pieza está delante del sensor, la entrada vale 1 durante muchos ciclos."
+      "explanation": "While the part is in front of the sensor, the input is 1 for many cycles."
     },
     {
-      "prompt": "Un sensor está activo, pero su entrada vale 0 en la tabla del PLC. ¿Dónde buscas?",
+      "prompt": "A sensor is on, but its input is 0 in the PLC table. Where do you look?",
       "options": [
-        "Cableado, sensor o tarjeta de entradas",
-        "En la lógica del escalón afectado",
-        "En el temporizador de la bomba",
-        "En la bobina de la salida"
+        "Wiring, sensor or input card",
+        "In the logic of the affected rung",
+        "In the pump timer",
+        "In the output coil"
       ],
       "correct": 0,
-      "explanation": "Si la señal no llega a la imagen de proceso, el problema está antes del programa."
+      "explanation": "If the signal does not reach the process image, the problem is before the program."
     },
     {
-      "prompt": "Un escalón tiene la bobina a 1, pero la válvula no se mueve. ¿Qué revisas primero?",
+      "prompt": "A rung has its coil at 1, but the valve does not move. What do you check first?",
       "options": [
-        "Relé, fusible o la propia válvula",
-        "El contacto de marcha del escalón",
-        "La tabla de entradas del PLC",
-        "El tiempo de ciclo del programa"
+        "Relay, fuse or the valve",
+        "The start contact of the rung",
+        "The input table of the PLC",
+        "The cycle time of the program"
       ],
       "correct": 0,
-      "explanation": "La orden sale del PLC: el fallo está entre la salida y el actuador."
+      "explanation": "The command leaves the PLC: the fault is between the output and the actuator."
     },
     {
-      "prompt": "Durante un ciclo de scan cambia una entrada justo después de leerla. ¿Cuándo la ve el programa?",
+      "prompt": "During a scan cycle an input changes right after it has been read. When does the program see it?",
       "options": [
-        "En el ciclo siguiente",
-        "En el escalón siguiente",
-        "Inmediatamente",
-        "Nunca, si no hay filtro"
+        "On the next cycle",
+        "On the next rung",
+        "Immediately",
+        "Never, without a filter"
       ],
       "correct": 0,
-      "explanation": "El programa trabaja sobre la imagen leída al principio del ciclo."
+      "explanation": "The program works on the image read at the start of the cycle."
     }
   ]
 }
