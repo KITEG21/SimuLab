@@ -19,15 +19,18 @@ public sealed class TestingWebAppFactory : WebApplicationFactory<Program>
 
     private readonly string _databaseName = $"simulab-tests-{Guid.NewGuid():N}";
     private readonly int _authPermitLimit;
+    private readonly bool _behindProxy;
 
     public TestingWebAppFactory() : this(authPermitLimit: 100_000)
     {
     }
 
     /// <param name="authPermitLimit">Login/registration attempts per minute; high by default because every test registers users.</param>
-    internal TestingWebAppFactory(int authPermitLimit)
+    /// <param name="behindProxy">Trust X-Forwarded-For, as the API does behind nginx or Render.</param>
+    internal TestingWebAppFactory(int authPermitLimit, bool behindProxy = false)
     {
         _authPermitLimit = authPermitLimit;
+        _behindProxy = behindProxy;
     }
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
@@ -37,6 +40,11 @@ public sealed class TestingWebAppFactory : WebApplicationFactory<Program>
         // Read by Program before the host is built, so they go in as host settings, not app configuration.
         builder.UseSetting("ConnectionStrings:Default", "Host=unused;Database=unused");
         builder.UseSetting("Jwt:SigningKey", "integration-test-signing-key-with-at-least-32-chars");
+        if (_behindProxy)
+        {
+            // Same switch as ASPNETCORE_FORWARDEDHEADERS_ENABLED in docker-compose.yml and render.yaml.
+            builder.UseSetting("FORWARDEDHEADERS_ENABLED", "true");
+        }
 
         builder.ConfigureAppConfiguration((_, configuration) =>
         {

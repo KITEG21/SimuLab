@@ -46,6 +46,8 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: Production
       ASPNETCORE_URLS: http://+:8080
+      # nginx forwards the client IP; without this the login rate limit would count every visitor as one.
+      ASPNETCORE_FORWARDEDHEADERS_ENABLED: "true"
       ConnectionStrings__Default: Host=postgres;Port=5432;Database=simulab;Username=simulab;Password=simulab_dev
       Jwt__Issuer: simulab
       Jwt__Audience: simulab-web

@@ -169,11 +169,35 @@ public sealed class RateLimitTests
         var statuses = new List<HttpStatusCode>();
         for (var i = 0; i < 5; i++)
         {
-            var response = await client.PostAsJsonAsync("/api/auth/login", new { email = "nadie@test.dev", password = "incorrecta" });
+            var response = await client.PostAsJsonAsync("/api/auth/login", new { email = "nobody@test.dev", password = "wrong-password" });
             statuses.Add(response.StatusCode);
         }
 
         Assert.Equal(3, statuses.Count(s => s == HttpStatusCode.Unauthorized));
         Assert.Equal(2, statuses.Count(s => s == HttpStatusCode.TooManyRequests));
+    }
+
+    [Fact]
+    public async Task Behind_a_proxy_each_client_ip_has_its_own_limit()
+    {
+        await using var factory = new TestingWebAppFactory(authPermitLimit: 2, behindProxy: true);
+        var client = factory.CreateClient();
+
+        async Task<HttpStatusCode> LoginFrom(string ip)
+        {
+            using var request = new HttpRequestMessage(HttpMethod.Post, "/api/auth/login")
+            {
+                Content = JsonContent.Create(new { email = "nobody@test.dev", password = "wrong-password" })
+            };
+            request.Headers.Add("X-Forwarded-For", ip);
+            return (await client.SendAsync(request)).StatusCode;
+        }
+
+        Assert.Equal(HttpStatusCode.Unauthorized, await LoginFrom("203.0.113.10"));
+        Assert.Equal(HttpStatusCode.Unauthorized, await LoginFrom("203.0.113.10"));
+        Assert.Equal(HttpStatusCode.TooManyRequests, await LoginFrom("203.0.113.10"));
+
+        // Another visitor behind the same proxy is not blocked by the first one.
+        Assert.Equal(HttpStatusCode.Unauthorized, await LoginFrom("198.51.100.7"));
     }
 }
