@@ -1,3 +1,5 @@
+using Microsoft.Extensions.Options;
+using SimuLab.Infrastructure.Configuration;
 using SimuLab.Domain.Challenges;
 using SimuLab.Domain.Learning;
 using SimuLab.Domain.Machines;
@@ -18,11 +20,13 @@ public sealed class DatabaseSeeder : IDatabaseSeeder
 {
     private readonly AppDbContext _db;
     private readonly IPasswordHasher _hasher;
+    private readonly DemoOptions _demo;
     private readonly ILogger<DatabaseSeeder> _logger;
     private readonly ContentLoader _content;
 
-    public DatabaseSeeder(AppDbContext db, IPasswordHasher hasher, ILogger<DatabaseSeeder> logger, ContentLoader content)
+    public DatabaseSeeder(AppDbContext db, IPasswordHasher hasher, ILogger<DatabaseSeeder> logger, ContentLoader content, IOptions<DemoOptions> demo)
     {
+        _demo = demo.Value;
         _db = db;
         _hasher = hasher;
         _logger = logger;
@@ -55,7 +59,7 @@ public sealed class DatabaseSeeder : IDatabaseSeeder
             _logger.LogInformation("Base academy content seeded.");
         }
 
-        await DemoActivitySeeder.SeedAsync(_db, _hasher, _logger, cancellationToken);
+        await DemoActivitySeeder.SeedAsync(_db, _hasher, _logger, _demo.SeedInstructor, cancellationToken);
     }
     /// <summary>
     /// Keeps version-controlled content in sync without touching learner data: adds missing paths, courses and

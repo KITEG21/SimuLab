@@ -11,8 +11,8 @@ using Microsoft.Extensions.Logging;
 namespace SimuLab.Infrastructure.Persistence;
 
 /// <summary>
-/// Seeds a ready-to-explore demo account so reviewers can see learning progress, simulation
-/// history, OEE charts and challenge results immediately after `docker compose up`.
+/// Demo data: a shared demo account, an optional instructor and the sample activity (learning progress, batch
+/// history, OEE and challenge results) that every guest account starts with, so a visitor sees a lived-in app.
 /// </summary>
 public static class DemoActivitySeeder
 {
@@ -21,13 +21,19 @@ public static class DemoActivitySeeder
     public const string InstructorEmail = "profesor@simulab.dev";
     public const string InstructorPassword = "Profe1234!";
 
+    /// <summary>Guest accounts live under this domain; the cleanup job and the class view recognise them by it.</summary>
+    public const string GuestEmailDomain = "guest.simulab.dev";
+
+    public static bool IsGuest(string email) => email.EndsWith("@" + GuestEmailDomain, StringComparison.OrdinalIgnoreCase);
+
     public static async Task SeedAsync(
         AppDbContext db,
         IPasswordHasher hasher,
         ILogger logger,
+        bool seedInstructor,
         CancellationToken cancellationToken = default)
     {
-        if (!await db.Users.AnyAsync(u => u.Email == InstructorEmail, cancellationToken))
+        if (seedInstructor && !await db.Users.AnyAsync(u => u.Email == InstructorEmail, cancellationToken))
         {
             db.Users.Add(new User
             {
@@ -65,11 +71,17 @@ public static class DemoActivitySeeder
         db.Users.Add(user);
         await db.SaveChangesAsync(cancellationToken);
 
+        await SeedActivityAsync(db, user, cancellationToken);
+        logger.LogInformation("Demo activity seeded for {Email}.", DemoEmail);
+    }
+
+    /// <summary>Gives an existing account the sample learning progress, batch history and challenge results.</summary>
+    public static async Task SeedActivityAsync(AppDbContext db, User user, CancellationToken cancellationToken = default)
+    {
+        var now = DateTimeOffset.UtcNow;
         await SeedLearningAsync(db, user, now, cancellationToken);
         await SeedSimulationsAsync(db, user, now, cancellationToken);
         await SeedChallengesAsync(db, user, now, cancellationToken);
-
-        logger.LogInformation("Demo activity seeded for {Email}.", DemoEmail);
     }
 
     /// <summary>

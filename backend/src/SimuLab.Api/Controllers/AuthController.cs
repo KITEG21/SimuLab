@@ -13,10 +13,12 @@ namespace SimuLab.Api.Controllers;
 public sealed class AuthController : ControllerBase
 {
     private readonly IAuthService _auth;
+    private readonly IAccountService _accounts;
 
-    public AuthController(IAuthService auth)
+    public AuthController(IAuthService auth, IAccountService accounts)
     {
         _auth = auth;
+        _accounts = accounts;
     }
 
     [HttpPost("register")]
@@ -44,6 +46,25 @@ public sealed class AuthController : ControllerBase
         }
 
         return Ok(result.ToDto());
+    }
+
+    /// <summary>Starts a private demo: a temporary guest account with sample activity, deleted after a day.</summary>
+    [HttpPost("demo")]
+    [EnableRateLimiting("auth")]
+    [AllowAnonymous]
+    public async Task<ActionResult<AuthResponse>> StartDemo(CancellationToken cancellationToken)
+    {
+        var result = await _accounts.StartGuestAsync(cancellationToken);
+        return StatusCode(StatusCodes.Status201Created, result.ToDto());
+    }
+
+    /// <summary>Deletes the signed-in account and all its progress, batches and attempts.</summary>
+    [HttpDelete("me")]
+    [Authorize]
+    public async Task<IActionResult> DeleteMe(CancellationToken cancellationToken)
+    {
+        await _accounts.DeleteAsync(User.GetUserId(), cancellationToken);
+        return NoContent();
     }
 
     [HttpGet("me")]

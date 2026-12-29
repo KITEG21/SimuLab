@@ -17,6 +17,7 @@ public static class DependencyInjection
     {
         services.Configure<JwtOptions>(configuration.GetSection(JwtOptions.SectionName));
         services.Configure<AuthOptions>(configuration.GetSection(AuthOptions.SectionName));
+        services.Configure<DemoOptions>(configuration.GetSection(DemoOptions.SectionName));
         // Academy content lives in /content (Markdown + JSON), not in the code; Content:Path overrides the lookup.
         services.AddSingleton(_ => new ContentLoader(ContentLoader.ResolveRoot(configuration["Content:Path"])));
         services.Configure<SimulationOptions>(configuration.GetSection(SimulationOptions.SectionName));
@@ -39,6 +40,7 @@ public static class DependencyInjection
         services.AddSingleton<ITokenService, JwtTokenService>();
 
         services.AddScoped<IAuthService, AuthService>();
+        services.AddScoped<IAccountService, AccountService>();
         services.AddScoped<IAcademyService, AcademyService>();
         services.AddScoped<ISimulationService, SimulationService>();
         services.AddScoped<IOeeService, OeeService>();
@@ -67,6 +69,7 @@ public static class DependencyInjection
         services.AddHostedService<OeeMonitorService>();
         services.AddHostedService<SessionWatchdogService>();
         services.AddHostedService<TelemetryRetentionService>();
+        services.AddHostedService<GuestCleanupService>();
 
         return services;
     }

@@ -18,6 +18,17 @@ public sealed class AuthOptions
     public string[] InstructorEmails { get; set; } = [];
 }
 
+public sealed class DemoOptions
+{
+    public const string SectionName = "Demo";
+
+    /// <summary>Seeds the profesor@simulab.dev instructor account. Off by default: the platform is self-paced.</summary>
+    public bool SeedInstructor { get; set; }
+
+    /// <summary>Guest demo accounts (one per visitor) are deleted after this many hours.</summary>
+    public int GuestLifetimeHours { get; set; } = 24;
+}
+
 public sealed class SimulationOptions
 {
     public const string SectionName = "Simulation";

@@ -44,7 +44,7 @@ public sealed class ClassService : IClassService
     {
         var students = await _db.Users
             .AsNoTracking()
-            .Where(u => u.Role == UserRoles.Student)
+            .Where(u => u.Role == UserRoles.Student && !u.Email.EndsWith("@" + DemoActivitySeeder.GuestEmailDomain))
             .OrderBy(u => u.DisplayName)
             .ToListAsync(cancellationToken);
 

@@ -50,6 +50,7 @@ public sealed class TestingWebAppFactory : WebApplicationFactory<Program>
         {
             configuration.AddInMemoryCollection(new Dictionary<string, string?>
             {
+                ["Demo:SeedInstructor"] = "true",
                 ["Simulation:Mode"] = "Embedded",
                 ["Simulation:IngestApiKey"] = IngestKey,
                 ["RateLimiting:AuthPermitLimit"] = _authPermitLimit.ToString(System.Globalization.CultureInfo.InvariantCulture)
