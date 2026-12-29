@@ -191,9 +191,14 @@ public static partial class LessonTasks
             return null;
         }
 
-        var normalized = text.Trim().Replace(" ", string.Empty).Replace('−', '-').Replace(',', '.');
+        var normalized = text.Trim().Replace(" ", string.Empty).Replace('−', '-');
+        // "1,146" groups thousands; any other comma is a decimal separator ("3,6").
+        normalized = ThousandsGrouped().IsMatch(normalized) ? normalized.Replace(",", string.Empty) : normalized.Replace(',', '.');
         return double.TryParse(normalized, NumberStyles.Float, CultureInfo.InvariantCulture, out var value) ? value : null;
     }
+
+    [GeneratedRegex(@"^-?\d{1,3}(,\d{3})+(\.\d+)?$")]
+    private static partial Regex ThousandsGrouped();
 
     [GeneratedRegex(@"```widget\r?\n(?<body>[\s\S]*?)```")]
     private static partial Regex WidgetBlock();

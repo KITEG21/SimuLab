@@ -23,7 +23,11 @@ export interface ExerciseSpec {
   hint: string
 }
 
-const parseNumber = (text: string) => Number(text.trim().replace(/\s/g, '').replace('−', '-').replace(',', '.'))
+// "1,146" groups thousands; any other comma is a decimal separator ("3,6").
+const parseNumber = (text: string) => {
+  const normalized = text.trim().replace(/\s/g, '').replace('−', '-')
+  return Number(/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(normalized) ? normalized.replace(/,/g, '') : normalized.replace(',', '.'))
+}
 
 export function parseExercise(payload: string): ExerciseSpec | null {
   const fields: Record<string, string> = {}
@@ -41,7 +45,7 @@ export function parseExercise(payload: string): ExerciseSpec | null {
   }
 }
 
-/** True when the text is a number the server can grade (accepts a decimal comma and the − sign). */
+/** True when the text is a number the server can grade (accepts thousands separators, a decimal comma and the − sign). */
 export function isNumericAnswer(input: string) {
   return input.trim() !== '' && Number.isFinite(parseNumber(input))
 }

@@ -18,7 +18,8 @@ describe('lesson tasks', () => {
     expect(parseExercise('unit: rpm')).toBeNull()
   })
 
-  it('accepts a decimal comma and the typographic minus sign', () => {
+  it('accepts thousands separators, a decimal comma and the typographic minus sign', () => {
+    expect(isNumericAnswer('1,146')).toBe(true)
     expect(isNumericAnswer('3,6')).toBe(true)
     expect(isNumericAnswer('−0,02')).toBe(true)
     expect(isNumericAnswer('')).toBe(false)
