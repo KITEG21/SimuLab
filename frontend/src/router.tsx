@@ -1,10 +1,13 @@
 import { createBrowserRouter } from 'react-router-dom'
 import { GuestOnly, RequireAuth } from './auth/guards'
 import { AppShell } from './components/Layout'
+import { FullScreenLoader } from './components/ui'
 
 export const router = createBrowserRouter([
   {
     path: '/login',
+    // Shown while a lazily loaded route chunk arrives on the first page load.
+    hydrateFallbackElement: <FullScreenLoader />,
     lazy: async () => {
       const { LoginPage } = await import('./pages/LoginPage')
       return {
@@ -18,6 +21,7 @@ export const router = createBrowserRouter([
   },
   {
     path: '/',
+    hydrateFallbackElement: <FullScreenLoader />,
     element: (
       <RequireAuth>
         <AppShell />
