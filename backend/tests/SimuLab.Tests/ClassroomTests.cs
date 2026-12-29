@@ -50,8 +50,8 @@ public sealed class ClassroomTests : IClassFixture<TestingWebAppFactory>
     public async Task Lesson_answers_stay_on_the_server_and_completion_requires_the_exercises()
     {
         using var client = await RegisterAsync();
-        var course = (await client.GetFromJsonAsync<CourseDetailDto>("/api/learning/courses/herramientas-y-parametros"))!;
-        var lessonId = course.Lessons.Single(l => l.Slug == "parametros-de-corte").Id;
+        var course = (await client.GetFromJsonAsync<CourseDetailDto>("/api/learning/courses/tools-and-parameters"))!;
+        var lessonId = course.Lessons.Single(l => l.Slug == "cutting-parameters").Id;
         var lesson = (await client.GetFromJsonAsync<LessonDto>($"/api/learning/lessons/{lessonId}"))!;
 
         Assert.NotEmpty(lesson.TaskKeys);
@@ -74,7 +74,7 @@ public sealed class ClassroomTests : IClassFixture<TestingWebAppFactory>
 
         // Solve the rest with the answers the server knows.
         var source = new Infrastructure.Persistence.ContentLoader(Infrastructure.Persistence.ContentLoader.ResolveRoot(null)).LoadPaths()
-            .SelectMany(p => p.Courses).SelectMany(c => c.Lessons).Single(l => l.Slug == "parametros-de-corte");
+            .SelectMany(p => p.Courses).SelectMany(c => c.Lessons).Single(l => l.Slug == "cutting-parameters");
         foreach (var task in LessonTasks.Parse(source.ContentMarkdown).Tasks.Skip(1))
         {
             var answer = task.Answer?.ToString(System.Globalization.CultureInfo.InvariantCulture);

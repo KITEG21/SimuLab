@@ -1,0 +1,8 @@
+{
+  "slug": "cnc-turning",
+  "title": "Torneado CNC",
+  "description": "Programación del torno: diámetro, velocidad de corte constante, compensación de punta y ciclos de desbaste y roscado.",
+  "order": 3,
+  "estimatedMinutes": 50,
+  "level": "Intermedio"
+}

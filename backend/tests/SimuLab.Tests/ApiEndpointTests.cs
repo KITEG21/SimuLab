@@ -71,7 +71,7 @@ public sealed class ApiEndpointTests : IClassFixture<TestingWebAppFactory>
         var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
         var seeder = scope.ServiceProvider.GetRequiredService<IDatabaseSeeder>();
 
-        var lesson = await db.Lessons.FirstAsync(l => l.Slug == "parametros-de-corte");
+        var lesson = await db.Lessons.FirstAsync(l => l.Slug == "cutting-parameters");
         var original = lesson.ContentMarkdown;
         Assert.Contains("```widget", original);
         lesson.ContentMarkdown = "contenido antiguo";
@@ -82,7 +82,7 @@ public sealed class ApiEndpointTests : IClassFixture<TestingWebAppFactory>
         await seeder.SeedAsync();
 
         db.ChangeTracker.Clear();
-        Assert.Equal(original, (await db.Lessons.FirstAsync(l => l.Slug == "parametros-de-corte")).ContentMarkdown);
+        Assert.Equal(original, (await db.Lessons.FirstAsync(l => l.Slug == "cutting-parameters")).ContentMarkdown);
         Assert.Equal(9, await db.LearningPaths.CountAsync());
         Assert.Equal(1, await db.LearningPaths.CountAsync(p => p.Slug == "population-dynamics"));
     }
@@ -125,7 +125,7 @@ public sealed class ApiEndpointTests : IClassFixture<TestingWebAppFactory>
     {
         using var client = await CreateAuthenticatedClientAsync();
 
-        var course = await client.GetFromJsonAsync<CourseDetailDto>("/api/learning/courses/introduccion-al-cnc");
+        var course = await client.GetFromJsonAsync<CourseDetailDto>("/api/learning/courses/introduction-to-cnc");
 
         Assert.NotNull(course);
         Assert.NotEmpty(course!.Lessons);
@@ -150,7 +150,7 @@ public sealed class ApiEndpointTests : IClassFixture<TestingWebAppFactory>
     {
         using var client = await CreateAuthenticatedClientAsync();
 
-        var course = await client.GetFromJsonAsync<CourseDetailDto>("/api/learning/courses/introduccion-al-cnc");
+        var course = await client.GetFromJsonAsync<CourseDetailDto>("/api/learning/courses/introduction-to-cnc");
         var assessmentId = course!.Course.AssessmentId!.Value;
 
         var assessment = await client.GetFromJsonAsync<AssessmentDto>($"/api/learning/assessments/{assessmentId}");
@@ -208,7 +208,7 @@ public sealed class ApiEndpointTests : IClassFixture<TestingWebAppFactory>
     public async Task Correct_answers_pass_and_the_token_fixes_the_draw()
     {
         using var client = await CreateAuthenticatedClientAsync();
-        var course = await client.GetFromJsonAsync<CourseDetailDto>("/api/learning/courses/herramientas-y-parametros");
+        var course = await client.GetFromJsonAsync<CourseDetailDto>("/api/learning/courses/tools-and-parameters");
         var assessmentId = course!.Course.AssessmentId!.Value;
 
         // Reveal solutions with three failed attempts, then answer a fresh draw using what was learnt is not possible:
@@ -239,7 +239,7 @@ public sealed class ApiEndpointTests : IClassFixture<TestingWebAppFactory>
     public async Task Assessment_rejects_incomplete_or_foreign_answer_sets()
     {
         using var client = await CreateAuthenticatedClientAsync();
-        var course = await client.GetFromJsonAsync<CourseDetailDto>("/api/learning/courses/introduccion-al-cnc");
+        var course = await client.GetFromJsonAsync<CourseDetailDto>("/api/learning/courses/introduction-to-cnc");
         var assessmentId = course!.Course.AssessmentId!.Value;
         var assessment = await client.GetFromJsonAsync<AssessmentDto>($"/api/learning/assessments/{assessmentId}");
 

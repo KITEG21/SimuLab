@@ -1,0 +1,8 @@
+{
+  "slug": "connected-factory",
+  "title": "Fábrica conectada",
+  "description": "De la señal del sensor al indicador de eficiencia.",
+  "order": 1,
+  "estimatedMinutes": 40,
+  "level": "Intermedio"
+}

@@ -25,7 +25,7 @@ Cada lección es Markdown con una cabecera:
 
 ```markdown
 ---
-slug: parametros-de-corte
+slug: cutting-parameters
 title: Parámetros de corte
 summary: Velocidad de corte, avance y profundidad.
 order: 2

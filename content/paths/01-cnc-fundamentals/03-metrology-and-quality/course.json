@@ -1,0 +1,8 @@
+{
+  "slug": "metrology-and-quality",
+  "title": "Metrología y control de calidad",
+  "description": "Qué hace buena a una pieza: tolerancias, instrumentos de medida y control estadístico del proceso.",
+  "order": 3,
+  "estimatedMinutes": 40,
+  "level": "Principiante"
+}

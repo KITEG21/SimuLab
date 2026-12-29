@@ -1,0 +1,8 @@
+{
+  "slug": "advanced-programming",
+  "title": "Programación avanzada",
+  "description": "Macros con variables, subprogramas y transformaciones de coordenadas, estrategias de CAM y mecanizado en 4 y 5 ejes.",
+  "order": 4,
+  "estimatedMinutes": 75,
+  "level": "Avanzado"
+}

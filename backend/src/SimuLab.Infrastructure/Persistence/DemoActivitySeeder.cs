@@ -100,12 +100,12 @@ public static class DemoActivitySeeder
     private static async Task SeedLearningAsync(AppDbContext db, User user, DateTimeOffset now, CancellationToken ct)
     {
         var introLessons = await db.Lessons
-            .Where(l => l.Course.Slug == "introduccion-al-cnc")
+            .Where(l => l.Course.Slug == "introduction-to-cnc")
             .OrderBy(l => l.Order)
             .ToListAsync(ct);
 
         var parameterLessons = await db.Lessons
-            .Where(l => l.Course.Slug == "herramientas-y-parametros")
+            .Where(l => l.Course.Slug == "tools-and-parameters")
             .OrderBy(l => l.Order)
             .Take(3)
             .ToListAsync(ct);
@@ -127,7 +127,7 @@ public static class DemoActivitySeeder
         }
 
         var inProgress = await db.Lessons
-            .Where(l => l.Course.Slug == "gcode-esencial")
+            .Where(l => l.Course.Slug == "essential-gcode")
             .OrderBy(l => l.Order)
             .FirstOrDefaultAsync(ct);
 
@@ -146,7 +146,7 @@ public static class DemoActivitySeeder
 
         var introAssessment = await db.Assessments
             .Include(a => a.Questions)
-            .FirstOrDefaultAsync(a => a.Course!.Slug == "introduccion-al-cnc", ct);
+            .FirstOrDefaultAsync(a => a.Course!.Slug == "introduction-to-cnc", ct);
 
         if (introAssessment is not null)
         {
@@ -166,7 +166,7 @@ public static class DemoActivitySeeder
 
         var gcodeAssessment = await db.Assessments
             .Include(a => a.Questions)
-            .FirstOrDefaultAsync(a => a.Course!.Slug == "gcode-esencial", ct);
+            .FirstOrDefaultAsync(a => a.Course!.Slug == "essential-gcode", ct);
 
         if (gcodeAssessment is not null)
         {

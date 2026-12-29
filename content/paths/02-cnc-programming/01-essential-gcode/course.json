@@ -1,0 +1,8 @@
+{
+  "slug": "essential-gcode",
+  "title": "G-code esencial",
+  "description": "Estructura de un programa, movimientos, interpolación circular y ciclos fijos de taladrado.",
+  "order": 1,
+  "estimatedMinutes": 60,
+  "level": "Intermedio"
+}
