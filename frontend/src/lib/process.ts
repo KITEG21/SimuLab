@@ -39,10 +39,10 @@ export function roughnessAt(feedPct: number) {
 /** ISO 10816-1 / 20816-1, class I (small machines): vibration severity zones in mm/s RMS. */
 export function vibrationZone(mmS: number | null | undefined): { zone: 'A' | 'B' | 'C' | 'D'; label: string; tone: string } | null {
   if (mmS == null) return null
-  if (mmS <= 0.71) return { zone: 'A', label: 'Zona A · como nueva', tone: 'text-emerald-300' }
-  if (mmS <= 1.8) return { zone: 'B', label: 'Zona B · aceptable', tone: 'text-emerald-300' }
-  if (mmS <= 4.5) return { zone: 'C', label: 'Zona C · planifica intervención', tone: 'text-amber-300' }
-  return { zone: 'D', label: 'Zona D · riesgo de daño', tone: 'text-rose-300' }
+  if (mmS <= 0.71) return { zone: 'A', label: 'Zone A · like new', tone: 'text-emerald-300' }
+  if (mmS <= 1.8) return { zone: 'B', label: 'Zone B · acceptable', tone: 'text-emerald-300' }
+  if (mmS <= 4.5) return { zone: 'C', label: 'Zone C · plan an intervention', tone: 'text-amber-300' }
+  return { zone: 'D', label: 'Zone D · risk of damage', tone: 'text-rose-300' }
 }
 
 /**
@@ -60,10 +60,10 @@ export function partProgram(machineType: string, speedPct: number, feedPct: numb
       mode: 'lathe' as const,
       summary: `G96 S${vc} (Vc ${vc} m/min) · G99 F${feed} (mm/rev)`,
       program: `@lathe
-O3001 (EJE ESCALONADO)
+O3001 (STEPPED SHAFT)
 G21 G18 G40 G99
 G50 S3000
-T0101 (PLAQUITA RE0.8)
+T0101 (INSERT RE0.8)
 G96 S${vc} M03
 G00 X42. Z2.
 M08
@@ -84,9 +84,9 @@ M30`,
   return {
     mode: 'mill' as const,
     summary: `S${rpm} (Vc ${Math.round(200 * v)} m/min) · F${feed} (fz ${(0.05 * f).toFixed(3)} mm)`,
-    program: `O2001 (PLACA - CONTORNO 60x40)
+    program: `O2001 (PLATE - CONTOUR 60x40)
 G21 G17 G40 G49 G80 G90
-T1 M06 (FRESA D8 Z3 METAL DURO)
+T1 M06 (END MILL D8 Z3 CARBIDE)
 G54
 S${rpm} M03
 G00 X-10. Y-10.

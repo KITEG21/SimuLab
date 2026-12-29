@@ -29,6 +29,6 @@ export interface SimulatorDefinition {
 }
 
 export const categoryLabels: Record<SimulatorCategory, string> = {
-  manufacturing: 'Manufactura e industria',
-  biology: 'Biología',
+  manufacturing: 'Manufacturing and industry',
+  biology: 'Biology',
 }

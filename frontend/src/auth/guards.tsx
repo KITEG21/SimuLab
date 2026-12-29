@@ -22,7 +22,7 @@ export function GuestOnly({ children }: { children: ReactNode }) {
   const { status } = useAuth()
 
   if (status === 'loading') {
-    return <FullScreenLoader label="Comprobando tu sesión…" />
+    return <FullScreenLoader label="Checking your session…" />
   }
 
   if (status === 'authenticated') {

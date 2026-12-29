@@ -74,8 +74,8 @@ export interface MaterialRequest {
 }
 
 export const causeMessages: Record<Downtime['cause'], string> = {
-  material: 'Estación esperando material en línea',
-  breakdown: 'Fallo del husillo: máquina detenida',
+  material: 'Station waiting for material at the line',
+  breakdown: 'Spindle failure: machine stopped',
 }
 
 /** Category an experienced operator would choose for each real cause. */
@@ -118,7 +118,7 @@ export const BREAKDOWN_SECONDS = 25
 export const products: Product[] = [
   {
     id: 'bracket',
-    name: 'Soporte de aluminio',
+    name: 'Aluminium bracket',
     cycleSec: 6,
     bom: [
       { materialId: 'alu-bar', qty: 1 },
@@ -127,7 +127,7 @@ export const products: Product[] = [
   },
   {
     id: 'shaft',
-    name: 'Eje de acero',
+    name: 'Steel shaft',
     cycleSec: 9,
     bom: [{ materialId: 'steel-rod', qty: 1 }],
   },
@@ -143,17 +143,17 @@ export function createInitialState(seed = 7): DmsState {
     requests: [],
     products,
     materials: [
-      { id: 'alu-bar', name: 'Barra de aluminio', unit: 'ud', warehouse: 120, line: 25, reorderPoint: 30 },
-      { id: 'fasteners', name: 'Tornillería M4', unit: 'ud', warehouse: 600, line: 100, reorderPoint: 150 },
-      { id: 'steel-rod', name: 'Varilla de acero', unit: 'ud', warehouse: 80, line: 15, reorderPoint: 25 },
+      { id: 'alu-bar', name: 'Aluminium bar', unit: 'pcs', warehouse: 120, line: 25, reorderPoint: 30 },
+      { id: 'fasteners', name: 'M4 fasteners', unit: 'pcs', warehouse: 600, line: 100, reorderPoint: 150 },
+      { id: 'steel-rod', name: 'Steel rod', unit: 'pcs', warehouse: 80, line: 15, reorderPoint: 25 },
     ],
     orders: [
-      { id: 'OF-001', productId: 'bracket', target: 20, good: 0, scrap: 0, status: 'Planned', machineId: null },
-      { id: 'OF-002', productId: 'shaft', target: 12, good: 0, scrap: 0, status: 'Planned', machineId: null },
+      { id: 'WO-001', productId: 'bracket', target: 20, good: 0, scrap: 0, status: 'Planned', machineId: null },
+      { id: 'WO-002', productId: 'shaft', target: 12, good: 0, scrap: 0, status: 'Planned', machineId: null },
     ],
     machines: ['mill-01', 'lathe-01'].map((id) => ({
       id,
-      name: id === 'mill-01' ? 'Fresadora 01' : 'Torno 01',
+      name: id === 'mill-01' ? 'Mill 01' : 'Lathe 01',
       state: 'Idle' as MachineState,
       orderId: null,
       cycleProgress: 0,
@@ -209,7 +209,7 @@ function step(state: DmsState): DmsState {
   let { nextId } = state
   const log: LogEntry[] = []
   const openStop = (machineId: string, orderId: string, cause: Downtime['cause']) => {
-    downtimes.unshift({ id: `P-${String(nextId++).padStart(3, '0')}`, machineId, orderId, cause, start: time, end: null, reasonCode: null })
+    downtimes.unshift({ id: `S-${String(nextId++).padStart(3, '0')}`, machineId, orderId, cause, start: time, end: null, reasonCode: null })
   }
   const closeStop = (machineId: string) => {
     const open = downtimes.find((d) => d.machineId === machineId && d.end === null)
@@ -228,7 +228,7 @@ function step(state: DmsState): DmsState {
       if (machine.downRemaining <= 0) {
         machine.state = 'Running'
         closeStop(machine.id)
-        log.push({ t: time, level: 'info', message: `${machine.name}: reparada, reanuda ${order.id}.` })
+        log.push({ t: time, level: 'info', message: `${machine.name}: repaired, resuming ${order.id}.` })
       }
       return machine
     }
@@ -236,7 +236,7 @@ function step(state: DmsState): DmsState {
     const hasStock = product.bom.every((b) => materials.find((m) => m.id === b.materialId)!.line >= b.qty)
     if (machine.cycleProgress === 0 && !hasStock) {
       if (machine.state !== 'Starved') {
-        log.push({ t: time, level: 'warn', message: `${machine.name}: falta material en línea para ${order.id}. Solicita material al almacén.` })
+        log.push({ t: time, level: 'warn', message: `${machine.name}: out of material at the line for ${order.id}. Request material from the warehouse.` })
         openStop(machine.id, order.id, 'material')
       }
       machine.state = 'Starved'
@@ -246,7 +246,7 @@ function step(state: DmsState): DmsState {
     if (machine.state === 'Starved') {
       machine.state = 'Running'
       closeStop(machine.id)
-      log.push({ t: time, level: 'info', message: `${machine.name}: material disponible, reanuda ${order.id}.` })
+      log.push({ t: time, level: 'info', message: `${machine.name}: material available, resuming ${order.id}.` })
     }
 
     const [breakdown, s1] = random(seed)
@@ -256,7 +256,7 @@ function step(state: DmsState): DmsState {
       machine.downRemaining = BREAKDOWN_SECONDS
       machine.downSec++
       openStop(machine.id, order.id, 'breakdown')
-      log.push({ t: time, level: 'error', message: `${machine.name}: avería durante ${order.id}.` })
+      log.push({ t: time, level: 'error', message: `${machine.name}: breakdown during ${order.id}.` })
       return machine
     }
 
@@ -282,7 +282,7 @@ function step(state: DmsState): DmsState {
         order.machineId = null
         machine.orderId = null
         machine.state = 'Idle'
-        log.push({ t: time, level: 'info', message: `${order.id} completada: ${order.good} buenas, ${order.scrap} scrap.` })
+        log.push({ t: time, level: 'info', message: `${order.id} completed: ${order.good} good, ${order.scrap} scrap.` })
       }
     }
     return machine
@@ -303,9 +303,9 @@ export function reduce(state: DmsState, action: Action): DmsState {
       const order = state.orders.find((o) => o.id === action.orderId)
       const machine = state.machines.find((m) => m.id === action.machineId)
       if (!order || !machine || order.status !== 'Planned') return state
-      if (machine.orderId) return withLog(state, 'warn', `${machine.name} ya está ocupada con ${machine.orderId}.`)
+      if (machine.orderId) return withLog(state, 'warn', `${machine.name} is already busy with ${machine.orderId}.`)
       if (unclassifiedStops(state, machine.id).length > 0) {
-        return withLog(state, 'warn', `${machine.name} tiene paradas sin clasificar: el operario debe registrar sus motivos antes de otra orden.`)
+        return withLog(state, 'warn', `${machine.name} has unclassified stops: the operator must record their reasons before another order.`)
       }
       return withLog(
         {
@@ -318,12 +318,12 @@ export function reduce(state: DmsState, action: Action): DmsState {
           ),
         },
         'info',
-        `${order.id} liberada en ${machine.name}.`,
+        `${order.id} released on ${machine.name}.`,
       )
     }
     case 'createOrder': {
       if (action.target < 1) return state
-      const id = `OF-${String(state.nextOrder).padStart(3, '0')}`
+      const id = `WO-${String(state.nextOrder).padStart(3, '0')}`
       return withLog(
         {
           ...state,
@@ -334,7 +334,7 @@ export function reduce(state: DmsState, action: Action): DmsState {
           ],
         },
         'info',
-        `Orden ${id} creada (${action.target} uds).`,
+        `Order ${id} created (${action.target} pcs).`,
       )
     }
     case 'receive': {
@@ -349,14 +349,14 @@ export function reduce(state: DmsState, action: Action): DmsState {
           ),
         },
         'info',
-        `Recepción: +${action.qty} ${material.name}.`,
+        `Receiving: +${action.qty} ${material.name}.`,
       )
     }
     case 'pick': {
       const material = state.materials.find((m) => m.id === action.materialId)
       if (!material || action.qty < 1) return state
       const qty = Math.min(action.qty, material.warehouse)
-      if (qty === 0) return withLog(state, 'warn', `Sin stock de ${material.name} en almacén.`)
+      if (qty === 0) return withLog(state, 'warn', `No ${material.name} in stock at the warehouse.`)
       return withLog(
         {
           ...state,
@@ -365,7 +365,7 @@ export function reduce(state: DmsState, action: Action): DmsState {
           ),
         },
         'info',
-        `Picking: ${qty} ${material.name} enviados a línea.`,
+        `Picking: ${qty} ${material.name} sent to the line.`,
       )
     }
     case 'replenish': {
@@ -387,7 +387,7 @@ export function reduce(state: DmsState, action: Action): DmsState {
         if (qty > 0) next = reduce(next, { type: 'pick', materialId: material.id, qty })
       }
       if (short.length > 0) {
-        next = withLog(next, 'warn', `Almacén insuficiente de ${short.join(', ')}: recibe del proveedor en WMS.`)
+        next = withLog(next, 'warn', `Not enough ${short.join(', ')} in the warehouse: receive from the supplier in WMS.`)
       }
       return next
     }
@@ -395,7 +395,7 @@ export function reduce(state: DmsState, action: Action): DmsState {
       const machine = state.machines.find((m) => m.id === action.machineId)
       if (!machine?.orderId) return state
       if (state.requests.some((r) => r.machineId === machine.id && r.status === 'open')) return state
-      const id = `SM-${String(state.nextId).padStart(3, '0')}`
+      const id = `MR-${String(state.nextId).padStart(3, '0')}`
       return withLog(
         {
           ...state,
@@ -403,7 +403,7 @@ export function reduce(state: DmsState, action: Action): DmsState {
           requests: [{ id, machineId: machine.id, orderId: machine.orderId, createdAt: state.time, status: 'open' }, ...state.requests],
         },
         'info',
-        `${machine.name}: solicitud de material ${id} enviada al almacén.`,
+        `${machine.name}: material request ${id} sent to the warehouse.`,
       )
     }
     case 'fulfillRequest': {
@@ -413,7 +413,7 @@ export function reduce(state: DmsState, action: Action): DmsState {
       return withLog(
         { ...supplied, requests: supplied.requests.map((r) => (r.id === request.id ? { ...r, status: 'done' as const } : r)) },
         'info',
-        `Almacén: solicitud ${request.id} preparada y entregada en línea.`,
+        `Warehouse: request ${request.id} picked and delivered to the line.`,
       )
     }
     case 'classifyStop': {

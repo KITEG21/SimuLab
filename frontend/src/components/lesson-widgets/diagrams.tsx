@@ -151,10 +151,10 @@ export function MillAxes() {
       <polygon points={`${tip[0] - 7},${tip[1]} ${tip[0] + 7},${tip[1]} ${tip[0]},${tip[1] + 8}`} fill={C.grey} />
       <Arrow x1={tip[0] + 34} y1={140} x2={tip[0] + 34} y2={96} color={C.cyan} width={2} />
       <T x={tip[0] + 42} y={124} color={C.cyan} size={12}>
-        Z+ sube: se aleja
+        Z+ up: moves away
       </T>
       <T x={tip[0] + 42} y={139} color={C.cyan} size={12}>
-        de la pieza
+        from the part
       </T>
       {/* axis triad at the work zero */}
       <Arrow x1={zero[0]} y1={zero[1]} x2={zero[0] + 78} y2={zero[1]} color={C.rose} width={3} />
@@ -172,7 +172,7 @@ export function MillAxes() {
       <ZeroSymbol x={zero[0]} y={zero[1]} color={C.amber} />
       <line x1={zero[0] - 12} y1={zero[1]} x2={14} y2={zero[1]} stroke={C.amber} strokeDasharray="3 3" />
       <T x={12} y={zero[1] - 22} color={C.amber} size={12}>
-        Cero de pieza
+        Work zero
       </T>
       <T x={12} y={zero[1] - 8} color={C.amber} size={12}>
         (G54) · Z0
@@ -181,7 +181,7 @@ export function MillAxes() {
         Z negativa =
       </T>
       <T x={12} y={zero[1] + 45} size={12}>
-        dentro del
+        inside the
       </T>
       <T x={12} y={zero[1] + 60} size={12}>
         material
@@ -189,19 +189,19 @@ export function MillAxes() {
       {/* right-hand rule */}
       <g transform="translate(468, 190)">
         <T x={0} y={-118} color={C.text} size={12} weight={600}>
-          Mano derecha
+          Right hand
         </T>
         <Arrow x1={0} y1={0} x2={58} y2={0} color={C.rose} width={3} />
         <Arrow x1={0} y1={0} x2={36} y2={-22} color={C.emerald} width={3} />
         <Arrow x1={0} y1={0} x2={0} y2={-66} color={C.cyan} width={3} />
         <T x={0} y={22} color={C.rose} size={12}>
-          pulgar X+
+          thumb X+
         </T>
         <T x={40} y={-28} color={C.emerald} size={12}>
-          índice Y+
+          index Y+
         </T>
         <T x={6} y={-74} color={C.cyan} size={12}>
-          corazón Z+
+          middle Z+
         </T>
       </g>
     </>
@@ -217,7 +217,7 @@ export function LatheAxes() {
       <rect x={80} y={92} width={22} height={18} fill={C.metalLight} stroke={C.grey} />
       <rect x={80} y={190} width={22} height={18} fill={C.metalLight} stroke={C.grey} />
       <T x={52} y={256} anchor="middle" size={12}>
-        Plato
+        Chuck
       </T>
       {/* workpiece */}
       <rect x={80} y={110} width={300} height={80} fill="#3b3320" stroke={C.amber} />
@@ -230,13 +230,13 @@ export function LatheAxes() {
       </T>
       <Arrow x1={270} y1={150} x2={270} y2={111} color={C.emerald} width={1.5} head={7} />
       <T x={278} y={136} color={C.emerald} size={12}>
-        radio 20
+        radius 20
       </T>
       {/* tool */}
       <rect x={322} y={22} width={30} height={60} fill={C.metal} stroke={C.grey} />
       <polygon points="312,108 326,72 352,82" fill={C.grey} stroke={C.text} strokeWidth={0.5} />
       <T x={360} y={50} size={12}>
-        Herramienta
+        Tool
       </T>
       {/* axes */}
       <Arrow x1={380} y1={cy} x2={520} y2={cy} color={C.rose} width={3} />
@@ -245,20 +245,20 @@ export function LatheAxes() {
         Z+
       </T>
       <T x={430} y={cy + 20} color={C.rose} size={12}>
-        se aleja del plato
+        away from the chuck
       </T>
       <T x={390} y={74} color={C.cyan} weight={700}>
         X+
       </T>
       <T x={390} y={90} color={C.cyan} size={12}>
-        se aleja del eje
+        away from the axis
       </T>
       <ZeroSymbol x={380} y={cy} color={C.amber} />
       <T x={380} y={214} color={C.amber} size={12} anchor="middle">
-        Z0 en la cara
+        Z0 at the face
       </T>
       <T x={14} y={286} size={12}>
-        X se programa en diámetro: X40. es Ø40. Pasar de X40 a X36 quita 2 mm por el radio.
+        X is programmed in diameter: X40. is Ø40. Going from X40 to X36 removes 2 mm on the radius.
       </T>
     </>
   )
@@ -273,37 +273,37 @@ export function MachineWorkZero() {
     <>
       <rect x={30} y={22} width={500} height={232} rx={8} fill={C.panel} stroke={C.line} />
       <T x={516} y={244} size={12} anchor="end">
-        Mesa de la máquina (vista en planta)
+        Machine table (top view)
       </T>
       <rect x={w.x} y={w.y - 82} width={170} height={82} fill="#3b3320" stroke={C.amber} />
       <T x={w.x + 160} y={w.y - 66} color={C.amber} size={12} anchor="end">
-        Pieza
+        Part
       </T>
       {/* offset vectors */}
       <Arrow x1={m.x} y1={m.y} x2={w.x} y2={m.y} color={C.violet} width={2} dashed />
       <Arrow x1={w.x} y1={m.y} x2={w.x} y2={w.y - 12} color={C.violet} width={2} dashed />
       <T x={(m.x + w.x) / 2} y={m.y - 8} color={C.violet} size={12} anchor="middle">
-        G54 X−312,500
+        G54 X−312.500
       </T>
       <T x={w.x - 8} y={(m.y + w.y) / 2} color={C.violet} size={12} anchor="end">
-        Y−150,000
+        Y−150.000
       </T>
       {/* programmed move */}
       <Arrow x1={w.x} y1={w.y} x2={p.x} y2={p.y} color={C.cyan} width={2.5} />
       <circle cx={p.x} cy={p.y} r={4} fill={C.cyan} />
       <T x={p.x + 8} y={p.y - 6} color={C.cyan} size={12}>
-        programa: X40. Y30.
+        program: X40. Y30.
       </T>
       <ZeroSymbol x={m.x} y={m.y} color={C.text} />
       <T x={m.x - 14} y={m.y + 26} color={C.text} size={12} anchor="end">
-        Cero máquina
+        Machine zero
       </T>
       <ZeroSymbol x={w.x} y={w.y} color={C.amber} />
       <T x={w.x - 12} y={w.y + 22} color={C.amber} size={12}>
-        Cero de pieza (W)
+        Work zero (W)
       </T>
       <T x={30} y={282} color={C.text} size={12}>
-        Posición de máquina = corrector + cota programada: X = −312,5 + 40 = −272,5
+        Machine position = offset + programmed value: X = −312.5 + 40 = −272.5
       </T>
     </>
   )
@@ -335,36 +335,36 @@ export function RadiusCompensation() {
       {/* lead-in */}
       <Arrow x1={70} y1={18} x2={part.x + 30} y2={path.y - 2} color={C.emerald} width={2} />
       <T x={20} y={36} color={C.emerald} size={12}>
-        entrada lineal
+        linear lead-in
       </T>
       <T x={20} y={51} color={C.emerald} size={12}>
-        con G41 D1
+        with G41 D1
       </T>
       <T x={part.x + part.w / 2} y={part.y + part.h / 2} color={C.amber} size={12} anchor="middle">
-        Pieza
+        Part
       </T>
       <Legend
         x={428}
         y={110}
         items={[
-          { color: C.text, label: 'contorno', dashed: true },
-          { color: C.cyan, label: 'centro fresa' },
+          { color: C.text, label: 'contour', dashed: true },
+          { color: C.cyan, label: 'cutter centre' },
         ]}
       />
       <T x={428} y={170} color={C.text} size={12} weight={600}>
-        G41: a la izquierda
+        G41: to the left
       </T>
       <T x={428} y={186} size={12}>
-        del avance
+        of the feed
       </T>
       <T x={428} y={212} color={C.text} size={12} weight={600}>
-        G42: a la derecha
+        G42: to the right
       </T>
       <T x={428} y={238} size={12}>
-        G40 cancela
+        G40 cancels
       </T>
       <T x={20} y={290} size={12}>
-        Se programa el contorno de la pieza; el control desplaza la trayectoria el radio guardado en D.
+        You program the part contour; the control offsets the toolpath by the radius stored in D.
       </T>
     </>
   )
@@ -383,7 +383,7 @@ export function ClimbConventional() {
     return (
       <g>
         <T x={cx} y={24} color={C.text} anchor="middle" weight={600}>
-          {climb ? 'Concordancia (climb)' : 'Oposición (convencional)'}
+          {climb ? 'Climb milling' : 'Conventional milling'}
         </T>
         {/* workpiece: machined on the left, still to cut on the right */}
         <path d={`M ${dx + 20} 170 L ${cx} 170 L ${cx + 40} 150 L ${dx + 270} 150 L ${dx + 270} 230 L ${dx + 20} 230 Z`} fill="#3b3320" stroke={C.amber} />
@@ -406,14 +406,14 @@ export function ClimbConventional() {
         {/* feed */}
         <Arrow x1={dx + 40} y1={58} x2={dx + 92} y2={58} color={C.emerald} width={2.5} />
         <T x={dx + 40} y={48} color={C.emerald} size={12}>
-          avance
+          feed
         </T>
         <circle cx={entry.x} cy={entry.y} r={5} fill="none" stroke={C.rose} strokeWidth={2} />
         <T x={dx + 20} y={252} color={C.text} size={12}>
-          {climb ? 'El filo entra grueso y sale fino' : 'El filo entra fino y roza'}
+          {climb ? 'The edge enters thick and exits thin' : 'The edge enters thin and rubs'}
         </T>
         <T x={dx + 20} y={268} size={12}>
-          {climb ? 'Mejor acabado y más vida' : 'Para costra dura u holguras'}
+          {climb ? 'Better finish and longer life' : 'For hard scale or backlash'}
         </T>
       </g>
     )
@@ -425,7 +425,7 @@ export function ClimbConventional() {
       <line x1={280} y1={34} x2={280} y2={270} stroke={C.line} />
       <circle cx={30} cy={290} r={5} fill="none" stroke={C.rose} strokeWidth={2} />
       <T x={42} y={294} size={12}>
-        entrada del filo · ámbar = viruta (exagerada) · con M03, G41 da concordancia
+        edge entry · amber = chip (exaggerated) · with M03, G41 gives climb milling
       </T>
     </>
   )
@@ -448,14 +448,14 @@ export function DrillCycle() {
       {/* clamp between the second and third holes */}
       <rect x={340} y={110} width={58} height={60} rx={4} fill={C.metalLight} stroke={C.grey} />
       <T x={369} y={104} anchor="middle" size={12}>
-        Amarre
+        Clamp
       </T>
       {/* reference planes */}
       {[
-        { y: zInitial, label: 'Plano inicial (Z20)', color: C.text },
-        { y: zR, label: 'Plano R (Z2)', color: C.emerald },
-        { y: z0, label: 'Cara Z0', color: C.amber },
-        { y: zBottom, label: 'Fondo Z−12', color: C.amber },
+        { y: zInitial, label: 'Initial plane (Z20)', color: C.text },
+        { y: zR, label: 'R plane (Z2)', color: C.emerald },
+        { y: z0, label: 'Face Z0', color: C.amber },
+        { y: zBottom, label: 'Bottom Z−12', color: C.amber },
       ].map((plane) => (
         <g key={plane.label}>
           <line x1={104} y1={plane.y} x2={548} y2={plane.y} stroke={plane.color} strokeWidth={1} strokeDasharray="2 4" opacity={0.6} />
@@ -474,24 +474,24 @@ export function DrillCycle() {
       {feed(holes[2])}
       {rapid(`M ${holes[2] + 6} ${zBottom} L ${holes[2] + 6} ${zInitial}`)}
       <T x={(holes[0] + holes[1]) / 2} y={zR - 10} color={C.emerald} size={12} anchor="middle">
-        G99: solo hasta R
+        G99: only up to R
       </T>
       <T x={(holes[1] + holes[2]) / 2 + 30} y={zInitial - 10} color={C.text} size={12} anchor="middle">
-        G98: vuelve al plano inicial y salta el amarre
+        G98: returns to the initial plane and clears the clamp
       </T>
       <Legend
         x={110}
         y={276}
         items={[
-          { color: C.grey, label: 'rápido (G00)', dashed: true },
+          { color: C.grey, label: 'rapid (G00)', dashed: true },
         ]}
       />
       <line x1={260} y1={272} x2={282} y2={272} stroke={C.amber} strokeWidth={3} />
       <T x={290} y={276} size={12}>
-        avance F (taladrado)
+        feed F (drilling)
       </T>
       <T x={110} y={298} size={12}>
-        G81 X… Y… Z−12. R2. F100. · cada nueva posición XY repite el ciclo hasta G80
+        G81 X… Y… Z−12. R2. F100. · each new XY position repeats the cycle until G80
       </T>
     </>
   )
@@ -520,7 +520,7 @@ export function LatheRoughing() {
       {/* bar stock */}
       <rect x={z(-45)} y={rad(21)} width={z(0) - z(-45)} height={250 - rad(21)} fill="rgba(251,191,36,0.04)" stroke={C.amber} strokeDasharray="5 4" />
       <T x={z(-12)} y={rad(19.6)} color={C.amber} size={11} anchor="middle">
-        material a quitar
+        material to remove
       </T>
       {/* finished part */}
       <polygon points={`${z(-45)},250 ${z(-45)},${rad(21)} ${[...profile].reverse().map(([zz, rr]) => `${z(zz)},${rad(rr)}`).join(' ')} ${z(0)},250`} fill="#4a3f22" />
@@ -536,7 +536,7 @@ export function LatheRoughing() {
       <path d={`M ${z(2)} ${rad(21)} L ${z(2)} ${rad(15.2)}`} stroke={C.grey} strokeWidth={1.5} strokeDasharray="5 4" />
       <circle cx={z(2)} cy={rad(21)} r={4} fill={C.text} />
       <T x={z(2) - 8} y={rad(21) - 10} color={C.text} size={12} anchor="end">
-        inicio del ciclo: X42. Z2.
+        cycle start: X42. Z2.
       </T>
       {/* depth per pass */}
       <Arrow x1={z(2) + 16} y1={rad(19)} x2={z(2) + 16} y2={rad(17)} color={C.text} width={1.2} head={6} />
@@ -545,23 +545,23 @@ export function LatheRoughing() {
         U2.
       </T>
       <T x={z(-30)} y={40} color={C.amber} size={12} anchor="middle">
-        G71: pasadas de desbaste
+        G71: roughing passes
       </T>
       <Arrow x1={z(-30)} y1={46} x2={z(-30)} y2={rad(19) - 6} color={C.amber} width={1.2} head={6} />
       <T x={120} y={rad(14)} color={C.cyan} size={12}>
-        G70: acabado
+        G70: finishing
       </T>
       <T x={120} y={rad(14) + 15} color={C.cyan} size={12}>
-        sobre el perfil
+        along the profile
       </T>
       <T x={120} y={rad(14) + 30} color={C.cyan} size={12}>
         N10…N20
       </T>
       <T x={300} y={278} color={C.emerald} size={12} anchor="middle">
-        franja verde = sobremetal para acabar (U0.4 en diámetro, W0.1 en Z)
+        green band = finishing stock (U0.4 on diameter, W0.1 in Z)
       </T>
       <T x={300} y={296} size={12} anchor="middle">
-        U2. = profundidad por pasada (radio) · Z en horizontal, radio en vertical
+        U2. = depth per pass (radius) · Z horizontal, radius vertical
       </T>
     </>
   )
@@ -569,10 +569,10 @@ export function LatheRoughing() {
 
 export function PlcScan() {
   const steps = [
-    { label: 'Leer entradas', sub: 'imagen de proceso', color: C.cyan },
-    { label: 'Ejecutar', sub: 'el programa', color: C.text },
-    { label: 'Escribir', sub: 'salidas', color: C.emerald },
-    { label: 'Diagnóstico', sub: 'y comunicaciones', color: C.muted },
+    { label: 'Read inputs', sub: 'process image', color: C.cyan },
+    { label: 'Execute', sub: 'the program', color: C.text },
+    { label: 'Write', sub: 'outputs', color: C.emerald },
+    { label: 'Diagnostics', sub: 'and comms', color: C.muted },
   ]
   const scan = (x: number, n: string) => (
     <g>
@@ -580,13 +580,13 @@ export function PlcScan() {
       <rect x={x + 52} y={214} width={143} height={26} fill={C.metal} stroke={C.grey} />
       <rect x={x + 195} y={214} width={65} height={26} fill="rgba(52,211,153,0.25)" stroke={C.emerald} />
       <T x={x + 26} y={232} anchor="middle" size={11} color={C.cyan}>
-        leer
+        read
       </T>
       <T x={x + 123} y={232} anchor="middle" size={11}>
-        ejecutar
+        execute
       </T>
       <T x={x + 227} y={232} anchor="middle" size={11} color={C.emerald}>
-        escribir
+        write
       </T>
       <T x={x + 130} y={258} anchor="middle" size={11}>
         {n}
@@ -613,25 +613,25 @@ export function PlcScan() {
       <path d="M 485 78 L 485 100 L 71 100 L 71 86" fill="none" stroke={C.grey} strokeWidth={2} />
       <Head x={71} y={80} angle={-Math.PI / 2} color={C.grey} />
       <T x={278} y={120} anchor="middle" size={12}>
-        se repite sin fin · un ciclo dura unos milisegundos
+        repeats forever · one cycle takes a few milliseconds
       </T>
       <T x={20} y={170} color={C.text} size={12} weight={600}>
-        Peor caso de respuesta
+        Worst-case response
       </T>
-      {scan(20, 'ciclo n')}
-      {scan(280, 'ciclo n + 1')}
+      {scan(20, 'cycle n')}
+      {scan(280, 'cycle n + 1')}
       <line x1={77} y1={194} x2={77} y2={246} stroke={C.rose} strokeWidth={2} />
       <T x={84} y={202} color={C.rose} size={11}>
-        la entrada cambia justo después de leerla
+        the input changes right after it is read
       </T>
       <line x1={540} y1={194} x2={540} y2={246} stroke={C.emerald} strokeWidth={2} />
       <T x={534} y={202} color={C.emerald} size={11} anchor="end">
-        salida actualizada
+        output updated
       </T>
       <Arrow x1={77} y1={276} x2={540} y2={276} color={C.text} width={1.2} head={7} />
       <Arrow x1={540} y1={276} x2={77} y2={276} color={C.text} width={1.2} head={7} />
       <T x={308} y={296} anchor="middle" color={C.text} size={12}>
-        ≈ 2 ciclos de scan + filtro de la entrada
+        ≈ 2 scan cycles + input filter
       </T>
     </>
   )
@@ -639,11 +639,11 @@ export function PlcScan() {
 
 export function Isa95() {
   const levels = [
-    { n: 4, label: 'ERP', time: 'meses · semanas · días', color: C.violet },
-    { n: 3, label: 'MES · OEE · WMS', time: 'turnos · horas · minutos', color: C.amber },
-    { n: 2, label: 'SCADA · PLC · CNC', time: 'minutos · segundos', color: C.cyan },
-    { n: 1, label: 'Sensores y actuadores', time: 'segundos · milisegundos', color: C.emerald },
-    { n: 0, label: 'Proceso físico', time: 'la máquina y la pieza', color: C.grey },
+    { n: 4, label: 'ERP', time: 'months · weeks · days', color: C.violet },
+    { n: 3, label: 'MES · OEE · WMS', time: 'shifts · hours · minutes', color: C.amber },
+    { n: 2, label: 'SCADA · PLC · CNC', time: 'minutes · seconds', color: C.cyan },
+    { n: 1, label: 'Sensors and actuators', time: 'seconds · milliseconds', color: C.emerald },
+    { n: 0, label: 'Physical process', time: 'the machine and the part', color: C.grey },
   ]
   const top = 20
   const h = 52
@@ -673,7 +673,7 @@ export function Isa95() {
         )
       })}
       <T x={398} y={14} color={C.text} size={12} weight={600}>
-        Horizonte de decisión
+        Decision horizon
       </T>
     </>
   )
@@ -683,11 +683,11 @@ export function OeeTimes() {
   const scale = 240 / 6600
   const x0 = 180
   const rows = [
-    { label: 'Ventana del turno', value: 7200, loss: 0, lossLabel: '', color: C.grey, ratio: '' },
-    { label: 'Tiempo planificado', value: 6600, loss: 600, lossLabel: 'parada planificada', color: C.text, ratio: '' },
-    { label: 'Tiempo operativo', value: 6000, loss: 600, lossLabel: 'paradas', color: C.cyan, ratio: 'D = 90,9 %' },
-    { label: 'Ciclo ideal × piezas', value: 5400, loss: 600, lossLabel: 'lentitud', color: C.amber, ratio: 'R = 90 %' },
-    { label: 'Piezas buenas', value: 5238, loss: 162, lossLabel: 'scrap', color: C.emerald, ratio: 'C = 97 %' },
+    { label: 'Shift window', value: 7200, loss: 0, lossLabel: '', color: C.grey, ratio: '' },
+    { label: 'Planned time', value: 6600, loss: 600, lossLabel: 'planned stop', color: C.text, ratio: '' },
+    { label: 'Operating time', value: 6000, loss: 600, lossLabel: 'stops', color: C.cyan, ratio: 'A = 90.9 %' },
+    { label: 'Ideal cycle × parts', value: 5400, loss: 600, lossLabel: 'slowness', color: C.amber, ratio: 'P = 90 %' },
+    { label: 'Good parts', value: 5238, loss: 162, lossLabel: 'scrap', color: C.emerald, ratio: 'Q = 97 %' },
   ]
   return (
     <>
@@ -701,7 +701,7 @@ export function OeeTimes() {
             </T>
             <rect x={x0} y={y} width={width} height={26} rx={3} fill={row.color} fillOpacity={0.25} stroke={row.color} />
             <T x={x0 + 8} y={y + 18} size={11} color={C.text}>
-              {`${row.value.toLocaleString('es-ES')} s`}
+              {`${row.value.toLocaleString('en-US')} s`}
             </T>
             {row.loss > 0 ? (
               <g>
@@ -726,10 +726,10 @@ export function OeeTimes() {
         </pattern>
       </defs>
       <T x={x0} y={262} color={C.text} size={13} weight={600}>
-        OEE = 0,909 × 0,90 × 0,97 ≈ 79,4 %
+        OEE = 0.909 × 0.90 × 0.97 ≈ 79.4 %
       </T>
       <T x={x0} y={282} size={12}>
-        Cada barra es la anterior menos una pérdida (ejemplo de la lección)
+        Each bar is the previous one minus a loss (lesson example)
       </T>
     </>
   )
@@ -739,10 +739,10 @@ export function FitsDiagram() {
   const zero = 160
   const um = (value: number) => zero - value * 3
   const zones = [
-    { x: 110, label: 'H7', sub: 'agujero', hi: 21, lo: 0, color: C.cyan, kind: '' },
-    { x: 240, label: 'g6', sub: 'eje', hi: -7, lo: -20, color: C.emerald, kind: 'juego' },
-    { x: 340, label: 'k6', sub: 'eje', hi: 15, lo: 2, color: C.amber, kind: 'transición' },
-    { x: 440, label: 'p6', sub: 'eje', hi: 35, lo: 22, color: C.rose, kind: 'apriete' },
+    { x: 110, label: 'H7', sub: 'hole', hi: 21, lo: 0, color: C.cyan, kind: '' },
+    { x: 240, label: 'g6', sub: 'shaft', hi: -7, lo: -20, color: C.emerald, kind: 'clearance' },
+    { x: 340, label: 'k6', sub: 'shaft', hi: 15, lo: 2, color: C.amber, kind: 'transition' },
+    { x: 440, label: 'p6', sub: 'shaft', hi: 35, lo: 22, color: C.rose, kind: 'interference' },
   ]
   return (
     <>
@@ -780,7 +780,7 @@ export function FitsDiagram() {
         </g>
       ))}
       <T x={70} y={290} size={12}>
-        Con H7: g6 queda siempre por debajo (juego) y p6 siempre por encima (apriete).
+        With H7: g6 always sits below (clearance) and p6 always above (interference).
       </T>
     </>
   )
@@ -790,7 +790,7 @@ export function MqttPubSub() {
   const publishers = ['mill-01', 'mill-02', 'lathe-01']
   const subscribers = [
     { label: 'API', topic: 'cnc/+/events' },
-    { label: 'Laboratorio', topic: 'cnc/#' },
+    { label: 'Lab', topic: 'cnc/#' },
   ]
   return (
     <>
@@ -814,7 +814,7 @@ export function MqttPubSub() {
         Broker
       </T>
       <T x={283} y={154} anchor="middle" size={11}>
-        filtra y reparte
+        filters and delivers
       </T>
       {subscribers.map((sub, i) => {
         const y = 66 + i * 104
@@ -832,7 +832,7 @@ export function MqttPubSub() {
         )
       })}
       <T x={14} y={262} size={12}>
-        Publicadores y suscriptores no se conocen: solo el broker sabe quién quiere cada tema.
+        Publishers and subscribers do not know each other: only the broker knows who wants each topic.
       </T>
     </>
   )
@@ -859,11 +859,11 @@ export function LadderStartStop() {
       <line x1={right} y1={30} x2={right} y2={170} stroke={C.grey} strokeWidth={3} />
       {/* main rung */}
       <line x1={left} y1={y1} x2={90} y2={y1} stroke={C.grey} strokeWidth={2} />
-      {contact(90, y1, 'MARCHA')}
+      {contact(90, y1, 'START')}
       <line x1={106} y1={y1} x2={200} y2={y1} stroke={C.grey} strokeWidth={2} />
-      {contact(200, y1, 'PARO', true, C.rose)}
+      {contact(200, y1, 'STOP', true, C.rose)}
       <line x1={216} y1={y1} x2={300} y2={y1} stroke={C.grey} strokeWidth={2} />
-      {contact(300, y1, 'PUERTA_OK', false, C.emerald)}
+      {contact(300, y1, 'DOOR_OK', false, C.emerald)}
       <line x1={316} y1={y1} x2={430} y2={y1} stroke={C.grey} strokeWidth={2} />
       <path d={`M 444 ${y1 - 14} A 14 14 0 0 0 444 ${y1 + 14}`} fill="none" stroke={C.amber} strokeWidth={2} />
       <path d={`M 456 ${y1 - 14} A 14 14 0 0 1 456 ${y1 + 14}`} fill="none" stroke={C.amber} strokeWidth={2} />
@@ -879,24 +879,24 @@ export function LadderStartStop() {
       <line x1={106} y1={y2} x2={150} y2={y2} stroke={C.cyan} strokeWidth={2} />
       <line x1={150} y1={y2} x2={150} y2={y1} stroke={C.cyan} strokeWidth={2} />
       <T x={170} y={y2 + 5} color={C.cyan} size={12}>
-        enclavamiento: MOTOR mantiene la línea al soltar MARCHA
+        latch: MOTOR keeps the rung on when START is released
       </T>
       {/* symbols */}
       <g transform="translate(30, 210)">
         {contact(0, 0, '')}
         <T x={26} y={5} size={12}>
-          contacto NA: pasa si la variable vale 1
+          NO contact: passes if the variable is 1
         </T>
         {contact(280, 0, '', true, C.rose)}
         <T x={306} y={5} size={12}>
-          contacto NC: pasa si vale 0
+          NC contact: passes if it is 0
         </T>
       </g>
       <g transform="translate(30, 256)">
         <path d="M 6 -14 A 14 14 0 0 0 6 14" fill="none" stroke={C.amber} strokeWidth={2} />
         <path d="M 18 -14 A 14 14 0 0 1 18 14" fill="none" stroke={C.amber} strokeWidth={2} />
         <T x={40} y={5} size={12}>
-          bobina: escribe 1 en la variable si le llega «corriente» desde la izquierda
+          coil: writes 1 to the variable if “current” reaches it from the left
         </T>
       </g>
     </>
@@ -923,17 +923,17 @@ export function FiveAxis() {
         <ellipse cx={78} cy={0} rx={8} ry={22} fill="none" stroke={C.rose} strokeWidth={2} />
         <Head x={78} y={-22} angle={0} color={C.rose} size={8} />
         <T x={90} y={-26} color={C.rose} size={12} weight={600}>
-          A gira en X
+          A turns around X
         </T>
         <ellipse cx={42} cy={-27} rx={16} ry={9} fill="none" stroke={C.emerald} strokeWidth={2} transform="rotate(-33 42 -27)" />
         <T x={-104} y={-40} color={C.emerald} size={12} weight={600}>
-          B gira en Y
+          B turns around Y
         </T>
         <line x1={-30} y1={-40} x2={28} y2={-32} stroke={C.emerald} strokeDasharray="2 3" />
         <ellipse cx={0} cy={-78} rx={22} ry={7} fill="none" stroke={C.cyan} strokeWidth={2} />
         <Head x={22} y={-78} angle={Math.PI / 2} color={C.cyan} size={8} />
         <T x={28} y={-84} color={C.cyan} size={12} weight={600}>
-          C gira en Z
+          C turns around Z
         </T>
       </g>
       {/* trunnion table: A tilts the cradle, C turns the table */}
@@ -955,11 +955,11 @@ export function FiveAxis() {
           A
         </T>
         <T x={85} y={238} anchor="middle" size={12}>
-          Mesa basculante (A + C)
+          Trunnion table (A + C)
         </T>
       </g>
       <T x={14} y={286} size={12}>
-        3+2: A y C se fijan y se corta en 3 ejes · 5 ejes continuos: los cinco se mueven a la vez (TCP)
+        3+2: A and C are locked and cutting is 3-axis · continuous 5-axis: all five move at once (TCP)
       </T>
     </>
   )

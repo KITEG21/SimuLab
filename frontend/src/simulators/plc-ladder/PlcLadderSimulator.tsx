@@ -26,16 +26,16 @@ const CONTINUOUS_SCAN_MS = 100
 const STEP_SCAN_MS = 500
 
 const inputLabels: Record<InputName, string> = {
-  MARCHA: 'Pulsador de marcha',
-  PARO: 'Pulsador de paro',
-  PUERTA_OK: 'Puerta cerrada',
+  START: 'Start button',
+  STOP: 'Stop button',
+  DOOR_OK: 'Door closed',
 }
 
 const variableLabels: Record<string, string> = {
-  MOTOR: 'Husillo',
-  BOMBA: 'Bomba de taladrina',
-  PILOTO: 'Piloto de puerta',
-  T1: `Temporizador T1 (${PUMP_DELAY_MS / 1000} s)`,
+  MOTOR: 'Spindle',
+  PUMP: 'Coolant pump',
+  LAMP: 'Door lamp',
+  T1: `Timer T1 (${PUMP_DELAY_MS / 1000} s)`,
 }
 
 // ---------------------------------------------------------------- ladder drawing
@@ -207,37 +207,37 @@ export function PlcLadderSimulator() {
   const activeRung = !running && state.phase >= 1 && state.phase <= program.length ? state.phase - 1 : null
 
   const guideSteps: GuideStep[] = [
-    { label: 'Arranca el husillo con MARCHA', hint: 'Mantén pulsado el botón verde y mira cómo se ilumina el primer escalón.', done: state.outputs.MOTOR },
+    { label: 'Start the spindle with START', hint: 'Hold the green button down and watch the first rung light up.', done: state.outputs.MOTOR },
     {
-      label: 'Suelta MARCHA: el husillo sigue girando',
-      hint: 'El contacto MOTOR de la rama inferior mantiene el escalón: es el enclavamiento.',
-      done: state.outputs.MOTOR && !state.inputs.MARCHA && config.holdBranch,
+      label: 'Release START: the spindle keeps turning',
+      hint: 'The MOTOR contact on the lower branch holds the rung on: that is the latch.',
+      done: state.outputs.MOTOR && !state.inputs.START && config.holdBranch,
     },
-    { label: 'Espera a que arranque la bomba', hint: `El TON cuenta ${PUMP_DELAY_MS / 1000} s con el husillo en marcha antes de activar T1.`, done: state.outputs.BOMBA },
+    { label: 'Wait for the pump to start', hint: `The TON counts ${PUMP_DELAY_MS / 1000} s with the spindle running before it turns T1 on.`, done: state.outputs.PUMP },
     {
-      label: 'Abre la puerta con el husillo en marcha',
-      hint: 'El contacto PUERTA_OK abre el escalón: el husillo para y se enciende el piloto.',
-      done: wasRunning && !state.inputs.PUERTA_OK && !state.outputs.MOTOR,
+      label: 'Open the door with the spindle running',
+      hint: 'The DOOR_OK contact breaks the rung: the spindle stops and the lamp turns on.',
+      done: wasRunning && !state.inputs.DOOR_OK && !state.outputs.MOTOR,
     },
     {
-      label: 'Ejecuta un ciclo de scan paso a paso',
-      hint: 'Pausa la ejecución y avanza fase a fase: lectura, cada escalón y escritura.',
+      label: 'Run a scan cycle step by step',
+      hint: 'Pause execution and advance phase by phase: read, each rung and write.',
       done: stepped,
     },
     {
-      label: 'Carga un programa con fallo y repáralo',
-      hint: 'Elige un escenario «Fallo…», averigua qué está mal y corrígelo con las casillas del programa.',
+      label: 'Load a faulty program and repair it',
+      hint: 'Choose a “Fault…” scenario, find out what is wrong and fix it with the program checkboxes.',
       done: faultLoaded && isCorrect && state.outputs.MOTOR,
     },
   ]
 
   const scenarios: Scenario[] = [
-    { label: 'Fallo: se para al soltar', description: 'Falta la rama de enclavamiento', apply: () => load({ ...correctConfig, holdBranch: false }, true) },
-    { label: 'Fallo: no arranca', description: 'PARO programado como contacto NA', apply: () => load({ ...correctConfig, stopNegated: false }, true) },
-    { label: 'Fallo: arranca con la puerta abierta', description: 'Falta el contacto de la puerta', apply: () => load({ ...correctConfig, doorInterlock: false }, true) },
+    { label: 'Fault: stops on release', description: 'The latch branch is missing', apply: () => load({ ...correctConfig, holdBranch: false }, true) },
+    { label: 'Fault: will not start', description: 'STOP programmed as an NO contact', apply: () => load({ ...correctConfig, stopNegated: false }, true) },
+    { label: 'Fault: starts with the door open', description: 'The door contact is missing', apply: () => load({ ...correctConfig, doorInterlock: false }, true) },
   ]
 
-  const pushButton = (name: 'MARCHA' | 'PARO', tone: string) => {
+  const pushButton = (name: 'START' | 'STOP', tone: string) => {
     const pressed = state.inputs[name]
     const handlers = running
       ? {
@@ -261,8 +261,8 @@ export function PlcLadderSimulator() {
         )}
         {...handlers}
       >
-        {name === 'MARCHA' ? 'MARCHA' : 'PARO'}
-        <span className="block text-[11px] font-normal opacity-80">{pressed ? 'pulsado' : running ? 'mantén pulsado' : 'clic para pulsar'}</span>
+        {name === 'START' ? 'START' : 'STOP'}
+        <span className="block text-[11px] font-normal opacity-80">{pressed ? 'pressed' : running ? 'hold to press' : 'click to press'}</span>
       </button>
     )
   }
@@ -273,40 +273,40 @@ export function PlcLadderSimulator() {
       <div className="grid gap-4 @3xl:grid-cols-[260px_1fr]">
         <div className="space-y-4">
           <div className="panel space-y-3 p-5">
-            <p className="eyebrow">Panel de la máquina</p>
+            <p className="eyebrow">Machine panel</p>
             <div className="flex gap-2">
-              {pushButton('MARCHA', 'border-emerald-400/40 bg-emerald-400/15 text-emerald-200 ring-emerald-300')}
-              {pushButton('PARO', 'border-rose-400/40 bg-rose-400/15 text-rose-200 ring-rose-300')}
+              {pushButton('START', 'border-emerald-400/40 bg-emerald-400/15 text-emerald-200 ring-emerald-300')}
+              {pushButton('STOP', 'border-rose-400/40 bg-rose-400/15 text-rose-200 ring-rose-300')}
             </div>
-            <Toggle label="Puerta cerrada" checked={state.inputs.PUERTA_OK} onChange={(value) => setInput('PUERTA_OK', value)}>
-              Final de carrera de la puerta (1 = cerrada)
+            <Toggle label="Door closed" checked={state.inputs.DOOR_OK} onChange={(value) => setInput('DOOR_OK', value)}>
+              Door limit switch (1 = closed)
             </Toggle>
           </div>
 
           <div className="panel space-y-3 p-5">
             <p className="eyebrow">Programa</p>
-            <Toggle label="Rama de enclavamiento" checked={config.holdBranch} onChange={(value) => setConfig({ ...config, holdBranch: value })}>
-              Contacto MOTOR en paralelo con MARCHA
+            <Toggle label="Latch branch" checked={config.holdBranch} onChange={(value) => setConfig({ ...config, holdBranch: value })}>
+              MOTOR contact in parallel with START
             </Toggle>
-            <Toggle label="PARO como contacto NC" checked={config.stopNegated} onChange={(value) => setConfig({ ...config, stopNegated: value })}>
-              Pasa mientras PARO vale 0
+            <Toggle label="STOP as an NC contact" checked={config.stopNegated} onChange={(value) => setConfig({ ...config, stopNegated: value })}>
+              Passes while STOP is 0
             </Toggle>
-            <Toggle label="PUERTA_OK en serie" checked={config.doorInterlock} onChange={(value) => setConfig({ ...config, doorInterlock: value })}>
-              Sin puerta cerrada no hay giro
+            <Toggle label="DOOR_OK in series" checked={config.doorInterlock} onChange={(value) => setConfig({ ...config, doorInterlock: value })}>
+              No closed door, no rotation
             </Toggle>
           </div>
 
           <div className="panel space-y-3 p-5">
-            <p className="eyebrow">Ejecución</p>
+            <p className="eyebrow">Execution</p>
             <div className="flex flex-wrap gap-2">
               <button type="button" className="btn-secondary px-3 py-1.5 text-xs" onClick={() => setRunning((value) => !value)}>
                 {running ? <Pause className="size-3.5" /> : <Play className="size-3.5" />}
-                {running ? 'Pausar' : 'Continuo'}
+                {running ? 'Pause' : 'Continuous'}
               </button>
               {!running ? (
                 <>
                   <button type="button" className="btn-secondary px-3 py-1.5 text-xs" onClick={doStep}>
-                    <StepForward className="size-3.5" /> Fase
+                    <StepForward className="size-3.5" /> Phase
                   </button>
                   <button
                     type="button"
@@ -316,15 +316,15 @@ export function PlcLadderSimulator() {
                       setStepped(true)
                     }}
                   >
-                    <SkipForward className="size-3.5" /> Ciclo
+                    <SkipForward className="size-3.5" /> Cycle
                   </button>
                 </>
               ) : null}
             </div>
             <p className="text-xs text-mist-500">
               {running
-                ? `Un ciclo cada ${CONTINUOUS_SCAN_MS} ms. Ciclos: ${state.scans}`
-                : `Siguiente fase: ${phaseLabel(state.phase, program)}. Cada ciclo cuenta ${STEP_SCAN_MS} ms.`}
+                ? `One cycle every ${CONTINUOUS_SCAN_MS} ms. Cycles: ${state.scans}`
+                : `Next phase: ${phaseLabel(state.phase, program)}. Each cycle counts ${STEP_SCAN_MS} ms.`}
             </p>
           </div>
         </div>
@@ -338,9 +338,9 @@ export function PlcLadderSimulator() {
               <thead className="text-mist-500">
                 <tr>
                   <th className="pb-2 font-medium">Variable</th>
-                  <th className={clsx('pb-2 font-medium', !running && state.phase === 0 && 'text-cyan-300')}>Campo</th>
-                  <th className="pb-2 font-medium">Imagen de proceso</th>
-                  <th className={clsx('pb-2 font-medium', !running && state.phase === program.length + 1 && 'text-cyan-300')}>Salida física</th>
+                  <th className={clsx('pb-2 font-medium', !running && state.phase === 0 && 'text-cyan-300')}>Field</th>
+                  <th className="pb-2 font-medium">Process image</th>
+                  <th className={clsx('pb-2 font-medium', !running && state.phase === program.length + 1 && 'text-cyan-300')}>Physical output</th>
                 </tr>
               </thead>
               <tbody className="text-mist-300">

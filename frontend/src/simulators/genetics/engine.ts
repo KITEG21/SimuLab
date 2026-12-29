@@ -7,8 +7,8 @@ export interface Gene {
 }
 
 export const genes: Gene[] = [
-  { letter: 'A', dominant: 'Semilla lisa', recessive: 'Semilla rugosa' },
-  { letter: 'B', dominant: 'Color amarillo', recessive: 'Color verde' },
+  { letter: 'A', dominant: 'Smooth seed', recessive: 'Wrinkled seed' },
+  { letter: 'B', dominant: 'Yellow colour', recessive: 'Green colour' },
 ]
 
 /** A genotype is one two-letter pair per gene, e.g. ['Aa', 'Bb']. */

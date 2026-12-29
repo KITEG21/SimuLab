@@ -7,9 +7,9 @@ import { axisStyle, gridStroke, legendStyle, tooltipStyle } from '../shared/char
 type Inhibition = 'none' | 'competitive' | 'noncompetitive'
 
 const inhibitionLabels: Record<Inhibition, string> = {
-  none: 'Sin inhibidor',
-  competitive: 'Competitiva',
-  noncompetitive: 'No competitiva',
+  none: 'No inhibitor',
+  competitive: 'Competitive',
+  noncompetitive: 'Non-competitive',
 }
 
 /** Michaelis–Menten: v = Vmax·[S] / (Km + [S]). Inhibitors change the apparent Km or Vmax. */
@@ -39,7 +39,7 @@ export function EnzymeSimulator() {
       return {
         s: Number(s.toFixed(1)),
         Control: Number(rate(s, vmax, km).toFixed(2)),
-        Inhibida: Number(rate(s, inhibited.vmax, inhibited.km).toFixed(2)),
+        Inhibited: Number(rate(s, inhibited.vmax, inhibited.km).toFixed(2)),
       }
     })
   }, [vmax, km, inhibited.vmax, inhibited.km])
@@ -58,31 +58,31 @@ export function EnzymeSimulator() {
   const reset = () => preset({})
   const guideSteps: GuideStep[] = [
     {
-      label: 'Sin inhibidor, pon el sustrato igual a Km',
-      hint: `Elige «Sin inhibidor» y mueve [S] hasta ${km} µM: la velocidad debe ser la mitad de Vmax.`,
+      label: 'With no inhibitor, set the substrate equal to Km',
+      hint: `Choose “No inhibitor” and move [S] to ${km} µM: the rate should be half of Vmax.`,
       done: type === 'none' && substrate === km,
     },
     {
-      label: 'Con inhibidor competitivo, sube [S] a 400 µM',
-      hint: 'La curva roja casi alcanza a la cian: el exceso de sustrato vence al inhibidor.',
+      label: 'With a competitive inhibitor, raise [S] to 400 µM',
+      hint: 'The red curve almost catches the cyan one: excess substrate outcompetes the inhibitor.',
       done: type === 'competitive' && inhibitor > 0 && substrate >= 400,
     },
     {
-      label: 'Prueba el inhibidor no competitivo',
-      hint: 'Ahora la Vmax aparente baja y no se recupera con más sustrato.',
+      label: 'Try the non-competitive inhibitor',
+      hint: 'Now the apparent Vmax drops and does not recover with more substrate.',
       done: type === 'noncompetitive' && inhibitor > 0,
     },
     {
-      label: 'Cambia la afinidad de la enzima (Km)',
-      hint: 'Un Km bajo hace que la curva sature antes.',
+      label: 'Change the affinity of the enzyme (Km)',
+      hint: 'A low Km makes the curve saturate sooner.',
       done: km !== 20,
     },
   ]
   const scenarios: Scenario[] = [
-    { label: 'Medir Km', description: 'Sin inhibidor y [S] = Km', apply: () => preset({ type: 'none', substrate: 20 }) },
-    { label: 'Competitiva', description: 'Km aparente ×3', apply: () => preset({ type: 'competitive', inhibitor: 20, substrate: 30 }) },
-    { label: 'No competitiva', description: 'Vmax aparente ÷3', apply: () => preset({ type: 'noncompetitive', inhibitor: 20, substrate: 200 }) },
-    { label: 'Alta afinidad', description: 'Km = 5 µM: satura enseguida', apply: () => preset({ type: 'none', km: 5, substrate: 5 }) },
+    { label: 'Measure Km', description: 'No inhibitor and [S] = Km', apply: () => preset({ type: 'none', substrate: 20 }) },
+    { label: 'Competitive', description: 'Apparent Km ×3', apply: () => preset({ type: 'competitive', inhibitor: 20, substrate: 30 }) },
+    { label: 'Non-competitive', description: 'Apparent Vmax ÷3', apply: () => preset({ type: 'noncompetitive', inhibitor: 20, substrate: 200 }) },
+    { label: 'High affinity', description: 'Km = 5 µM: saturates right away', apply: () => preset({ type: 'none', km: 5, substrate: 5 }) },
   ]
 
   return (
@@ -92,9 +92,9 @@ export function EnzymeSimulator() {
         <div className="panel space-y-4 p-5">
           <Slider label="Vmax (µmol/min)" value={vmax} min={20} max={200} step={5} onChange={setVmax} />
           <Slider label="Km (µM)" value={km} min={2} max={100} step={1} onChange={setKm} />
-          <Slider label="Sustrato [S] (µM)" value={substrate} min={0} max={400} step={5} onChange={setSubstrate} />
+          <Slider label="Substrate [S] (µM)" value={substrate} min={0} max={400} step={5} onChange={setSubstrate} />
           <label className="block text-xs text-mist-300">
-            Tipo de inhibidor
+            Inhibitor type
             <select
               className="mt-1 block w-full rounded-lg border border-white/10 bg-ink-900 px-2 py-1.5 text-mist-100"
               value={type}
@@ -109,7 +109,7 @@ export function EnzymeSimulator() {
           </label>
           {type !== 'none' ? (
             <>
-              <Slider label="Inhibidor [I] (µM)" value={inhibitor} min={0} max={100} step={5} onChange={setInhibitor} />
+              <Slider label="Inhibitor [I] (µM)" value={inhibitor} min={0} max={100} step={5} onChange={setInhibitor} />
               <Slider label="Ki (µM)" value={ki} min={1} max={50} step={1} onChange={setKi} />
             </>
           ) : null}
@@ -128,35 +128,35 @@ export function EnzymeSimulator() {
                 <ReferenceLine y={vmax} stroke="rgba(34,211,238,0.3)" strokeDasharray="2 4" />
                 <Line type="monotone" dataKey="Control" stroke="#22d3ee" strokeWidth={2.5} dot={false} />
                 {type !== 'none' ? (
-                  <Line type="monotone" dataKey="Inhibida" stroke="#f43f5e" strokeWidth={2} dot={false} />
+                  <Line type="monotone" dataKey="Inhibited" stroke="#f43f5e" strokeWidth={2} dot={false} />
                 ) : null}
               </LineChart>
             </ResponsiveContainer>
           </div>
           <div className="grid gap-3 @xl:grid-cols-3">
             <div className="panel p-4">
-              <p className="text-xs uppercase tracking-wider text-mist-500">Velocidad a [S] = {substrate} µM</p>
+              <p className="text-xs uppercase tracking-wider text-mist-500">Rate at [S] = {substrate} µM</p>
               <p className="font-mono text-xl text-mist-50">{vControl.toFixed(1)}</p>
               {type !== 'none' ? (
                 <p className="text-xs text-rose-300">
-                  Con inhibidor: {vInhibited.toFixed(1)} ({vControl > 0 ? ((1 - vInhibited / vControl) * 100).toFixed(0) : 0}% menos)
+                  With inhibitor: {vInhibited.toFixed(1)} ({vControl > 0 ? ((1 - vInhibited / vControl) * 100).toFixed(0) : 0}% lower)
                 </p>
               ) : null}
             </div>
             <div className="panel p-4">
-              <p className="text-xs uppercase tracking-wider text-mist-500">Km aparente</p>
+              <p className="text-xs uppercase tracking-wider text-mist-500">Apparent Km</p>
               <p className="font-mono text-xl text-mist-50">{inhibited.km.toFixed(1)} µM</p>
-              <p className="text-xs text-mist-500">Sin inhibidor: {km}</p>
+              <p className="text-xs text-mist-500">No inhibitor: {km}</p>
             </div>
             <div className="panel p-4">
-              <p className="text-xs uppercase tracking-wider text-mist-500">Vmax aparente</p>
+              <p className="text-xs uppercase tracking-wider text-mist-500">Apparent Vmax</p>
               <p className="font-mono text-xl text-mist-50">{inhibited.vmax.toFixed(1)}</p>
-              <p className="text-xs text-mist-500">Sin inhibidor: {vmax}</p>
+              <p className="text-xs text-mist-500">No inhibitor: {vmax}</p>
             </div>
           </div>
           <p className="text-xs text-mist-500">
-            Un inhibidor competitivo aumenta el Km aparente (se vence con más sustrato); uno no competitivo reduce la Vmax
-            aparente sin cambiar el Km.
+            A competitive inhibitor raises the apparent Km (more substrate overcomes it); a non-competitive one lowers the
+            apparent Vmax without changing Km.
           </p>
         </div>
       </div>

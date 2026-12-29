@@ -89,7 +89,7 @@ export function GcodeViewer({
     try {
       setCheck(await onCheck(program))
     } catch (cause) {
-      setCheckError(cause instanceof Error ? cause.message : 'No se pudo comprobar el programa.')
+      setCheckError(cause instanceof Error ? cause.message : 'Could not check the program.')
     } finally {
       setChecking(false)
     }
@@ -119,20 +119,20 @@ export function GcodeViewer({
 
   return (
     <div className="not-prose my-6 space-y-3 rounded-2xl border border-glow/15 bg-ink-900/70 p-4">
-      <p className="eyebrow">{caption ?? (lathe ? 'Visor interactivo de G-code · torno' : 'Visor interactivo de G-code')}</p>
+      <p className="eyebrow">{caption ?? (lathe ? 'Interactive G-code viewer · lathe' : 'Interactive G-code viewer')}</p>
       {initial.goal ? (
         <p className={solved ? 'flex items-center gap-1.5 text-sm text-emerald-300' : 'flex items-center gap-1.5 text-sm text-amber-200'}>
           {solved ? <CheckCircle2 className="size-4 shrink-0" /> : <Target className="size-4 shrink-0" />}
           {solved
-            ? 'Objetivo cumplido: el servidor ha comprobado tu programa.'
+            ? 'Objective met: the server has checked your program.'
             : initial.goal === 'toolpath'
-              ? 'Objetivo: escribe el programa que mecaniza el plano (trazo verde), sin avisos.'
-              : 'Objetivo: corrige el programa hasta que no queden avisos, sin cambiar lo que mecaniza.'}
+              ? 'Objective: write the program that machines the drawing (green path), with no warnings.'
+              : 'Objective: fix the program until no warnings are left, without changing what it machines.'}
         </p>
       ) : null}
       <div className="grid gap-4 md:grid-cols-2">
         <textarea
-          aria-label="Programa G-code"
+          aria-label="G-code program"
           spellCheck={false}
           className="h-64 w-full resize-y rounded-xl border border-white/10 bg-ink-950 p-3 font-mono text-xs text-mist-100 focus:border-glow/50 focus:outline-none"
           value={program}
@@ -147,7 +147,7 @@ export function GcodeViewer({
             viewBox={`0 0 ${width} ${height}`}
             className="h-64 w-full rounded-xl border border-white/10 bg-ink-950"
             role="img"
-            aria-label={lathe ? 'Perfil en el plano XZ (Z horizontal, radio vertical)' : 'Vista en planta (XY) de la trayectoria'}
+            aria-label={lathe ? 'Profile in the XZ plane (Z horizontal, radius vertical)' : 'Top view (XY) of the toolpath'}
           >
             {lathe ? (
               <line
@@ -189,7 +189,7 @@ export function GcodeViewer({
           <div className="flex items-center gap-3">
             <input
               type="range"
-              aria-label="Paso del programa"
+              aria-label="Program step"
               className="flex-1 accent-cyan-400"
               min={0}
               max={total}
@@ -202,30 +202,30 @@ export function GcodeViewer({
           </div>
           <p className="font-mono text-xs text-mist-500">
             {lathe
-              ? `Herramienta: X${(tool.y * 2).toFixed(1)} (Ø) Z${tool.x.toFixed(1)}`
-              : `Herramienta: X${tool.x.toFixed(1)} Y${tool.y.toFixed(1)} Z${tool.z.toFixed(1)}`}
-            {current ? ` · línea ${current.line} · ${current.kind === 'rapid' ? 'G00 rápido' : 'corte'}` : ''}
+              ? `Tool: X${(tool.y * 2).toFixed(1)} (Ø) Z${tool.x.toFixed(1)}`
+              : `Tool: X${tool.x.toFixed(1)} Y${tool.y.toFixed(1)} Z${tool.z.toFixed(1)}`}
+            {current ? ` · line ${current.line} · ${current.kind === 'rapid' ? 'G00 rapid' : 'cut'}` : ''}
           </p>
         </div>
       </div>
 
       <div className="flex flex-wrap gap-2 text-xs">
         <span className="chip border-cyan-400/20 bg-cyan-400/[0.06] text-cyan-200">
-          Corte: {result.cutLength.toFixed(1)} mm
+          Cut: {result.cutLength.toFixed(1)} mm
         </span>
         <span className="chip border-white/10 bg-white/[0.04] text-mist-300">
-          Rápidos: {result.rapidLength.toFixed(1)} mm
+          Rapids: {result.rapidLength.toFixed(1)} mm
         </span>
         {hideTime ? null : (
           <span className="chip border-amber-400/20 bg-amber-400/[0.06] text-amber-200">
-            Tiempo estimado: {result.seconds == null ? 'sin datos de rpm' : formatSeconds(result.seconds)}
+            Estimated time: {result.seconds == null ? 'no rpm data' : formatSeconds(result.seconds)}
           </span>
         )}
         <span className="chip border-white/10 bg-white/[0.04] text-mist-500">
           {lathe
-            ? 'Gris discontinuo = G00 · ámbar = corte · línea de trazos = eje de la pieza (Z → , radio ↑)'
-            : 'Gris discontinuo = G00 · cian = corte sobre la pieza · ámbar = corte dentro del material'}
-          {initial.plan.length > 0 ? ' · verde = plano que debes mecanizar' : ''}
+            ? 'Dashed grey = G00 · amber = cut · dash-dot line = part axis (Z → , radius ↑)'
+            : 'Dashed grey = G00 · cyan = cut above the part · amber = cut inside the material'}
+          {initial.plan.length > 0 ? ' · green = drawing you must machine' : ''}
         </span>
       </div>
 
@@ -234,12 +234,12 @@ export function GcodeViewer({
           {result.warnings.map((warning, i) => (
             <li key={i} className="flex items-start gap-2 text-xs text-amber-300">
               <AlertTriangle className="mt-0.5 size-3.5 shrink-0" />
-              Línea {warning.line}: {warning.message}
+              Line {warning.line}: {warning.message}
             </li>
           ))}
         </ul>
       ) : (
-        <p className="text-xs text-emerald-300">Sin avisos: el visor no detecta problemas evidentes (no sustituye a la simulación del control).</p>
+        <p className="text-xs text-emerald-300">No warnings: the viewer detects no obvious problems (it does not replace the control's own simulation).</p>
       )}
 
       {initial.goal ? (
@@ -253,31 +253,31 @@ export function GcodeViewer({
                 onClick={() => void submit()}
               >
                 <Send className="size-3.5" />
-                {checking ? 'Comprobando…' : 'Comprobar programa'}
+                {checking ? 'Checking…' : 'Check program'}
               </button>
               {result.warnings.length > 0 ? (
-                <span className="text-xs text-mist-500">Corrige los avisos para poder enviarlo.</span>
+                <span className="text-xs text-mist-500">Fix the warnings before submitting it.</span>
               ) : null}
             </div>
           ) : (
-            <p className="text-xs text-mist-500">Abre la lección para comprobar el programa.</p>
+            <p className="text-xs text-mist-500">Open the lesson to check the program.</p>
           )}
           {checkError ? <p className="text-sm text-rose-300">{checkError}</p> : null}
           {check ? (
             check.correct ? (
               <p className="flex items-start gap-1.5 text-sm text-emerald-300">
-                <CheckCircle2 className="mt-0.5 size-4 shrink-0" /> Correcto: tu programa mecaniza lo previsto.
+                <CheckCircle2 className="mt-0.5 size-4 shrink-0" /> Correct: your program machines what was intended.
               </p>
             ) : (
               <p className="flex items-start gap-1.5 text-sm text-rose-300">
-                <XCircle className="mt-0.5 size-4 shrink-0" /> {check.feedback ?? 'El programa no cumple el objetivo.'}
+                <XCircle className="mt-0.5 size-4 shrink-0" /> {check.feedback ?? 'The program does not meet the objective.'}
               </p>
             )
           ) : null}
           {check?.solution ? (
             <details className="text-sm text-mist-300">
               <summary className="cursor-pointer text-xs font-semibold text-mist-100">
-                {check.correct ? 'Compara con la solución de referencia' : 'Ver una solución de referencia'}
+                {check.correct ? 'Compare with the reference solution' : 'See a reference solution'}
               </summary>
               <pre className="mt-2 overflow-x-auto rounded-xl border border-white/10 bg-ink-950 p-3 font-mono text-xs text-mist-100">
                 {check.solution}

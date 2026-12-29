@@ -16,18 +16,18 @@ function widgetPayloads(kind: string) {
   return found
 }
 
-describe('widgets del contenido', () => {
-  it('lee las lecciones de content/', () => {
+describe('content widgets', () => {
+  it('reads the lessons in content/', () => {
     expect(Object.keys(lessons).length).toBeGreaterThan(30)
   })
 
-  it('cada diagrama citado existe', () => {
+  it('every referenced diagram exists', () => {
     const used = widgetPayloads('diagram')
     expect(used.length).toBeGreaterThan(10)
     for (const { file, payload } of used) expect(diagrams[payload], `${file}: ${payload}`).toBeDefined()
   })
 
-  it('cada simulador citado existe y tiene motor en el navegador', () => {
+  it('every referenced simulator exists and has an in-browser engine', () => {
     for (const { file, payload } of widgetPayloads('simulator')) {
       expect(findSimulator(payload)?.component, `${file}: ${payload}`).toBeDefined()
     }

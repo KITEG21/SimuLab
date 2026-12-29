@@ -10,12 +10,12 @@
  * programmed as a normally open contact, door interlock missing) so they can find and fix the fault.
  */
 
-export type InputName = 'MARCHA' | 'PARO' | 'PUERTA_OK'
-export type OutputName = 'MOTOR' | 'BOMBA' | 'PILOTO'
+export type InputName = 'START' | 'STOP' | 'DOOR_OK'
+export type OutputName = 'MOTOR' | 'PUMP' | 'LAMP'
 export type VarName = InputName | OutputName | 'T1'
 
-export const inputNames: InputName[] = ['MARCHA', 'PARO', 'PUERTA_OK']
-export const outputNames: OutputName[] = ['MOTOR', 'BOMBA', 'PILOTO']
+export const inputNames: InputName[] = ['START', 'STOP', 'DOOR_OK']
+export const outputNames: OutputName[] = ['MOTOR', 'PUMP', 'LAMP']
 
 export interface Contact {
   variable: VarName
@@ -34,11 +34,11 @@ export interface Rung {
 }
 
 export interface ProgramConfig {
-  /** Self-holding branch with a MOTOR contact in parallel with MARCHA. */
+  /** Self-holding branch with a MOTOR contact in parallel with START. */
   holdBranch: boolean
-  /** PARO programmed as a normally closed contact (correct) or normally open (fault). */
+  /** STOP programmed as a normally closed contact (correct) or normally open (fault). */
   stopNegated: boolean
-  /** PUERTA_OK in series in the motor rung. */
+  /** DOOR_OK in series in the motor rung. */
   doorInterlock: boolean
 }
 
@@ -47,38 +47,38 @@ export const correctConfig: ProgramConfig = { holdBranch: true, stopNegated: tru
 export const PUMP_DELAY_MS = 3000
 
 export function buildProgram(config: ProgramConfig): Rung[] {
-  const series: Contact[] = [{ variable: 'PARO', negated: config.stopNegated }]
-  if (config.doorInterlock) series.push({ variable: 'PUERTA_OK', negated: false })
+  const series: Contact[] = [{ variable: 'STOP', negated: config.stopNegated }]
+  if (config.doorInterlock) series.push({ variable: 'DOOR_OK', negated: false })
   return [
     {
       id: 'r1',
-      label: 'Marcha-paro del husillo',
+      label: 'Spindle start-stop',
       branches: config.holdBranch
-        ? [[{ variable: 'MARCHA', negated: false }], [{ variable: 'MOTOR', negated: false }]]
-        : [[{ variable: 'MARCHA', negated: false }]],
+        ? [[{ variable: 'START', negated: false }], [{ variable: 'MOTOR', negated: false }]]
+        : [[{ variable: 'START', negated: false }]],
       series,
       coil: { variable: 'MOTOR', kind: 'coil' },
     },
     {
       id: 'r2',
-      label: 'Retardo de la taladrina',
+      label: 'Coolant delay',
       branches: [[{ variable: 'MOTOR', negated: false }]],
       series: [],
       coil: { variable: 'T1', kind: 'ton', presetMs: PUMP_DELAY_MS },
     },
     {
       id: 'r3',
-      label: 'Bomba de taladrina',
+      label: 'Coolant pump',
       branches: [[{ variable: 'T1', negated: false }]],
       series: [],
-      coil: { variable: 'BOMBA', kind: 'coil' },
+      coil: { variable: 'PUMP', kind: 'coil' },
     },
     {
       id: 'r4',
-      label: 'Piloto de puerta abierta',
-      branches: [[{ variable: 'PUERTA_OK', negated: true }]],
+      label: 'Door-open lamp',
+      branches: [[{ variable: 'DOOR_OK', negated: true }]],
       series: [],
-      coil: { variable: 'PILOTO', kind: 'coil' },
+      coil: { variable: 'LAMP', kind: 'coil' },
     },
   ]
 }
@@ -101,9 +101,9 @@ export interface PlcState {
 
 export function initialState(): PlcState {
   return {
-    inputs: { MARCHA: false, PARO: false, PUERTA_OK: true },
-    image: { MARCHA: false, PARO: false, PUERTA_OK: false, MOTOR: false, BOMBA: false, PILOTO: false, T1: false },
-    outputs: { MOTOR: false, BOMBA: false, PILOTO: false },
+    inputs: { START: false, STOP: false, DOOR_OK: true },
+    image: { START: false, STOP: false, DOOR_OK: false, MOTOR: false, PUMP: false, LAMP: false, T1: false },
+    outputs: { MOTOR: false, PUMP: false, LAMP: false },
     timerMs: 0,
     phase: 0,
     scans: 0,
@@ -120,9 +120,9 @@ export function rungPower(rung: Rung, image: Image) {
 export const phaseCount = (program: Rung[]) => program.length + 2
 
 export function phaseLabel(phase: number, program: Rung[]) {
-  if (phase === 0) return 'Leer entradas'
-  if (phase <= program.length) return `Ejecutar ${program[phase - 1].label.toLowerCase()}`
-  return 'Escribir salidas'
+  if (phase === 0) return 'Read inputs'
+  if (phase <= program.length) return `Execute ${program[phase - 1].label.toLowerCase()}`
+  return 'Write outputs'
 }
 
 /**

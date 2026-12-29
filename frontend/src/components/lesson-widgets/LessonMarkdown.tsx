@@ -61,10 +61,10 @@ function WidgetBlock({ body }: { body: string }) {
       )
     case 'simulator': {
       const Engine = findSimulator(payload.trim())?.component
-      if (!Engine) return <p className="text-sm text-amber-300">Simulador «{payload.trim()}» no disponible.</p>
+      if (!Engine) return <p className="text-sm text-amber-300">Simulator “{payload.trim()}” is not available.</p>
       return (
         <div className="not-prose @container my-6">
-          <Suspense fallback={<LoadingState label="Cargando simulador…" />}>
+          <Suspense fallback={<LoadingState label="Loading simulator…" />}>
             <Engine />
           </Suspense>
         </div>

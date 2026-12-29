@@ -32,7 +32,7 @@ export function ExerciseWidget({
     try {
       setResult(await onCheck(input))
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'No se pudo comprobar la respuesta.')
+      setError(cause instanceof Error ? cause.message : 'Could not check the answer.')
     } finally {
       setChecking(false)
     }
@@ -44,13 +44,13 @@ export function ExerciseWidget({
   return (
     <div className="not-prose my-6 rounded-2xl border border-amber-300/20 bg-amber-300/[0.04] p-4">
       <p className="eyebrow flex items-center gap-1.5 text-amber-200">
-        <PencilLine className="size-3.5" /> Ejercicio
+        <PencilLine className="size-3.5" /> Exercise
       </p>
       <p className="mt-2 text-sm leading-6 text-mist-100">{spec.question}</p>
       {onCheck ? (
         <form className="mt-3 flex flex-wrap items-center gap-2" onSubmit={submit}>
           <label className="sr-only" htmlFor={`exercise-${spec.question}`}>
-            Respuesta
+            Answer
           </label>
           <input
             id={`exercise-${spec.question}`}
@@ -59,15 +59,15 @@ export function ExerciseWidget({
             value={input}
             onChange={(event) => setInput(event.target.value)}
             disabled={done || checking}
-            placeholder={done ? 'Resuelto' : 'Tu respuesta'}
+            placeholder={done ? 'Solved' : 'Your answer'}
           />
           {spec.unit ? <span className="text-sm text-mist-300">{spec.unit}</span> : null}
           <button type="submit" className="btn-secondary" disabled={done || checking || !isNumericAnswer(input)}>
-            {checking ? 'Comprobando…' : 'Comprobar'}
+            {checking ? 'Checking…' : 'Check'}
           </button>
         </form>
       ) : (
-        <p className="mt-2 text-xs text-mist-500">Abre la lección para resolverlo.</p>
+        <p className="mt-2 text-xs text-mist-500">Open the lesson to solve it.</p>
       )}
 
       <div aria-live="polite">
@@ -76,12 +76,12 @@ export function ExerciseWidget({
           <p className="mt-3 flex items-start gap-1.5 text-sm text-emerald-300">
             <CheckCircle2 className="mt-0.5 size-4 shrink-0" />
             <span>
-              Correcto.{result?.solution ? <span className="text-mist-300"> {result.solution}</span> : null}
+              Correct.{result?.solution ? <span className="text-mist-300"> {result.solution}</span> : null}
             </span>
           </p>
         ) : wrong ? (
           <p className="mt-3 flex items-center gap-1.5 text-sm text-rose-300">
-            <XCircle className="size-4" /> No es correcto{spec.tolerance > 0 ? ` (se admite un ±${spec.tolerance} %)` : ''}.
+            <XCircle className="size-4" /> Not correct{spec.tolerance > 0 ? ` (±${spec.tolerance} % is accepted)` : ''}.
           </p>
         ) : null}
 
@@ -92,7 +92,7 @@ export function ExerciseWidget({
         ) : null}
 
         {!done && result?.solution ? (
-          <p className="mt-2 text-sm text-mist-300">Solución: {result.solution} Escribe el resultado para continuar.</p>
+          <p className="mt-2 text-sm text-mist-300">Solution: {result.solution} Type the result to continue.</p>
         ) : null}
       </div>
     </div>

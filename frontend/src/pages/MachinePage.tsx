@@ -415,8 +415,8 @@ export function MachinePage() {
               tone={relativeWear(cuttingSpeedPct, feedPct) > 1.6 ? 'text-amber-300' : undefined}
             />
             <PlanStat
-              label={`Ra esperada (máx. ${RA_LIMIT.toLocaleString('es-ES')})`}
-              value={`${roughness.toLocaleString('es-ES', { maximumFractionDigits: 1 })} µm`}
+              label={`Ra esperada (máx. ${RA_LIMIT.toLocaleString('en-US')})`}
+              value={`${roughness.toLocaleString('en-US', { maximumFractionDigits: 1 })} µm`}
               tone={roughness > RA_LIMIT * 0.95 ? 'text-rose-300' : undefined}
             />
           </dl>

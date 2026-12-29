@@ -37,23 +37,23 @@ export function DowntimeClassifier({
     <section className="panel overflow-hidden">
       <div className="flex items-center justify-between gap-3 border-b border-white/[0.05] px-5 py-4">
         <div>
-          <p className="eyebrow">Registro obligatorio</p>
+          <p className="eyebrow">Required log</p>
           <h2 className="mt-1 flex items-center gap-2 text-lg font-semibold text-mist-50">
             <ClipboardList className="size-4 text-glow-soft" />
-            Motivos de parada
+            Stop reasons
           </h2>
         </div>
         {open.length > 0 ? (
-          <span className="chip border-amber-400/30 bg-amber-400/10 text-amber-200">{open.length} sin clasificar</span>
+          <span className="chip border-amber-400/30 bg-amber-400/10 text-amber-200">{open.length} unclassified</span>
         ) : (
-          <span className="chip border-emerald-400/25 bg-emerald-400/10 text-emerald-300">Todo clasificado</span>
+          <span className="chip border-emerald-400/25 bg-emerald-400/10 text-emerald-300">All classified</span>
         )}
       </div>
 
       <div className="space-y-3 p-5">
         {mine.length === 0 ? (
           <p className="text-sm text-mist-500">
-            Todavía no hay paradas. Cuando la máquina se detenga, tendrás que indicar aquí el motivo.
+            No stops yet. When the machine stops, you will have to record the reason here.
           </p>
         ) : null}
 
@@ -63,14 +63,14 @@ export function DowntimeClassifier({
               <div>
                 <p className="text-sm font-semibold text-mist-50">
                   <CircleAlert className="mr-1.5 inline size-4 text-amber-300" />
-                  La máquina indica: «{item.systemReason}»
+                  The machine reports: “{item.systemReason}”
                 </p>
                 <p className="mt-0.5 text-xs text-mist-500">
-                  {item.isOpen ? 'Parada en curso · ' : 'Duración · '}
+                  {item.isOpen ? 'Stop in progress · ' : 'Duration · '}
                   <span className="font-mono text-mist-300">{formatDuration(item.durationSeconds)}</span>
                 </p>
               </div>
-              <span className="text-xs text-amber-200">¿Qué la provocó?</span>
+              <span className="text-xs text-amber-200">What caused it?</span>
             </div>
             <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
               {downtimeReasons.map((reason) => (
@@ -106,18 +106,18 @@ export function DowntimeClassifier({
                   <CheckCircle2 className="size-4 text-emerald-300" />
                   <span className="text-mist-50">{downtimeReasonLabel(item.reasonCode)}</span>
                   <span className="text-xs text-mist-500">
-                    «{item.systemReason}» · {formatDuration(item.durationSeconds)}
+                    “{item.systemReason}” · {formatDuration(item.durationSeconds)}
                   </span>
                 </span>
                 <button type="button" className="text-xs text-glow-soft hover:underline" onClick={() => setEditing(item.id)}>
-                  Cambiar
+                  Change
                 </button>
               </div>
               {mismatch ? (
                 <p className="mt-2 flex items-start gap-2 text-xs text-amber-200">
                   <Lightbulb className="mt-0.5 size-3.5 shrink-0" />
-                  Con el mensaje «{item.systemReason}» lo habitual es «{downtimeReasonLabel(item.suggestedCode)}». Una
-                  clasificación incorrecta lleva a atacar el problema equivocado.
+                  With the message “{item.systemReason}” the usual reason is “{downtimeReasonLabel(item.suggestedCode)}”. A
+                  wrong classification leads to attacking the wrong problem.
                 </p>
               ) : null}
             </div>

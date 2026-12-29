@@ -26,7 +26,7 @@ export function RoleTabs<T extends string>({
 
   return (
     <div className="space-y-2">
-      <div role="tablist" aria-label="Vista por rol" className="flex flex-wrap gap-1 rounded-2xl border border-white/[0.06] bg-ink-900/60 p-1">
+      <div role="tablist" aria-label="View by role" className="flex flex-wrap gap-1 rounded-2xl border border-white/[0.06] bg-ink-900/60 p-1">
         {roles.map((role) => {
           const Icon = role.icon
           const selected = role.id === active.id

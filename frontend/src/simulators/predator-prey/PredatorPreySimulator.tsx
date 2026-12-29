@@ -22,12 +22,12 @@ function simulate({ alpha, beta, delta, gamma, prey0, predators0, days }: Params
   const f = (x: number, y: number): [number, number] => [alpha * x - beta * x * y, delta * x * y - gamma * y]
   const dt = 0.05
   const every = Math.round(1 / dt / 2)
-  const rows: { t: number; presas: number; depredadores: number }[] = []
+  const rows: { t: number; prey: number; predators: number }[] = []
   let x = prey0
   let y = predators0
   const steps = Math.round(days / dt)
   for (let i = 0; i <= steps; i++) {
-    if (i % every === 0) rows.push({ t: Number((i * dt).toFixed(2)), presas: Number(x.toFixed(2)), depredadores: Number(y.toFixed(2)) })
+    if (i % every === 0) rows.push({ t: Number((i * dt).toFixed(2)), prey: Number(x.toFixed(2)), predators: Number(y.toFixed(2)) })
     const [k1x, k1y] = f(x, y)
     const [k2x, k2y] = f(x + (dt / 2) * k1x, y + (dt / 2) * k1y)
     const [k3x, k3y] = f(x + (dt / 2) * k2x, y + (dt / 2) * k2y)
@@ -68,31 +68,31 @@ export function PredatorPreySimulator() {
     Math.abs(prey0 - preyEquilibrium) < 1 && Math.abs(predators0 - predatorEquilibrium) < 1
   const guideSteps: GuideStep[] = [
     {
-      label: 'Observa qué pico llega antes',
-      hint: 'Alarga la duración a 100 días o más: el pico rojo (depredadores) siempre va detrás del verde.',
+      label: 'See which peak comes first',
+      hint: 'Extend the duration to 100 days or more: the red peak (predators) always trails the green one.',
       done: days >= 100,
     },
     {
-      label: 'Empieza justo en el equilibrio',
-      hint: `Pon ${preyEquilibrium.toFixed(0)} presas y ${predatorEquilibrium.toFixed(0)} depredadores: las curvas se vuelven planas.`,
+      label: 'Start right at the equilibrium',
+      hint: `Set ${preyEquilibrium.toFixed(0)} prey and ${predatorEquilibrium.toFixed(0)} predators: the curves go flat.`,
       done: atEquilibrium,
     },
     {
-      label: 'Aumenta la mortalidad de los depredadores (γ)',
-      hint: 'Mira cómo cambia el número de presas en el equilibrio.',
+      label: 'Increase the predator death rate (γ)',
+      hint: 'Watch how the number of prey at equilibrium changes.',
       done: gamma > 1.5,
     },
     {
-      label: 'Haz los depredadores más voraces (β ≥ 0,2)',
-      hint: 'Más depredación: ¿suben o bajan las presas en el equilibrio?',
+      label: 'Make the predators more voracious (β ≥ 0.2)',
+      hint: 'More predation: does prey at equilibrium go up or down?',
       done: beta >= 0.2,
     },
   ]
   const scenarios: Scenario[] = [
-    { label: 'Clásico', description: 'Parámetros de referencia', apply: () => preset({ days: 100 }) },
-    { label: 'En equilibrio', description: 'Ambas poblaciones constantes', apply: () => preset({ prey0: 20, predators0: 10 }) },
-    { label: 'Depredadores voraces', description: 'β alto: ciclos más bruscos', apply: () => preset({ beta: 0.25, days: 100 }) },
-    { label: 'Presas escasas', description: 'Arranque con pocas presas: picos extremos', apply: () => preset({ prey0: 2, days: 100 }) },
+    { label: 'Classic', description: 'Reference parameters', apply: () => preset({ days: 100 }) },
+    { label: 'At equilibrium', description: 'Both populations constant', apply: () => preset({ prey0: 20, predators0: 10 }) },
+    { label: 'Voracious predators', description: 'High β: sharper cycles', apply: () => preset({ beta: 0.25, days: 100 }) },
+    { label: 'Scarce prey', description: 'Start with few prey: extreme peaks', apply: () => preset({ prey0: 2, days: 100 }) },
   ]
 
   return (
@@ -100,23 +100,23 @@ export function PredatorPreySimulator() {
       <GuidePanel steps={guideSteps} scenarios={scenarios} onReset={reset} />
       <div className="grid gap-4 @3xl:grid-cols-[280px_1fr]">
         <div className="panel space-y-4 p-5">
-          <Slider label="Natalidad de presas (α)" value={alpha} min={0.2} max={2} step={0.05} onChange={setAlpha} />
-          <Slider label="Depredación (β)" value={beta} min={0.02} max={0.3} step={0.01} onChange={setBeta} />
-          <Slider label="Conversión en crías (δ)" value={delta} min={0.02} max={0.3} step={0.005} onChange={setDelta} />
-          <Slider label="Mortalidad depredadores (γ)" value={gamma} min={0.2} max={3} step={0.05} onChange={setGamma} />
-          <Slider label="Presas iniciales" value={prey0} min={1} max={60} step={1} onChange={setPrey0} />
-          <Slider label="Depredadores iniciales" value={predators0} min={1} max={40} step={1} onChange={setPredators0} />
-          <Slider label="Duración (días)" value={days} min={20} max={150} step={10} onChange={setDays} />
+          <Slider label="Prey birth rate (α)" value={alpha} min={0.2} max={2} step={0.05} onChange={setAlpha} />
+          <Slider label="Predation (β)" value={beta} min={0.02} max={0.3} step={0.01} onChange={setBeta} />
+          <Slider label="Conversion into offspring (δ)" value={delta} min={0.02} max={0.3} step={0.005} onChange={setDelta} />
+          <Slider label="Predator death rate (γ)" value={gamma} min={0.2} max={3} step={0.05} onChange={setGamma} />
+          <Slider label="Initial prey" value={prey0} min={1} max={60} step={1} onChange={setPrey0} />
+          <Slider label="Initial predators" value={predators0} min={1} max={40} step={1} onChange={setPredators0} />
+          <Slider label="Duration (days)" value={days} min={20} max={150} step={10} onChange={setDays} />
           <p className="rounded-lg border border-white/10 bg-white/[0.02] p-3 text-xs text-mist-300">
-            Equilibrio: <span className="font-mono text-mist-50">{preyEquilibrium.toFixed(1)}</span> presas y{' '}
-            <span className="font-mono text-mist-50">{predatorEquilibrium.toFixed(1)}</span> depredadores. Si empiezas ahí,
-            las poblaciones no se mueven.
+            Equilibrium: <span className="font-mono text-mist-50">{preyEquilibrium.toFixed(1)}</span> prey and{' '}
+            <span className="font-mono text-mist-50">{predatorEquilibrium.toFixed(1)}</span> predators. If you start there,
+            the populations do not move.
           </p>
         </div>
 
         <div className="space-y-4">
           <div className="panel p-5">
-            <h3 className="mb-2 text-sm font-semibold text-mist-100">Poblaciones en el tiempo</h3>
+            <h3 className="mb-2 text-sm font-semibold text-mist-100">Populations over time</h3>
             <ResponsiveContainer width="100%" height={260}>
               <LineChart data={data} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
                 <CartesianGrid stroke={gridStroke} vertical={false} />
@@ -124,24 +124,24 @@ export function PredatorPreySimulator() {
                 <YAxis tick={axisStyle} tickLine={false} axisLine={false} width={52} />
                 <Tooltip contentStyle={tooltipStyle} />
                 <Legend wrapperStyle={legendStyle} />
-                <Line type="monotone" dataKey="presas" name="Presas" stroke="#34d399" strokeWidth={2} dot={false} />
-                <Line type="monotone" dataKey="depredadores" name="Depredadores" stroke="#f43f5e" strokeWidth={2} dot={false} />
+                <Line type="monotone" dataKey="prey" name="Prey" stroke="#34d399" strokeWidth={2} dot={false} />
+                <Line type="monotone" dataKey="predators" name="Predators" stroke="#f43f5e" strokeWidth={2} dot={false} />
               </LineChart>
             </ResponsiveContainer>
           </div>
           <div className="panel p-5">
-            <h3 className="mb-2 text-sm font-semibold text-mist-100">Diagrama de fases (presas vs depredadores)</h3>
+            <h3 className="mb-2 text-sm font-semibold text-mist-100">Phase diagram (prey vs predators)</h3>
             <ResponsiveContainer width="100%" height={240}>
               <LineChart data={data} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
                 <CartesianGrid stroke={gridStroke} />
-                <XAxis dataKey="presas" type="number" tick={axisStyle} tickLine={false} axisLine={false} name="Presas" />
-                <YAxis dataKey="depredadores" type="number" tick={axisStyle} tickLine={false} axisLine={false} width={52} />
+                <XAxis dataKey="prey" type="number" tick={axisStyle} tickLine={false} axisLine={false} name="Prey" />
+                <YAxis dataKey="predators" type="number" tick={axisStyle} tickLine={false} axisLine={false} width={52} />
                 <Tooltip contentStyle={tooltipStyle} />
-                <Line type="monotone" dataKey="depredadores" name="Depredadores" stroke="#a78bfa" strokeWidth={1.8} dot={false} />
+                <Line type="monotone" dataKey="predators" name="Predators" stroke="#a78bfa" strokeWidth={1.8} dot={false} />
               </LineChart>
             </ResponsiveContainer>
             <p className="mt-2 text-xs text-mist-500">
-              Una órbita cerrada indica ciclos que se repiten: más presas alimentan a más depredadores, que reducen las presas.
+              A closed orbit means repeating cycles: more prey feed more predators, which then reduce the prey.
             </p>
           </div>
         </div>

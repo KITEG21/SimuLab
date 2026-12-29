@@ -17,7 +17,7 @@ export function LossPareto({ items }: { items: { reasonCode: string | null; dura
   const unclassified = totals.get(UNCLASSIFIED) ?? 0
 
   if (rows.length === 0) {
-    return <p className="text-sm text-mist-500">Sin paradas registradas: no hay pérdidas de disponibilidad que analizar.</p>
+    return <p className="text-sm text-mist-500">No stops recorded: there are no availability losses to analyse.</p>
   }
 
   return (
@@ -30,7 +30,7 @@ export function LossPareto({ items }: { items: { reasonCode: string | null; dura
             <li key={code}>
               <div className="mb-1 flex items-center justify-between text-xs">
                 <span className={isUnclassified ? 'text-mist-500 italic' : 'text-mist-100'}>
-                  {isUnclassified ? 'Sin clasificar' : downtimeReasonLabel(code) ?? code}
+                  {isUnclassified ? 'Unclassified' : downtimeReasonLabel(code) ?? code}
                 </span>
                 <span className="font-mono text-mist-300">
                   {formatDuration(seconds)} · {share.toFixed(0)}%
@@ -47,10 +47,10 @@ export function LossPareto({ items }: { items: { reasonCode: string | null; dura
         })}
       </ul>
       <p className="text-xs text-mist-500">
-        Total parado: <span className="font-mono text-mist-300">{formatDuration(total)}</span>
+        Total stopped: <span className="font-mono text-mist-300">{formatDuration(total)}</span>
         {unclassified > 0
-          ? ` · ${Math.round((unclassified / total) * 100)}% sin motivo: pide al operario que clasifique las paradas para saber qué mejorar.`
-          : ' · Ataca primero la barra más larga.'}
+          ? ` · ${Math.round((unclassified / total) * 100)}% without a reason: ask the operator to classify the stops so you know what to improve.`
+          : ' · Attack the longest bar first.'}
       </p>
     </div>
   )

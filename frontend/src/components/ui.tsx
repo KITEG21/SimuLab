@@ -7,7 +7,7 @@ export function Spinner({ className }: { className?: string }) {
   return <Loader2 className={clsx('size-5 animate-spin text-glow', className)} />
 }
 
-export function FullScreenLoader({ label = 'Preparando la fábrica…' }: { label?: string }) {
+export function FullScreenLoader({ label = 'Preparing the factory…' }: { label?: string }) {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-ink-950">
       <div className="relative flex size-14 items-center justify-center rounded-2xl border border-glow/20 bg-glow/5">
@@ -19,7 +19,7 @@ export function FullScreenLoader({ label = 'Preparando la fábrica…' }: { labe
   )
 }
 
-export function LoadingState({ label = 'Cargando…' }: { label?: string }) {
+export function LoadingState({ label = 'Loading…' }: { label?: string }) {
   return (
     <div className="flex items-center justify-center gap-3 rounded-2xl border border-white/[0.06] bg-ink-900/60 px-6 py-14 text-sm text-mist-500">
       <Spinner className="size-4" />
@@ -29,7 +29,7 @@ export function LoadingState({ label = 'Cargando…' }: { label?: string }) {
 }
 
 export function ErrorState({
-  title = 'No se pudo cargar la información',
+  title = 'Could not load the information',
   message,
   onRetry,
 }: {
@@ -49,7 +49,7 @@ export function ErrorState({
       {onRetry ? (
         <button type="button" className="btn-secondary" onClick={onRetry}>
           <RefreshCw className="size-4" />
-          Reintentar
+          Retry
         </button>
       ) : null}
     </div>

@@ -13,11 +13,11 @@ interface Params {
 
 /** Discrete logistic model: N(t+1) = N(t) + r·N(t)·(1 − N(t)/K), next to unbounded exponential growth. */
 function simulate({ r, k, n0, steps }: Params) {
-  const rows: { t: number; logistica: number; exponencial: number }[] = []
+  const rows: { t: number; logistic: number; exponential: number }[] = []
   let logistic = n0
   let exponential = n0
   for (let t = 0; t <= steps; t++) {
-    rows.push({ t, logistica: Math.round(logistic), exponencial: Math.round(Math.min(exponential, k * 3)) })
+    rows.push({ t, logistic: Math.round(logistic), exponential: Math.round(Math.min(exponential, k * 3)) })
     logistic = Math.max(0, logistic + r * logistic * (1 - logistic / k))
     exponential = exponential * (1 + r)
   }
@@ -47,32 +47,32 @@ export function PopulationSimulator() {
   }
   const guideSteps: GuideStep[] = [
     {
-      label: 'Cambia la capacidad de carga K',
-      hint: 'La curva verde se estabiliza justo en K: compruébalo con el valor de población final.',
+      label: 'Change the carrying capacity K',
+      hint: 'The green curve levels off right at K: check it against the final population value.',
       done: k !== 1000,
     },
     {
-      label: 'Empieza con un solo individuo (N₀ = 1)',
-      hint: 'Cuenta cuántas generaciones tarda la población en despegar.',
+      label: 'Start with a single individual (N₀ = 1)',
+      hint: 'Count how many generations the population takes to take off.',
       done: n0 === 1,
     },
     {
-      label: 'Sube la tasa r por encima de 1',
-      hint: 'El modelo discreto empieza a oscilar alrededor de K.',
+      label: 'Raise the rate r above 1',
+      hint: 'The discrete model starts to oscillate around K.',
       done: r > 1,
     },
     {
-      label: 'Compara las dos curvas durante 100 generaciones',
-      hint: 'La exponencial (amarilla) se dispara; la logística (verde) se frena.',
+      label: 'Compare the two curves over 100 generations',
+      hint: 'The exponential one (yellow) shoots up; the logistic one (green) slows down.',
       done: steps === 100,
     },
   ]
   const scenarios: Scenario[] = [
-    { label: 'Bacterias en placa', description: 'Crecimiento rápido con recursos abundantes', apply: () => preset({ r: 0.8, k: 2000, n0: 5, steps: 30 }) },
-    { label: 'Oscilaciones', description: 'r alto: la población sobrepasa K y corrige', apply: () => preset({ r: 1.3, k: 1000, n0: 50, steps: 60 }) },
-    { label: 'Arranque lento', description: 'Un solo individuo y tasa baja', apply: () => preset({ r: 0.15, k: 1000, n0: 1, steps: 100 }) },
-    { label: 'Ciclo de 2', description: 'r = 2,3: la población alterna entre dos valores', apply: () => preset({ r: 2.3, k: 1000, n0: 50, steps: 60 }) },
-    { label: 'Caos', description: 'r = 2,8: sin patrón aparente; cambia N₀ en 1 y compara', apply: () => preset({ r: 2.8, k: 1000, n0: 50, steps: 80 }) },
+    { label: 'Bacteria on a plate', description: 'Fast growth with abundant resources', apply: () => preset({ r: 0.8, k: 2000, n0: 5, steps: 30 }) },
+    { label: 'Oscillations', description: 'High r: the population overshoots K and corrects', apply: () => preset({ r: 1.3, k: 1000, n0: 50, steps: 60 }) },
+    { label: 'Slow start', description: 'A single individual and a low rate', apply: () => preset({ r: 0.15, k: 1000, n0: 1, steps: 100 }) },
+    { label: '2-cycle', description: 'r = 2.3: the population alternates between two values', apply: () => preset({ r: 2.3, k: 1000, n0: 50, steps: 60 }) },
+    { label: 'Chaos', description: 'r = 2.8: no apparent pattern; change N₀ by 1 and compare', apply: () => preset({ r: 2.8, k: 1000, n0: 50, steps: 80 }) },
   ]
 
   return (
@@ -80,19 +80,19 @@ export function PopulationSimulator() {
       <GuidePanel steps={guideSteps} scenarios={scenarios} onReset={reset} />
       <div className="grid gap-4 @3xl:grid-cols-[280px_1fr]">
         <div className="panel space-y-4 p-5">
-          <Slider label="Tasa de crecimiento (r)" value={r} min={0.05} max={3} step={0.05} onChange={setR} />
-          <Slider label="Capacidad de carga (K)" value={k} min={100} max={5000} step={100} onChange={setK} />
-          <Slider label="Población inicial (N₀)" value={n0} min={1} max={500} step={1} onChange={setN0} />
-          <Slider label="Generaciones" value={steps} min={10} max={100} step={5} onChange={setSteps} />
+          <Slider label="Growth rate (r)" value={r} min={0.05} max={3} step={0.05} onChange={setR} />
+          <Slider label="Carrying capacity (K)" value={k} min={100} max={5000} step={100} onChange={setK} />
+          <Slider label="Initial population (N₀)" value={n0} min={1} max={500} step={1} onChange={setN0} />
+          <Slider label="Generations" value={steps} min={10} max={100} step={5} onChange={setSteps} />
           {r > 1 ? (
             <p className="rounded-lg border border-amber-400/20 bg-amber-400/[0.06] p-3 text-xs text-amber-200">
-              Con r &gt; 1 el modelo discreto puede oscilar alrededor de K. Compruébalo en la gráfica.
+              With r &gt; 1 the discrete model can oscillate around K. Check it on the chart.
             </p>
           ) : null}
         </div>
         <div className="panel p-5">
           <p className="mb-3 text-sm text-mist-300">
-            Población final: <span className="font-mono text-mist-50">{final.logistica}</span> de {k} individuos posibles
+            Final population: <span className="font-mono text-mist-50">{final.logistic}</span> of {k} possible individuals
           </p>
           <ResponsiveContainer width="100%" height={320}>
             <LineChart data={data} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
@@ -101,11 +101,11 @@ export function PopulationSimulator() {
               <YAxis tick={axisStyle} tickLine={false} axisLine={false} width={52} />
               <Tooltip contentStyle={tooltipStyle} />
               <Legend wrapperStyle={legendStyle} />
-              <Line type="monotone" dataKey="logistica" name="Logístico" stroke="#34d399" strokeWidth={2.5} dot={false} />
+              <Line type="monotone" dataKey="logistic" name="Logistic" stroke="#34d399" strokeWidth={2.5} dot={false} />
               <Line
                 type="monotone"
-                dataKey="exponencial"
-                name="Exponencial"
+                dataKey="exponential"
+                name="Exponential"
                 stroke="#fbbf24"
                 strokeWidth={1.5}
                 strokeDasharray="5 4"

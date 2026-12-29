@@ -55,8 +55,8 @@ export function GeneticsSimulator() {
 
   const chartData = [...cross.phenotypeCounts].map(([name, count]) => ({
     name,
-    Teórico: Number(((count / cross.total) * 100).toFixed(1)),
-    Muestra: Number((((sample.get(name) ?? 0) / sampleSize) * 100).toFixed(1)),
+    Theoretical: Number(((count / cross.total) * 100).toFixed(1)),
+    Sample: Number((((sample.get(name) ?? 0) / sampleSize) * 100).toFixed(1)),
   }))
 
   const gridColumns = cross.gametesB.length
@@ -74,31 +74,31 @@ export function GeneticsSimulator() {
   }
   const guideSteps: GuideStep[] = [
     {
-      label: 'Cruza dos homocigotos: AA × aa',
-      hint: 'Elige AA en el progenitor 1 y aa en el 2. Toda la descendencia será Aa.',
+      label: 'Cross two homozygotes: AA × aa',
+      hint: 'Choose AA for parent 1 and aa for parent 2. All the offspring will be Aa.',
       done: genesInUse === 1 && pairOf('AA', 'aa'),
     },
     {
-      label: 'Haz un retrocruce: Aa × aa',
-      hint: 'La mitad de las crías mostrará el carácter recesivo (1:1).',
+      label: 'Do a test cross: Aa × aa',
+      hint: 'Half of the offspring will show the recessive trait (1:1).',
       done: genesInUse === 1 && pairOf('Aa', 'aa'),
     },
     {
-      label: 'Cambia a cruce dihíbrido',
-      hint: 'Con AaBb × AaBb el cuadro tiene 16 casillas: busca la proporción 9:3:3:1.',
+      label: 'Switch to a dihybrid cross',
+      hint: 'With AaBb × AaBb the square has 16 cells: look for the 9:3:3:1 ratio.',
       done: genesInUse === 2,
     },
     {
-      label: 'Pide 10 000 descendientes',
-      hint: 'Compara las barras amarillas (muestra) con las cian (teoría).',
+      label: 'Ask for 10,000 offspring',
+      hint: 'Compare the yellow bars (sample) with the cyan ones (theory).',
       done: sampleSize === 10000,
     },
   ]
   const scenarios: Scenario[] = [
-    { label: 'F1 de Mendel', description: 'AA × aa: todos heterocigotos', apply: () => preset(1, ['AA', 'Bb'], ['aa', 'Bb']) },
-    { label: 'F2 de Mendel', description: 'Aa × Aa: proporción 3:1', apply: () => preset(1, ['Aa', 'Bb'], ['Aa', 'Bb']) },
-    { label: 'Retrocruce', description: 'Aa × aa: proporción 1:1', apply: () => preset(1, ['Aa', 'Bb'], ['aa', 'Bb']) },
-    { label: 'Dihíbrido F2', description: 'AaBb × AaBb: proporción 9:3:3:1', apply: () => preset(2, ['Aa', 'Bb'], ['Aa', 'Bb']) },
+    { label: "Mendel's F1", description: 'AA × aa: all heterozygous', apply: () => preset(1, ['AA', 'Bb'], ['aa', 'Bb']) },
+    { label: "Mendel's F2", description: 'Aa × Aa: 3:1 ratio', apply: () => preset(1, ['Aa', 'Bb'], ['Aa', 'Bb']) },
+    { label: 'Test cross', description: 'Aa × aa: 1:1 ratio', apply: () => preset(1, ['Aa', 'Bb'], ['aa', 'Bb']) },
+    { label: 'Dihybrid F2', description: 'AaBb × AaBb: 9:3:3:1 ratio', apply: () => preset(2, ['Aa', 'Bb'], ['Aa', 'Bb']) },
   ]
 
   return (
@@ -106,10 +106,10 @@ export function GeneticsSimulator() {
       <GuidePanel steps={guideSteps} scenarios={scenarios} onReset={reset} />
       <div className="space-y-4">
         <div className="panel grid gap-5 p-5 @2xl:grid-cols-3">
-          <GenotypePicker label="Progenitor 1" value={parentA} genesInUse={genesInUse} onChange={setParentA} />
-          <GenotypePicker label="Progenitor 2" value={parentB} genesInUse={genesInUse} onChange={setParentB} />
+          <GenotypePicker label="Parent 1" value={parentA} genesInUse={genesInUse} onChange={setParentA} />
+          <GenotypePicker label="Parent 2" value={parentB} genesInUse={genesInUse} onChange={setParentB} />
           <div className="space-y-3">
-            <p className="text-xs font-semibold text-mist-100">Tipo de cruce</p>
+            <p className="text-xs font-semibold text-mist-100">Cross type</p>
             <div className="flex gap-2">
               {[1, 2].map((count) => (
                 <button
@@ -118,21 +118,21 @@ export function GeneticsSimulator() {
                   onClick={() => setGenesInUse(count)}
                   className={genesInUse === count ? 'btn-primary text-xs' : 'btn-secondary text-xs'}
                 >
-                  {count === 1 ? 'Monohíbrido' : 'Dihíbrido'}
+                  {count === 1 ? 'Monohybrid' : 'Dihybrid'}
                 </button>
               ))}
             </div>
             <p className="text-xs text-mist-500">
-              Fenotipo P1: {phenotype(a)}
+              Phenotype P1: {phenotype(a)}
               <br />
-              Fenotipo P2: {phenotype(b)}
+              Phenotype P2: {phenotype(b)}
             </p>
           </div>
         </div>
 
         <div className="grid gap-4 @4xl:grid-cols-2">
           <div className="panel overflow-x-auto p-5">
-            <h3 className="mb-3 text-sm font-semibold text-mist-100">Cuadro de Punnett</h3>
+            <h3 className="mb-3 text-sm font-semibold text-mist-100">Punnett square</h3>
             <table className="border-separate border-spacing-1 text-center font-mono text-xs">
               <thead>
                 <tr>
@@ -184,9 +184,9 @@ export function GeneticsSimulator() {
 
           <div className="panel p-5">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-sm font-semibold text-mist-100">Teoría frente a muestra</h3>
+              <h3 className="text-sm font-semibold text-mist-100">Theory vs sample</h3>
               <div className="flex items-center gap-2 text-xs text-mist-300">
-                Descendientes
+                Offspring
                 <select
                   className="rounded-lg border border-white/10 bg-ink-900 px-2 py-1 text-mist-100"
                   value={sampleSize}
@@ -197,7 +197,7 @@ export function GeneticsSimulator() {
                   ))}
                 </select>
                 <button type="button" className="btn-secondary text-xs" onClick={() => setSeed((value) => value + 1)}>
-                  Repetir
+                  Repeat
                 </button>
               </div>
             </div>
@@ -208,13 +208,13 @@ export function GeneticsSimulator() {
                 <YAxis tick={axisStyle} tickLine={false} axisLine={false} unit="%" width={52} />
                 <Tooltip contentStyle={tooltipStyle} />
                 <Legend wrapperStyle={legendStyle} />
-                <Bar dataKey="Teórico" fill="#22d3ee" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="Muestra" fill="#fbbf24" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="Theoretical" fill="#22d3ee" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="Sample" fill="#fbbf24" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
             <p className="mt-2 text-xs text-mist-500">
-              Con pocos descendientes la muestra se desvía de la proporción teórica; con miles se acerca a ella (ley de los
-              grandes números).
+              With few offspring the sample drifts away from the theoretical ratio; with thousands it gets close to it (law of
+              large numbers).
             </p>
           </div>
         </div>

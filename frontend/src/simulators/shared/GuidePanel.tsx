@@ -55,9 +55,9 @@ export function GuidePanel({
           <Compass className="size-4" />
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block text-sm font-semibold text-mist-50">Guía rápida</span>
+          <span className="block text-sm font-semibold text-mist-50">Quick guide</span>
           <span className="block truncate text-xs text-mist-500">
-            {finished ? '¡Completada! Prueba los escenarios o pasa a las lecciones.' : steps[currentIndex].label}
+            {finished ? 'Completed! Try the scenarios or move on to the lessons.' : steps[currentIndex].label}
           </span>
         </span>
         <span className="hidden w-32 sm:block">
@@ -106,7 +106,7 @@ export function GuidePanel({
 
           {finished ? (
             <p className="flex items-center gap-2 rounded-xl border border-emerald-400/20 bg-emerald-400/[0.06] px-3 py-2 text-sm text-emerald-200">
-              <PartyPopper className="size-4" /> Has completado la guía. Ahora prueba un escenario y explica lo que ves.
+              <PartyPopper className="size-4" /> You have completed the guide. Now try a scenario and explain what you see.
             </p>
           ) : null}
 

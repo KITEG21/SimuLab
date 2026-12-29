@@ -20,7 +20,7 @@ import {
   type DmsState,
 } from './engine'
 
-const machineStateLabel = { Idle: 'Libre', Running: 'Produciendo', Starved: 'Sin material', Down: 'Avería' } as const
+const machineStateLabel = { Idle: 'Free', Running: 'Producing', Starved: 'No material', Down: 'Breakdown' } as const
 const machineStatus = { Idle: 'Idle', Running: 'Running', Starved: 'Warning', Down: 'Alarm' } as const
 
 function formatClock(seconds: number) {
@@ -35,21 +35,21 @@ type DmsRole = 'operator' | 'supervisor' | 'warehouse'
 const dmsRoles: RoleOption<DmsRole>[] = [
   {
     id: 'operator',
-    label: 'Operario',
+    label: 'Operator',
     icon: HardHat,
-    description: 'Terminal MES de la estación: la orden asignada, pedir material y registrar por qué se para.',
+    description: "The station's MES terminal: the assigned order, requesting material and recording why it stops.",
   },
   {
     id: 'supervisor',
     label: 'Supervisor',
     icon: LineChart,
-    description: 'Planifica y libera órdenes (MES) y analiza la eficiencia y las pérdidas de cada estación (OEE).',
+    description: 'Plans and releases orders (MES) and analyses the efficiency and losses of each station (OEE).',
   },
   {
     id: 'warehouse',
-    label: 'Almacén',
+    label: 'Warehouse',
     icon: Warehouse,
-    description: 'WMS: atiende las solicitudes de la línea, controla el stock y recibe material del proveedor.',
+    description: 'WMS: handles the line requests, controls stock and receives material from the supplier.',
   },
 ]
 
@@ -77,45 +77,45 @@ export function DmsSimulator() {
 
   const guideSteps: GuideStep[] = [
     {
-      label: 'Como supervisor, libera la orden OF-001',
-      hint: 'En la vista Supervisor, pulsa «Liberar en Fresadora 01» y luego «Iniciar».',
+      label: 'As the supervisor, release order WO-001',
+      hint: 'In the Supervisor view, click “Release on Mill 01” and then “Start”.',
       done: state.orders.some((order) => order.status !== 'Planned') && state.time > 0,
     },
     {
-      label: 'Como operario, pide material cuando la línea se vacíe',
-      hint: 'Usa el escenario «Pedido grande». Cuando la fresadora se pare, pulsa «Solicitar material» en la vista Operario.',
+      label: 'As the operator, request material when the line runs out',
+      hint: 'Use the “Large order” scenario. When the mill stops, click “Request material” in the Operator view.',
       done: state.requests.length > 0,
     },
     {
-      label: 'Como almacén, atiende la solicitud',
-      hint: 'Cambia a la vista Almacén y pulsa «Preparar y entregar».',
+      label: 'As the warehouse, handle the request',
+      hint: 'Switch to the Warehouse view and click “Pick and deliver”.',
       done: state.requests.some((request) => request.status === 'done'),
     },
     {
-      label: 'Como operario, clasifica las paradas',
-      hint: 'En la vista Operario, elige el motivo de cada parada. Luego mira el Pareto de pérdidas en Supervisor.',
+      label: 'As the operator, classify the stops',
+      hint: 'In the Operator view, choose the reason for each stop. Then look at the loss Pareto in Supervisor.',
       done: state.downtimes.some((downtime) => downtime.reasonCode),
     },
   ]
   const scenarios: Scenario[] = [
     {
-      label: 'Turno normal',
-      description: 'Las dos órdenes liberadas y el turno en marcha',
+      label: 'Normal shift',
+      description: 'Both orders released and the shift running',
       apply: () => {
         dispatch({ type: 'reset' })
-        dispatch({ type: 'release', orderId: 'OF-001', machineId: 'mill-01' })
-        dispatch({ type: 'release', orderId: 'OF-002', machineId: 'lathe-01' })
+        dispatch({ type: 'release', orderId: 'WO-001', machineId: 'mill-01' })
+        dispatch({ type: 'release', orderId: 'WO-002', machineId: 'lathe-01' })
         setRole('supervisor')
         setRunning(true)
       },
     },
     {
-      label: 'Pedido grande',
-      description: '60 soportes: la línea se quedará sin material a mitad de orden',
+      label: 'Large order',
+      description: '60 brackets: the line will run out of material halfway through the order',
       apply: () => {
         dispatch({ type: 'reset' })
         dispatch({ type: 'createOrder', productId: 'bracket', target: 60 })
-        dispatch({ type: 'release', orderId: 'OF-003', machineId: 'mill-01' })
+        dispatch({ type: 'release', orderId: 'WO-003', machineId: 'mill-01' })
         setSpeed(10)
         setStationId('mill-01')
         setRole('operator')
@@ -142,13 +142,13 @@ export function DmsSimulator() {
       <div data-tour="dms-controls" className="panel flex flex-wrap items-center gap-3 p-3">
         <button type="button" className="btn-primary" onClick={() => setRunning((value) => !value)}>
           {running ? <Pause className="size-4" /> : <Play className="size-4" />}
-          {running ? 'Pausar' : 'Iniciar'}
+          {running ? 'Pause' : 'Start'}
         </button>
         <button type="button" className="btn-secondary" onClick={restart}>
-          <RotateCcw className="size-4" /> Reiniciar
+          <RotateCcw className="size-4" /> Reset
         </button>
         <label className="flex items-center gap-2 text-xs text-mist-300">
-          Velocidad
+          Speed
           <select
             className="rounded-lg border border-white/10 bg-ink-900 px-2 py-1 text-mist-100"
             value={speed}
@@ -156,7 +156,7 @@ export function DmsSimulator() {
           >
             {[1, 2, 5, 10, 30].map((value) => (
               <option key={value} value={value}>
-                {value * 4}× tiempo real
+                {value * 4}× real time
               </option>
             ))}
           </select>
@@ -164,10 +164,10 @@ export function DmsSimulator() {
         <button type="button" className="btn-ghost text-xs" onClick={tour.start}>
           <CircleHelp className="size-4" /> Tutorial
         </button>
-        <span className="ml-auto font-mono text-sm text-mist-100">Turno · {formatClock(state.time)}</span>
+        <span className="ml-auto font-mono text-sm text-mist-100">Shift · {formatClock(state.time)}</span>
         {idleWhileRunning ? (
           <p className="w-full rounded-lg border border-sky-400/20 bg-sky-400/[0.06] px-3 py-2 text-xs text-sky-200">
-            El reloj avanza pero ninguna estación tiene trabajo: el supervisor debe liberar una orden.
+            The clock is running but no station has work: the supervisor must release an order.
           </p>
         ) : null}
       </div>
@@ -181,15 +181,15 @@ export function DmsSimulator() {
         <p className="rounded-xl border border-amber-400/25 bg-amber-400/[0.06] px-4 py-2.5 text-xs text-amber-100">
           {stoppedStations.map((machine) => `${machine.name}: ${machineStateLabel[machine.state].toLowerCase()}`).join(' · ')}.{' '}
           <button type="button" className="font-semibold text-amber-200 underline" onClick={() => setRole('operator')}>
-            Ver terminal del operario
+            See the operator terminal
           </button>
         </p>
       ) : null}
       {role !== 'warehouse' && openRequests.length > 0 ? (
         <p className="rounded-xl border border-sky-400/25 bg-sky-400/[0.06] px-4 py-2.5 text-xs text-sky-100">
-          {openRequests.length} solicitud(es) de material esperando al almacén.{' '}
+          {openRequests.length} material request(s) waiting for the warehouse.{' '}
           <button type="button" className="font-semibold text-sky-200 underline" onClick={() => setRole('warehouse')}>
-            Ir a Almacén
+            Go to Warehouse
           </button>
         </p>
       ) : null}
@@ -211,7 +211,7 @@ export function DmsSimulator() {
       ) : null}
 
       <div data-tour="dms-log" className="panel p-4">
-        <h3 className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-mist-500">Registro de eventos</h3>
+        <h3 className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-mist-500">Event log</h3>
         <ul className="max-h-40 space-y-1 overflow-y-auto font-mono text-xs">
           {state.log.map((entry, index) => (
             <li
@@ -283,10 +283,10 @@ function OperatorView({
       <section data-tour="dms-terminal" className="panel space-y-5 p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p className="eyebrow">Terminal de estación</p>
+            <p className="eyebrow">Station terminal</p>
             <h3 className="mt-1 text-xl font-semibold text-mist-50">{machine.name}</h3>
             <p className="mt-1 text-sm text-mist-500">
-              {order ? `${order.id} · ${product?.name}` : 'Sin orden asignada: espera a que el supervisor libere una.'}
+              {order ? `${order.id} · ${product?.name}` : 'No order assigned: wait for the supervisor to release one.'}
             </p>
           </div>
           <StatusPill status={machineStatus[machine.state]} label={machineStateLabel[machine.state]} />
@@ -296,7 +296,7 @@ function OperatorView({
           <>
             <div className="grid grid-cols-3 gap-3 text-center">
               <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-4">
-                <p className="text-xs uppercase tracking-[0.16em] text-mist-500">Buenas</p>
+                <p className="text-xs uppercase tracking-[0.16em] text-mist-500">Good</p>
                 <p className="mt-1 font-mono text-3xl font-semibold text-emerald-300">
                   {order.good}
                   <span className="text-base text-mist-500">/{order.target}</span>
@@ -307,7 +307,7 @@ function OperatorView({
                 <p className="mt-1 font-mono text-3xl font-semibold text-rose-300">{order.scrap}</p>
               </div>
               <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-4">
-                <p className="text-xs uppercase tracking-[0.16em] text-mist-500">Material en línea</p>
+                <p className="text-xs uppercase tracking-[0.16em] text-mist-500">Material at the line</p>
                 <p className="mt-1 font-mono text-3xl font-semibold text-mist-50">
                   {Math.min(
                     ...(product?.bom ?? []).map((item) =>
@@ -315,7 +315,7 @@ function OperatorView({
                     ),
                   )}
                 </p>
-                <p className="text-xs text-mist-500">piezas posibles</p>
+                <p className="text-xs text-mist-500">possible parts</p>
               </div>
             </div>
             <ProgressBar value={(order.good / order.target) * 100} showLabel />
@@ -324,19 +324,19 @@ function OperatorView({
 
         {machine.state === 'Starved' ? (
           <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-400/30 bg-amber-400/[0.08] px-4 py-3 text-sm text-amber-100">
-            <span>Estación detenida: falta material en línea para {machine.orderId}.</span>
+            <span>Station stopped: out of material at the line for {machine.orderId}.</span>
             {request ? (
-              <span className="text-xs text-amber-200">Solicitud {request.id} enviada · esperando al almacén</span>
+              <span className="text-xs text-amber-200">Request {request.id} sent · waiting for the warehouse</span>
             ) : (
               <button type="button" className="btn-primary text-sm" onClick={() => dispatch({ type: 'requestMaterial', machineId: machine.id })}>
-                <PackageCheck className="size-4" /> Solicitar material
+                <PackageCheck className="size-4" /> Request material
               </button>
             )}
           </div>
         ) : null}
         {machine.state === 'Down' ? (
           <div role="alert" className="rounded-xl border border-rose-400/30 bg-rose-400/[0.08] px-4 py-3 text-sm text-rose-100">
-            Avería: mantenimiento está interviniendo. La estación se reanudará en {machine.downRemaining} s.
+            Breakdown: maintenance is on it. The station will resume in {machine.downRemaining} s.
           </div>
         ) : null}
       </section>
@@ -354,9 +354,9 @@ function RequestsQueue({ state, dispatch }: { state: DmsState; dispatch: Dispatc
   const machineName = (id: string) => state.machines.find((machine) => machine.id === id)?.name ?? id
   return (
     <section data-tour="dms-requests" className="panel p-5">
-      <h3 className="text-sm font-semibold text-mist-100">Solicitudes de la línea</h3>
+      <h3 className="text-sm font-semibold text-mist-100">Line requests</h3>
       {open.length === 0 ? (
-        <p className="mt-2 text-sm text-mist-500">No hay solicitudes pendientes.</p>
+        <p className="mt-2 text-sm text-mist-500">No pending requests.</p>
       ) : (
         <ul className="mt-3 space-y-2">
           {open.map((request) => (
@@ -365,20 +365,20 @@ function RequestsQueue({ state, dispatch }: { state: DmsState; dispatch: Dispatc
               className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-sky-400/25 bg-sky-400/[0.05] px-4 py-3"
             >
               <span className="text-sm text-mist-100">
-                <span className="font-mono text-sky-200">{request.id}</span> · {machineName(request.machineId)} · orden{' '}
+                <span className="font-mono text-sky-200">{request.id}</span> · {machineName(request.machineId)} · order{' '}
                 {request.orderId}
-                <span className="ml-2 text-xs text-mist-500">esperando {formatClock(state.time - request.createdAt)}</span>
+                <span className="ml-2 text-xs text-mist-500">waiting {formatClock(state.time - request.createdAt)}</span>
               </span>
               <button type="button" className="btn-primary text-sm" onClick={() => dispatch({ type: 'fulfillRequest', requestId: request.id })}>
-                <PackageCheck className="size-4" /> Preparar y entregar
+                <PackageCheck className="size-4" /> Pick and deliver
               </button>
             </li>
           ))}
         </ul>
       )}
       <p className="mt-3 text-xs text-mist-500">
-        Se prepara el material que falta para terminar la orden (con un 10 % de margen por el scrap). Mientras la solicitud
-        espera, la estación sigue parada y pierde disponibilidad.
+        The material needed to finish the order is picked (with a 10 % margin for scrap). While the request waits, the
+        station stays stopped and loses availability.
       </p>
     </section>
   )
@@ -393,7 +393,7 @@ function MesView({ state, dispatch }: { state: DmsState; dispatch: Dispatch }) {
   return (
     <div className="grid gap-4 @3xl:grid-cols-2">
       <div data-tour="dms-orders" className="panel space-y-3 p-5">
-        <h3 className="text-sm font-semibold text-mist-100">Órdenes de fabricación</h3>
+        <h3 className="text-sm font-semibold text-mist-100">Work orders</h3>
         <ul className="space-y-3">
           {state.orders.map((order) => (
             <li key={order.id} className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
@@ -404,7 +404,7 @@ function MesView({ state, dispatch }: { state: DmsState; dispatch: Dispatch }) {
                 </div>
                 <StatusPill
                   status={order.status === 'Planned' ? 'Pending' : order.status}
-                  label={{ Planned: 'Planificada', Running: 'En curso', Completed: 'Completada' }[order.status]}
+                  label={{ Planned: 'Planned', Running: 'In progress', Completed: 'Completed' }[order.status]}
                 />
               </div>
               <ProgressBar className="mt-3" value={(order.good / order.target) * 100} showLabel />
@@ -421,12 +421,12 @@ function MesView({ state, dispatch }: { state: DmsState; dispatch: Dispatch }) {
                       disabled={!freeMachines.includes(machine) || unclassifiedStops(state, machine.id).length > 0}
                       title={
                         unclassifiedStops(state, machine.id).length > 0
-                          ? 'La estación tiene paradas sin clasificar por el operario'
+                          ? 'The station has stops the operator has not classified'
                           : undefined
                       }
                       onClick={() => dispatch({ type: 'release', orderId: order.id, machineId: machine.id })}
                     >
-                      Liberar en {machine.name}
+                      Release on {machine.name}
                     </button>
                   ))}
                 </div>
@@ -436,7 +436,7 @@ function MesView({ state, dispatch }: { state: DmsState; dispatch: Dispatch }) {
         </ul>
         <div className="flex flex-wrap items-end gap-2 border-t border-white/[0.06] pt-3">
           <label className="text-xs text-mist-300">
-            Producto
+            Product
             <select
               className="mt-1 block rounded-lg border border-white/10 bg-ink-900 px-2 py-1.5 text-mist-100"
               value={productId}
@@ -450,7 +450,7 @@ function MesView({ state, dispatch }: { state: DmsState; dispatch: Dispatch }) {
             </select>
           </label>
           <label className="text-xs text-mist-300">
-            Cantidad
+            Quantity
             <input
               type="number"
               min={1}
@@ -464,13 +464,13 @@ function MesView({ state, dispatch }: { state: DmsState; dispatch: Dispatch }) {
             className="btn-primary"
             onClick={() => dispatch({ type: 'createOrder', productId, target })}
           >
-            Crear orden
+            Create order
           </button>
         </div>
       </div>
 
       <div data-tour="dms-stations" className="panel space-y-3 p-5">
-        <h3 className="text-sm font-semibold text-mist-100">Estaciones</h3>
+        <h3 className="text-sm font-semibold text-mist-100">Stations</h3>
         {state.machines.map((machine) => {
           const product = state.products.find(
             (p) => p.id === state.orders.find((o) => o.id === machine.orderId)?.productId,
@@ -482,7 +482,7 @@ function MesView({ state, dispatch }: { state: DmsState; dispatch: Dispatch }) {
                 <StatusPill status={machineStatus[machine.state]} label={machineStateLabel[machine.state]} />
               </div>
               <p className="mt-1 text-xs text-mist-500">
-                {machine.orderId ? `${machine.orderId} · ${product?.name}` : 'Sin orden asignada'}
+                {machine.orderId ? `${machine.orderId} · ${product?.name}` : 'No order assigned'}
               </p>
               {product ? (
                 <ProgressBar className="mt-2" tone="amber" value={(machine.cycleProgress / product.cycleSec) * 100} />
@@ -491,9 +491,9 @@ function MesView({ state, dispatch }: { state: DmsState; dispatch: Dispatch }) {
           )
         })}
         <p className="text-xs text-mist-500">
-          Cada pieza consume materiales de la <strong className="text-mist-300">línea</strong>. Si se agotan, la
-          estación se para hasta que el almacén atiende la solicitud del operario. No se puede liberar otra orden en
-          una estación con paradas sin clasificar.
+          Each part consumes materials from the <strong className="text-mist-300">line</strong>. If they run out, the
+          station stops until the warehouse handles the operator's request. Another order cannot be released on a
+          station with unclassified stops.
         </p>
       </div>
     </div>
@@ -513,9 +513,9 @@ function OeeView({ state }: { state: DmsState }) {
             </div>
             {(
               [
-                ['Disponibilidad', metrics.availability, 'emerald'],
-                ['Rendimiento', metrics.performance, 'amber'],
-                ['Calidad', metrics.quality, 'violet'],
+                ['Availability', metrics.availability, 'emerald'],
+                ['Performance', metrics.performance, 'amber'],
+                ['Quality', metrics.quality, 'violet'],
               ] as const
             ).map(([label, value, tone]) => (
               <div key={label}>
@@ -527,14 +527,14 @@ function OeeView({ state }: { state: DmsState }) {
               </div>
             ))}
             <p className="text-xs text-mist-500">
-              {machine.runSec}s operando · {machine.downSec}s parada · {machine.good}/{machine.total} piezas buenas
+              {machine.runSec}s running · {machine.downSec}s stopped · {machine.good}/{machine.total} good parts
             </p>
           </div>
         )
       })}
       <div className="panel p-5 @2xl:col-span-2">
-        <h3 className="text-sm font-semibold text-mist-100">Pérdidas de disponibilidad por motivo</h3>
-        <p className="mb-4 mt-1 text-xs text-mist-500">Construido con los motivos que registra el operario en su terminal.</p>
+        <h3 className="text-sm font-semibold text-mist-100">Availability losses by reason</h3>
+        <p className="mb-4 mt-1 text-xs text-mist-500">Built from the reasons the operator records at the terminal.</p>
         <LossPareto
           items={state.downtimes.map((downtime) => ({
             reasonCode: downtime.reasonCode,
@@ -543,8 +543,8 @@ function OeeView({ state }: { state: DmsState }) {
         />
       </div>
       <p className="text-xs text-mist-500 @2xl:col-span-2">
-        OEE = Disponibilidad × Rendimiento × Calidad. Las paradas por falta de material y las averías reducen la
-        disponibilidad; el scrap reduce la calidad.
+        OEE = Availability × Performance × Quality. Stops for lack of material and breakdowns reduce availability;
+        scrap reduces quality.
       </p>
     </div>
   )
@@ -557,10 +557,10 @@ function WmsView({ state, dispatch }: { state: DmsState; dispatch: Dispatch }) {
         <thead>
           <tr className="text-left text-xs uppercase tracking-wider text-mist-500">
             <th className="pb-2 font-medium">Material</th>
-            <th className="pb-2 font-medium">Almacén</th>
-            <th className="pb-2 font-medium">Línea</th>
-            <th className="pb-2 font-medium">Mínimo</th>
-            <th className="pb-2 font-medium">Acciones</th>
+            <th className="pb-2 font-medium">Warehouse</th>
+            <th className="pb-2 font-medium">Line</th>
+            <th className="pb-2 font-medium">Minimum</th>
+            <th className="pb-2 font-medium">Actions</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-white/[0.05]">
@@ -571,7 +571,7 @@ function WmsView({ state, dispatch }: { state: DmsState; dispatch: Dispatch }) {
               <tr key={material.id}>
                 <td className="py-3 text-mist-50">{material.name}</td>
                 <td className={clsx('py-3 font-mono', low ? 'text-amber-300' : 'text-mist-100')}>
-                  {material.warehouse} {low ? '· bajo mínimo' : ''}
+                  {material.warehouse} {low ? '· below minimum' : ''}
                 </td>
                 <td className={clsx('py-3 font-mono', material.line === 0 ? 'text-rose-300' : 'text-mist-100')}>
                   {material.line}
@@ -584,14 +584,14 @@ function WmsView({ state, dispatch }: { state: DmsState; dispatch: Dispatch }) {
                       className="btn-secondary text-xs"
                       onClick={() => dispatch({ type: 'pick', materialId: material.id, qty: batch })}
                     >
-                      Picking a línea (+{batch})
+                      Pick to line (+{batch})
                     </button>
                     <button
                       type="button"
                       className="btn-ghost text-xs"
                       onClick={() => dispatch({ type: 'receive', materialId: material.id, qty: batch * 2 })}
                     >
-                      Recibir proveedor (+{batch * 2})
+                      Receive from supplier (+{batch * 2})
                     </button>
                   </div>
                 </td>

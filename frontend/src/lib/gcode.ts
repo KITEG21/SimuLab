@@ -243,11 +243,11 @@ export function parseGcode(source: string, mode: GcodeMode = 'mill'): GcodeResul
     // ---- mill drilling cycle
     if (!lathe && cycle !== null) {
       if (cycleZ === null || cycleR === null) {
-        warn(line, 'Ciclo de taladrado sin Z (fondo) o sin R (plano de aproximación).')
+        warn(line, 'Drilling cycle without Z (depth) or R (retract plane).')
         return
       }
-      if (feed === null || feed <= 0) warn(line, 'Ciclo de taladrado sin avance F.', 'drill-feed')
-      if (toolChanged && !lengthComp) warn(line, 'Taladrado tras un cambio de herramienta sin G43 H: la longitud no está compensada.', 'g43')
+      if (feed === null || feed <= 0) warn(line, 'Drilling cycle without a feed F.', 'drill-feed')
+      if (toolChanged && !lengthComp) warn(line, 'Drilling after a tool change without G43 H: tool length is not compensated.', 'g43')
       if (target.x !== position.x || target.y !== position.y) addSegment('rapid', line, [{ ...target, z: position.z }])
       addSegment('rapid', line, [{ ...position, z: cycleR }])
       addSegment('cut', line, [{ ...position, z: cycleZ }])
@@ -258,22 +258,22 @@ export function parseGcode(source: string, mode: GcodeMode = 'mill'): GcodeResul
     // ---- warnings
     const isCut = motion !== 0
     if (isCut && (feed === null || feed <= 0)) {
-      warn(line, 'Movimiento de corte sin avance F definido.')
+      warn(line, 'Cutting move without a feed F defined.')
     }
     if (!lathe) {
       if (toolChanged && !lengthComp && target.z !== position.z) {
-        warn(line, 'Movimiento en Z tras un cambio de herramienta sin G43 H: el control no compensa la longitud de la herramienta.', 'g43')
+        warn(line, 'Z move after a tool change without G43 H: the control does not compensate the tool length.', 'g43')
       }
       if (motion === 0 && position.z < 0 && (target.x !== position.x || target.y !== position.y)) {
-        warn(line, 'G00 en XY con la herramienta dentro del material (Z < 0): riesgo de colisión.')
+        warn(line, 'G00 in XY with the tool inside the material (Z < 0): collision risk.')
       } else if (motion === 0 && target.z < 0 && target.z < position.z) {
-        warn(line, 'G00 bajando por debajo de Z0: la entrada en el material se hace con G01.')
+        warn(line, 'G00 plunging below Z0: entering the material must be done with G01.')
       }
       if (motion === 1 && target.z > 0 && position.z > 0) {
-        warn(line, 'G01 por encima de la pieza (Z > 0): corte en el aire.')
+        warn(line, 'G01 above the part (Z > 0): cutting air.')
       }
     } else if (isCut && css && maxRpm === null) {
-      warn(line, 'G96 activo sin límite G50 S: al acercarse al centro las rpm crecerían sin límite.', 'g50')
+      warn(line, 'G96 active without a G50 S limit: rpm would grow without bound near the centre.', 'g50')
     }
 
     // ---- geometry
@@ -291,9 +291,9 @@ export function parseGcode(source: string, mode: GcodeMode = 'mill'): GcodeResul
         center = { x: position.x + (i ?? 0), y: position.y + (j ?? 0) }
       } else if (r !== undefined) {
         center = radiusCenter(position, target, r, clockwise)
-        if (!center) warn(line, 'Radio R incompatible con los puntos inicial y final.')
+        if (!center) warn(line, 'Radius R is incompatible with the start and end points.')
       } else {
-        warn(line, lathe ? 'Arco sin centro (I/K) ni radio (R).' : 'Arco sin centro (I/J) ni radio (R).')
+        warn(line, lathe ? 'Arc without a centre (I/K) or radius (R).' : 'Arc without a centre (I/J) or radius (R).')
       }
       points = center ? arcPoints(position, target, center, clockwise) : [target]
     } else {

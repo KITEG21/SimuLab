@@ -23,21 +23,21 @@ import { RealtimeProvider } from '../realtime/RealtimeContext'
 
 const navigation = [
   {
-    title: 'Practicar',
+    title: 'Practice',
     items: [
-      { to: '/simulators', label: 'Simuladores', icon: FlaskConical },
-      { to: '/machines', label: 'Máquinas CNC', icon: Factory },
-      { to: '/simulations', label: 'Historial de lotes', icon: History },
-      { to: '/lab', label: 'Laboratorio IIoT', icon: Radio },
+      { to: '/simulators', label: 'Simulators', icon: FlaskConical },
+      { to: '/machines', label: 'CNC machines', icon: Factory },
+      { to: '/simulations', label: 'Batch history', icon: History },
+      { to: '/lab', label: 'IIoT lab', icon: Radio },
     ],
   },
   {
-    title: 'Aprender',
+    title: 'Learn',
     items: [
       { to: '/tutorial', label: 'Tutorial', icon: CircleHelp },
-      { to: '/academy', label: 'Academia', icon: GraduationCap },
-      { to: '/challenges', label: 'Desafíos', icon: Trophy },
-      { to: '/progress', label: 'Progreso', icon: BarChart3 },
+      { to: '/academy', label: 'Academy', icon: GraduationCap },
+      { to: '/challenges', label: 'Challenges', icon: Trophy },
+      { to: '/progress', label: 'Progress', icon: BarChart3 },
     ],
   },
 ]
@@ -51,7 +51,7 @@ function Brand() {
       </span>
       <div className="leading-tight">
         <p className="text-sm font-semibold tracking-[0.08em] text-mist-50">SIMULAB</p>
-        <p className="text-xs uppercase tracking-[0.24em] text-mist-500">Aprende simulando</p>
+        <p className="text-xs uppercase tracking-[0.24em] text-mist-500">Learn by simulating</p>
       </div>
     </div>
   )
@@ -62,7 +62,7 @@ const instructorRoles = new Set(['Instructor', 'Admin'])
 function NavItems({ onNavigate }: { onNavigate?: () => void }) {
   const { user } = useAuth()
   const groups = instructorRoles.has(user?.role ?? '')
-    ? [...navigation, { title: 'Docencia', items: [{ to: '/class', label: 'Mi clase', icon: Users }] }]
+    ? [...navigation, { title: 'Teaching', items: [{ to: '/class', label: 'My class', icon: Users }] }]
     : navigation
   const link = (to: string, label: string, Icon: typeof LayoutDashboard, end = false) => (
     <NavLink
@@ -79,7 +79,7 @@ function NavItems({ onNavigate }: { onNavigate?: () => void }) {
 
   return (
     <nav className="space-y-5">
-      <div className="space-y-1">{link('/', 'Panel', LayoutDashboard, true)}</div>
+      <div className="space-y-1">{link('/', 'Dashboard', LayoutDashboard, true)}</div>
       {groups.map((group) => (
         <div key={group.title}>
           <p className="mb-2 px-2 text-xs font-semibold uppercase tracking-[0.2em] text-mist-500">{group.title}</p>
@@ -114,10 +114,10 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
               )}
             />
             <span className="text-xs font-medium text-mist-300">
-              {connected ? 'Conectado en tiempo real' : 'Conectando…'}
+              {connected ? 'Live connection' : 'Connecting…'}
             </span>
           </div>
-          <p className="mt-1 text-xs text-mist-500">Planta virtual y simuladores</p>
+          <p className="mt-1 text-xs text-mist-500">Virtual plant and simulators</p>
         </div>
 
         <div className="flex items-center gap-3 rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
@@ -125,14 +125,14 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
             {user?.displayName?.slice(0, 1).toUpperCase() ?? '?'}
           </div>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-xs font-semibold text-mist-100">{user?.displayName ?? 'Usuario'}</p>
+            <p className="truncate text-xs font-semibold text-mist-100">{user?.displayName ?? 'User'}</p>
             <p className="truncate text-xs text-mist-500">{user?.email ?? ''}</p>
           </div>
           <button
             type="button"
             onClick={logout}
             className="rounded-lg p-1.5 text-mist-500 transition hover:bg-white/[0.06] hover:text-rose-300"
-            title="Cerrar sesión"
+            title="Sign out"
           >
             <LogOut className="size-4" />
           </button>
@@ -150,9 +150,9 @@ function MobileTopBar({ onOpen }: { onOpen: () => void }) {
       <div className="flex items-center gap-3">
         <span
           className={clsx('size-2 rounded-full', connected ? 'bg-emerald-400' : 'bg-amber-400')}
-          title={connected ? 'En directo' : 'Conectando'}
+          title={connected ? 'Live' : 'Connecting'}
         />
-        <button type="button" className="btn-secondary px-2.5 py-2" onClick={onOpen} aria-label="Abrir menú">
+        <button type="button" className="btn-secondary px-2.5 py-2" onClick={onOpen} aria-label="Open menu">
           <Menu className="size-4" />
         </button>
       </div>
@@ -174,7 +174,7 @@ function Shell() {
           <button
             type="button"
             className="absolute inset-0 bg-ink-950/80 backdrop-blur-sm"
-            aria-label="Cerrar menú"
+            aria-label="Close menu"
             onClick={() => setMobileOpen(false)}
           />
           <div className="absolute inset-y-0 left-0 w-[280px] border-r border-white/10 bg-ink-900 shadow-2xl">
@@ -182,7 +182,7 @@ function Shell() {
               type="button"
               className="absolute right-3 top-3 rounded-lg p-1.5 text-mist-500 hover:bg-white/10"
               onClick={() => setMobileOpen(false)}
-              aria-label="Cerrar menú"
+              aria-label="Close menu"
             >
               <X className="size-4" />
             </button>

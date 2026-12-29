@@ -26,52 +26,52 @@ export interface FeedEvent {
 
 const eventMeta: Record<string, { label: string; icon: ReactNode; className: string }> = {
   'session.started': {
-    label: 'Sesión iniciada',
+    label: 'Session started',
     icon: <CirclePlay className="size-3.5" />,
     className: 'border-emerald-400/30 bg-emerald-400/10 text-emerald-300',
   },
   'session.completed': {
-    label: 'Sesión completada',
+    label: 'Session completed',
     icon: <CheckCircle2 className="size-3.5" />,
     className: 'border-emerald-400/30 bg-emerald-400/10 text-emerald-300',
   },
   'state.changed': {
-    label: 'Cambio de estado',
+    label: 'State change',
     icon: <Activity className="size-3.5" />,
     className: 'border-sky-400/30 bg-sky-400/10 text-sky-300',
   },
   'production.cycle': {
-    label: 'Producción',
+    label: 'Production',
     icon: <Package className="size-3.5" />,
     className: 'border-cyan-400/30 bg-cyan-400/10 text-cyan-300',
   },
   'alarm.raised': {
-    label: 'Alarma',
+    label: 'Alarm',
     icon: <AlertTriangle className="size-3.5" />,
     className: 'border-rose-400/30 bg-rose-400/10 text-rose-300',
   },
   'alarm.cleared': {
-    label: 'Alarma resuelta',
+    label: 'Alarm cleared',
     icon: <BellOff className="size-3.5" />,
     className: 'border-emerald-400/30 bg-emerald-400/10 text-emerald-300',
   },
   'downtime.started': {
-    label: 'Parada',
+    label: 'Stop',
     icon: <CirclePause className="size-3.5" />,
     className: 'border-amber-400/30 bg-amber-400/10 text-amber-300',
   },
   'downtime.ended': {
-    label: 'Fin de parada',
+    label: 'Stop ended',
     icon: <TimerOff className="size-3.5" />,
     className: 'border-emerald-400/30 bg-emerald-400/10 text-emerald-300',
   },
   telemetry: {
-    label: 'Telemetría',
+    label: 'Telemetry',
     icon: <Gauge className="size-3.5" />,
     className: 'border-white/10 bg-white/[0.04] text-mist-300',
   },
   'fault.injected': {
-    label: 'Fallo inyectado',
+    label: 'Fault injected',
     icon: <Zap className="size-3.5" />,
     className: 'border-violet-400/30 bg-violet-400/10 text-violet-300',
   },
@@ -88,43 +88,43 @@ function summarizeEvent(event: FeedEvent): string {
     case 'production.cycle': {
       const count = asNumber(data.count) ?? 0
       const scrap = asNumber(data.scrapCount) ?? 0
-      return `${count} pieza${count === 1 ? '' : 's'}${scrap > 0 ? ` · ${scrap} scrap` : ''}`
+      return `${count} part${count === 1 ? '' : 's'}${scrap > 0 ? ` · ${scrap} scrap` : ''}`
     }
     case 'alarm.raised': {
-      const code = typeof data.code === 'string' ? data.code : 'ALARMA'
+      const code = typeof data.code === 'string' ? data.code : 'ALARM'
       const message = typeof data.message === 'string' ? data.message : ''
       return `${code}${message ? ` · ${message}` : ''}`
     }
     case 'alarm.cleared':
-      return typeof data.code === 'string' ? `${data.code} resuelta` : 'Alarma resuelta'
+      return typeof data.code === 'string' ? `${data.code} cleared` : 'Alarm cleared'
     case 'downtime.started': {
-      const reason = typeof data.reason === 'string' ? data.reason : 'Parada'
+      const reason = typeof data.reason === 'string' ? data.reason : 'Stop'
       const category = typeof data.category === 'string' ? ` · ${data.category}` : ''
       return `${reason}${category}`
     }
     case 'downtime.ended':
-      return typeof data.reason === 'string' ? `Reanudado · ${data.reason}` : 'Producción reanudada'
+      return typeof data.reason === 'string' ? `Resumed · ${data.reason}` : 'Production resumed'
     case 'telemetry': {
       const rpm = asNumber(data.spindleRpm)
       const load = asNumber(data.loadPct)
       const parts: string[] = []
       if (rpm !== null) parts.push(`${Math.round(rpm)} rpm`)
-      if (load !== null) parts.push(`carga ${load.toFixed(0)}%`)
-      return parts.join(' · ') || 'Datos de proceso'
+      if (load !== null) parts.push(`load ${load.toFixed(0)}%`)
+      return parts.join(' · ') || 'Process data'
     }
     case 'session.started': {
       const target = asNumber(data.targetCount)
-      return target !== null ? `Objetivo: ${target} piezas` : 'Nueva sesión'
+      return target !== null ? `Target: ${target} parts` : 'New session'
     }
     case 'session.completed': {
       const total = asNumber(data.totalCount)
-      const reason = typeof data.reason === 'string' ? data.reason : 'Finalizada'
-      return `${reason}${total !== null ? ` · ${total} piezas` : ''}`
+      const reason = typeof data.reason === 'string' ? data.reason : 'Finished'
+      return `${reason}${total !== null ? ` · ${total} parts` : ''}`
     }
     case 'state.changed':
-      return typeof data.state === 'string' ? `Estado: ${statusLabels[data.state] ?? data.state}` : 'Cambio de estado'
+      return typeof data.state === 'string' ? `State: ${statusLabels[data.state] ?? data.state}` : 'State change'
     case 'fault.injected':
-      return typeof data.fault === 'string' ? data.fault : 'Fallo inyectado'
+      return typeof data.fault === 'string' ? data.fault : 'Fault injected'
     default:
       return event.type
   }
@@ -132,7 +132,7 @@ function summarizeEvent(event: FeedEvent): string {
 
 export function EventFeed({
   events,
-  emptyLabel = 'Aún no hay eventos. Inicia una simulación para ver el flujo en directo.',
+  emptyLabel = 'No events yet. Start a simulation to see the live stream.',
   compact = false,
 }: {
   events: FeedEvent[]

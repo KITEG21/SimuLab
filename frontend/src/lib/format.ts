@@ -1,5 +1,5 @@
 export function formatNumber(value: number, digits = 0): string {
-  return new Intl.NumberFormat('es-ES', {
+  return new Intl.NumberFormat('en-US', {
     minimumFractionDigits: digits,
     maximumFractionDigits: digits,
   }).format(Number.isFinite(value) ? value : 0)
@@ -13,7 +13,7 @@ export function formatDateTime(value: string | null | undefined): string {
   if (!value) return '—'
   const date = new Date(value)
   if (Number.isNaN(date.getTime())) return '—'
-  return new Intl.DateTimeFormat('es-ES', {
+  return new Intl.DateTimeFormat('en-US', {
     day: '2-digit',
     month: 'short',
     year: 'numeric',
@@ -26,7 +26,7 @@ export function formatDate(value: string | null | undefined): string {
   if (!value) return '—'
   const date = new Date(value)
   if (Number.isNaN(date.getTime())) return '—'
-  return new Intl.DateTimeFormat('es-ES', {
+  return new Intl.DateTimeFormat('en-US', {
     day: '2-digit',
     month: 'short',
     year: 'numeric',
@@ -37,7 +37,7 @@ export function formatTime(value: string | null | undefined): string {
   if (!value) return '—'
   const date = new Date(value)
   if (Number.isNaN(date.getTime())) return '—'
-  return new Intl.DateTimeFormat('es-ES', {
+  return new Intl.DateTimeFormat('en-US', {
     hour: '2-digit',
     minute: '2-digit',
     second: '2-digit',
@@ -49,7 +49,7 @@ export function relativeTime(value: string | null | undefined): string {
   const date = new Date(value)
   if (Number.isNaN(date.getTime())) return '—'
   const seconds = Math.round((date.getTime() - Date.now()) / 1000)
-  const formatter = new Intl.RelativeTimeFormat('es-ES', { numeric: 'auto' })
+  const formatter = new Intl.RelativeTimeFormat('en-US', { numeric: 'auto' })
 
   const abs = Math.abs(seconds)
   if (abs < 60) return formatter.format(seconds, 'second')
@@ -92,83 +92,83 @@ export function oeeColor(value: number): string {
 }
 
 export const faultProfiles = [
-  { value: 'none', label: 'Sin fallos', hint: 'Producción estable, ideal para aprender.' },
-  { value: 'random', label: 'Aleatorio', hint: 'Paradas imprevisibles y alarmas esporádicas.' },
+  { value: 'none', label: 'No faults', hint: 'Stable production, ideal for learning.' },
+  { value: 'random', label: 'Random', hint: 'Unpredictable stops and occasional alarms.' },
   {
     value: 'breakdown',
-    label: 'Avería',
-    hint: 'La herramienta montada ya está medio gastada: si no la cambias a tiempo, rompe y para el husillo.',
+    label: 'Breakdown',
+    hint: 'The mounted tool is already half worn: if you do not change it in time, it breaks and stops the spindle.',
   },
   {
     value: 'quality-drift',
-    label: 'Deriva de calidad',
-    hint: 'El filo se gasta rápido y el scrap crece con el desgaste. Vigila la vibración.',
+    label: 'Quality drift',
+    hint: 'The cutting edge wears fast and scrap grows with wear. Watch the vibration.',
   },
   {
     value: 'planned-maintenance',
-    label: 'Mantenimiento',
-    hint: 'Parada planificada (incluye cambio de herramienta): no resta disponibilidad.',
+    label: 'Maintenance',
+    hint: 'Planned stop (includes a tool change): it does not reduce availability.',
   },
 ] as const
 
 export const difficultyLabels: Record<string, string> = {
-  Beginner: 'Inicial',
-  Intermediate: 'Intermedio',
-  Advanced: 'Avanzado',
+  Beginner: 'Beginner',
+  Intermediate: 'Intermediate',
+  Advanced: 'Advanced',
 }
 
 export const levelLabels: Record<string, string> = {
-  Beginner: 'Inicial',
-  Intermediate: 'Intermedio',
-  Advanced: 'Avanzado',
+  Beginner: 'Beginner',
+  Intermediate: 'Intermediate',
+  Advanced: 'Advanced',
 }
 
 export const machineTypeLabels: Record<string, string> = {
-  Turning: 'Torneado',
-  Milling: 'Fresado',
+  Turning: 'Turning',
+  Milling: 'Milling',
 }
 
-/** Spanish labels for backend enum values, so raw states like "Idle" never reach the UI. */
+/** Readable labels for backend enum values, so raw states like "NotStarted" never reach the UI. */
 export const statusLabels: Record<string, string> = {
-  Running: 'En marcha',
-  Paused: 'Pausada',
-  Idle: 'En espera',
-  Offline: 'Desconectada',
-  Alarm: 'Alarma',
-  Maintenance: 'Mantenimiento',
-  Pending: 'Pendiente',
-  Completed: 'Completada',
-  Stopped: 'Detenida',
-  Failed: 'Fallida',
+  Running: 'Running',
+  Paused: 'Paused',
+  Idle: 'Idle',
+  Offline: 'Offline',
+  Alarm: 'Alarm',
+  Maintenance: 'Maintenance',
+  Pending: 'Pending',
+  Completed: 'Completed',
+  Stopped: 'Stopped',
+  Failed: 'Failed',
   Info: 'Info',
-  Warning: 'Aviso',
-  Critical: 'Crítica',
-  NotStarted: 'Sin empezar',
-  InProgress: 'En curso',
+  Warning: 'Warning',
+  Critical: 'Critical',
+  NotStarted: 'Not started',
+  InProgress: 'In progress',
 }
 
 export const eventTypeLabels: Record<string, string> = {
-  'session.started': 'Sesión iniciada',
-  'session.completed': 'Sesión completada',
-  'state.changed': 'Cambio de estado',
-  'production.cycle': 'Producción',
-  'alarm.raised': 'Alarma',
-  'alarm.cleared': 'Alarma resuelta',
-  'downtime.started': 'Parada',
-  'downtime.ended': 'Fin de parada',
-  telemetry: 'Telemetría',
-  'fault.injected': 'Fallo inyectado',
+  'session.started': 'Session started',
+  'session.completed': 'Session completed',
+  'state.changed': 'State change',
+  'production.cycle': 'Production',
+  'alarm.raised': 'Alarm',
+  'alarm.cleared': 'Alarm cleared',
+  'downtime.started': 'Stop',
+  'downtime.ended': 'Stop ended',
+  telemetry: 'Telemetry',
+  'fault.injected': 'Fault injected',
 }
 
 /** Mirror of backend DowntimeReasons.cs (the API validates codes against it). */
 export const downtimeReasons = [
-  { code: 'breakdown', label: 'Avería de máquina', description: 'Fallo mecánico o eléctrico que obliga a intervenir.' },
-  { code: 'jam', label: 'Atasco o microparada', description: 'Parada corta: viruta, pieza mal colocada, sensor.' },
-  { code: 'tooling', label: 'Herramienta', description: 'Cambio o rotura de herramienta no previsto.' },
-  { code: 'material', label: 'Falta de material', description: 'La estación espera material o piezas.' },
-  { code: 'maintenance', label: 'Mantenimiento planificado', description: 'Intervención programada de antemano.' },
-  { code: 'quality', label: 'Ajuste por calidad', description: 'Parada para corregir piezas fuera de tolerancia.' },
-  { code: 'other', label: 'Otro', description: 'Causa no recogida en el catálogo.' },
+  { code: 'breakdown', label: 'Machine breakdown', description: 'Mechanical or electrical failure that requires intervention.' },
+  { code: 'jam', label: 'Jam or minor stop', description: 'Short stop: chips, misplaced part, sensor.' },
+  { code: 'tooling', label: 'Tooling', description: 'Unplanned tool change or breakage.' },
+  { code: 'material', label: 'Material shortage', description: 'The station is waiting for material or parts.' },
+  { code: 'maintenance', label: 'Planned maintenance', description: 'Work scheduled in advance.' },
+  { code: 'quality', label: 'Quality adjustment', description: 'Stop to correct out-of-tolerance parts.' },
+  { code: 'other', label: 'Other', description: 'Cause not listed in the catalogue.' },
 ] as const
 
 export const downtimeReasonLabel = (code: string | null | undefined) =>

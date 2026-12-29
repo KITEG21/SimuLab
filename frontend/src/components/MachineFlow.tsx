@@ -6,9 +6,9 @@ import { formatNumber } from '../lib/format'
 import { OeeFactorBar, OeeGauge } from './OeeGauge'
 
 const phases = [
-  { title: 'Configura', detail: 'Elige piezas, duración y fallos' },
-  { title: 'Produce', detail: 'Controla la sesión en vivo' },
-  { title: 'Analiza', detail: 'Interpreta el OEE del lote' },
+  { title: 'Configure', detail: 'Choose parts, duration and faults' },
+  { title: 'Produce', detail: 'Control the live session' },
+  { title: 'Analyse', detail: 'Interpret the batch OEE' },
 ]
 
 /** Three-step indicator so the learner always knows where they are in a production run. */
@@ -57,15 +57,15 @@ function adviceFor(oee: { availabilityPct: number; performancePct: number; quali
   const factors = [
     {
       value: oee.availabilityPct,
-      text: 'La disponibilidad fue tu factor más bajo: las paradas consumieron tiempo de la orden. Una rotura cuesta 20 s; un cambio de herramienta a tiempo, 8 s. Vigila la vibración y cambia antes de que rompa.',
+      text: 'Availability was your lowest factor: stops ate into the order time. A breakage costs 20 s; a timely tool change, 8 s. Watch the vibration and change the tool before it breaks.',
     },
     {
       value: oee.performancePct,
-      text: 'El rendimiento fue tu factor más bajo: el ciclo real fue más lento que el ideal (definido con Vc y f al 130 %). Sube primero el avance (desgasta poco, hasta el límite de acabado) y luego la velocidad.',
+      text: 'Performance was your lowest factor: the real cycle was slower than the ideal one (defined with Vc and f at 130 %). Raise the feed first (it causes little wear, up to the finish limit) and then the speed.',
     },
     {
       value: oee.qualityPct,
-      text: 'La calidad fue tu factor más bajo: demasiadas piezas acabaron en scrap. Revisa dos causas: herramienta gastada (cámbiala antes) o avance demasiado alto (Ra fuera del plano).',
+      text: 'Quality was your lowest factor: too many parts ended up as scrap. Check two causes: a worn tool (change it sooner) or too high a feed (Ra outside the drawing).',
     },
   ]
   return factors.reduce((lowest, factor) => (factor.value < lowest.value ? factor : lowest)).text
@@ -82,28 +82,28 @@ export function BatchResult({ sessionId, onDismiss }: { sessionId: string; onDis
     <section className="panel overflow-hidden border-emerald-400/20">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.05] px-5 py-4">
         <div>
-          <p className="eyebrow">Paso 3 · Analiza</p>
-          <h2 className="mt-1 text-lg font-semibold text-mist-50">Resultado del lote</h2>
+          <p className="eyebrow">Step 3 · Analyse</p>
+          <h2 className="mt-1 text-lg font-semibold text-mist-50">Batch result</h2>
           {session.completionReason ? <p className="mt-1 text-xs text-mist-500">{session.completionReason}</p> : null}
         </div>
         <div className="flex gap-2">
           <Link to="/challenges" className="btn-secondary">
-            <Trophy className="size-4" /> Comprobar desafíos
+            <Trophy className="size-4" /> Check challenges
           </Link>
           <button type="button" className="btn-primary" onClick={onDismiss}>
-            <RotateCcw className="size-4" /> Lanzar otro lote
+            <RotateCcw className="size-4" /> Run another batch
           </button>
         </div>
       </div>
       <div className="grid gap-5 p-5 sm:grid-cols-[auto_1fr] sm:items-center">
         <OeeGauge value={oee.oeePct} size={120} label="OEE" />
         <div className="space-y-3">
-          <OeeFactorBar label="Disponibilidad" value={oee.availabilityPct} />
-          <OeeFactorBar label="Rendimiento" value={oee.performancePct} />
-          <OeeFactorBar label="Calidad" value={oee.qualityPct} />
+          <OeeFactorBar label="Availability" value={oee.availabilityPct} />
+          <OeeFactorBar label="Performance" value={oee.performancePct} />
+          <OeeFactorBar label="Quality" value={oee.qualityPct} />
           <p className="text-xs text-mist-500">
-            {formatNumber(session.goodCount)} buenas · {formatNumber(session.scrapCount)} scrap de{' '}
-            {formatNumber(session.targetCount)} objetivo
+            {formatNumber(session.goodCount)} good · {formatNumber(session.scrapCount)} scrap of{' '}
+            {formatNumber(session.targetCount)} target
           </p>
         </div>
         <p className="flex items-start gap-2 rounded-xl border border-amber-400/20 bg-amber-400/[0.05] px-3 py-2.5 text-sm text-amber-100 sm:col-span-2">

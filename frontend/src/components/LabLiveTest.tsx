@@ -11,11 +11,11 @@ import { ProgressBar, StatusPill } from './ui'
 const QUICK_TEST = { targetCount: 12, plannedMinutes: 3 }
 
 const stages = [
-  { icon: Cpu, title: 'Simulador', detail: 'genera el evento' },
-  { icon: Radio, title: 'Broker MQTT', detail: 'lo publica en un tópico' },
-  { icon: Server, title: 'API · ingesta', detail: 'valida y deduplica' },
-  { icon: Database, title: 'PostgreSQL + SignalR', detail: 'guarda y difunde' },
-  { icon: MonitorSmartphone, title: 'Tu pantalla', detail: 'lo muestra aquí' },
+  { icon: Cpu, title: 'Simulator', detail: 'generates the event' },
+  { icon: Radio, title: 'MQTT broker', detail: 'publishes it on a topic' },
+  { icon: Server, title: 'API · ingestion', detail: 'validates and deduplicates' },
+  { icon: Database, title: 'PostgreSQL + SignalR', detail: 'stores and broadcasts' },
+  { icon: MonitorSmartphone, title: 'Your screen', detail: 'shows it here' },
 ]
 
 /**
@@ -50,12 +50,12 @@ export function LabLiveTest({ eventsTopicPattern, embedded = false }: { eventsTo
       { ...QUICK_TEST, faultProfile: profile, cuttingSpeedPct: 100, feedPct: 100, simulationSpeed: 1 },
       {
         onSuccess: () =>
-          toast.push('Prueba lanzada', {
+          toast.push('Test started', {
             tone: 'success',
-            description: `${machine.name} producirá ${QUICK_TEST.targetCount} piezas. Mira cómo llegan los eventos.`,
+            description: `${machine.name} will produce ${QUICK_TEST.targetCount} parts. Watch the events arrive.`,
           }),
         onError: (error) =>
-          toast.push('No se pudo lanzar la prueba', {
+          toast.push('Could not start the test', {
             tone: 'error',
             description: error instanceof Error ? error.message : undefined,
           }),
@@ -67,11 +67,11 @@ export function LabLiveTest({ eventsTopicPattern, embedded = false }: { eventsTo
     <section className="panel overflow-hidden">
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-white/[0.05] px-5 py-4">
         <div>
-          <p className="eyebrow">Pruébalo</p>
-          <h2 className="mt-1 text-lg font-semibold text-mist-50">Sigue un evento de la máquina a tu pantalla</h2>
+          <p className="eyebrow">Try it</p>
+          <h2 className="mt-1 text-lg font-semibold text-mist-50">Follow an event from the machine to your screen</h2>
           <p className="mt-1 max-w-2xl text-sm text-mist-500">
-            Lanza un lote corto y observa cómo cada evento atraviesa el pipeline. Pulsa cualquier evento para ver el
-            mensaje JSON exacto que viajó por el broker.
+            Run a short batch and watch each event travel through the pipeline. Click any event to see the exact
+            JSON message that went through the broker.
           </p>
         </div>
         <span
@@ -83,7 +83,7 @@ export function LabLiveTest({ eventsTopicPattern, embedded = false }: { eventsTo
           )}
         >
           <span className="size-1.5 rounded-full bg-current" />
-          {realtime.connected ? 'Recibiendo en directo' : 'Conectando…'}
+          {realtime.connected ? 'Receiving live' : 'Connecting…'}
         </span>
       </div>
 
@@ -91,7 +91,7 @@ export function LabLiveTest({ eventsTopicPattern, embedded = false }: { eventsTo
         {/* 1 · launch */}
         <div data-tour="lab-launch" className="flex flex-wrap items-end gap-3 rounded-xl border border-white/[0.06] bg-white/[0.02] p-4">
           <label className="text-xs text-mist-300">
-            Máquina
+            Machine
             <select
               className="mt-1 block rounded-lg border border-white/10 bg-ink-900 px-2 py-1.5 text-sm text-mist-100"
               value={machine?.id ?? ''}
@@ -99,13 +99,13 @@ export function LabLiveTest({ eventsTopicPattern, embedded = false }: { eventsTo
             >
               {machines.map((item) => (
                 <option key={item.id} value={item.id}>
-                  {item.name} {item.activeSession ? '(en marcha)' : ''}
+                  {item.name} {item.activeSession ? '(running)' : ''}
                 </option>
               ))}
             </select>
           </label>
           <label className="text-xs text-mist-300">
-            Perfil de fallo
+            Fault profile
             <select
               className="mt-1 block rounded-lg border border-white/10 bg-ink-900 px-2 py-1.5 text-sm text-mist-100"
               value={profile}
@@ -125,19 +125,19 @@ export function LabLiveTest({ eventsTopicPattern, embedded = false }: { eventsTo
             disabled={!machine || busy || startSession.isPending}
           >
             <Play className="size-4" />
-            {startSession.isPending ? 'Lanzando…' : `Lanzar prueba rápida (${QUICK_TEST.targetCount} piezas)`}
+            {startSession.isPending ? 'Starting…' : `Run quick test (${QUICK_TEST.targetCount} parts)`}
           </button>
           {machine?.activeSession ? (
             <div className="flex min-w-56 flex-1 items-center gap-3">
               <StatusPill status={machine.activeSession.status} />
               <ProgressBar className="flex-1" value={machine.activeSession.progressPercent} showLabel />
               <Link to={`/machines/${machine.id}`} className="text-xs font-semibold text-glow-soft hover:underline">
-                Controlar
+                Control
               </Link>
             </div>
           ) : (
             <p className="flex-1 text-xs text-mist-500">
-              {faultProfiles.find((item) => item.value === profile)?.hint} Dura unos {QUICK_TEST.plannedMinutes} min.
+              {faultProfiles.find((item) => item.value === profile)?.hint} It takes about {QUICK_TEST.plannedMinutes} min.
             </p>
           )}
         </div>
@@ -145,7 +145,7 @@ export function LabLiveTest({ eventsTopicPattern, embedded = false }: { eventsTo
         {/* 2 · pipeline */}
         <div data-tour="lab-pipeline">
           <div className="mb-2 flex items-center justify-between text-xs text-mist-500">
-            <span>Recorrido del último evento</span>
+            <span>Path of the latest event</span>
             <span>
               {latest ? (
                 <>
@@ -153,14 +153,14 @@ export function LabLiveTest({ eventsTopicPattern, embedded = false }: { eventsTo
                   {latest.machineCode} · {relativeTime(latest.occurredAt)}
                 </>
               ) : (
-                'Aún no ha llegado ningún evento en esta visita'
+                'No event has arrived during this visit yet'
               )}
             </span>
           </div>
           <ol className="grid gap-2 sm:grid-cols-5">
             {stages.map((stage, index) => {
               const Icon = stage.icon
-              const skipped = embedded && stage.title === 'Broker MQTT'
+              const skipped = embedded && stage.title === 'MQTT broker'
               return (
                 <li
                   // Re-keying on each event restarts the one-shot flash animation.
@@ -175,7 +175,7 @@ export function LabLiveTest({ eventsTopicPattern, embedded = false }: { eventsTo
                   <Icon className="size-4 text-glow-soft" />
                   <p className="mt-2 text-xs font-semibold text-mist-100">{stage.title}</p>
                   <p className="text-xs text-mist-500">
-                    {skipped ? 'no se usa en modo embebido: el evento va directo a la API' : stage.detail}
+                    {skipped ? 'not used in embedded mode: the event goes straight to the API' : stage.detail}
                   </p>
                   {index < stages.length - 1 ? (
                     <ArrowRight className="absolute -right-2.5 top-1/2 hidden size-4 -translate-y-1/2 text-mist-700 sm:block" />
@@ -190,11 +190,11 @@ export function LabLiveTest({ eventsTopicPattern, embedded = false }: { eventsTo
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div data-tour="lab-events">
             <div className="mb-2 flex flex-wrap items-center gap-1.5">
-              <span className="mr-1 text-xs text-mist-500">Eventos en directo ({events.length})</span>
+              <span className="mr-1 text-xs text-mist-500">Live events ({events.length})</span>
               {types.length > 1 ? (
                 <>
                   <FilterChip active={typeFilter === null} onClick={() => setTypeFilter(null)}>
-                    Todos
+                    All
                   </FilterChip>
                   {types.map((type) => (
                     <FilterChip key={type} active={typeFilter === type} onClick={() => setTypeFilter(type)}>
@@ -206,7 +206,7 @@ export function LabLiveTest({ eventsTopicPattern, embedded = false }: { eventsTo
             </div>
             {visible.length === 0 ? (
               <p className="rounded-xl border border-dashed border-white/10 px-4 py-10 text-center text-sm text-mist-500">
-                Lanza una prueba rápida y los eventos aparecerán aquí en cuanto la API los reciba.
+                Run a quick test and the events will appear here as soon as the API receives them.
               </p>
             ) : (
               <ul className="max-h-72 space-y-1 overflow-y-auto pr-1">
@@ -227,7 +227,7 @@ export function LabLiveTest({ eventsTopicPattern, embedded = false }: { eventsTo
                         <span className="ml-2 font-mono text-xs text-mist-500">{event.machineCode}</span>
                       </span>
                       <span className="shrink-0 font-mono text-xs text-mist-500">
-                        {new Date(event.occurredAt).toLocaleTimeString('es-ES')}
+                        {new Date(event.occurredAt).toLocaleTimeString('en-US')}
                       </span>
                     </button>
                   </li>
@@ -241,10 +241,10 @@ export function LabLiveTest({ eventsTopicPattern, embedded = false }: { eventsTo
               <Network className="size-3.5" />
               {selected ? (
                 <>
-                  Tópico: <code className="font-mono text-glow-soft">{selected.topic || eventsTopicPattern}</code>
+                  Topic: <code className="font-mono text-glow-soft">{selected.topic || eventsTopicPattern}</code>
                 </>
               ) : (
-                'Mensaje seleccionado'
+                'Selected message'
               )}
             </p>
             <pre className="max-h-72 overflow-auto rounded-xl border border-white/10 bg-ink-950 p-4 font-mono text-xs leading-5 text-mist-100">
@@ -261,7 +261,7 @@ export function LabLiveTest({ eventsTopicPattern, embedded = false }: { eventsTo
                     null,
                     2,
                   )
-                : '// Selecciona un evento para ver su contenido'}
+                : '// Select an event to see its content'}
             </pre>
           </div>
         </div>

@@ -37,25 +37,25 @@ export function MachineCard({ machine }: { machine: Machine }) {
         ) : (
           <div className="flex size-[92px] flex-col items-center justify-center rounded-full border border-dashed border-white/10 text-center">
             <span className="font-mono text-lg text-mist-500">—</span>
-            <span className="text-xs uppercase tracking-widest text-mist-500">Sin datos</span>
+            <span className="text-xs uppercase tracking-widest text-mist-500">No data</span>
           </div>
         )}
 
         <div className="min-w-0 flex-1 space-y-2 text-xs">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-mist-500">Controlador</span>
+            <span className="text-mist-500">Controller</span>
             <span className="truncate font-mono text-mist-100">{machine.controller}</span>
           </div>
           <div className="flex items-center justify-between gap-2">
-            <span className="text-mist-500">Ejes</span>
+            <span className="text-mist-500">Axes</span>
             <span className="font-mono text-mist-100">{machine.axisCount}</span>
           </div>
           <div className="flex items-center justify-between gap-2">
-            <span className="text-mist-500">Ciclo ideal</span>
+            <span className="text-mist-500">Ideal cycle</span>
             <span className="font-mono text-mist-100">{formatSeconds(machine.idealCycleTimeSeconds)}</span>
           </div>
           <div className="flex items-center justify-between gap-2">
-            <span className="text-mist-500">Piezas</span>
+            <span className="text-mist-500">Parts</span>
             <span className="font-mono text-mist-100">
               {session ? `${formatNumber(session.totalCount)} / ${formatNumber(session.targetCount)}` : '—'}
             </span>
@@ -66,7 +66,7 @@ export function MachineCard({ machine }: { machine: Machine }) {
       {session ? (
         <div className="mt-4">
           <div className="mb-1.5 flex items-center justify-between text-xs">
-            <span className="text-mist-500">{session.status === 'Paused' ? 'Pausada' : 'En producción'}</span>
+            <span className="text-mist-500">{session.status === 'Paused' ? 'Paused' : 'In production'}</span>
             <span className="font-mono text-mist-300">{session.progressPercent.toFixed(0)}%</span>
           </div>
           <ProgressBar
@@ -77,7 +77,7 @@ export function MachineCard({ machine }: { machine: Machine }) {
       ) : (
         <div className="mt-4 flex items-center gap-2 rounded-lg border border-dashed border-white/10 px-3 py-2 text-xs text-mist-500">
           <span className="size-1.5 rounded-full bg-mist-700" />
-          Lista para iniciar una simulación
+          Ready to start a simulation
         </div>
       )}
 
@@ -90,12 +90,12 @@ export function MachineCard({ machine }: { machine: Machine }) {
           {machine.activeAlarms > 0 ? (
             <span className="inline-flex items-center gap-1 text-rose-300">
               <TriangleAlert className="size-3" />
-              {machine.activeAlarms} alarma{machine.activeAlarms === 1 ? '' : 's'}
+              {machine.activeAlarms} alarm{machine.activeAlarms === 1 ? '' : 's'}
             </span>
           ) : null}
         </div>
         <span className="inline-flex items-center gap-1 text-xs font-semibold text-glow-soft opacity-70 transition group-hover:opacity-100">
-          Abrir
+          Open
           <ArrowUpRight className="size-3.5" />
         </span>
       </div>
