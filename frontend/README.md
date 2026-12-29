@@ -1,32 +1,32 @@
-# React + TypeScript + Vite
+# SimuLab frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React 19 + TypeScript single-page app for SimuLab, built with Vite, Tailwind CSS 4, React Router, TanStack Query, Recharts and the SignalR client. See the [root README](../README.md) for the full stack and how to run everything together.
 
-Currently, two official plugins are available:
+## Scripts
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev       # dev server on http://localhost:5173 (proxies /api and /hubs to the API)
+npm test          # Vitest
+npm run build     # type-check (tsc -b) + production build
+npm run lint      # oxlint
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+The dev server proxies to `http://localhost:5080` by default. Point it at another API with `API_PROXY_TARGET`, for example `API_PROXY_TARGET=http://localhost:5081 npm run dev`.
+
+## Layout
+
+```text
+src/
+  api/          Typed REST client, endpoints and React Query hooks
+  auth/         JWT session and route guards
+  realtime/     SignalR connection, live events and telemetry buffers
+  components/   UI kit, charts, event feed, downtime classifier
+    lesson-widgets/  Markdown renderer, G-code viewer, exercises, diagrams, cutting calculator
+  lib/          Formatting, G-code interpreter (twin of the server's) and process model
+  simulators/   In-browser simulators (DMS, PLC ladder, population, genetics, predator-prey, enzymes)
+  tutorial/     Guided tours over the real screens
+  pages/        Route components
+```
+
+`src/lib/gcode-fixtures.json` is shared with the backend tests, so the viewer and the server-side grader stay in agreement.
