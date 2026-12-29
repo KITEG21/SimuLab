@@ -95,7 +95,7 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
   const { connected } = useRealtime()
 
   return (
-    <div className="flex h-full flex-col">
+    <div className="flex h-full flex-col overflow-y-auto overscroll-contain">
       <div className="px-5 pt-6">
         <Brand />
       </div>
@@ -104,7 +104,7 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
         <NavItems onNavigate={onNavigate} />
       </div>
 
-      <div className="mt-auto space-y-3 px-3 pb-5">
+      <div className="mt-auto space-y-3 px-3 pb-5 pt-6">
         <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] px-3 py-2.5">
           <div className="flex items-center gap-2">
             <span
@@ -165,7 +165,7 @@ function Shell() {
 
   return (
     <div className="min-h-screen lg:grid lg:grid-cols-[260px_minmax(0,1fr)]">
-      <aside className="sticky top-0 hidden h-screen border-r border-white/[0.06] bg-ink-950/60 backdrop-blur lg:block">
+      <aside className="sticky top-0 hidden h-dvh border-r border-white/[0.06] bg-ink-950/60 backdrop-blur lg:block">
         <SidebarBody />
       </aside>
 
@@ -177,7 +177,7 @@ function Shell() {
             aria-label="Close menu"
             onClick={() => setMobileOpen(false)}
           />
-          <div className="absolute inset-y-0 left-0 w-[280px] border-r border-white/10 bg-ink-900 shadow-2xl">
+          <div className="absolute inset-y-0 left-0 w-[280px] max-w-[85vw] border-r border-white/10 bg-ink-900 shadow-2xl">
             <button
               type="button"
               className="absolute right-3 top-3 rounded-lg p-1.5 text-mist-500 hover:bg-white/10"
