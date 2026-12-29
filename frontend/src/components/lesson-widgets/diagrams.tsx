@@ -760,7 +760,7 @@ export function FitsDiagram() {
       </T>
       <line x1={70} y1={zero} x2={548} y2={zero} stroke={C.text} strokeWidth={1.5} />
       <T x={548} y={zero + 18} anchor="end" color={C.text} size={12}>
-        línea cero = Ø20 nominal
+        zero line = Ø20 nominal
       </T>
       <line x1={70} y1={um(21)} x2={548} y2={um(21)} stroke={C.cyan} strokeDasharray="3 4" opacity={0.6} />
       {zones.map((zone) => (
