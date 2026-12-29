@@ -10,13 +10,13 @@ export function PathPage() {
   const pathQuery = usePath(pathSlug)
 
   if (pathQuery.isLoading) {
-    return <LoadingState label="Cargando ruta…" />
+    return <LoadingState label="Loading path…" />
   }
 
   if (pathQuery.isError || !pathQuery.data) {
     return (
       <ErrorState
-        title="Ruta no encontrada"
+        title="Path not found"
         message={pathQuery.error instanceof Error ? pathQuery.error.message : undefined}
         onRetry={() => void pathQuery.refetch()}
       />
@@ -29,27 +29,27 @@ export function PathPage() {
     <div className="space-y-6">
       <Link to="/academy" className="inline-flex items-center gap-2 text-xs font-medium text-mist-500 hover:text-mist-100">
         <ArrowLeft className="size-3.5" />
-        Todas las rutas
+        All paths
       </Link>
 
-      <PageHeader eyebrow="Ruta de aprendizaje" title={path.title} description={path.description} />
+      <PageHeader eyebrow="Learning path" title={path.title} description={path.description} />
 
       <section className="panel flex flex-col items-start gap-6 p-6 sm:flex-row sm:items-center">
-        <OeeGauge value={path.progressPercent} size={132} label="Ruta" sublabel={`${formatNumber(path.completedLessons)}/${formatNumber(path.lessonCount)}`} />
+        <OeeGauge value={path.progressPercent} size={132} label="Path" sublabel={`${formatNumber(path.completedLessons)}/${formatNumber(path.lessonCount)}`} />
         <div className="grid min-w-0 flex-1 gap-4 sm:grid-cols-3">
           <div>
-            <p className="eyebrow">Lecciones</p>
+            <p className="eyebrow">Lessons</p>
             <p className="mt-1 font-mono text-2xl font-semibold text-mist-50">
               {formatNumber(path.completedLessons)}
               <span className="text-sm text-mist-500"> / {formatNumber(path.lessonCount)}</span>
             </p>
           </div>
           <div>
-            <p className="eyebrow">Cursos</p>
+            <p className="eyebrow">Courses</p>
             <p className="mt-1 font-mono text-2xl font-semibold text-mist-50">{formatNumber(path.courses.length)}</p>
           </div>
           <div>
-            <p className="eyebrow">Evaluaciones</p>
+            <p className="eyebrow">Assessments</p>
             <p className="mt-1 font-mono text-2xl font-semibold text-mist-50">
               {formatNumber(path.courses.filter((course) => course.assessmentPassed).length)}
             </p>
@@ -62,12 +62,12 @@ export function PathPage() {
 
       <section>
         <div className="mb-3 flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-mist-50">Cursos de la ruta</h2>
-          <span className="text-xs text-mist-500">{formatNumber(path.courses.length)} cursos</span>
+          <h2 className="text-lg font-semibold text-mist-50">Courses in this path</h2>
+          <span className="text-xs text-mist-500">{formatNumber(path.courses.length)} courses</span>
         </div>
 
         {path.courses.length === 0 ? (
-          <EmptyState title="Esta ruta todavía no tiene cursos" />
+          <EmptyState title="This path has no courses yet" />
         ) : (
           <div className="space-y-3">
             {path.courses.map((course, index) => {
@@ -83,7 +83,7 @@ export function PathPage() {
                       <div className="flex flex-wrap items-center gap-2">
                         <h3 className="text-base font-semibold text-mist-50">{course.title}</h3>
                         {course.completed ? (
-                          <StatusPill status="Completed" label="Curso completado" />
+                          <StatusPill status="Completed" label="Course completed" />
                         ) : (
                           <span className="chip border-white/10 bg-white/[0.03] text-mist-300">
                             {levelLabels[course.level] ?? course.level}
@@ -95,7 +95,7 @@ export function PathPage() {
                       <div className="mt-3 flex flex-wrap items-center gap-4 text-xs text-mist-500">
                         <span className="inline-flex items-center gap-1.5">
                           <BookOpen className="size-3.5" />
-                          {formatNumber(course.completedLessons)}/{formatNumber(course.lessonCount)} lecciones
+                          {formatNumber(course.completedLessons)}/{formatNumber(course.lessonCount)} lessons
                         </span>
                         <span className="inline-flex items-center gap-1.5">
                           <Clock3 className="size-3.5" />
@@ -105,10 +105,10 @@ export function PathPage() {
                           <span className="inline-flex items-center gap-1.5">
                             <Trophy className="size-3.5" />
                             {course.assessmentPassed
-                              ? `Evaluación superada · ${formatNumber(course.bestAssessmentScore ?? 0)}%`
+                              ? `Assessment passed · ${formatNumber(course.bestAssessmentScore ?? 0)}%`
                               : course.bestAssessmentScore != null
-                                ? `Mejor nota ${formatNumber(course.bestAssessmentScore)}%`
-                                : 'Evaluación pendiente'}
+                                ? `Best score ${formatNumber(course.bestAssessmentScore)}%`
+                                : 'Assessment pending'}
                           </span>
                         ) : null}
                       </div>
@@ -120,7 +120,7 @@ export function PathPage() {
 
                     <div className="flex shrink-0 flex-col gap-2 sm:items-end">
                       <Link to={firstLessonLink} className="btn-secondary px-3 py-2 text-xs">
-                        {course.completed ? 'Repasar curso' : course.lessonCount > 0 ? 'Entrar al curso' : 'Ver curso'}
+                        {course.completed ? 'Review course' : course.lessonCount > 0 ? 'Enter course' : 'View course'}
                         <GraduationCap className="size-3.5" />
                       </Link>
                       {course.assessmentId ? (
@@ -130,10 +130,10 @@ export function PathPage() {
                         >
                           {course.assessmentPassed ? (
                             <>
-                              <CheckCircle2 className="size-3.5" /> Evaluación superada
+                              <CheckCircle2 className="size-3.5" /> Assessment passed
                             </>
                           ) : (
-                            <>Ir a la evaluación</>
+                            <>Go to the assessment</>
                           )}
                         </Link>
                       ) : null}
@@ -154,21 +154,21 @@ export function PathPage() {
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="text-base font-semibold text-mist-50">{path.finalExam.title}</h2>
-              {path.finalExam.passed ? <StatusPill status="Completed" label="Superado" /> : null}
+              {path.finalExam.passed ? <StatusPill status="Completed" label="Passed" /> : null}
             </div>
             <p className="mt-1.5 max-w-2xl text-sm text-mist-500">{path.finalExam.description}</p>
             <p className="mt-2 text-xs text-mist-500">
-              {formatNumber(path.finalExam.questionsPerAttempt)} preguntas de un banco de {formatNumber(path.finalExam.questionBankSize)} · nota
-              mínima {formatNumber(path.finalExam.passingScore)}% · {formatNumber(path.finalExam.timeLimitMinutes)} min
-              {path.finalExam.bestScore != null ? ` · mejor nota ${formatNumber(path.finalExam.bestScore)}%` : ''}
+              {formatNumber(path.finalExam.questionsPerAttempt)} questions from a bank of {formatNumber(path.finalExam.questionBankSize)} · passing
+              score {formatNumber(path.finalExam.passingScore)}% · {formatNumber(path.finalExam.timeLimitMinutes)} min
+              {path.finalExam.bestScore != null ? ` · best score ${formatNumber(path.finalExam.bestScore)}%` : ''}
             </p>
             {path.finalExam.locked ? (
-              <p className="mt-2 text-xs text-amber-200">Para desbloquearlo, aprueba: {path.finalExam.pendingCourses.join(', ')}.</p>
+              <p className="mt-2 text-xs text-amber-200">To unlock it, pass: {path.finalExam.pendingCourses.join(', ')}.</p>
             ) : null}
           </div>
           {path.finalExam.locked ? null : (
             <Link to={`/assessments/${path.finalExam.id}`} className="btn-secondary shrink-0 px-3 py-2 text-xs">
-              {path.finalExam.passed ? 'Repetir examen' : 'Hacer el examen'}
+              {path.finalExam.passed ? 'Retake exam' : 'Take the exam'}
               <Trophy className="size-3.5" />
             </Link>
           )}

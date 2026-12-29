@@ -1,0 +1,10 @@
+                        </div>
+                          {machine.code} · {machine.controller}
+                        {machine.activeSession ? (
+                            <ProgressBar value={machine.activeSession.progressPercent} />
+                          </div>
+                        ) : null}
+                      </div>
+                    </Link>
+            </div>
+          </section>

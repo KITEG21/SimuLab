@@ -30,7 +30,7 @@ export function LabPage() {
   const toast = useToast()
 
   if (labQuery.isLoading) {
-    return <LoadingState label="Inspeccionando el laboratorio IIoT…" />
+    return <LoadingState label="Inspecting the IIoT lab…" />
   }
 
   if (labQuery.isError || !labQuery.data) {
@@ -60,9 +60,9 @@ export function LabPage() {
   async function copy(value: string, label: string) {
     try {
       await navigator.clipboard.writeText(value)
-      toast.push('Copiado al portapapeles', { tone: 'success', description: label })
+      toast.push('Copied to the clipboard', { tone: 'success', description: label })
     } catch {
-      toast.push('No se pudo copiar', { tone: 'error' })
+      toast.push('Could not copy', { tone: 'error' })
     }
   }
 
@@ -71,8 +71,8 @@ export function LabPage() {
       {tour.active ? <GuidedTour tour={iiotLabTour} onClose={tour.close} /> : null}
       <PageHeader
         eyebrow="Industry 4.0"
-        title="Laboratorio IIoT"
-        description="Así se comunica una planta conectada: las máquinas publican eventos en un broker MQTT y la plataforma los procesa en tiempo real. Lanza una prueba y síguelos paso a paso."
+        title="IIoT lab"
+        description="This is how a connected plant communicates: machines publish events on an MQTT broker and the platform processes them in real time. Run a test and follow them step by step."
         actions={
           <>
           <button type="button" className="btn-secondary" onClick={tour.start}>
@@ -88,10 +88,10 @@ export function LabPage() {
           >
             <Radio className="size-3.5" />
             {!broker.simulatorAvailable
-              ? 'Simulador no disponible'
+              ? 'Simulator not available'
               : embedded
-                ? 'Simulador embebido · sin broker'
-                : 'Simulador conectado por MQTT'}
+                ? 'Embedded simulator · no broker'
+                : 'Simulator connected over MQTT'}
           </span>
           </>
         }
@@ -101,26 +101,26 @@ export function LabPage() {
 
       <div data-tour="lab-metrics" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <MetricCard
-          label="Sesiones completadas"
+          label="Completed sessions"
           value={formatNumber(metrics.sessionsCompleted)}
           icon={<Activity className="size-4" />}
           tone="glow"
         />
         <MetricCard
-          label="Tipos de evento"
+          label="Event types"
           value={formatNumber(metrics.distinctEventTypes)}
-          hint="Contrato de integración"
+          hint="Integration contract"
           icon={<Workflow className="size-4" />}
           tone="violet"
         />
         <MetricCard
-          label="Alarmas registradas"
+          label="Recorded alarms"
           value={formatNumber(metrics.alarmCount)}
           icon={<TriangleAlert className="size-4" />}
           tone={metrics.alarmCount > 0 ? 'amber' : 'emerald'}
         />
         <MetricCard
-          label="Parada no planificada"
+          label="Unplanned downtime"
           value={formatDuration(metrics.unplannedDowntimeSeconds)}
           icon={<Server className="size-4" />}
           tone="rose"
@@ -135,7 +135,7 @@ export function LabPage() {
                 <p className="eyebrow">Broker</p>
                 <h2 className="mt-1 flex items-center gap-2 text-lg font-semibold text-mist-50">
                   <Network className="size-4 text-glow-soft" />
-                  Capa de mensajería MQTT
+                  MQTT messaging layer
                 </h2>
               </div>
               <span className="chip border-white/10 bg-white/[0.03] text-mist-500">{broker.transport}</span>
@@ -145,7 +145,7 @@ export function LabPage() {
               <div>
                 <div className="flex items-center justify-between">
                   <p className="text-xs font-semibold uppercase tracking-[0.16em] text-mist-500">
-                    Eventos (dispositivo → API)
+                    Events (device → API)
                   </p>
                   <CopyButton value={broker.eventsTopicPattern} onCopy={copy} />
                 </div>
@@ -153,14 +153,14 @@ export function LabPage() {
                   {broker.eventsTopicPattern}
                 </code>
                 <p className="mt-1.5 text-xs text-mist-500">
-                  Envoltorio JSON con eventId, machineCode, tipo y payload.
+                  JSON envelope with eventId, machineCode, type and payload.
                 </p>
               </div>
 
               <div>
                 <div className="flex items-center justify-between">
                   <p className="text-xs font-semibold uppercase tracking-[0.16em] text-mist-500">
-                    Comandos (API → dispositivo)
+                    Commands (API → device)
                   </p>
                   <CopyButton value={broker.commandsTopicPattern} onCopy={copy} />
                 </div>
@@ -168,7 +168,7 @@ export function LabPage() {
                   {broker.commandsTopicPattern}
                 </code>
                 <p className="mt-1.5 text-xs text-mist-500">
-                  start, pause, resume, tool-change, stop y reset; start lleva la configuración del lote.
+                  start, pause, resume, tool-change, stop and reset; start carries the batch configuration.
                 </p>
               </div>
             </div>
@@ -177,22 +177,22 @@ export function LabPage() {
               <div className="flex items-center justify-between gap-3">
                 <p className="flex items-center gap-2 text-xs font-semibold text-mist-300">
                   <Terminal className="size-3.5" />
-                  Escucha el flujo desde tu terminal
+                  Listen to the stream from your terminal
                 </p>
                 <CopyButton value={subscribeCommand} onCopy={copy} />
               </div>
               {embedded ? (
                 <p className="mt-2 text-xs text-amber-200">
-                  Ahora la API corre en modo embebido y no hay broker: este comando solo recibirá eventos si arrancas la
-                  plataforma con Docker Compose (modo MQTT).
+                  The API is running in embedded mode and there is no broker: this command will only receive events if you
+                  start the platform with Docker Compose (MQTT mode).
                 </p>
               ) : null}
               <pre className="mt-2 overflow-x-auto rounded-xl border border-white/10 bg-ink-950/90 px-3.5 py-3 font-mono text-xs text-mist-300">
                 {subscribeCommand}
               </pre>
               <div className="mt-3 grid gap-2 sm:grid-cols-2">
-                <StatRow label="Prefijo de tópicos" value={broker.topicPrefix} />
-                <StatRow label="Transporte" value={broker.transport} />
+                <StatRow label="Topic prefix" value={broker.topicPrefix} />
+                <StatRow label="Transport" value={broker.transport} />
               </div>
             </div>
           </section>
@@ -200,29 +200,29 @@ export function LabPage() {
           <section data-tour="lab-pipeline-docs" className="panel overflow-hidden">
             <div className="border-b border-white/[0.05] px-5 py-4">
               <p className="eyebrow">Pipeline</p>
-              <h2 className="mt-1 text-lg font-semibold text-mist-50">Del sensor a la pantalla</h2>
+              <h2 className="mt-1 text-lg font-semibold text-mist-50">From sensor to screen</h2>
             </div>
             <div className="grid gap-3 p-5 md:grid-cols-2">
               {[
                 {
                   icon: <Cpu className="size-4" />,
-                  title: '1. Simulador CNC',
-                  text: 'Genera ciclos, telemetría, alarmas y paradas con perfiles de fallo configurables.',
+                  title: '1. CNC simulator',
+                  text: 'Generates cycles, telemetry, alarms and stops with configurable fault profiles.',
                 },
                 {
                   icon: <Radio className="size-4" />,
-                  title: '2. Broker MQTT',
-                  text: 'Publica en cnc/{máquina}/events y recibe comandos en cnc/{máquina}/commands.',
+                  title: '2. MQTT broker',
+                  text: 'Publishes on cnc/{machine}/events and receives commands on cnc/{machine}/commands.',
                 },
                 {
                   icon: <Database className="size-4" />,
-                  title: '3. Ingesta idempotente',
-                  text: 'La API valida la clave de ingesta, deduplica por eventId y actualiza el estado de la sesión.',
+                  title: '3. Idempotent ingestion',
+                  text: 'The API validates the ingest key, deduplicates by eventId and updates the session state.',
                 },
                 {
                   icon: <Server className="size-4" />,
                   title: '4. PostgreSQL + SignalR',
-                  text: 'Persistencia histórica y difusión en vivo de eventos, telemetría y OEE al frontend.',
+                  text: 'Historical persistence and live broadcast of events, telemetry and OEE to the frontend.',
                 },
               ].map((step) => (
                 <div key={step.title} className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3.5">
@@ -239,19 +239,19 @@ export function LabPage() {
           <section className="panel overflow-hidden">
             <div className="flex items-center justify-between border-b border-white/[0.05] px-5 py-4">
               <div>
-                <p className="eyebrow">Tráfico</p>
-                <h2 className="mt-1 text-lg font-semibold text-mist-50">Eventos industriales recientes</h2>
+                <p className="eyebrow">Traffic</p>
+                <h2 className="mt-1 text-lg font-semibold text-mist-50">Recent industrial events</h2>
               </div>
               <Link to="/machines" className="inline-flex items-center gap-1 text-xs font-semibold text-glow-soft hover:underline">
-                Ver máquinas
+                See machines
                 <ArrowRight className="size-3.5" />
               </Link>
             </div>
             <div className="max-h-[420px] overflow-y-auto px-5">
               {events.length === 0 ? (
                 <EmptyState
-                  title="Sin eventos recientes"
-                  description="Inicia una simulación para poblar el bus de eventos."
+                  title="No recent events"
+                  description="Start a simulation to fill the event bus."
                   icon={<Radio className="size-5" />}
                 />
               ) : (
@@ -264,8 +264,8 @@ export function LabPage() {
         <aside className="space-y-5">
           <section data-tour="lab-devices" className="panel overflow-hidden">
             <div className="border-b border-white/[0.05] px-5 py-4">
-              <p className="eyebrow">Dispositivos</p>
-              <h2 className="mt-1 text-sm font-semibold text-mist-100">Nodos de la planta</h2>
+              <p className="eyebrow">Devices</p>
+              <h2 className="mt-1 text-sm font-semibold text-mist-100">Plant nodes</h2>
             </div>
             <ul className="divide-y divide-white/[0.05]">
               {machines.map((machine) => (
@@ -280,7 +280,7 @@ export function LabPage() {
                     {machine.code} · {machine.controller}
                   </p>
                   <div className="mt-1.5 flex items-center justify-between text-xs text-mist-500">
-                    <span>{machine.lastEventAt ? `Último evento ${relativeTime(machine.lastEventAt)}` : 'Sin eventos'}</span>
+                    <span>{machine.lastEventAt ? `Last event ${relativeTime(machine.lastEventAt)}` : 'No events'}</span>
                     {machine.activeAlarms > 0 ? (
                       <span className="text-rose-300">{machine.activeAlarms} alarmas</span>
                     ) : (
@@ -295,7 +295,7 @@ export function LabPage() {
           <section data-tour="lab-contract" className="panel p-5">
             <div className="flex items-center gap-2">
               <Database className="size-4 text-glow-soft" />
-              <h2 className="text-sm font-semibold text-mist-100">Contrato del evento</h2>
+              <h2 className="text-sm font-semibold text-mist-100">Event contract</h2>
             </div>
             <pre className="mt-3 overflow-x-auto rounded-xl border border-white/10 bg-ink-950/90 p-3.5 font-mono text-xs leading-5 text-mist-300">
 {`{
@@ -312,32 +312,32 @@ export function LabPage() {
 }`}
             </pre>
             <p className="mt-3 text-xs leading-5 text-mist-500">
-              Los tipos disponibles son session.started, state.changed, production.cycle, alarm.raised, alarm.cleared,
-              downtime.started, downtime.ended, telemetry, session.completed y fault.injected.
+              The available types are session.started, state.changed, production.cycle, alarm.raised, alarm.cleared,
+              downtime.started, downtime.ended, telemetry, session.completed and fault.injected.
             </p>
           </section>
 
           <section data-tour="lab-ingest" className="panel p-5">
-            <p className="eyebrow">Ingesta segura</p>
+            <p className="eyebrow">Secure ingestion</p>
             <p className="mt-2 text-xs leading-5 text-mist-500">
-              Por HTTP, <code className="font-mono text-glow-soft">/api/ingest/events</code> exige la cabecera{' '}
-              <code className="font-mono text-glow-soft">X-Ingest-Key</code>. Por MQTT, el broker no admite clientes
-              anónimos: cada rol tiene su cuenta y una ACL por tema (solo el simulador puede publicar eventos; la cuenta{' '}
-              <code className="font-mono text-mist-300">lab</code> solo puede leerlos). Los eventId repetidos se ignoran
-              para mantener la idempotencia.
+              Over HTTP, <code className="font-mono text-glow-soft">/api/ingest/events</code> requires the{' '}
+              <code className="font-mono text-glow-soft">X-Ingest-Key</code> header. Over MQTT, the broker rejects anonymous
+              clients: each role has its own account and a per-topic ACL (only the simulator can publish events; the{' '}
+              <code className="font-mono text-mist-300">lab</code> account can only read them). Repeated eventIds are
+              ignored to keep ingestion idempotent.
             </p>
             <div className="mt-3 flex items-center justify-between text-xs">
-              <span className="text-mist-500">Sesiones activas</span>
+              <span className="text-mist-500">Active sessions</span>
               <span className="font-mono text-mist-100">
                 {machines.filter((machine) => machine.activeSession).length}/{machines.length}
               </span>
             </div>
             <div className="mt-1.5 flex items-center justify-between text-xs">
-              <span className="text-mist-500">Calidad media</span>
+              <span className="text-mist-500">Average quality</span>
               <span className="font-mono text-mist-100">{metrics.qualityPct.toFixed(1)}%</span>
             </div>
             <div className="mt-1.5 flex items-center justify-between text-xs">
-              <span className="text-mist-500">Mejor OEE</span>
+              <span className="text-mist-500">Best OEE</span>
               <span className="font-mono text-mist-100">{metrics.bestOeePct.toFixed(1)}%</span>
             </div>
           </section>
@@ -353,10 +353,10 @@ function CopyButton({ value, onCopy }: { value: string; onCopy: (value: string, 
       type="button"
       className="inline-flex items-center gap-1 rounded-md border border-white/10 px-2 py-1 text-xs font-medium text-mist-500 transition hover:border-glow/30 hover:text-glow-soft"
       onClick={() => onCopy(value, value)}
-      title="Copiar"
+      title="Copy"
     >
       <Copy className="size-3" />
-      Copiar
+      Copy
     </button>
   )
 }

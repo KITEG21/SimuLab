@@ -10,7 +10,7 @@ export function MachinesPage() {
   const sessionsQuery = useSessions()
 
   if (machinesQuery.isLoading) {
-    return <LoadingState label="Conectando con la planta…" />
+    return <LoadingState label="Connecting to the plant…" />
   }
 
   if (machinesQuery.isError || !machinesQuery.data) {
@@ -32,43 +32,43 @@ export function MachinesPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Planta virtual"
-        title="Máquinas CNC"
-        description="Tres centros de mecanizado conectados al simulador industrial. Lanza lotes, controla la sesión y observa el OEE en tiempo real."
+        eyebrow="Virtual plant"
+        title="CNC machines"
+        description="Three machining centres connected to the industrial simulator. Launch batches, control the session and watch OEE in real time."
         actions={
           <span className="chip border-emerald-400/20 bg-emerald-400/[0.06] text-emerald-200">
             <Radio className="size-3.5" />
-            {running} en marcha
+            {running} running
           </span>
         }
       />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <MetricCard
-          label="Máquinas activas"
+          label="Active machines"
           value={`${running}/${machines.length}`}
-          hint="Estado operativo actual"
+          hint="Current operating state"
           icon={<Factory className="size-4" />}
           tone="emerald"
         />
         <MetricCard
-          label="OEE medio en vivo"
+          label="Average live OEE"
           value={formatPercent(averageOee, 1)}
-          hint="Solo máquinas en producción"
+          hint="Only machines in production"
           icon={<Gauge className="size-4" />}
           tone="glow"
         />
         <MetricCard
-          label="Alarmas activas"
+          label="Active alarms"
           value={formatNumber(activeAlarms)}
-          hint="Requieren atención"
+          hint="Need attention"
           icon={<TriangleAlert className="size-4" />}
           tone={activeAlarms > 0 ? 'rose' : 'emerald'}
         />
         <MetricCard
-          label="Sesiones"
+          label="Sessions"
           value={formatNumber(sessions.length)}
-          hint="Historial del operador"
+          hint="Operator history"
           icon={<Activity className="size-4" />}
           tone="violet"
         />
@@ -83,25 +83,25 @@ export function MachinesPage() {
       <section className="panel overflow-hidden">
         <div className="flex items-center justify-between border-b border-white/[0.05] px-5 py-4">
           <div>
-            <p className="eyebrow">Historial</p>
-            <h2 className="mt-1 text-lg font-semibold text-mist-50">Sesiones recientes</h2>
+            <p className="eyebrow">History</p>
+            <h2 className="mt-1 text-lg font-semibold text-mist-50">Recent sessions</h2>
           </div>
           <Link to="/progress" className="text-xs font-semibold text-glow-soft hover:underline">
-            Ver progreso
+            See progress
           </Link>
         </div>
 
         {sessionsQuery.isLoading ? (
-          <p className="px-5 py-8 text-center text-sm text-mist-500">Cargando sesiones…</p>
+          <p className="px-5 py-8 text-center text-sm text-mist-500">Loading sessions…</p>
         ) : sessions.length === 0 ? (
           <div className="p-5">
             <EmptyState
-              title="Todavía no hay sesiones"
-              description="Selecciona una máquina y lanza tu primer lote virtual."
+              title="No sessions yet"
+              description="Pick a machine and launch your first virtual batch."
               icon={<Factory className="size-5" />}
               action={
                 <Link to={`/machines/${machines[0]?.id ?? ''}`} className="btn-primary">
-                  Iniciar producción
+                  Start production
                 </Link>
               }
             />
@@ -111,12 +111,12 @@ export function MachinesPage() {
             <table className="w-full min-w-[720px] text-left text-sm">
               <thead>
                 <tr className="border-b border-white/[0.06] text-xs uppercase tracking-[0.16em] text-mist-500">
-                  <th className="px-5 py-3 font-medium">Máquina</th>
-                  <th className="px-5 py-3 font-medium">Estado</th>
-                  <th className="px-5 py-3 font-medium">Producción</th>
-                  <th className="px-5 py-3 font-medium">Perfil</th>
-                  <th className="px-5 py-3 font-medium">Inicio</th>
-                  <th className="px-5 py-3 text-right font-medium">Avance</th>
+                  <th className="px-5 py-3 font-medium">Machine</th>
+                  <th className="px-5 py-3 font-medium">State</th>
+                  <th className="px-5 py-3 font-medium">Production</th>
+                  <th className="px-5 py-3 font-medium">Profile</th>
+                  <th className="px-5 py-3 font-medium">Started</th>
+                  <th className="px-5 py-3 text-right font-medium">Progress</th>
                 </tr>
               </thead>
               <tbody>

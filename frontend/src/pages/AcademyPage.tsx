@@ -35,8 +35,8 @@ const areaOf = (path: LearningPathSummary): SimulatorCategory => findSimulator(p
 
 const areaDescriptions: Record<SimulatorCategory, string> = {
   manufacturing:
-    'Mecanizado CNC, programación, metrología, automatización e Industria 4.0. Las lecciones enlazan con la planta virtual y el laboratorio IIoT.',
-  biology: 'Modelos de genética, ecología y bioquímica, cada uno con su simulador interactivo.',
+    'CNC machining, programming, metrology, automation and Industry 4.0. The lessons link to the virtual plant and the IIoT lab.',
+  biology: 'Models of genetics, ecology and biochemistry, each with its own interactive simulator.',
 }
 
 const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`
@@ -45,7 +45,7 @@ export function AcademyPage() {
   const pathsQuery = usePaths()
 
   if (pathsQuery.isLoading) {
-    return <LoadingState label="Cargando rutas de aprendizaje…" />
+    return <LoadingState label="Loading learning paths…" />
   }
 
   if (pathsQuery.isError || !pathsQuery.data) {
@@ -68,19 +68,19 @@ export function AcademyPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Academia"
-        title="Rutas de aprendizaje"
-        description="Itinerarios agrupados por área. Cada lección combina teoría con un widget o un simulador, y cada curso termina con una evaluación."
+        eyebrow="Academy"
+        title="Learning paths"
+        description="Paths grouped by area. Each lesson combines theory with a widget or a simulator, and each course ends with an assessment."
         actions={
           <div className="flex flex-wrap gap-2 text-xs">
             <span className="chip border-white/10 bg-white/[0.03] text-mist-300">
-              <BookOpen className="size-3.5" /> {formatNumber(totalLessons)} lecciones
+              <BookOpen className="size-3.5" /> {formatNumber(totalLessons)} lessons
             </span>
             <span className="chip border-emerald-400/20 bg-emerald-400/[0.06] text-emerald-200">
-              <GraduationCap className="size-3.5" /> {formatNumber(completedLessons)} completadas
+              <GraduationCap className="size-3.5" /> {formatNumber(completedLessons)} completed
             </span>
             <span className="chip border-amber-400/20 bg-amber-400/[0.06] text-amber-200">
-              <Trophy className="size-3.5" /> {plural(passedAssessments, 'evaluación superada', 'evaluaciones superadas')}
+              <Trophy className="size-3.5" /> {plural(passedAssessments, 'assessment passed', 'assessments passed')}
             </span>
           </div>
         }
@@ -105,13 +105,13 @@ export function AcademyPage() {
                   </span>
                   <div>
                     <p className="font-mono text-xs uppercase tracking-[0.22em] text-mist-500">
-                      Ruta {String(index + 1).padStart(2, '0')}
+                      Path {String(index + 1).padStart(2, '0')}
                     </p>
                     <h2 className="mt-0.5 text-lg font-semibold text-mist-50">{path.title}</h2>
                   </div>
                 </div>
                 <span className="chip border-white/10 bg-white/[0.03] text-mist-300">
-                  {plural(path.courseCount, 'curso', 'cursos')}
+                  {plural(path.courseCount, 'course', 'courses')}
                 </span>
               </div>
 
@@ -120,7 +120,7 @@ export function AcademyPage() {
               <div className="mt-5">
                 <div className="mb-1.5 flex items-center justify-between text-xs">
                   <span className="text-mist-500">
-                    {formatNumber(path.completedLessons)} de {formatNumber(path.lessonCount)} lecciones
+                    {formatNumber(path.completedLessons)} of {formatNumber(path.lessonCount)} lessons
                   </span>
                   <span className={clsx('font-mono font-semibold', accent.text)}>
                     {path.progressPercent.toFixed(0)}%
@@ -131,10 +131,10 @@ export function AcademyPage() {
 
               <div className="mt-4 flex items-center justify-between border-t border-white/[0.05] pt-4">
                 <span className="text-xs text-mist-500">
-                  {plural(path.passedAssessments, 'evaluación superada', 'evaluaciones superadas')}
+                  {plural(path.passedAssessments, 'assessment passed', 'assessments passed')}
                 </span>
                 <span className="inline-flex items-center gap-1 text-xs font-semibold text-glow-soft transition group-hover:gap-2">
-                  Explorar ruta
+                  Explore path
                   <ArrowRight className="size-3.5" />
                 </span>
               </div>

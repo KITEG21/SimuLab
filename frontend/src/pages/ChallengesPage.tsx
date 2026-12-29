@@ -48,7 +48,7 @@ const booleanMetrics = new Set(['hasbreakdown', 'recoveredfrombreakdown'])
 function formatMetric(metric: string, value: number): string {
   if (metric.endsWith('Pct')) return `${value.toFixed(1)}%`
   if (metric.endsWith('Seconds')) return formatDuration(value)
-  if (booleanMetrics.has(metric.toLowerCase()) || metric.startsWith('Profile:')) return value >= 1 ? 'Sí' : 'No'
+  if (booleanMetrics.has(metric.toLowerCase()) || metric.startsWith('Profile:')) return value >= 1 ? 'Yes' : 'No'
   return formatNumber(value)
 }
 
@@ -56,11 +56,11 @@ const comparisonLabel = (comparison: string) => comparisonLabels[comparison.toLo
 
 const isBooleanMetric = (metric: string) => booleanMetrics.has(metric.toLowerCase()) || metric.startsWith('Profile:')
 
-/** "≥ 15", or "Sí" / "No" for yes-no criteria such as the fault profile or "no critical stops". */
+/** "≥ 15", or "Yes" / "No" for yes-no criteria such as the fault profile or "no critical stops". */
 function criterionTarget(criterion: { metric: string; comparison: string; target: number }) {
   if (isBooleanMetric(criterion.metric)) {
     // Booleans are stored as 1/0: "≥ 1" asks for yes, "≤ 0" asks for no.
-    return criterion.target >= 1 ? 'Sí' : 'No'
+    return criterion.target >= 1 ? 'Yes' : 'No'
   }
   return `${comparisonLabel(criterion.comparison)} ${formatMetric(criterion.metric, criterion.target)}`
 }
@@ -74,7 +74,7 @@ export function ChallengesPage() {
   const [result, setResult] = useState<ChallengeSubmitResult | null>(null)
 
   if (challengesQuery.isLoading) {
-    return <LoadingState label="Preparando los retos…" />
+    return <LoadingState label="Preparing the challenges…" />
   }
 
   if (challengesQuery.isError || !challengesQuery.data) {
@@ -97,15 +97,15 @@ export function ChallengesPage() {
     submitChallenge.mutate(slug, {
       onSuccess: (value) => {
         setResult(value)
-        toast.push(value.passed ? '¡Reto superado!' : 'Reto evaluado', {
+        toast.push(value.passed ? 'Challenge passed!' : 'Challenge evaluated', {
           tone: value.passed ? 'success' : 'info',
           description: value.passed
-            ? `Puntuación ${value.score}% · +${challenges.find((item) => item.slug === slug)?.xpReward ?? 0} XP`
-            : `Puntuación ${value.score}%. Revisa los criterios y vuelve a intentarlo.`,
+            ? `Score ${value.score}% · +${challenges.find((item) => item.slug === slug)?.xpReward ?? 0} XP`
+            : `Score ${value.score}%. Review the criteria and try again.`,
         })
       },
       onError: (error) =>
-        toast.push('No se pudo evaluar el reto', {
+        toast.push('Could not evaluate the challenge', {
           tone: 'error',
           description: error instanceof Error ? error.message : undefined,
         }),
@@ -115,39 +115,39 @@ export function ChallengesPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Desafíos"
-        title="Retos de planta"
-        description="Demuestra lo aprendido resolviendo situaciones reales de producción. Cada reto se evalúa sobre una orden completada (o varias, si lo pide): los resultados finales de esa orden deben cumplir todos los criterios a la vez."
+        eyebrow="Challenges"
+        title="Plant challenges"
+        description="Prove what you have learned by solving real production situations. Each challenge is evaluated on a completed order (or several, if it asks for them): the final results of that order must meet every criterion at once."
         actions={
           <span className="chip border-amber-400/25 bg-amber-400/10 text-amber-200">
             <Trophy className="size-3.5" />
-            {passed}/{challenges.length} superados
+            {passed}/{challenges.length} passed
           </span>
         }
       />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <MetricCard
-          label="Retos superados"
+          label="Challenges passed"
           value={`${passed}/${challenges.length}`}
           icon={<Award className="size-4" />}
           tone="emerald"
         />
         <MetricCard
-          label="XP de retos"
+          label="Challenge XP"
           value={formatNumber(earnedXp)}
-          hint={`de ${formatNumber(totalXp)} disponibles`}
+          hint={`of ${formatNumber(totalXp)} available`}
           icon={<Sparkles className="size-4" />}
           tone="amber"
         />
         <MetricCard
-          label="Mejor OEE final"
+          label="Best final OEE"
           value={metrics ? `${metrics.bestOeePct.toFixed(1)}%` : '—'}
           icon={<Gauge className="size-4" />}
           tone="glow"
         />
         <MetricCard
-          label="Sesiones completadas"
+          label="Completed sessions"
           value={metrics ? formatNumber(metrics.sessionsCompleted) : '—'}
           icon={<ClipboardCheck className="size-4" />}
           tone="violet"
@@ -188,13 +188,13 @@ export function ChallengesPage() {
                       <span className="font-mono uppercase tracking-wider">+{challenge.xpReward} XP</span>
                       {challenge.attempts > 0 ? (
                         <span>
-                          {challenge.attempts} intento{challenge.attempts === 1 ? '' : 's'} · mejor {challenge.bestScore.toFixed(0)}%
+                          {challenge.attempts} attempt{challenge.attempts === 1 ? '' : 's'} · best {challenge.bestScore.toFixed(0)}%
                         </span>
                       ) : null}
                     </div>
                   </div>
                 </div>
-                {challenge.passed ? <StatusPill status="Completed" label="Superado" /> : null}
+                {challenge.passed ? <StatusPill status="Completed" label="Passed" /> : null}
               </div>
 
               <div className="flex-1 space-y-4 px-5 py-4">
@@ -209,7 +209,7 @@ export function ChallengesPage() {
                 <div>
                   <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-mist-500">
                     <Target className="size-3" />
-                    Criterios
+                    Criteria
                   </p>
                   <ul className="space-y-1.5">
                     {challenge.criteria.map((criterion) => (
@@ -228,8 +228,8 @@ export function ChallengesPage() {
               <div className="flex items-center justify-between gap-3 border-t border-white/[0.05] px-5 py-3.5">
                 <span className="text-xs text-mist-500">
                   {challenge.passed && challenge.passedAt
-                    ? `Superado ${relativeTime(challenge.passedAt)}`
-                    : 'Se evalúa con tus órdenes completadas'}
+                    ? `Passed ${relativeTime(challenge.passedAt)}`
+                    : 'Evaluated against your completed orders'}
                 </span>
                 <button
                   type="button"
@@ -238,7 +238,7 @@ export function ChallengesPage() {
                   disabled={submitChallenge.isPending}
                 >
                   {challenge.passed ? <RotateCcw className="size-4" /> : <Trophy className="size-4" />}
-                  {isSubmitting ? 'Evaluando…' : challenge.passed ? 'Repetir' : 'Evaluar reto'}
+                  {isSubmitting ? 'Evaluating…' : challenge.passed ? 'Re-evaluate' : 'Evaluate challenge'}
                 </button>
               </div>
             </article>
@@ -249,8 +249,8 @@ export function ChallengesPage() {
       <section className="panel overflow-hidden">
         <div className="flex items-center justify-between border-b border-white/[0.05] px-5 py-4">
           <div>
-            <p className="eyebrow">Registro</p>
-            <h2 className="mt-1 text-lg font-semibold text-mist-50">Intentos recientes</h2>
+            <p className="eyebrow">Log</p>
+            <h2 className="mt-1 text-lg font-semibold text-mist-50">Recent attempts</h2>
           </div>
           <span className="chip border-white/10 bg-white/[0.03] text-mist-500">
             <Clock3 className="size-3.5" />
@@ -259,12 +259,12 @@ export function ChallengesPage() {
         </div>
 
         {attemptsQuery.isLoading ? (
-          <p className="px-5 py-8 text-center text-sm text-mist-500">Cargando intentos…</p>
+          <p className="px-5 py-8 text-center text-sm text-mist-500">Loading attempts…</p>
         ) : attempts.length === 0 ? (
           <div className="p-5">
             <EmptyState
-              title="Sin intentos todavía"
-              description="Evalúa tu primer reto para empezar a construir tu historial."
+              title="No attempts yet"
+              description="Evaluate your first challenge to start building your history."
               icon={<Trophy className="size-5" />}
             />
           </div>
@@ -301,7 +301,7 @@ export function ChallengesPage() {
                       : 'border-white/10 bg-white/[0.04] text-mist-500',
                   )}
                 >
-                  {attempt.passed ? 'Superado' : 'Fallido'}
+                  {attempt.passed ? 'Passed' : 'Failed'}
                 </span>
               </li>
             ))}
@@ -334,10 +334,10 @@ function AttemptResultCard({ result, onClose }: { result: ChallengeSubmitResult;
           </span>
           <div>
             <p className="text-sm font-semibold text-mist-50">
-              {result.passed ? 'Reto superado' : 'Aún no superado'}
+              {result.passed ? 'Challenge passed' : 'Not passed yet'}
             </p>
             <p className="text-xs text-mist-500">
-              Puntuación {result.score}% · {formatDateTime(result.completedAt)}
+              Score {result.score}% · {formatDateTime(result.completedAt)}
             </p>
           </div>
         </div>
@@ -346,7 +346,7 @@ function AttemptResultCard({ result, onClose }: { result: ChallengeSubmitResult;
             <ProgressBar value={result.score} tone={result.passed ? 'emerald' : 'amber'} showLabel />
           </div>
           <button type="button" className="btn-ghost px-2" onClick={onClose}>
-            Cerrar
+            Close
           </button>
         </div>
       </div>

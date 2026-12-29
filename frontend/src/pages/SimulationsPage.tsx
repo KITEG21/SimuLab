@@ -37,7 +37,7 @@ export function SimulationsPage() {
   const toast = useToast()
 
   if (sessionsQuery.isLoading) {
-    return <LoadingState label="Cargando historial de simulaciones…" />
+    return <LoadingState label="Loading simulation history…" />
   }
 
   if (sessionsQuery.isError) {
@@ -53,17 +53,17 @@ export function SimulationsPage() {
     return (
       <div className="space-y-6">
         <PageHeader
-          eyebrow="Producción"
-          title="Simulaciones"
-          description="Cada lote que lanzas queda registrado con sus eventos, paradas y métricas de OEE."
+          eyebrow="Production"
+          title="Simulations"
+          description="Every batch you launch is recorded with its events, stops and OEE metrics."
         />
         <EmptyState
-          title="Todavía no hay simulaciones"
-          description="Abre una máquina, configura un lote y lánzalo. Aquí podrás analizar el resultado."
+          title="No simulations yet"
+          description="Open a machine, configure a batch and launch it. You will be able to analyse the result here."
           icon={<Factory className="size-5" />}
           action={
             <Link to="/machines" className="btn-primary">
-              Ir a las máquinas
+              Go to the machines
             </Link>
           }
         />
@@ -82,11 +82,11 @@ export function SimulationsPage() {
 
   function handleCommand(command: 'pause' | 'resume' | 'stop') {
     if (!session) return
-    if (command === 'stop' && !window.confirm('¿Detener esta sesión?')) return
+    if (command === 'stop' && !window.confirm('Stop this session?')) return
     sendCommand.mutate(command, {
       onSuccess: (result) => toast.push(result.message, { tone: 'info' }),
       onError: (error) =>
-        toast.push('No se pudo aplicar el comando', {
+        toast.push('Could not apply the command', {
           tone: 'error',
           description: error instanceof Error ? error.message : undefined,
         }),
@@ -96,33 +96,33 @@ export function SimulationsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Producción"
-        title="Simulaciones"
-        description="Historial de órdenes de producción ejecutadas en la planta virtual, con su OEE y trazabilidad de paradas."
+        eyebrow="Production"
+        title="Simulations"
+        description="History of the production orders run in the virtual plant, with their OEE and stop traceability."
         actions={
           <Link to="/machines" className="btn-secondary">
             <Factory className="size-4" />
-            Nueva simulación
+            New simulation
           </Link>
         }
       />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <MetricCard label="Sesiones totales" value={formatNumber(sessions.length)} icon={<Timer className="size-4" />} />
+        <MetricCard label="Total sessions" value={formatNumber(sessions.length)} icon={<Timer className="size-4" />} />
         <MetricCard
-          label="Completadas"
+          label="Completed"
           value={formatNumber(completed.length)}
           icon={<Gauge className="size-4" />}
           tone="emerald"
         />
         <MetricCard
-          label="Activas"
+          label="Active"
           value={formatNumber(sessions.length - completed.length)}
           icon={<Radio className="size-4" />}
           tone="violet"
         />
         <MetricCard
-          label="Avance medio"
+          label="Average progress"
           value={`${averageProgress.toFixed(0)}%`}
           icon={<Clock3 className="size-4" />}
           tone="amber"
@@ -132,8 +132,8 @@ export function SimulationsPage() {
       <div className="grid gap-5 xl:grid-cols-[320px_minmax(0,1fr)]">
         <section className="panel h-fit overflow-hidden">
           <div className="border-b border-white/[0.05] px-5 py-4">
-            <p className="eyebrow">Órdenes</p>
-            <h2 className="mt-1 text-sm font-semibold text-mist-100">Selecciona una sesión</h2>
+            <p className="eyebrow">Orders</p>
+            <h2 className="mt-1 text-sm font-semibold text-mist-100">Select a session</h2>
           </div>
           <ul className="max-h-[560px] divide-y divide-white/[0.05] overflow-y-auto">
             {sessions.map((item) => {
@@ -172,10 +172,10 @@ export function SimulationsPage() {
         </section>
 
         {sessionQuery.isLoading ? (
-          <LoadingState label="Abriendo la sesión…" />
+          <LoadingState label="Opening the session…" />
         ) : sessionQuery.isError || !session || !oee ? (
           <ErrorState
-            title="No se pudo abrir la sesión"
+            title="Could not open the session"
             message={sessionQuery.error instanceof Error ? sessionQuery.error.message : undefined}
             onRetry={() => void sessionQuery.refetch()}
           />
@@ -184,7 +184,7 @@ export function SimulationsPage() {
             <section className="panel overflow-hidden">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.05] px-5 py-4">
                 <div>
-                  <p className="eyebrow">Sesión</p>
+                  <p className="eyebrow">Session</p>
                   <h2 className="mt-1 flex items-center gap-2 text-lg font-semibold text-mist-50">
                     {session.machineName}
                     <StatusPill status={session.status} />
@@ -203,7 +203,7 @@ export function SimulationsPage() {
                         disabled={sendCommand.isPending}
                       >
                         <CirclePlay className="size-4" />
-                        Reanudar
+                        Resume
                       </button>
                     ) : (
                       <button
@@ -213,7 +213,7 @@ export function SimulationsPage() {
                         disabled={sendCommand.isPending}
                       >
                         <CirclePause className="size-4" />
-                        Pausar
+                        Pause
                       </button>
                     )}
                     <button
@@ -223,7 +223,7 @@ export function SimulationsPage() {
                       disabled={sendCommand.isPending}
                     >
                       <Square className="size-4" />
-                      Detener
+                      Stop
                     </button>
                   </div>
                 ) : null}
@@ -235,19 +235,19 @@ export function SimulationsPage() {
                 </div>
                 <div className="space-y-4">
                   <div className="grid gap-2 sm:grid-cols-2">
-                    <StatRow label="Objetivo" value={`${formatNumber(session.targetCount)} piezas`} />
-                    <StatRow label="Producidas" value={formatNumber(session.totalCount)} />
-                    <StatRow label="Buenas" value={formatNumber(session.goodCount)} accent="text-emerald-300" />
+                    <StatRow label="Target" value={`${formatNumber(session.targetCount)} parts`} />
+                    <StatRow label="Produced" value={formatNumber(session.totalCount)} />
+                    <StatRow label="Good" value={formatNumber(session.goodCount)} accent="text-emerald-300" />
                     <StatRow label="Scrap" value={formatNumber(session.scrapCount)} accent="text-rose-300" />
-                    <StatRow label="Parada planificada" value={formatDuration(session.plannedDowntimeSeconds)} />
+                    <StatRow label="Planned downtime" value={formatDuration(session.plannedDowntimeSeconds)} />
                     <StatRow
-                      label="Parada no planificada"
+                      label="Unplanned downtime"
                       value={formatDuration(session.unplannedDowntimeSeconds)}
                     />
                   </div>
                   <div>
                     <div className="mb-1.5 flex items-center justify-between text-xs">
-                      <span className="text-mist-500">Avance</span>
+                      <span className="text-mist-500">Progress</span>
                       <span className="font-mono text-mist-100">
                         {formatNumber(session.totalCount)} / {formatNumber(session.targetCount)}
                       </span>
@@ -255,40 +255,40 @@ export function SimulationsPage() {
                     <ProgressBar value={session.progressPercent} showLabel />
                   </div>
                   <div className="flex flex-wrap items-center gap-2 text-xs text-mist-500">
-                    <span className="chip border-white/10 bg-white/[0.03]">Perfil: {session.faultProfile}</span>
+                    <span className="chip border-white/10 bg-white/[0.03]">Profile: {session.faultProfile}</span>
                     <span className="chip border-white/10 bg-white/[0.03]">
-                      {session.endedAt ? `Fin: ${formatDateTime(session.endedAt)}` : 'En curso'}
+                      {session.endedAt ? `Ended: ${formatDateTime(session.endedAt)}` : 'In progress'}
                     </span>
                     {session.completionReason ? (
                       <span className="chip border-white/10 bg-white/[0.03]">{session.completionReason}</span>
                     ) : null}
                     <Link to={`/machines/${session.machineId}`} className="ml-auto font-semibold text-glow-soft hover:underline">
-                      Abrir máquina
+                      Open machine
                     </Link>
                   </div>
                 </div>
               </div>
 
               <div className="grid gap-4 border-t border-white/[0.05] p-5 sm:grid-cols-3">
-                <OeeFactorBar label="Disponibilidad" value={oee.availabilityPct} />
-                <OeeFactorBar label="Rendimiento" value={oee.performancePct} />
-                <OeeFactorBar label="Calidad" value={oee.qualityPct} />
+                <OeeFactorBar label="Availability" value={oee.availabilityPct} />
+                <OeeFactorBar label="Performance" value={oee.performancePct} />
+                <OeeFactorBar label="Quality" value={oee.qualityPct} />
               </div>
             </section>
 
             <section className="panel p-5">
-              <p className="eyebrow">Cálculo</p>
-              <h2 className="mt-1 text-sm font-semibold text-mist-100">Base del OEE</h2>
+              <p className="eyebrow">Calculation</p>
+              <h2 className="mt-1 text-sm font-semibold text-mist-100">OEE inputs</h2>
               <div className="mt-3 grid gap-2 sm:grid-cols-2">
-                <StatRow label="Tiempo de producción planificado" value={formatDuration(oee.plannedProductionSeconds)} />
-                <StatRow label="Tiempo operando" value={formatDuration(oee.operatingSeconds)} />
-                <StatRow label="Ciclo ideal" value={`${formatNumber(oee.idealCycleTimeSeconds, 1)} s`} />
-                <StatRow label="Paradas totales" value={formatDuration(oee.plannedDowntimeSeconds + oee.unplannedDowntimeSeconds)} />
+                <StatRow label="Planned production time" value={formatDuration(oee.plannedProductionSeconds)} />
+                <StatRow label="Operating time" value={formatDuration(oee.operatingSeconds)} />
+                <StatRow label="Ideal cycle" value={`${formatNumber(oee.idealCycleTimeSeconds, 1)} s`} />
+                <StatRow label="Total downtime" value={formatDuration(oee.plannedDowntimeSeconds + oee.unplannedDowntimeSeconds)} />
               </div>
               <p className="mt-3 flex items-start gap-2 text-xs leading-5 text-mist-500">
                 <TriangleAlert className="mt-0.5 size-3.5 shrink-0 text-amber-300" />
-                OEE = Disponibilidad × Rendimiento × Calidad. Las paradas y el scrap reducen el indicador aunque la
-                máquina siga produciendo.
+                OEE = Availability × Performance × Quality. Stops and scrap lower the indicator even while the machine
+                keeps producing.
               </p>
             </section>
           </div>

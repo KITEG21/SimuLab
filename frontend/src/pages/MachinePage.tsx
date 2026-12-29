@@ -77,10 +77,10 @@ import { useRealtime } from '../realtime/realtime-context'
 
 /** Presets run at nominal speed; the batch size is derived from the real cycle at that speed. */
 const quickConfigs = [
-  { label: 'Primer lote', faultProfile: 'none', faultText: 'sin fallos', plannedMinutes: 4 },
-  { label: 'Entrenar averías', faultProfile: 'breakdown', faultText: 'herramienta gastada', plannedMinutes: 6 },
-  { label: 'Control de calidad', faultProfile: 'quality-drift', faultText: 'deriva de calidad', plannedMinutes: 10 },
-  { label: 'Mantenimiento', faultProfile: 'planned-maintenance', faultText: 'parada planificada', plannedMinutes: 5 },
+  { label: 'First batch', faultProfile: 'none', faultText: 'no faults', plannedMinutes: 4 },
+  { label: 'Breakdown drill', faultProfile: 'breakdown', faultText: 'worn tool', plannedMinutes: 6 },
+  { label: 'Quality control', faultProfile: 'quality-drift', faultText: 'quality drift', plannedMinutes: 10 },
+  { label: 'Maintenance', faultProfile: 'planned-maintenance', faultText: 'planned stop', plannedMinutes: 5 },
 ]
 
 const piecesThatFit = (minutes: number, cycleSeconds: number) =>
@@ -94,21 +94,21 @@ type MachineRole = 'operator' | 'supervisor' | 'engineer'
 const machineRoles: RoleOption<MachineRole>[] = [
   {
     id: 'operator',
-    label: 'Operario',
+    label: 'Operator',
     icon: HardHat,
-    description: 'Pantalla a pie de máquina: lanzar el lote, controlarlo y registrar por qué se detiene.',
+    description: 'The screen at the machine: launch the batch, control it and record why it stops.',
   },
   {
     id: 'supervisor',
     label: 'Supervisor',
     icon: LineChart,
-    description: 'Panel de planta: OEE, pérdidas por motivo y tendencia para decidir qué mejorar.',
+    description: 'The plant dashboard: OEE, losses by reason and the trend, to decide what to improve.',
   },
   {
     id: 'engineer',
-    label: 'Ingeniero',
+    label: 'Engineer',
     icon: Code2,
-    description: 'Vista técnica: telemetría, eventos, integración MQTT y mantenimiento de la máquina.',
+    description: 'The technical view: telemetry, events, MQTT integration and machine maintenance.',
   },
 ]
 
@@ -122,8 +122,8 @@ function readStored(key: string) {
 
 const severityLabels: Record<string, string> = {
   Info: 'Info',
-  Warning: 'Aviso',
-  Critical: 'Crítica',
+  Warning: 'Warning',
+  Critical: 'Critical',
 }
 
 export function MachinePage() {
@@ -254,13 +254,13 @@ export function MachinePage() {
   const alarms = alarmsQuery.data ?? []
 
   if (machineQuery.isLoading) {
-    return <LoadingState label="Sincronizando la máquina…" />
+    return <LoadingState label="Syncing the machine…" />
   }
 
   if (machineQuery.isError || !machine) {
     return (
       <ErrorState
-        title="Máquina no disponible"
+        title="Machine not available"
         message={machineQuery.error instanceof Error ? machineQuery.error.message : undefined}
         onRetry={() => void machineQuery.refetch()}
       />
@@ -270,7 +270,7 @@ export function MachinePage() {
   function handleStart(event: FormEvent) {
     event.preventDefault()
     if (pendingStops.length > 0) {
-      toast.push('Clasifica primero las paradas pendientes', { tone: 'error' })
+      toast.push('Classify the pending stops first', { tone: 'error' })
       return
     }
     startSession.mutate(
@@ -278,15 +278,15 @@ export function MachinePage() {
       {
         onSuccess: (value) => {
           rememberBatch(value.id)
-          toast.push('Sesión iniciada', {
+          toast.push('Session started', {
             tone: 'success',
-            description: `${value.machineName} producirá ${formatNumber(targetCount)} piezas a Vc ${cuttingSpeedPct} % y f ${feedPct} % · ${
+            description: `${value.machineName} will produce ${formatNumber(targetCount)} parts at Vc ${cuttingSpeedPct} % and f ${feedPct} % · ${
               faultProfiles.find((profile) => profile.value === faultProfile)?.label ?? faultProfile
             }.`,
           })
         },
         onError: (error) =>
-          toast.push('No se pudo iniciar la sesión', {
+          toast.push('Could not start the session', {
             tone: 'error',
             description: error instanceof Error ? error.message : undefined,
           }),
@@ -295,14 +295,14 @@ export function MachinePage() {
   }
 
   function handleCommand(command: 'pause' | 'resume' | 'stop' | 'tool-change') {
-    if (command === 'stop' && !window.confirm('¿Detener la sesión actual? Se cerrará la orden de producción.')) {
+    if (command === 'stop' && !window.confirm('Stop the current session? The production order will be closed.')) {
       return
     }
 
     sendCommand.mutate(command, {
       onSuccess: (result) => toast.push(result.message, { tone: 'info' }),
       onError: (error) =>
-        toast.push('No se pudo aplicar el comando', {
+        toast.push('Could not apply the command', {
           tone: 'error',
           description: error instanceof Error ? error.message : undefined,
         }),
@@ -310,15 +310,15 @@ export function MachinePage() {
   }
 
   function handleReset() {
-    if (!window.confirm('Reiniciar la máquina detendrá la sesión activa y limpiará las alarmas. ¿Continuar?')) {
+    if (!window.confirm('Resetting the machine will stop the active session and clear the alarms. Continue?')) {
       return
     }
 
     resetMachine.mutate(undefined, {
       onSuccess: (result) =>
-        toast.push('Máquina reiniciada', { tone: 'success', description: result.status }),
+        toast.push('Machine reset', { tone: 'success', description: result.status }),
       onError: (error) =>
-        toast.push('No se pudo reiniciar la máquina', {
+        toast.push('Could not reset the machine', {
           tone: 'error',
           description: error instanceof Error ? error.message : undefined,
         }),
@@ -330,7 +330,7 @@ export function MachinePage() {
       { downtimeId, reasonCode },
       {
         onError: (error) =>
-          toast.push('No se pudo guardar el motivo', {
+          toast.push('Could not save the reason', {
             tone: 'error',
             description: error instanceof Error ? error.message : undefined,
           }),
@@ -350,17 +350,17 @@ export function MachinePage() {
   const startPanel = (
     <section className="panel overflow-hidden">
       <div className="border-b border-white/[0.05] px-5 py-4">
-        <p className="eyebrow">Nueva producción</p>
-        <h2 className="mt-1 text-lg font-semibold text-mist-50">Lanzar una sesión de simulación</h2>
+        <p className="eyebrow">New production</p>
+        <h2 className="mt-1 text-lg font-semibold text-mist-50">Launch a simulation session</h2>
         <p className="mt-1 text-xs text-mist-500">
-          La máquina está en espera. Configura el lote y elige un perfil de fallo para entrenar la respuesta a
-          incidencias.
+          The machine is idle. Configure the batch and choose a fault profile to practise responding to
+          incidents.
         </p>
       </div>
 
       <form className="space-y-6 p-5" onSubmit={handleStart}>
         <div>
-          <p className="mb-2 text-xs font-semibold text-mist-300">Configuraciones rápidas</p>
+          <p className="mb-2 text-xs font-semibold text-mist-300">Quick setups</p>
           <div className="flex flex-wrap gap-2">
             {quickConfigs.map((preset) => {
               const config = {
@@ -370,7 +370,7 @@ export function MachinePage() {
                   realCycleSeconds(machine.idealCycleTimeSeconds, NOMINAL_PCT, NOMINAL_PCT),
                 ),
               }
-              const description = `${config.targetCount} piezas · ${config.plannedMinutes} min · ${config.faultText}`
+              const description = `${config.targetCount} parts · ${config.plannedMinutes} min · ${config.faultText}`
               const active =
                 config.targetCount === targetCount &&
                 config.plannedMinutes === plannedMinutes &&
@@ -401,31 +401,31 @@ export function MachinePage() {
         </div>
 
         <div className="space-y-3">
-          <p className="text-xs font-semibold text-mist-300">Parámetros de corte (% del valor nominal del catálogo)</p>
+          <p className="text-xs font-semibold text-mist-300">Cutting parameters (% of the catalogue nominal value)</p>
           <div className="grid gap-3 sm:grid-cols-2">
-            <PctPicker label="Velocidad de corte (Vc)" value={cuttingSpeedPct} onChange={setCuttingSpeedPct} />
-            <PctPicker label="Avance (f)" value={feedPct} onChange={setFeedPct} />
+            <PctPicker label="Cutting speed (Vc)" value={cuttingSpeedPct} onChange={setCuttingSpeedPct} />
+            <PctPicker label="Feed (f)" value={feedPct} onChange={setFeedPct} />
           </div>
           <dl className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-            <PlanStat label="Ciclo real" value={formatSeconds(plannedCycle)} />
-            <PlanStat label="Rendimiento máx." value={`${(performanceAt(cuttingSpeedPct, feedPct) * 100).toFixed(0)} %`} />
+            <PlanStat label="Real cycle" value={formatSeconds(plannedCycle)} />
+            <PlanStat label="Max performance" value={`${(performanceAt(cuttingSpeedPct, feedPct) * 100).toFixed(0)} %`} />
             <PlanStat
-              label="Desgaste por pieza"
+              label="Wear per part"
               value={`×${relativeWear(cuttingSpeedPct, feedPct).toFixed(2)}`}
               tone={relativeWear(cuttingSpeedPct, feedPct) > 1.6 ? 'text-amber-300' : undefined}
             />
             <PlanStat
-              label={`Ra esperada (máx. ${RA_LIMIT.toLocaleString('en-US')})`}
+              label={`Expected Ra (max. ${RA_LIMIT.toLocaleString('en-US')})`}
               value={`${roughness.toLocaleString('en-US', { maximumFractionDigits: 1 })} µm`}
               tone={roughness > RA_LIMIT * 0.95 ? 'text-rose-300' : undefined}
             />
           </dl>
           <p className="text-xs leading-5 text-mist-500">
-            El ciclo ideal del OEE corresponde a Vc y f al 130 %. La velocidad desgasta mucho la herramienta (∝ Vc³); el
-            avance, poco (∝ f), pero empeora el acabado (Ra ∝ f²): al 130 % se supera el Ra del plano y aparecen rechazos.
+            The OEE ideal cycle matches Vc and f at 130 %. Speed wears the tool a lot (∝ Vc³); feed, only a little (∝ f),
+            but it worsens the finish (Ra ∝ f²): at 130 % the drawing's Ra is exceeded and rejects appear.
           </p>
           <button type="button" className="text-xs font-semibold text-glow-soft hover:underline" onClick={() => setShowProgram((v) => !v)}>
-            {showProgram ? 'Ocultar el programa de la pieza' : 'Ver el programa de la pieza con estos parámetros'}
+            {showProgram ? 'Hide the part program' : 'See the part program with these parameters'}
           </button>
           {showProgram ? (
             <GcodeViewer
@@ -433,14 +433,14 @@ export function MachinePage() {
               initialProgram={program.program}
               readOnly
               hideTime
-              caption={`Programa de la pieza · ${program.summary}`}
+              caption={`Part program · ${program.summary}`}
             />
           ) : null}
         </div>
 
         <div>
-          <p className="mb-2 text-xs font-semibold text-mist-300">Velocidad de simulación</p>
-          <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Velocidad de simulación">
+          <p className="mb-2 text-xs font-semibold text-mist-300">Simulation speed</p>
+          <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Simulation speed">
             {SIMULATION_SPEEDS.map((speed) => (
               <button
                 key={speed}
@@ -460,8 +460,8 @@ export function MachinePage() {
             ))}
           </div>
           <p className="mt-2 text-xs text-mist-500">
-            Acelera el reloj de la planta. El OEE se mide en tiempo simulado, así que el resultado es el mismo; a ×10 tendrás
-            menos margen para reaccionar a la vibración.
+            Speeds up the plant clock. OEE is measured in simulated time, so the result is the same; at ×10 you will have
+            less time to react to vibration.
           </p>
         </div>
 
@@ -470,7 +470,7 @@ export function MachinePage() {
         <div className="grid gap-5 md:grid-cols-2">
               <div>
                 <label htmlFor="target-count" className="mb-2 block text-xs font-semibold text-mist-300">
-                  Piezas objetivo
+                  Target parts
                 </label>
                 <input
                   id="target-count"
@@ -502,7 +502,7 @@ export function MachinePage() {
 
               <div>
                 <label htmlFor="planned-minutes" className="mb-2 block text-xs font-semibold text-mist-300">
-                  Duración planificada del lote
+                  Planned batch duration
                 </label>
                 <select
                   id="planned-minutes"
@@ -512,24 +512,24 @@ export function MachinePage() {
                 >
                   {[2, 5, 10, 15, 30].map((minutes) => (
                     <option key={minutes} value={minutes}>
-                      {minutes} minutos
+                      {minutes} minutes
                     </option>
                   ))}
                 </select>
                 <p className="mt-2 text-xs text-mist-500">
-                  Con un ciclo real de {formatSeconds(plannedCycle)} caben unas{' '}
-                  <span className="font-mono text-mist-300">{fits}</span> piezas sin paradas.
+                  With a real cycle of {formatSeconds(plannedCycle)} about{' '}
+                  <span className="font-mono text-mist-300">{fits}</span> parts fit without stops.
                   {targetCount > fits
-                    ? ' No cabe el lote: al agotarse la ventana la orden se cerrará incompleta. Amplía la duración o sube la velocidad.'
+                    ? ' The batch does not fit: when the window runs out the order will close incomplete. Extend the duration or raise the speed.'
                     : targetCount > fits * 0.9
-                      ? ' Margen justo: una parada o un cambio de herramienta pueden dejar el lote sin terminar.'
-                      : ' Hay margen para paradas. Si la orden acaba antes, la máquina queda libre: el OEE se mide sobre el tiempo que ocupa la orden.'}
+                      ? ' Tight margin: a stop or a tool change could leave the batch unfinished.'
+                      : ' There is room for stops. If the order finishes early, the machine is freed: OEE is measured over the time the order occupies it.'}
                 </p>
               </div>
             </div>
 
             <div>
-              <p className="mb-2 text-xs font-semibold text-mist-300">Perfil de fallo</p>
+              <p className="mb-2 text-xs font-semibold text-mist-300">Fault profile</p>
               <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
                 {faultProfiles.map((profile) => {
                   const selected = faultProfile === profile.value
@@ -567,7 +567,7 @@ export function MachinePage() {
       </>
     ) : (
       <button type="button" className="text-xs font-semibold text-glow-soft hover:underline" onClick={() => setShowAdvanced(true)}>
-        Configuración avanzada (piezas, duración y perfil de fallo)
+        Advanced setup (parts, duration and fault profile)
       </button>
     )}
 
@@ -576,32 +576,32 @@ export function MachinePage() {
             <TriangleAlert className="mt-0.5 size-3.5 shrink-0" />
             {startSession.error instanceof Error
               ? startSession.error.message
-              : 'No se pudo iniciar la sesión.'}
+              : 'Could not start the session.'}
           </div>
         ) : null}
 
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.05] pt-4">
           <p className="max-w-md text-xs text-mist-500">
-            Se lanzará:{' '}
+            Will launch:{' '}
             <span className="font-mono text-mist-300">
-              {targetCount} piezas · {plannedMinutes} min · Vc {cuttingSpeedPct} % · f {feedPct} % · ×{simulationSpeed}
+              {targetCount} parts · {plannedMinutes} min · Vc {cuttingSpeedPct} % · f {feedPct} % · ×{simulationSpeed}
             </span>{' '}
             ·{' '}
             {faultProfiles.find((profile) => profile.value === faultProfile)?.label}
             {targetCount > fits ? (
               <span className="mt-1 block text-amber-200">
-                No caben {targetCount} piezas en {plannedMinutes} min (unas {fits} sin paradas): la orden se cerrará incompleta.
+                {targetCount} parts do not fit in {plannedMinutes} min (about {fits} without stops): the order will close incomplete.
               </span>
             ) : null}
             {pendingStops.length > 0 ? (
               <span className="mt-1 block text-amber-200">
-                Antes de un nuevo lote, clasifica las {pendingStops.length} paradas pendientes del lote anterior.
+                Before a new batch, classify the {pendingStops.length} pending stops of the previous batch.
               </span>
             ) : null}
           </p>
           <button type="submit" className="btn-primary" disabled={startSession.isPending || pendingStops.length > 0}>
             <Play className="size-4" />
-            {startSession.isPending ? 'Arrancando…' : 'Iniciar producción'}
+            {startSession.isPending ? 'Starting…' : 'Start production'}
           </button>
         </div>
       </form>
@@ -612,8 +612,8 @@ export function MachinePage() {
   <section className="panel overflow-hidden">
     <div className="flex items-center justify-between border-b border-white/[0.05] px-5 py-4">
       <div>
-        <p className="eyebrow">Tendencia</p>
-        <h2 className="mt-1 text-lg font-semibold text-mist-50">Histórico de OEE</h2>
+        <p className="eyebrow">Trend</p>
+        <h2 className="mt-1 text-lg font-semibold text-mist-50">OEE history</h2>
       </div>
       <span className="chip border-white/10 bg-white/[0.03] text-mist-500">
         <Gauge className="size-3.5" />
@@ -622,11 +622,11 @@ export function MachinePage() {
     </div>
     <div className="p-4">
       {historyQuery.isLoading ? (
-        <p className="py-10 text-center text-sm text-mist-500">Cargando histórico…</p>
+        <p className="py-10 text-center text-sm text-mist-500">Loading history…</p>
       ) : history.length === 0 ? (
         <EmptyState
-          title="Sin histórico todavía"
-          description="Cuando termine una sesión se guardará un snapshot de OEE para analizar la tendencia."
+          title="No history yet"
+          description="When a session ends, an OEE snapshot will be saved so you can analyse the trend."
           icon={<Gauge className="size-5" />}
         />
       ) : (
@@ -640,8 +640,8 @@ export function MachinePage() {
   <section className="panel overflow-hidden">
     <div className="flex items-center justify-between border-b border-white/[0.05] px-5 py-4">
       <div>
-        <p className="eyebrow">Trazabilidad</p>
-        <h2 className="mt-1 text-lg font-semibold text-mist-50">Flujo de eventos</h2>
+        <p className="eyebrow">Traceability</p>
+        <h2 className="mt-1 text-lg font-semibold text-mist-50">Event stream</h2>
       </div>
       <span className="chip border-white/10 bg-white/[0.03] text-mist-500">
         <Radio className="size-3.5" />
@@ -658,16 +658,16 @@ export function MachinePage() {
   <section className="panel p-5">
     <div className="flex items-center gap-2">
       <Cpu className="size-4 text-glow-soft" />
-      <h2 className="text-sm font-semibold text-mist-100">Ficha técnica</h2>
+      <h2 className="text-sm font-semibold text-mist-100">Technical sheet</h2>
     </div>
     <div className="mt-3">
-      <StatRow label="Código" value={machine.code} />
-      <StatRow label="Tipo" value={machineTypeLabels[machine.type] ?? machine.type} />
-      <StatRow label="Controlador" value={machine.controller} />
-      <StatRow label="Ejes" value={machine.axisCount} />
-      <StatRow label="Ciclo ideal (Vc y f al 130 %)" value={formatSeconds(machine.idealCycleTimeSeconds)} />
-      <StatRow label="Ciclo a valores nominales" value={formatSeconds(realCycleSeconds(machine.idealCycleTimeSeconds, NOMINAL_PCT, NOMINAL_PCT))} />
-      <StatRow label="Ubicación" value={machine.location} />
+      <StatRow label="Code" value={machine.code} />
+      <StatRow label="Type" value={machineTypeLabels[machine.type] ?? machine.type} />
+      <StatRow label="Controller" value={machine.controller} />
+      <StatRow label="Axes" value={machine.axisCount} />
+      <StatRow label="Ideal cycle (Vc and f at 130 %)" value={formatSeconds(machine.idealCycleTimeSeconds)} />
+      <StatRow label="Cycle at nominal values" value={formatSeconds(realCycleSeconds(machine.idealCycleTimeSeconds, NOMINAL_PCT, NOMINAL_PCT))} />
+      <StatRow label="Location" value={machine.location} />
     </div>
     <p className="mt-3 border-t border-white/[0.05] pt-3 text-xs leading-5 text-mist-500">{machine.description}</p>
   </section>
@@ -678,7 +678,7 @@ export function MachinePage() {
     <div className="flex items-center justify-between">
       <div className="flex items-center gap-2">
         <Activity className="size-4 text-glow-soft" />
-        <h2 className="text-sm font-semibold text-mist-100">Telemetría</h2>
+        <h2 className="text-sm font-semibold text-mist-100">Telemetry</h2>
       </div>
       <span
         className={clsx(
@@ -689,38 +689,38 @@ export function MachinePage() {
     </div>
 
     <div className="mt-3 grid grid-cols-2 gap-2">
-      <TelemetryTile label="Husillo" value={latest?.spindleRpm != null ? `${formatNumber(latest.spindleRpm)} rpm` : '—'} />
-      <TelemetryTile label="Carga" value={latest?.loadPct != null ? `${latest.loadPct.toFixed(0)}%` : '—'} />
+      <TelemetryTile label="Spindle" value={latest?.spindleRpm != null ? `${formatNumber(latest.spindleRpm)} rpm` : '—'} />
+      <TelemetryTile label="Load" value={latest?.loadPct != null ? `${latest.loadPct.toFixed(0)}%` : '—'} />
       <TelemetryTile
-        label="Temperatura"
+        label="Temperature"
         value={latest?.temperatureC != null ? `${latest.temperatureC.toFixed(1)} °C` : '—'}
       />
       <TelemetryTile
-        label="Vibración"
+        label="Vibration"
         value={latest?.vibrationMmS != null ? `${latest.vibrationMmS.toFixed(2)} mm/s` : '—'}
         hint={zone?.label}
         hintTone={zone?.tone}
       />
       <TelemetryTile
-        label="Piezas desde cambio"
+        label="Parts since change"
         value={latest?.partsSinceToolChange != null ? formatNumber(latest.partsSinceToolChange) : '—'}
       />
-      <TelemetryTile label="Cambios de herramienta" value={session ? formatNumber(session.toolChanges) : '—'} />
+      <TelemetryTile label="Tool changes" value={session ? formatNumber(session.toolChanges) : '—'} />
     </div>
 
     <div className="mt-3">
       {samples.length === 0 ? (
         <p className="rounded-xl border border-dashed border-white/10 px-3 py-6 text-center text-xs text-mist-500">
-          Esperando muestras de telemetría del simulador…
+          Waiting for telemetry samples from the simulator…
         </p>
       ) : (
         <div className="space-y-3">
           <div>
-            <p className="mb-1 text-xs text-mist-500">Vibración del husillo (mm/s RMS) y zonas ISO 10816-1</p>
+            <p className="mb-1 text-xs text-mist-500">Spindle vibration (mm/s RMS) and ISO 10816-1 zones</p>
             <VibrationChart samples={samples} />
           </div>
           <div>
-            <p className="mb-1 text-xs text-mist-500">Carga (%) y temperatura (°C)</p>
+            <p className="mb-1 text-xs text-mist-500">Load (%) and temperature (°C)</p>
             <TelemetryChart samples={samples} />
           </div>
         </div>
@@ -734,15 +734,15 @@ export function MachinePage() {
     <div className="flex items-center justify-between border-b border-white/[0.05] px-5 py-4">
       <div className="flex items-center gap-2">
         <TriangleAlert className="size-4 text-rose-300" />
-        <h2 className="text-sm font-semibold text-mist-100">Alarmas</h2>
+        <h2 className="text-sm font-semibold text-mist-100">Alarms</h2>
       </div>
       <span className="font-mono text-xs text-mist-500">{alarms.length}</span>
     </div>
 
     {alarmsQuery.isLoading ? (
-      <p className="px-5 py-8 text-center text-sm text-mist-500">Cargando alarmas…</p>
+      <p className="px-5 py-8 text-center text-sm text-mist-500">Loading alarms…</p>
     ) : alarms.length === 0 ? (
-      <p className="px-5 py-8 text-center text-xs text-mist-500">Sin alarmas registradas.</p>
+      <p className="px-5 py-8 text-center text-xs text-mist-500">No alarms recorded.</p>
     ) : (
       <ul className="divide-y divide-white/[0.05]">
         {alarms.slice(0, 8).map((alarm) => (
@@ -757,7 +757,7 @@ export function MachinePage() {
             <p className="mt-1 text-xs text-mist-300">{alarm.message}</p>
             <p className="mt-1 font-mono text-xs text-mist-500">
               {formatDateTime(alarm.raisedAt)}
-              {alarm.clearedAt ? ` → ${formatDateTime(alarm.clearedAt)}` : ' · activa'}
+              {alarm.clearedAt ? ` → ${formatDateTime(alarm.clearedAt)}` : ' · active'}
             </p>
           </li>
         ))}
@@ -771,13 +771,13 @@ export function MachinePage() {
     <section className="panel overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.05] px-5 py-4">
         <div>
-          <p className="eyebrow">Paso 2 · Produce</p>
+          <p className="eyebrow">Step 2 · Produce</p>
           <h2 className="mt-1 flex items-center gap-2 text-lg font-semibold text-mist-50">
-            Orden en curso
+            Current order
             <StatusPill status={session.status} label={statusLabels[session.status] ?? session.status} />
           </h2>
           <p className="mt-1 text-xs text-mist-500">
-            {session.plannedMinutes} min planificados · Vc {session.cuttingSpeedPct} % · f {session.feedPct} % · ×
+            {session.plannedMinutes} min planned · Vc {session.cuttingSpeedPct} % · f {session.feedPct} % · ×
             {session.simulationSpeed} ·{' '}
             {profileMeta?.label ?? session.faultProfile}
           </p>
@@ -786,14 +786,14 @@ export function MachinePage() {
       <div className="space-y-5 p-5">
         <div className="grid grid-cols-3 gap-3 text-center">
           <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-4">
-            <p className="text-xs uppercase tracking-[0.16em] text-mist-500">Producidas</p>
+            <p className="text-xs uppercase tracking-[0.16em] text-mist-500">Produced</p>
             <p className="mt-1 font-mono text-3xl font-semibold text-mist-50">
               {formatNumber(session.totalCount)}
               <span className="text-base text-mist-500">/{formatNumber(session.targetCount)}</span>
             </p>
           </div>
           <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-4">
-            <p className="text-xs uppercase tracking-[0.16em] text-mist-500">Buenas</p>
+            <p className="text-xs uppercase tracking-[0.16em] text-mist-500">Good</p>
             <p className="mt-1 font-mono text-3xl font-semibold text-emerald-300">{formatNumber(session.goodCount)}</p>
           </div>
           <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-4">
@@ -805,9 +805,9 @@ export function MachinePage() {
         <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-4">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <p className="text-xs font-semibold text-mist-100">Estado de la herramienta</p>
+              <p className="text-xs font-semibold text-mist-100">Tool condition</p>
               <p className="mt-0.5 text-xs text-mist-500">
-                Lo que ve el operario en el panel: vibración, carga y contador de vida.
+                What the operator sees on the panel: vibration, load and the tool-life counter.
               </p>
             </div>
             <button
@@ -815,24 +815,24 @@ export function MachinePage() {
               className="btn-secondary"
               onClick={() => handleCommand('tool-change')}
               disabled={sendCommand.isPending || session.status !== 'Running' || !cutting}
-              title={cutting ? 'Parada de unos 8 s para cambiar la herramienta' : 'Disponible con la máquina cortando'}
+              title={cutting ? 'A stop of about 8 s to change the tool' : 'Available while the machine is cutting'}
             >
-              <Wrench className="size-4" /> Cambiar herramienta
+              <Wrench className="size-4" /> Change tool
             </button>
           </div>
           <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
             <TelemetryTile
-              label="Vibración"
+              label="Vibration"
               value={latest?.vibrationMmS != null ? `${latest.vibrationMmS.toFixed(2)} mm/s` : '—'}
               hint={zone?.label}
               hintTone={zone?.tone}
             />
-            <TelemetryTile label="Carga" value={latest?.loadPct != null ? `${latest.loadPct.toFixed(0)} %` : '—'} />
+            <TelemetryTile label="Load" value={latest?.loadPct != null ? `${latest.loadPct.toFixed(0)} %` : '—'} />
             <TelemetryTile
-              label="Piezas con esta herramienta"
+              label="Parts with this tool"
               value={latest?.partsSinceToolChange != null ? formatNumber(latest.partsSinceToolChange) : '—'}
             />
-            <TelemetryTile label="Cambios" value={formatNumber(session.toolChanges)} />
+            <TelemetryTile label="Changes" value={formatNumber(session.toolChanges)} />
           </div>
           {samples.length > 1 ? (
             <div className="mt-3">
@@ -848,7 +848,7 @@ export function MachinePage() {
               onClick={() => handleCommand('resume')}
               disabled={sendCommand.isPending}
             >
-              <CirclePlay className="size-5" /> Reanudar
+              <CirclePlay className="size-5" /> Resume
             </button>
           ) : (
             <button
@@ -857,7 +857,7 @@ export function MachinePage() {
               onClick={() => handleCommand('pause')}
               disabled={sendCommand.isPending}
             >
-              <CirclePause className="size-5" /> Pausar
+              <CirclePause className="size-5" /> Pause
             </button>
           )}
           <button
@@ -866,7 +866,7 @@ export function MachinePage() {
             onClick={() => handleCommand('stop')}
             disabled={sendCommand.isPending}
           >
-            <Square className="size-5" /> Detener orden
+            <Square className="size-5" /> Stop order
           </button>
         </div>
       </div>
@@ -878,12 +878,12 @@ export function MachinePage() {
     <section className="panel overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.05] px-5 py-4">
         <div>
-          <p className="eyebrow">{session ? 'Lote en curso' : 'Último lote'}</p>
-          <h2 className="mt-1 text-lg font-semibold text-mist-50">Eficiencia (OEE)</h2>
+          <p className="eyebrow">{session ? 'Current batch' : 'Last batch'}</p>
+          <h2 className="mt-1 text-lg font-semibold text-mist-50">Efficiency (OEE)</h2>
         </div>
         {session ? (
           <span className="text-xs text-mist-500">
-            {formatNumber(session.totalCount)} / {formatNumber(session.targetCount)} piezas
+            {formatNumber(session.totalCount)} / {formatNumber(session.targetCount)} parts
           </span>
         ) : null}
       </div>
@@ -892,29 +892,29 @@ export function MachinePage() {
           <OeeGauge value={oee.oeePct} size={150} label="OEE" sublabel={machine.code} />
           <div className="space-y-4">
             <OeeFactorBar
-              label="Disponibilidad"
+              label="Availability"
               value={oee.availabilityPct}
-              hint={`${formatDuration(oee.unplannedDowntimeSeconds)} de parada no planificada`}
+              hint={`${formatDuration(oee.unplannedDowntimeSeconds)} of unplanned downtime`}
             />
             <OeeFactorBar
-              label="Rendimiento"
+              label="Performance"
               value={oee.performancePct}
-              hint={`${formatDuration(oee.operatingSeconds)} operando · ciclo ideal ${formatSeconds(oee.idealCycleTimeSeconds)}`}
+              hint={`${formatDuration(oee.operatingSeconds)} operating · ideal cycle ${formatSeconds(oee.idealCycleTimeSeconds)}`}
             />
             <OeeFactorBar
-              label="Calidad"
+              label="Quality"
               value={oee.qualityPct}
-              hint={`${formatNumber(oee.goodCount)} buenas de ${formatNumber(oee.totalCount)}`}
+              hint={`${formatNumber(oee.goodCount)} good of ${formatNumber(oee.totalCount)}`}
             />
           </div>
         </div>
       ) : (
-        <p className="p-5 text-sm text-mist-500">Todavía no hay lotes en esta máquina.</p>
+        <p className="p-5 text-sm text-mist-500">No batches on this machine yet.</p>
       )}
       {pendingStops.length > 0 ? (
         <p className="flex items-center gap-2 border-t border-white/[0.05] px-5 py-3 text-xs text-amber-200">
           <ClipboardList className="size-3.5" />
-          Hay {pendingStops.length} paradas sin motivo: el operario debe clasificarlas para que el análisis sea fiable.
+          There are {pendingStops.length} stops without a reason: the operator must classify them for the analysis to be reliable.
         </p>
       ) : null}
     </section>
@@ -925,9 +925,9 @@ export function MachinePage() {
     <section className="panel p-5">
       <div className="flex items-center gap-2">
         <Radio className="size-4 text-glow-soft" />
-        <h2 className="text-sm font-semibold text-mist-100">Integración</h2>
+        <h2 className="text-sm font-semibold text-mist-100">Integration</h2>
       </div>
-      <p className="mt-3 text-xs text-mist-500">Tópicos MQTT de esta máquina</p>
+      <p className="mt-3 text-xs text-mist-500">MQTT topics of this machine</p>
       <code className="mt-1 block rounded-lg border border-white/10 bg-ink-950 px-3 py-2 font-mono text-xs text-glow-soft">
         cnc/{machine.code}/events
       </code>
@@ -935,13 +935,13 @@ export function MachinePage() {
         cnc/{machine.code}/commands
       </code>
       <Link to="/lab" className="btn-secondary mt-3 w-full justify-center">
-        Ver el pipeline en el laboratorio <ArrowRight className="size-4" />
+        See the pipeline in the lab <ArrowRight className="size-4" />
       </Link>
       <div className="mt-4 border-t border-white/[0.05] pt-4">
-        <p className="text-xs text-mist-500">Mantenimiento: detiene la sesión activa y limpia las alarmas.</p>
+        <p className="text-xs text-mist-500">Maintenance: stops the active session and clears the alarms.</p>
         <button type="button" className="btn-secondary mt-2 w-full justify-center" onClick={handleReset} disabled={resetMachine.isPending}>
           <RotateCcw className="size-4" />
-          {resetMachine.isPending ? 'Reiniciando…' : 'Reiniciar máquina'}
+          {resetMachine.isPending ? 'Resetting…' : 'Reset machine'}
         </button>
       </div>
     </section>
@@ -964,7 +964,7 @@ export function MachinePage() {
           className="inline-flex items-center gap-2 text-xs font-medium text-mist-500 hover:text-mist-100"
         >
           <ArrowLeft className="size-3.5" />
-          Todas las máquinas
+          All machines
         </Link>
         <div className="flex items-center gap-2">
           <button type="button" className="btn-secondary" onClick={tour.start}>
@@ -979,7 +979,7 @@ export function MachinePage() {
             )}
           >
             <Radio className={clsx('size-3', realtime.connected && 'motion-safe:animate-pulse')} />
-            {realtime.connected ? 'SignalR en vivo' : 'Sin conexión en vivo'}
+            {realtime.connected ? 'SignalR live' : 'No live connection'}
           </span>
         </div>
       </div>
@@ -1008,20 +1008,20 @@ export function MachinePage() {
                 </span>
                 <span className="inline-flex items-center gap-1">
                   <Clock3 className="size-3" />
-                  Ciclo ideal {formatSeconds(machine.idealCycleTimeSeconds)}
+                  Ideal cycle {formatSeconds(machine.idealCycleTimeSeconds)}
                 </span>
               </p>
             </div>
           </div>
           <div className="flex items-center gap-3">
             <div className="text-right">
-              <p className="eyebrow">Último evento</p>
+              <p className="eyebrow">Last event</p>
               <p className="mt-1 font-mono text-xs text-mist-300">{relativeTime(machine.lastEventAt)}</p>
             </div>
             {alarms.length > 0 ? (
               <span className="chip border-rose-400/25 bg-rose-400/10 text-rose-300">
                 <TriangleAlert className="size-3.5" />
-                {alarms.filter((alarm) => alarm.active).length} activas
+                {alarms.filter((alarm) => alarm.active).length} active
               </span>
             ) : null}
           </div>
@@ -1064,8 +1064,8 @@ export function MachinePage() {
           <div className="space-y-5">
             <div data-tour="oee-panel">{oeePanel}</div>
             <section data-tour="loss-pareto" className="panel p-5">
-              <p className="eyebrow">Pérdidas de disponibilidad</p>
-              <h2 className="mb-4 mt-1 text-lg font-semibold text-mist-50">Tiempo parado por motivo</h2>
+              <p className="eyebrow">Availability losses</p>
+              <h2 className="mb-4 mt-1 text-lg font-semibold text-mist-50">Stopped time by reason</h2>
               <LossPareto items={stopItems} />
             </section>
             <div data-tour="oee-history">{historyPanel}</div>
@@ -1090,7 +1090,7 @@ export function MachinePage() {
                   initialProgram={partProgram(machine.type, session.cuttingSpeedPct, session.feedPct).program}
                   readOnly
                   hideTime
-                  caption={`Programa en ejecución · ${partProgram(machine.type, session.cuttingSpeedPct, session.feedPct).summary}`}
+                  caption={`Running program · ${partProgram(machine.type, session.cuttingSpeedPct, session.feedPct).summary}`}
                 />
               </section>
             ) : null}

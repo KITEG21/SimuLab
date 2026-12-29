@@ -10,19 +10,19 @@ export function NotFoundPage() {
           404
         </span>
       </div>
-      <p className="eyebrow mt-6">Fuera de ruta</p>
-      <h1 className="mt-2 text-2xl font-semibold tracking-tight text-mist-50">Esta página no existe</h1>
+      <p className="eyebrow mt-6">Off the map</p>
+      <h1 className="mt-2 text-2xl font-semibold tracking-tight text-mist-50">This page does not exist</h1>
       <p className="mt-2 max-w-md text-sm text-mist-500">
-        La ruta que buscas no forma parte de la planta virtual. Vuelve al panel para seguir aprendiendo o revisa las
-        máquinas.
+        The route you are looking for is not part of the virtual plant. Go back to the dashboard to keep learning or check
+        the machines.
       </p>
       <div className="mt-6 flex flex-wrap justify-center gap-2">
         <Link to="/" className="btn-primary">
           <ArrowLeft className="size-4" />
-          Volver al panel
+          Back to the dashboard
         </Link>
         <Link to="/machines" className="btn-secondary">
-          Ir a las máquinas
+          Go to the machines
         </Link>
       </div>
     </div>

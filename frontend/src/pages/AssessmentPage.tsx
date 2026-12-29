@@ -25,8 +25,8 @@ const optionLetters = ['A', 'B', 'C', 'D', 'E', 'F']
 /** Course tests go back to their course; a final exam goes back to its path. */
 function backLink(assessment: Assessment) {
   return assessment.courseSlug
-    ? { to: `/courses/${assessment.courseSlug}`, label: 'Volver al curso' }
-    : { to: `/academy/${assessment.pathSlug}`, label: 'Volver a la ruta' }
+    ? { to: `/courses/${assessment.courseSlug}`, label: 'Back to the course' }
+    : { to: `/academy/${assessment.pathSlug}`, label: 'Back to the path' }
 }
 
 export function AssessmentPage() {
@@ -43,13 +43,13 @@ export function AssessmentPage() {
   const answeredCount = assessment ? assessment.questions.filter((q) => answers[q.id] !== undefined).length : 0
 
   if (assessmentQuery.isLoading || assessmentQuery.isFetching) {
-    return <LoadingState label="Preparando la evaluación…" />
+    return <LoadingState label="Preparing the assessment…" />
   }
 
   if (assessmentQuery.isError || !assessment) {
     return (
       <ErrorState
-        title="Evaluación no encontrada"
+        title="Assessment not found"
         message={assessmentQuery.error instanceof Error ? assessmentQuery.error.message : undefined}
         onRetry={() => void assessmentQuery.refetch()}
       />
@@ -66,19 +66,19 @@ export function AssessmentPage() {
   function handleSubmit() {
     if (!assessment) return
     if (answeredCount !== assessment.questions.length) {
-      setValidation(`Responde todas las preguntas (${answeredCount}/${assessment.questions.length}).`)
+      setValidation(`Answer every question (${answeredCount}/${assessment.questions.length}).`)
       return
     }
 
     const payload = assessment.questions.map((q) => ({ questionId: q.id, selectedIndex: answers[q.id] ?? -1 }))
     submitAssessment.mutate({ attemptToken: assessment.attemptToken, answers: payload }, {
       onSuccess: (value) =>
-        toast.push(value.passed ? 'Evaluación superada' : 'Evaluación completada', {
+        toast.push(value.passed ? 'Assessment passed' : 'Assessment completed', {
           tone: value.passed ? 'success' : 'info',
-          description: `Nota: ${value.score}% · ${value.correctAnswers}/${value.totalQuestions} correctas.`,
+          description: `Score: ${value.score}% · ${value.correctAnswers}/${value.totalQuestions} correct.`,
         }),
       onError: (error) =>
-        toast.push('No se pudo enviar la evaluación', {
+        toast.push('Could not submit the assessment', {
           tone: 'error',
           description: error instanceof Error ? error.message : undefined,
         }),
@@ -105,19 +105,19 @@ export function AssessmentPage() {
       </Link>
 
       <PageHeader
-        eyebrow={assessment.isFinalExam ? `Examen final · ${assessment.pathTitle}` : 'Evaluación'}
+        eyebrow={assessment.isFinalExam ? `Final exam · ${assessment.pathTitle}` : 'Assessment'}
         title={assessment.title}
         description={assessment.description}
         actions={
           <div className="flex flex-wrap gap-2">
             <span className="chip border-amber-400/20 bg-amber-400/[0.06] text-amber-200">
               <Trophy className="size-3.5" />
-              Nota mínima {formatNumber(assessment.passingScore)}%
+              Passing score {formatNumber(assessment.passingScore)}%
             </span>
             {assessment.locked ? null : (
               <span className="chip border-white/10 bg-white/[0.03] text-mist-300">
                 <Shuffle className="size-3.5" />
-                {assessment.questions.length} de {assessment.questionBankSize} preguntas
+                {assessment.questions.length} of {assessment.questionBankSize} questions
               </span>
             )}
           </div>
@@ -127,10 +127,10 @@ export function AssessmentPage() {
       {assessment.locked ? (
         <section className="panel p-6">
           <p className="flex items-center gap-2 text-sm font-semibold text-mist-50">
-            <Lock className="size-4 text-amber-300" /> Examen bloqueado
+            <Lock className="size-4 text-amber-300" /> Exam locked
           </p>
           <p className="mt-2 text-sm text-mist-300">
-            El examen final se abre cuando apruebas la evaluación de cada curso de la ruta. Te faltan:
+            The final exam opens once you pass the assessment of every course in the path. Still pending:
           </p>
           <ul className="mt-3 list-inside list-disc space-y-1 text-sm text-mist-100">
             {assessment.pendingCourses.map((course) => (
@@ -138,13 +138,13 @@ export function AssessmentPage() {
             ))}
           </ul>
           <Link to={`/academy/${assessment.pathSlug}`} className="btn-secondary mt-4">
-            Ir a la ruta
+            Go to the path
           </Link>
         </section>
       ) : result ? (
         <ResultView assessment={assessment} result={result} onRetry={retry} />
       ) : assessment.questions.length === 0 ? (
-        <EmptyState title="La evaluación no tiene preguntas" />
+        <EmptyState title="The assessment has no questions" />
       ) : (
         <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_300px]">
           <div className="space-y-4">
@@ -158,7 +158,7 @@ export function AssessmentPage() {
                     </span>
                     <div className="min-w-0 flex-1">
                       <p className="text-sm font-semibold leading-6 text-mist-100">{question.prompt}</p>
-                      <div className="mt-3 space-y-2" role="radiogroup" aria-label={`Pregunta ${questionIndex + 1}`}>
+                      <div className="mt-3 space-y-2" role="radiogroup" aria-label={`Question ${questionIndex + 1}`}>
                         {question.options.map((option, optionIndex) => {
                           const isSelected = selected === optionIndex
                           return (
@@ -199,7 +199,7 @@ export function AssessmentPage() {
 
           <aside className="space-y-4 xl:sticky xl:top-6 xl:self-start">
             <section className="panel p-5">
-              <p className="eyebrow">Progreso</p>
+              <p className="eyebrow">Progress</p>
               <p className="mt-2 font-mono text-2xl font-semibold text-mist-50">
                 {answeredCount}
                 <span className="text-sm text-mist-500"> / {assessment.questions.length}</span>
@@ -212,15 +212,15 @@ export function AssessmentPage() {
               />
               <div className="mt-4 space-y-2 border-t border-white/[0.05] pt-3 text-xs">
                 <div className="flex justify-between">
-                  <span className="text-mist-500">Nota mínima</span>
+                  <span className="text-mist-500">Passing score</span>
                   <span className="font-mono text-mist-100">{formatNumber(assessment.passingScore)}%</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-mist-500">Tiempo sugerido</span>
+                  <span className="text-mist-500">Suggested time</span>
                   <span className="font-mono text-mist-100">{formatNumber(assessment.timeLimitMinutes)} min</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-mist-500">Intentos previos</span>
+                  <span className="text-mist-500">Previous attempts</span>
                   <span className="font-mono text-mist-100">{assessment.previousAttempts}</span>
                 </div>
               </div>
@@ -239,11 +239,11 @@ export function AssessmentPage() {
                 disabled={submitAssessment.isPending}
               >
                 <Send className="size-4" />
-                {submitAssessment.isPending ? 'Corrigiendo…' : 'Enviar respuestas'}
+                {submitAssessment.isPending ? 'Grading…' : 'Submit answers'}
               </button>
               <p className="mt-3 flex items-start gap-1.5 text-xs leading-5 text-mist-500">
                 <CircleHelp className="mt-0.5 size-3.5 shrink-0" />
-                Cada intento saca otras preguntas del banco. Las soluciones se muestran al aprobar o a partir del intento{' '}
+                Each attempt draws different questions from the bank. Solutions are shown once you pass or from attempt{' '}
                 {assessment.revealAfterAttempts}.
               </p>
             </section>
@@ -275,38 +275,38 @@ function ResultView({
           result.passed ? 'border-emerald-400/20' : 'border-rose-400/20',
         )}
       >
-        <OeeGauge value={result.score} size={140} label="Nota" />
+        <OeeGauge value={result.score} size={140} label="Score" />
         <div className="flex-1 text-center sm:text-left">
           <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
             {result.passed ? (
               <span className="chip border-emerald-400/25 bg-emerald-400/10 text-emerald-300">
-                <CheckCircle2 className="size-3.5" /> Evaluación superada
+                <CheckCircle2 className="size-3.5" /> Assessment passed
               </span>
             ) : (
               <span className="chip border-rose-400/25 bg-rose-400/10 text-rose-300">
-                <XCircle className="size-3.5" /> No superada
+                <XCircle className="size-3.5" /> Not passed
               </span>
             )}
-            <span className="chip border-white/10 bg-white/[0.03] text-mist-300">Mínimo {assessment.passingScore}%</span>
-            <span className="chip border-white/10 bg-white/[0.03] text-mist-300">Intento {result.attemptNumber}</span>
+            <span className="chip border-white/10 bg-white/[0.03] text-mist-300">Minimum {assessment.passingScore}%</span>
+            <span className="chip border-white/10 bg-white/[0.03] text-mist-300">Attempt {result.attemptNumber}</span>
           </div>
           <h2 className="mt-3 text-xl font-semibold text-mist-50">
-            {result.passed ? 'Buen trabajo.' : 'Todavía no.'}
+            {result.passed ? 'Good job.' : 'Not yet.'}
           </h2>
           <p className="mt-1 text-sm text-mist-500">
-            {result.correctAnswers} de {result.totalQuestions} respuestas correctas.{' '}
+            {result.correctAnswers} of {result.totalQuestions} answers correct.{' '}
             {result.solutionsRevealed
-              ? 'Revisa las explicaciones antes de seguir.'
-              : `Repasa las lecciones del curso y vuelve a intentarlo: el siguiente intento tendrá otras preguntas. Las soluciones se mostrarán al aprobar${
+              ? 'Review the explanations before moving on.'
+              : `Review the course lessons and try again: the next attempt will have different questions. Solutions will be shown once you pass${
                   attemptsLeftToReveal > 0
-                    ? ` o dentro de ${attemptsLeftToReveal} ${attemptsLeftToReveal === 1 ? 'intento' : 'intentos'}`
+                    ? ` or in ${attemptsLeftToReveal} ${attemptsLeftToReveal === 1 ? 'attempt' : 'attempts'}`
                     : ''
                 }.`}
           </p>
           <div className="mt-4 flex flex-wrap justify-center gap-2 sm:justify-start">
             <button type="button" className="btn-secondary" onClick={onRetry}>
               <RotateCcw className="size-4" />
-              Nuevo intento
+              New attempt
             </button>
             <Link to={backLink(assessment).to} className="btn-ghost">
               {backLink(assessment).label}
@@ -339,27 +339,27 @@ function ResultView({
                   <div className="mt-3 space-y-1.5 text-xs">
                     {questionResult.selectedIndex >= 0 ? (
                       <p className={questionResult.correct ? 'text-emerald-300' : 'text-rose-300'}>
-                        Tu respuesta: {letterOf(questionResult.questionId, questionResult.selectedIndex)}
-                        {options[questionResult.selectedIndex] ?? `Opción ${questionResult.selectedIndex + 1}`}
+                        Your answer: {letterOf(questionResult.questionId, questionResult.selectedIndex)}
+                        {options[questionResult.selectedIndex] ?? `Option ${questionResult.selectedIndex + 1}`}
                       </p>
                     ) : (
-                      <p className="text-mist-500">Sin respuesta.</p>
+                      <p className="text-mist-500">No answer.</p>
                     )}
                     {!questionResult.correct && questionResult.correctIndex != null ? (
                       <p className="text-emerald-300">
-                        Respuesta correcta: {letterOf(questionResult.questionId, questionResult.correctIndex)}
-                        {options[questionResult.correctIndex] ?? `Opción ${questionResult.correctIndex + 1}`}
+                        Correct answer: {letterOf(questionResult.questionId, questionResult.correctIndex)}
+                        {options[questionResult.correctIndex] ?? `Option ${questionResult.correctIndex + 1}`}
                       </p>
                     ) : null}
                   </div>
                   {questionResult.explanation ? (
                     <div className="mt-3 rounded-xl border border-white/[0.06] bg-white/[0.02] px-3.5 py-2.5">
-                      <p className="text-xs font-semibold uppercase tracking-wider text-mist-500">Explicación</p>
+                      <p className="text-xs font-semibold uppercase tracking-wider text-mist-500">Explanation</p>
                       <p className="mt-1 text-xs leading-5 text-mist-300">{questionResult.explanation}</p>
                     </div>
                   ) : !questionResult.correct ? (
                     <p className="mt-3 flex items-center gap-1.5 text-xs text-mist-500">
-                      <Lock className="size-3.5" /> Solución oculta hasta que apruebes o agotes los intentos de práctica.
+                      <Lock className="size-3.5" /> Solution hidden until you pass or use up your practice attempts.
                     </p>
                   ) : null}
                 </div>

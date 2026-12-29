@@ -216,15 +216,15 @@ export function GuidedTour({
         <div className="flex items-center justify-between gap-3">
           <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-glow-soft">
             <CircleHelp className="size-3.5" />
-            Paso {index + 1} de {tour.steps.length}
+            Step {index + 1} of {tour.steps.length}
           </span>
-          <button type="button" aria-label="Cerrar tutorial" className="text-mist-500 hover:text-mist-100" onClick={() => finish(false)}>
+          <button type="button" aria-label="Close tutorial" className="text-mist-500 hover:text-mist-100" onClick={() => finish(false)}>
             <X className="size-4" />
           </button>
         </div>
         {step.role && tour.roleLabels?.[step.role] ? (
           <span className="mt-2 inline-block rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 text-xs text-mist-300">
-            Vista: {tour.roleLabels[step.role]}
+            View: {tour.roleLabels[step.role]}
           </span>
         ) : null}
 
@@ -233,13 +233,13 @@ export function GuidedTour({
         <p className="mt-3 flex gap-2 rounded-xl border border-emerald-400/20 bg-emerald-400/[0.06] px-3 py-2 text-sm leading-6 text-emerald-100">
           <Lightbulb className="mt-1 size-4 shrink-0 text-emerald-300" />
           <span>
-            <span className="font-semibold text-emerald-200">Por qué: </span>
+            <span className="font-semibold text-emerald-200">Why: </span>
             {step.why}
           </span>
         </p>
         {missingTarget ? (
           <p className="mt-2 text-xs text-amber-200">
-            Esta zona no está visible ahora mismo (depende del estado de la máquina), pero así es como funciona.
+            This area is not visible right now (it depends on the machine state), but this is how it works.
           </p>
         ) : null}
 
@@ -248,7 +248,7 @@ export function GuidedTour({
             <button
               key={item.title}
               type="button"
-              aria-label={`Ir al paso ${dot + 1}`}
+              aria-label={`Go to step ${dot + 1}`}
               onClick={() => setIndex(dot)}
               className={clsx('h-1.5 rounded-full transition-all', dot === index ? 'w-5 bg-glow' : dot < index ? 'w-1.5 bg-glow/50' : 'w-1.5 bg-white/15')}
             />
@@ -257,19 +257,19 @@ export function GuidedTour({
 
         <div className="mt-4 flex items-center justify-between gap-2">
           <button type="button" className="btn-ghost px-2 text-xs" onClick={() => finish(false)}>
-            Salir
+            Exit
           </button>
           <div className="flex gap-2">
             <button type="button" className="btn-secondary px-3 text-xs" disabled={index === 0} onClick={() => setIndex(index - 1)}>
-              <ArrowLeft className="size-3.5" /> Anterior
+              <ArrowLeft className="size-3.5" /> Previous
             </button>
             {last ? (
               <button type="button" className="btn-primary px-3 text-xs" onClick={() => finish(true)}>
-                <Check className="size-3.5" /> Terminar
+                <Check className="size-3.5" /> Finish
               </button>
             ) : (
               <button type="button" className="btn-primary px-3 text-xs" onClick={() => setIndex(index + 1)}>
-                Siguiente <ArrowRight className="size-3.5" />
+Next <ArrowRight className="size-3.5" />
               </button>
             )}
           </div>

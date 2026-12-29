@@ -9,11 +9,11 @@ export function ClassStudentPage() {
   const { studentId = '' } = useParams()
   const progressQuery = useClassStudentProgress(studentId)
 
-  if (progressQuery.isLoading) return <LoadingState label="Cargando el progreso del alumno…" />
+  if (progressQuery.isLoading) return <LoadingState label="Loading the student's progress…" />
   if (progressQuery.isError || !progressQuery.data) {
     return (
       <ErrorState
-        title="Alumno no encontrado"
+        title="Student not found"
         message={progressQuery.error instanceof Error ? progressQuery.error.message : undefined}
         onRetry={() => void progressQuery.refetch()}
       />
@@ -24,13 +24,13 @@ export function ClassStudentPage() {
   return (
     <div className="space-y-4">
       <Link to="/class" className="inline-flex items-center gap-2 text-xs font-medium text-mist-500 hover:text-mist-100">
-        <ArrowLeft className="size-3.5" /> Mi clase
+        <ArrowLeft className="size-3.5" /> My class
       </Link>
       <ProgressView
         progress={progress}
-        eyebrow="Alumno"
+        eyebrow="Student"
         title={progress.displayName}
-        description={`${progress.email} · Vista de solo lectura para el profesor.`}
+        description={`${progress.email} · Read-only view for the instructor.`}
       />
     </div>
   )

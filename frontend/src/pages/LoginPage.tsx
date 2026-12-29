@@ -48,7 +48,7 @@ export function LoginPage() {
       }
       go()
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'No se pudo completar la operación.')
+      setError(err instanceof Error ? err.message : 'Could not complete the operation.')
     } finally {
       setSubmitting(false)
     }
@@ -61,7 +61,7 @@ export function LoginPage() {
       await login({ email: demoEmail, password: demoPassword })
       go()
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'No se pudo iniciar la demo.')
+      setError(err instanceof Error ? err.message : 'Could not start the demo.')
     } finally {
       setSubmitting(false)
     }
@@ -92,25 +92,25 @@ export function LoginPage() {
             </span>
             <div>
               <p className="text-sm font-semibold tracking-[0.1em] text-mist-50">SIMULAB</p>
-              <p className="text-xs uppercase tracking-[0.26em] text-mist-500">Aprende simulando</p>
+              <p className="text-xs uppercase tracking-[0.26em] text-mist-500">Learn by simulating</p>
             </div>
           </div>
 
           <h1 className="mt-16 max-w-xl text-4xl font-semibold leading-[1.1] tracking-tight text-mist-50 xl:text-5xl">
-            Aprende mecanizado CNC y operación industrial en una planta que responde en tiempo real.
+            Learn CNC machining and industrial operations in a plant that responds in real time.
           </h1>
           <p className="mt-5 max-w-lg text-sm leading-6 text-mist-300">
-            Lecciones con ejercicios, tres máquinas virtuales, telemetría por MQTT y desafíos de
-            mejora continua. Incluye también simuladores de biología.
+            Lessons with exercises, three virtual machines, MQTT telemetry and continuous-improvement
+            challenges. Biology simulators are included too.
           </p>
         </div>
 
         <div className="relative mt-12 grid max-w-xl grid-cols-2 gap-3">
           {[
-            { icon: GraduationCap, title: 'Academia', text: 'Rutas con ejercicios y evaluaciones.' },
-            { icon: Gauge, title: 'OEE real', text: 'Disponibilidad, rendimiento y calidad.' },
-            { icon: Radio, title: 'Eventos MQTT', text: 'Telemetría y alarmas en directo.' },
-            { icon: ShieldCheck, title: 'Desafíos', text: 'Demuestra lo aprendido con datos.' },
+            { icon: GraduationCap, title: 'Academy', text: 'Paths with exercises and assessments.' },
+            { icon: Gauge, title: 'Real OEE', text: 'Availability, performance and quality.' },
+            { icon: Radio, title: 'MQTT events', text: 'Live telemetry and alarms.' },
+            { icon: ShieldCheck, title: 'Challenges', text: 'Prove what you have learned with data.' },
           ].map((item) => (
             <div key={item.title} className="rounded-xl border border-white/[0.07] bg-ink-900/60 p-4 backdrop-blur">
               <item.icon className="size-4 text-glow-soft" />
@@ -122,7 +122,7 @@ export function LoginPage() {
 
         <div className="relative mt-10 flex items-center gap-3 text-xs text-mist-500">
           <span className="size-1.5 rounded-full bg-emerald-400" />
-          Simulador industrial · ASP.NET Core + SignalR + MQTT
+          Industrial simulator · ASP.NET Core + SignalR + MQTT
         </div>
       </section>
 
@@ -135,19 +135,19 @@ export function LoginPage() {
               </span>
               <div>
                 <p className="text-sm font-semibold tracking-[0.1em] text-mist-50">SIMULAB</p>
-                <p className="text-xs uppercase tracking-[0.24em] text-mist-500">Aprende simulando</p>
+                <p className="text-xs uppercase tracking-[0.24em] text-mist-500">Learn by simulating</p>
               </div>
             </div>
           </div>
 
-          <p className="eyebrow">Acceso</p>
+          <p className="eyebrow">Sign in</p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight text-mist-50">
-            {mode === 'login' ? 'Vuelve a la planta' : 'Crea tu cuenta'}
+            {mode === 'login' ? 'Back to the plant' : 'Create your account'}
           </h2>
           <p className="mt-2 text-sm text-mist-500">
             {mode === 'login'
-              ? 'Continúa tus rutas de aprendizaje y tus simulaciones.'
-              : 'Empieza gratis. Sin tarjeta, sin instalaciones.'}
+              ? 'Pick up your learning paths and simulations.'
+              : 'Start for free. No card, no installs.'}
           </p>
 
           <div className="mt-6 grid grid-cols-2 gap-1 rounded-xl border border-white/[0.07] bg-ink-900/60 p-1">
@@ -166,7 +166,7 @@ export function LoginPage() {
                     : 'text-mist-500 hover:text-mist-300',
                 )}
               >
-                {value === 'login' ? 'Entrar' : 'Registrarme'}
+                {value === 'login' ? 'Sign in' : 'Sign up'}
               </button>
             ))}
           </div>
@@ -174,14 +174,14 @@ export function LoginPage() {
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
             {mode === 'register' ? (
               <label className="block">
-                <span className="mb-1.5 block text-xs font-medium text-mist-300">Nombre</span>
+                <span className="mb-1.5 block text-xs font-medium text-mist-300">Name</span>
                 <div className="relative">
                   <User className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-mist-500" />
                   <input
                     className="field pl-10"
                     value={displayName}
                     onChange={(event) => setDisplayName(event.target.value)}
-                    placeholder="Ana Torres"
+                    placeholder="Alex Morgan"
                     autoComplete="name"
                     required
                     minLength={2}
@@ -192,7 +192,7 @@ export function LoginPage() {
             ) : null}
 
             <label className="block">
-              <span className="mb-1.5 block text-xs font-medium text-mist-300">Correo electrónico</span>
+              <span className="mb-1.5 block text-xs font-medium text-mist-300">Email</span>
               <div className="relative">
                 <Mail className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-mist-500" />
                 <input
@@ -200,7 +200,7 @@ export function LoginPage() {
                   type="email"
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
-                  placeholder="tu@correo.com"
+                  placeholder="you@example.com"
                   autoComplete="email"
                   required
                 />
@@ -208,7 +208,7 @@ export function LoginPage() {
             </label>
 
             <label className="block">
-              <span className="mb-1.5 block text-xs font-medium text-mist-300">Contraseña</span>
+              <span className="mb-1.5 block text-xs font-medium text-mist-300">Password</span>
               <div className="relative">
                 <Lock className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-mist-500" />
                 <input
@@ -216,7 +216,7 @@ export function LoginPage() {
                   type="password"
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
-                  placeholder="Mínimo 8 caracteres"
+                  placeholder="At least 8 characters"
                   autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
                   required
                   minLength={8}
@@ -232,20 +232,20 @@ export function LoginPage() {
 
             <button type="submit" className="btn-primary w-full" disabled={submitting}>
               {submitting ? <Spinner className="size-4 text-ink-950" /> : null}
-              {mode === 'login' ? 'Entrar a la fábrica' : 'Crear cuenta y entrar'}
+              {mode === 'login' ? 'Enter the factory' : 'Create account and enter'}
               {!submitting ? <ArrowRight className="size-4" /> : null}
             </button>
           </form>
 
           <div className="my-6 flex items-center gap-3">
             <span className="h-px flex-1 bg-white/[0.07]" />
-            <span className="text-xs uppercase tracking-[0.2em] text-mist-500">o prueba sin registro</span>
+            <span className="text-xs uppercase tracking-[0.2em] text-mist-500">or try it without signing up</span>
             <span className="h-px flex-1 bg-white/[0.07]" />
           </div>
 
           <button type="button" onClick={handleDemo} disabled={submitting} className="btn-secondary w-full">
             <Cpu className="size-4 text-glow-soft" />
-            Entrar con la cuenta demo
+            Sign in with the demo account
           </button>
 
           <div className="mt-4 rounded-xl border border-white/[0.06] bg-white/[0.02] px-4 py-3">
@@ -254,7 +254,7 @@ export function LoginPage() {
               <code className="font-mono text-glow-soft">{demoPassword}</code>
             </p>
             <p className="mt-1 text-xs text-mist-500">
-              Incluye progreso, simulaciones históricas y desafíos superados.
+              Includes progress, past simulations and passed challenges.
             </p>
           </div>
         </div>

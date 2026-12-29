@@ -14,9 +14,9 @@ export function SimulatorsHubPage() {
   return (
     <div className="space-y-10">
       <PageHeader
-        eyebrow="Simuladores"
-        title="Aprende practicando"
-        description="Entornos virtuales para experimentar con proyectos que no se pueden montar con solo un portátil: plantas industriales, laboratorios de biología y más."
+        eyebrow="Simulators"
+        title="Learn by practising"
+        description="Virtual environments to experiment with projects you cannot set up with just a laptop: industrial plants, biology labs and more."
       />
       {categories.map((category) => {
         const items = simulators.filter((simulator) => simulator.category === category)
@@ -53,7 +53,7 @@ export function SimulatorsHubPage() {
                             : 'border-white/10 bg-white/[0.04] text-mist-500',
                         )}
                       >
-                        {available ? 'Disponible' : 'Próximamente'}
+                        {available ? 'Available' : 'Coming soon'}
                       </span>
                     </div>
                     <div>
@@ -62,7 +62,7 @@ export function SimulatorsHubPage() {
                     </div>
                     {pathsBySlug.get(simulator.slug) ? (
                       <p className="text-xs text-mist-500">
-                        Lecciones: {pathsBySlug.get(simulator.slug)!.completedLessons}/
+                        Lessons: {pathsBySlug.get(simulator.slug)!.completedLessons}/
                         {pathsBySlug.get(simulator.slug)!.lessonCount}
                       </p>
                     ) : null}
@@ -76,7 +76,7 @@ export function SimulatorsHubPage() {
                       </div>
                     ) : null}
                     <span className="mt-auto inline-flex items-center gap-1.5 text-sm text-glow-soft">
-                      {available ? 'Abrir simulador' : 'Ver detalles'}
+                      {available ? 'Open simulator' : 'See details'}
                       <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
                     </span>
                   </Link>

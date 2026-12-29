@@ -52,13 +52,13 @@ export function LessonPage() {
   }, [lessonId])
 
   if (lessonQuery.isLoading) {
-    return <LoadingState label="Abriendo lección…" />
+    return <LoadingState label="Opening lesson…" />
   }
 
   if (lessonQuery.isError || !lesson) {
     return (
       <ErrorState
-        title="Lección no encontrada"
+        title="Lesson not found"
         message={lessonQuery.error instanceof Error ? lessonQuery.error.message : undefined}
         onRetry={() => void lessonQuery.refetch()}
       />
@@ -74,9 +74,9 @@ export function LessonPage() {
   function handleComplete() {
     const elapsed = Math.max(30, Math.round((Date.now() - (startedAt.current ?? Date.now())) / 1000))
     completeLesson.mutate(elapsed, {
-      onSuccess: () => toast.push('Lección completada', { tone: 'success', description: '+10 XP en tu progreso.' }),
+      onSuccess: () => toast.push('Lesson completed', { tone: 'success', description: '+10 XP added to your progress.' }),
       onError: (error) =>
-        toast.push('No se pudo completar la lección', {
+        toast.push('Could not complete the lesson', {
           tone: 'error',
           description: error instanceof Error ? error.message : undefined,
         }),
@@ -87,7 +87,7 @@ export function LessonPage() {
     <div className="space-y-5">
       <nav className="flex flex-wrap items-center gap-2 text-xs text-mist-500">
         <Link to="/academy" className="hover:text-mist-100">
-          Academia
+          Academy
         </Link>
         <span>/</span>
         <Link to={`/academy/${lesson.pathSlug}`} className="hover:text-mist-100">
@@ -114,7 +114,7 @@ export function LessonPage() {
               </span>
               {completed ? (
                 <span className="chip border-emerald-400/25 bg-emerald-400/10 text-emerald-300">
-                  <CheckCircle2 className="size-3" /> Completada
+                  <CheckCircle2 className="size-3" /> Completed
                 </span>
               ) : null}
             </div>
@@ -130,27 +130,27 @@ export function LessonPage() {
             <div className="border-t border-white/[0.05] px-6 pt-4">
               <p className={clsx('text-sm', pendingTasks > 0 ? 'text-amber-200' : 'text-emerald-300')}>
                 {pendingTasks > 0
-                  ? `Ejercicios resueltos: ${taskIds.length - pendingTasks} de ${taskIds.length}. Resuélvelos todos para completar la lección.`
-                  : 'Todos los ejercicios resueltos: ya puedes marcar la lección como completada.'}
+                  ? `Exercises solved: ${taskIds.length - pendingTasks} of ${taskIds.length}. Solve them all to complete the lesson.`
+                  : 'All exercises solved: you can now mark the lesson as completed.'}
               </p>
             </div>
           ) : null}
           <footer className="flex flex-col gap-3 border-t border-white/[0.05] px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
             <Link to={`/courses/${lesson.courseSlug}`} className="btn-ghost px-0 text-mist-500 hover:bg-transparent">
               <ArrowLeft className="size-4" />
-              Volver al curso
+              Back to the course
             </Link>
 
             <div className="flex flex-wrap gap-2">
               {nextLesson ? (
                 <Link to={`/lessons/${nextLesson.id}`} className="btn-secondary">
-                  Siguiente lección
+                  Next lesson
                   <ArrowRight className="size-4" />
                 </Link>
               ) : lesson.assessmentId ? (
                 <Link to={`/assessments/${lesson.assessmentId}`} className="btn-secondary">
                   <Trophy className="size-4" />
-                  Ir a la evaluación
+                  Go to the assessment
                 </Link>
               ) : null}
 
@@ -160,7 +160,7 @@ export function LessonPage() {
                 onClick={handleComplete}
                 disabled={completed || completeLesson.isPending || pendingTasks > 0}
               >
-                {completeLesson.isPending ? 'Guardando…' : completed ? 'Lección completada' : 'Marcar como completada'}
+                {completeLesson.isPending ? 'Saving…' : completed ? 'Lesson completed' : 'Mark as completed'}
                 {!completed && !completeLesson.isPending ? <CheckCircle2 className="size-4" /> : null}
               </button>
             </div>
@@ -170,7 +170,7 @@ export function LessonPage() {
         <aside className="space-y-4">
           <section className="panel p-5">
             <div className="flex items-center justify-between">
-              <p className="eyebrow">Curso</p>
+              <p className="eyebrow">Course</p>
               {course ? <span className="font-mono text-xs text-glow-soft">{course.progressPercent.toFixed(0)}%</span> : null}
             </div>
             <Link to={`/courses/${lesson.courseSlug}`} className="mt-2 block text-sm font-semibold text-mist-100 hover:text-glow-soft">
@@ -181,7 +181,7 @@ export function LessonPage() {
             <ol className="mt-4 space-y-1 border-t border-white/[0.05] pt-3">
               {lessons.length === 0 ? (
                 <li className="py-2 text-xs text-mist-500">
-                  {courseQuery.isLoading ? 'Cargando lecciones…' : 'Sin lecciones.'}
+                  {courseQuery.isLoading ? 'Loading lessons…' : 'No lessons.'}
                 </li>
               ) : (
                 lessons.map((item, index) => {
@@ -218,13 +218,13 @@ export function LessonPage() {
             <section className="panel p-5">
               <div className="flex items-center gap-2">
                 <Trophy className="size-4 text-amber-300" />
-                <p className="text-sm font-semibold text-mist-100">Evaluación del curso</p>
+                <p className="text-sm font-semibold text-mist-100">Course assessment</p>
               </div>
               <p className="mt-2 text-xs text-mist-500">
-                Completa la evaluación cuando domines las lecciones. Puedes repetirla tantas veces como quieras.
+                Take the assessment once you have mastered the lessons. You can retake it as many times as you like.
               </p>
               <Link to={`/assessments/${lesson.assessmentId}`} className="btn-secondary mt-4 w-full">
-                Abrir evaluación
+                Open assessment
               </Link>
             </section>
           ) : null}

@@ -23,9 +23,9 @@ import { difficultyLabels, faultProfiles, formatNumber, formatPercent, relativeT
 
 function greeting(): string {
   const hour = new Date().getHours()
-  if (hour < 12) return 'Buenos días'
-  if (hour < 20) return 'Buenas tardes'
-  return 'Buenas noches'
+  if (hour < 12) return 'Good morning'
+  if (hour < 20) return 'Good afternoon'
+  return 'Good evening'
 }
 
 export function DashboardPage() {
@@ -33,7 +33,7 @@ export function DashboardPage() {
   const machinesQuery = useMachines()
 
   if (dashboardQuery.isLoading) {
-    return <LoadingState label="Cargando tu panel de control…" />
+    return <LoadingState label="Loading your dashboard…" />
   }
 
   if (dashboardQuery.isError || !dashboardQuery.data) {
@@ -54,20 +54,20 @@ export function DashboardPage() {
     <div className="space-y-6">
       <PageHeader
         eyebrow={`${greeting()}, ${dashboard.displayName.split(' ')[0]}`}
-        title="Tu centro de aprendizaje"
-        description="Elige un simulador para practicar, retoma tu ruta formativa o supera el siguiente reto."
+        title="Your learning hub"
+        description="Pick a simulator to practise, resume your learning path or take on the next challenge."
         actions={
           <>
             <Link to="/simulators" className="btn-primary">
               <FlaskConical className="size-4" />
-              Elegir simulador
+              Choose a simulator
             </Link>
             <Link
               to={dashboard.continue ? `/lessons/${dashboard.continue.lessonId}` : '/academy'}
               className="btn-secondary"
             >
               <BookOpen className="size-4" />
-              Continuar ruta
+              Continue path
             </Link>
           </>
         }
@@ -75,30 +75,30 @@ export function DashboardPage() {
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <MetricCard
-          label="OEE récord"
+          label="Record OEE"
           value={formatPercent(dashboard.bestOeePct, 1)}
-          hint="Mejor sesión histórica"
+          hint="Best session to date"
           icon={<Gauge className="size-4" />}
           tone="glow"
         />
         <MetricCard
-          label="Simulaciones"
+          label="Simulations"
           value={formatNumber(dashboard.simulationsCompleted)}
-          hint="Lotes completados"
+          hint="Completed batches"
           icon={<Factory className="size-4" />}
           tone="emerald"
         />
         <MetricCard
-          label="Desafíos"
+          label="Challenges"
           value={`${dashboard.challengesPassed}/${dashboard.challengesTotal}`}
-          hint="Superados con datos reales"
+          hint="Passed with real data"
           icon={<Trophy className="size-4" />}
           tone="amber"
         />
         <MetricCard
-          label="Experiencia"
+          label="Experience"
           value={`${formatNumber(dashboard.xp)} XP`}
-          hint={`${formatNumber(academy.completedLessons)} de ${formatNumber(academy.totalLessons)} lecciones`}
+          hint={`${formatNumber(academy.completedLessons)} of ${formatNumber(academy.totalLessons)} lessons`}
           icon={<Sparkles className="size-4" />}
           tone="violet"
         />
@@ -109,11 +109,11 @@ export function DashboardPage() {
           <section className="panel overflow-hidden">
             <div className="flex items-start justify-between gap-4 border-b border-white/[0.05] px-5 py-4">
               <div>
-                <p className="eyebrow">Siguiente paso</p>
-                <h2 className="mt-1 text-lg font-semibold text-mist-50">Continúa aprendiendo</h2>
+                <p className="eyebrow">Next step</p>
+                <h2 className="mt-1 text-lg font-semibold text-mist-50">Keep learning</h2>
               </div>
               <Link to="/academy" className="text-xs font-semibold text-glow-soft hover:underline">
-                Ver academia
+                See the academy
               </Link>
             </div>
 
@@ -134,7 +134,7 @@ export function DashboardPage() {
                   </div>
                 </div>
                 <Link to={`/lessons/${dashboard.continue.lessonId}`} className="btn-primary shrink-0">
-                  Abrir lección
+                  Open lesson
                   <ArrowRight className="size-4" />
                 </Link>
               </div>
@@ -143,12 +143,12 @@ export function DashboardPage() {
                 <div className="flex items-center gap-3">
                   <Award className="size-8 text-amber-300" />
                   <div>
-                    <p className="font-semibold text-mist-100">Academia completada</p>
-                    <p className="text-xs text-mist-500">Repasa cualquier lección cuando quieras.</p>
+                    <p className="font-semibold text-mist-100">Academy completed</p>
+                    <p className="text-xs text-mist-500">Review any lesson whenever you like.</p>
                   </div>
                 </div>
                 <Link to="/academy" className="btn-secondary">
-                  Explorar rutas
+                  Explore paths
                 </Link>
               </div>
             )}
@@ -159,12 +159,12 @@ export function DashboardPage() {
               <div className="pointer-events-none absolute -right-20 -top-20 size-56 rounded-full bg-cyan-500/10 blur-3xl" />
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <p className="eyebrow">En producción ahora</p>
+                  <p className="eyebrow">In production now</p>
                   <h2 className="mt-1 text-lg font-semibold text-mist-50">
                     {dashboard.activeSession.machineName}
                   </h2>
                   <p className="mt-1 font-mono text-xs uppercase tracking-widest text-mist-500">
-                    {dashboard.activeSession.machineCode} · objetivo {formatNumber(dashboard.activeSession.targetCount)} piezas
+                    {dashboard.activeSession.machineCode} · target {formatNumber(dashboard.activeSession.targetCount)} parts
                   </p>
                 </div>
                 <StatusPill status={dashboard.activeSession.status} />
@@ -173,7 +173,7 @@ export function DashboardPage() {
               <div className="mt-5 grid gap-4 sm:grid-cols-[1fr_auto] sm:items-center">
                 <div>
                   <div className="mb-2 flex items-center justify-between text-xs">
-                    <span className="text-mist-500">Avance del lote</span>
+                    <span className="text-mist-500">Batch progress</span>
                     <span className="font-mono text-mist-100">
                       {formatNumber(dashboard.activeSession.totalCount)} /{' '}
                       {formatNumber(dashboard.activeSession.targetCount)}
@@ -182,13 +182,13 @@ export function DashboardPage() {
                   <ProgressBar value={dashboard.activeSession.progressPercent} tone="glow" />
                   <div className="mt-3 flex flex-wrap gap-4 text-xs text-mist-500">
                     <span>
-                      Buenas <span className="font-mono text-emerald-300">{formatNumber(dashboard.activeSession.goodCount)}</span>
+                      Good <span className="font-mono text-emerald-300">{formatNumber(dashboard.activeSession.goodCount)}</span>
                     </span>
                     <span>
                       Scrap <span className="font-mono text-rose-300">{formatNumber(dashboard.activeSession.scrapCount)}</span>
                     </span>
                     <span>
-                      Perfil{' '}
+                      Profile{' '}
                       <span className="font-mono text-mist-300">
                         {faultProfiles.find((profile) => profile.value === dashboard.activeSession?.faultProfile)?.label ??
                           dashboard.activeSession.faultProfile}
@@ -198,7 +198,7 @@ export function DashboardPage() {
                 </div>
                 <Link to={`/machines/${dashboard.activeSession.machineId}`} className="btn-primary">
                   <CirclePlay className="size-4" />
-                  Controlar sesión
+                  Control session
                 </Link>
               </div>
             </section>
@@ -209,12 +209,12 @@ export function DashboardPage() {
                   <Factory className="size-5" />
                 </span>
                 <div>
-                  <p className="font-semibold text-mist-100">La planta está en espera</p>
-                  <p className="text-xs text-mist-500">Inicia un lote en una de las tres máquinas virtuales.</p>
+                  <p className="font-semibold text-mist-100">The plant is idle</p>
+                  <p className="text-xs text-mist-500">Start a batch on one of the three virtual machines.</p>
                 </div>
               </div>
               <Link to="/machines" className="btn-primary">
-                Iniciar simulación
+                Start simulation
                 <ArrowRight className="size-4" />
               </Link>
             </section>
@@ -223,11 +223,11 @@ export function DashboardPage() {
           <section className="panel">
             <div className="flex items-center justify-between border-b border-white/[0.05] px-5 py-4">
               <div>
-                <p className="eyebrow">Practica ahora</p>
-                <h2 className="mt-1 text-lg font-semibold text-mist-50">Simuladores</h2>
+                <p className="eyebrow">Practise now</p>
+                <h2 className="mt-1 text-lg font-semibold text-mist-50">Simulators</h2>
               </div>
               <Link to="/simulators" className="text-xs font-semibold text-glow-soft hover:underline">
-                Ver catálogo
+                See the catalogue
               </Link>
             </div>
             <div className="grid gap-2 p-4 sm:grid-cols-2">
@@ -263,18 +263,18 @@ export function DashboardPage() {
           <section className="panel">
             <div className="flex items-center justify-between border-b border-white/[0.05] px-5 py-4">
               <div>
-                <p className="eyebrow">Planta</p>
-                <h2 className="mt-1 text-lg font-semibold text-mist-50">Máquinas virtuales</h2>
+                <p className="eyebrow">Plant</p>
+                <h2 className="mt-1 text-lg font-semibold text-mist-50">Virtual machines</h2>
               </div>
               <Link to="/machines" className="text-xs font-semibold text-glow-soft hover:underline">
-                Ver todas
+                See all
               </Link>
             </div>
 
             <div className="divide-y divide-white/[0.05]">
               {machines.length === 0 ? (
                 <p className="px-5 py-8 text-center text-sm text-mist-500">
-                  {machinesQuery.isLoading ? 'Cargando máquinas…' : 'No hay máquinas registradas.'}
+                  {machinesQuery.isLoading ? 'Loading machines…' : 'No machines registered.'}
                 </p>
               ) : (
                 machines.map((machine) => {
@@ -319,8 +319,8 @@ export function DashboardPage() {
         <div className="space-y-4">
           <section className="panel overflow-hidden">
             <div className="border-b border-white/[0.05] px-5 py-4">
-              <p className="eyebrow">Reto activo</p>
-              <h2 className="mt-1 text-lg font-semibold text-mist-50">Siguiente desafío</h2>
+              <p className="eyebrow">Active challenge</p>
+              <h2 className="mt-1 text-lg font-semibold text-mist-50">Next challenge</h2>
             </div>
 
             {dashboard.nextChallenge ? (
@@ -343,7 +343,7 @@ export function DashboardPage() {
                 <div className="mt-5 flex items-center justify-between border-t border-white/[0.05] pt-4">
                   <span className="text-xs text-mist-500">+{dashboard.nextChallenge.xpReward} XP</span>
                   <Link to="/challenges" className="btn-secondary px-3 py-2 text-xs">
-                    Ver desafío
+                    See challenge
                     <ArrowRight className="size-3.5" />
                   </Link>
                 </div>
@@ -351,8 +351,8 @@ export function DashboardPage() {
             ) : (
               <div className="px-5 py-8 text-center">
                 <Trophy className="mx-auto size-8 text-amber-300" />
-                <p className="mt-3 text-sm font-semibold text-mist-100">Todos los desafíos superados</p>
-                <p className="mt-1 text-xs text-mist-500">Sigue mejorando tu OEE para escalar el ranking.</p>
+                <p className="mt-3 text-sm font-semibold text-mist-100">All challenges passed</p>
+                <p className="mt-1 text-xs text-mist-500">Keep improving your OEE to climb the ranking.</p>
               </div>
             )}
           </section>
@@ -360,12 +360,12 @@ export function DashboardPage() {
           <section className="panel overflow-hidden">
             <div className="flex items-center justify-between border-b border-white/[0.05] px-5 py-4">
               <div>
-                <p className="eyebrow">Historial</p>
-                <h2 className="mt-1 text-lg font-semibold text-mist-50">Actividad reciente</h2>
+                <p className="eyebrow">History</p>
+                <h2 className="mt-1 text-lg font-semibold text-mist-50">Recent activity</h2>
               </div>
             </div>
             {dashboard.recentSessions.length === 0 ? (
-              <p className="px-5 py-8 text-center text-sm text-mist-500">Todavía no hay sesiones.</p>
+              <p className="px-5 py-8 text-center text-sm text-mist-500">No sessions yet.</p>
             ) : (
               <ul className="divide-y divide-white/[0.05]">
                 {dashboard.recentSessions.map((session) => (
@@ -381,7 +381,7 @@ export function DashboardPage() {
                           <StatusPill status={session.status} className="px-1.5 py-0.5 text-xs" />
                         </div>
                         <p className="mt-0.5 text-xs text-mist-500">
-                          {formatNumber(session.goodCount)} buenas · {relativeTime(session.startedAt)}
+                          {formatNumber(session.goodCount)} good · {relativeTime(session.startedAt)}
                         </p>
                       </div>
                       <span className="font-mono text-xs text-mist-300">{formatPercent(session.progressPercent, 0)}</span>
@@ -395,8 +395,8 @@ export function DashboardPage() {
           <section className="panel p-5">
             <div className="flex items-center justify-between">
               <div>
-                <p className="eyebrow">Academia</p>
-                <h2 className="mt-1 text-lg font-semibold text-mist-50">Tus cursos por ruta</h2>
+                <p className="eyebrow">Academy</p>
+                <h2 className="mt-1 text-lg font-semibold text-mist-50">Your courses by path</h2>
               </div>
               <span className="font-mono text-sm text-glow-soft">{lessonPct.toFixed(0)}%</span>
             </div>
@@ -425,8 +425,8 @@ export function DashboardPage() {
             </div>
             <div className="mt-4 flex items-center gap-2 border-t border-white/[0.05] pt-4 text-xs text-mist-500">
               <GraduationCap className="size-3.5" />
-              {academy.assessmentsPassed === 1 ? '1 evaluación superada' : `${formatNumber(academy.assessmentsPassed)} evaluaciones superadas`} ·{' '}
-              {academy.completedCourses === 1 ? '1 curso completado' : `${formatNumber(academy.completedCourses)} cursos completados`}
+              {academy.assessmentsPassed === 1 ? '1 assessment passed' : `${formatNumber(academy.assessmentsPassed)} assessments passed`} ·{' '}
+              {academy.completedCourses === 1 ? '1 course completed' : `${formatNumber(academy.completedCourses)} courses completed`}
             </div>
           </section>
         </div>

@@ -42,7 +42,7 @@ export function ProgressPage() {
   const progressQuery = useProgress()
 
   if (progressQuery.isLoading) {
-    return <LoadingState label="Calculando tu progreso…" />
+    return <LoadingState label="Calculating your progress…" />
   }
 
   if (progressQuery.isError || !progressQuery.data) {
@@ -60,9 +60,9 @@ export function ProgressPage() {
 /** Progress overview; reused by the instructor's view of a learner. */
 export function ProgressView({
   progress,
-  eyebrow = 'Tu perfil',
-  title = 'Progreso',
-  description = 'Academia, simulaciones y retos en una sola vista. Todo lo que haces en la plataforma suma experiencia.',
+  eyebrow = 'Your profile',
+  title = 'Progress',
+  description = 'Academy, simulations and challenges in a single view. Everything you do on the platform earns experience.',
 }: {
   progress: Progress
   eyebrow?: string
@@ -83,36 +83,36 @@ export function ProgressView({
         actions={
           <span className="chip border-amber-400/25 bg-amber-400/10 text-amber-200">
             <Zap className="size-3.5" />
-            Nivel {level} · {formatNumber(progress.xp)} XP
+            Level {level} · {formatNumber(progress.xp)} XP
           </span>
         }
       />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <MetricCard
-          label="Lecciones"
+          label="Lessons"
           value={`${academy.completedLessons}/${academy.totalLessons}`}
-          hint={`${academy.completedCourses}/${academy.totalCourses} cursos completados`}
+          hint={`${academy.completedCourses}/${academy.totalCourses} courses completed`}
           icon={<GraduationCap className="size-4" />}
         />
         <MetricCard
-          label="Evaluaciones"
+          label="Assessments"
           value={`${academy.assessmentsPassed}/${academy.assessmentAttempts}`}
-          hint="superadas / intentos"
+          hint="passed / attempts"
           icon={<Trophy className="size-4" />}
           tone="amber"
         />
         <MetricCard
-          label="Mejor OEE"
+          label="Best OEE"
           value={`${progress.bestOeePct.toFixed(1)}%`}
-          hint={`media ${progress.averageOeePct.toFixed(1)}%`}
+          hint={`average ${progress.averageOeePct.toFixed(1)}%`}
           icon={<Gauge className="size-4" />}
           tone="emerald"
         />
         <MetricCard
-          label="Retos"
+          label="Challenges"
           value={`${progress.challengesPassed}/${progress.challengesTotal}`}
-          hint={`${formatNumber(progress.challengeAttempts)} intentos`}
+          hint={`${formatNumber(progress.challengeAttempts)} attempts`}
           icon={<Award className="size-4" />}
           tone="violet"
         />
@@ -123,7 +123,7 @@ export function ProgressView({
           <section className="panel p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p className="eyebrow">Nivel {level}</p>
+                <p className="eyebrow">Level {level}</p>
                 <h2 className="mt-1 text-lg font-semibold text-mist-50">
                   {progress.displayName}
                   <span className="ml-2 text-xs font-normal text-mist-500">{progress.email}</span>
@@ -135,28 +135,28 @@ export function ProgressView({
             </div>
             <ProgressBar value={levelProgress} tone="amber" className="mt-3" showLabel />
             <div className="mt-4 grid gap-3 border-t border-white/[0.05] pt-3 sm:grid-cols-3">
-              <SmallStat label="Simulaciones" value={formatNumber(progress.simulationsTotal)} />
-              <SmallStat label="Completadas" value={formatNumber(progress.simulationsCompleted)} />
-              <SmallStat label="Mejor calidad" value={`${progress.bestQualityPct.toFixed(1)}%`} />
+              <SmallStat label="Simulations" value={formatNumber(progress.simulationsTotal)} />
+              <SmallStat label="Completed" value={formatNumber(progress.simulationsCompleted)} />
+              <SmallStat label="Best quality" value={`${progress.bestQualityPct.toFixed(1)}%`} />
             </div>
           </section>
 
           <section className="panel overflow-hidden">
             <div className="flex items-center justify-between border-b border-white/[0.05] px-5 py-4">
               <div>
-                <p className="eyebrow">Academia</p>
-                <h2 className="mt-1 text-lg font-semibold text-mist-50">Cursos</h2>
+                <p className="eyebrow">Academy</p>
+                <h2 className="mt-1 text-lg font-semibold text-mist-50">Courses</h2>
               </div>
               <Link to="/academy" className="text-xs font-semibold text-glow-soft hover:underline">
-                Explorar rutas
+                Explore paths
               </Link>
             </div>
 
             {academy.courses.length === 0 ? (
               <div className="p-5">
                 <EmptyState
-                  title="Aún no hay cursos"
-                  description="Explora las rutas de aprendizaje para empezar."
+                  title="No courses yet"
+                  description="Explore the learning paths to get started."
                   icon={<BookOpen className="size-5" />}
                 />
               </div>
@@ -175,7 +175,7 @@ export function ProgressView({
                         </Link>
                         {course.completed ? (
                           <span className="chip border-emerald-400/25 bg-emerald-400/10 text-emerald-300">
-                            <CheckCircle2 className="size-3" /> Completado
+                            <CheckCircle2 className="size-3" /> Completed
                           </span>
                         ) : (
                           <span className="font-mono text-xs text-mist-500">
@@ -194,23 +194,23 @@ export function ProgressView({
           <section className="panel overflow-hidden">
             <div className="flex items-center justify-between border-b border-white/[0.05] px-5 py-4">
               <div>
-                <p className="eyebrow">Planta</p>
-                <h2 className="mt-1 text-lg font-semibold text-mist-50">Sesiones recientes</h2>
+                <p className="eyebrow">Plant</p>
+                <h2 className="mt-1 text-lg font-semibold text-mist-50">Recent sessions</h2>
               </div>
               <Link to="/simulations" className="text-xs font-semibold text-glow-soft hover:underline">
-                Ver todas
+                See all
               </Link>
             </div>
 
             {progress.recentSessions.length === 0 ? (
               <div className="p-5">
                 <EmptyState
-                  title="Sin simulaciones"
-                  description="Lanza un lote para empezar a medir tu OEE."
+                  title="No simulations"
+                  description="Launch a batch to start measuring your OEE."
                   icon={<Factory className="size-5" />}
                   action={
                     <Link to="/machines" className="btn-primary">
-                      Ir a las máquinas
+                      Go to the machines
                     </Link>
                   }
                 />
@@ -220,11 +220,11 @@ export function ProgressView({
                 <table className="w-full min-w-[620px] text-left text-sm">
                   <thead>
                     <tr className="border-b border-white/[0.06] text-xs uppercase tracking-[0.16em] text-mist-500">
-                      <th className="px-5 py-3 font-medium">Máquina</th>
-                      <th className="px-5 py-3 font-medium">Estado</th>
-                      <th className="px-5 py-3 font-medium">Producción</th>
-                      <th className="px-5 py-3 font-medium">Inicio</th>
-                      <th className="px-5 py-3 text-right font-medium">Avance</th>
+                      <th className="px-5 py-3 font-medium">Machine</th>
+                      <th className="px-5 py-3 font-medium">State</th>
+                      <th className="px-5 py-3 font-medium">Production</th>
+                      <th className="px-5 py-3 font-medium">Started</th>
+                      <th className="px-5 py-3 text-right font-medium">Progress</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -261,12 +261,12 @@ export function ProgressView({
 
           <section className="panel overflow-hidden">
             <div className="border-b border-white/[0.05] px-5 py-4">
-              <p className="eyebrow">Evaluaciones</p>
-              <h2 className="mt-1 text-lg font-semibold text-mist-50">Intentos recientes</h2>
+              <p className="eyebrow">Assessments</p>
+              <h2 className="mt-1 text-lg font-semibold text-mist-50">Recent attempts</h2>
             </div>
 
             {progress.recentAssessmentAttempts.length === 0 ? (
-              <p className="px-5 py-8 text-center text-sm text-mist-500">Todavía no has realizado evaluaciones.</p>
+              <p className="px-5 py-8 text-center text-sm text-mist-500">You have not taken any assessments yet.</p>
             ) : (
               <ul className="divide-y divide-white/[0.05]">
                 {progress.recentAssessmentAttempts.slice(0, 8).map((attempt) => (
@@ -294,7 +294,7 @@ export function ProgressView({
                           : 'border-white/10 bg-white/[0.04] text-mist-500',
                       )}
                     >
-                      {attempt.passed ? 'Superada' : 'No superada'}
+                      {attempt.passed ? 'Passed' : 'Not passed'}
                     </span>
                   </li>
                 ))}
@@ -308,7 +308,7 @@ export function ProgressView({
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Award className="size-4 text-amber-300" />
-                <h2 className="text-sm font-semibold text-mist-100">Insignias</h2>
+                <h2 className="text-sm font-semibold text-mist-100">Badges</h2>
               </div>
               <span className="font-mono text-xs text-mist-500">
                 {earnedBadges}/{progress.badges.length}
@@ -347,7 +347,7 @@ export function ProgressView({
           <section className="panel p-5">
             <div className="flex items-center gap-2">
               <Trophy className="size-4 text-glow-soft" />
-              <h2 className="text-sm font-semibold text-mist-100">Retos</h2>
+              <h2 className="text-sm font-semibold text-mist-100">Challenges</h2>
             </div>
             <ul className="mt-2 divide-y divide-white/[0.05]">
               {progress.challenges.map((challenge) => (
@@ -366,7 +366,7 @@ export function ProgressView({
                   {challenge.passed ? (
                     <CheckCircle2 className="size-4 shrink-0 text-emerald-300" />
                   ) : (
-                    <span className="shrink-0 font-mono text-xs text-mist-500">{challenge.attempts} int.</span>
+                    <span className="shrink-0 font-mono text-xs text-mist-500">{challenge.attempts} att.</span>
                   )}
                 </li>
               ))}
@@ -376,13 +376,13 @@ export function ProgressView({
           <section className="panel p-5">
             <div className="flex items-center gap-2">
               <Clock3 className="size-4 text-glow-soft" />
-              <h2 className="text-sm font-semibold text-mist-100">Tiempo de aprendizaje</h2>
+              <h2 className="text-sm font-semibold text-mist-100">Learning time</h2>
             </div>
             <p className="mt-2 font-mono text-2xl font-semibold text-mist-50">
               {formatDuration(academy.learningSeconds)}
             </p>
             <p className="mt-1 text-xs text-mist-500">
-              {academy.completedLessons} lecciones completadas de {academy.totalLessons}.
+              {academy.completedLessons} of {academy.totalLessons} lessons completed.
             </p>
             {academy.totalLessons > 0 ? (
               <ProgressBar

@@ -8,7 +8,7 @@ import { formatNumber, relativeTime } from '../lib/format'
 export function ClassPage() {
   const studentsQuery = useClassStudents()
 
-  if (studentsQuery.isLoading) return <LoadingState label="Cargando la clase…" />
+  if (studentsQuery.isLoading) return <LoadingState label="Loading the class…" />
   if (studentsQuery.isError || !studentsQuery.data) {
     return (
       <ErrorState
@@ -28,30 +28,30 @@ export function ClassPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Docencia"
-        title="Mi clase"
-        description="Progreso de cada alumno en la academia, la planta y los retos. Abre un alumno para ver su detalle."
+        eyebrow="Teaching"
+        title="My class"
+        description="Each student's progress in the academy, the plant and the challenges. Open a student to see the details."
         actions={
           <span className="chip border-white/10 bg-white/[0.03] text-mist-300">
-            <Users className="size-3.5" /> {students.length} alumnos · {active} activos esta semana
+            <Users className="size-3.5" /> {students.length} students · {active} active this week
           </span>
         }
       />
 
       {students.length === 0 ? (
-        <EmptyState title="Todavía no hay alumnos" description="Aparecerán aquí en cuanto se registren." />
+        <EmptyState title="No students yet" description="They will appear here as soon as they sign up." />
       ) : (
         <section className="panel overflow-x-auto">
           <table className="w-full min-w-[760px] text-left text-sm">
             <thead className="border-b border-white/[0.06] text-xs uppercase tracking-wider text-mist-500">
               <tr>
-                <th className="px-5 py-3 font-semibold">Alumno</th>
-                <th className="px-3 py-3 font-semibold">Lecciones</th>
-                <th className="px-3 py-3 font-semibold">Evaluaciones</th>
-                <th className="px-3 py-3 font-semibold">Órdenes</th>
-                <th className="px-3 py-3 font-semibold">Retos</th>
-                <th className="px-3 py-3 font-semibold">Mejor OEE final</th>
-                <th className="px-3 py-3 font-semibold">Última actividad</th>
+                <th className="px-5 py-3 font-semibold">Student</th>
+                <th className="px-3 py-3 font-semibold">Lessons</th>
+                <th className="px-3 py-3 font-semibold">Assessments</th>
+                <th className="px-3 py-3 font-semibold">Orders</th>
+                <th className="px-3 py-3 font-semibold">Challenges</th>
+                <th className="px-3 py-3 font-semibold">Best final OEE</th>
+                <th className="px-3 py-3 font-semibold">Last activity</th>
                 <th className="px-5 py-3" />
               </tr>
             </thead>
@@ -81,7 +81,7 @@ export function ClassPage() {
                     <td className="px-3 py-3 text-xs text-mist-300">{relativeTime(student.lastActivityAt)}</td>
                     <td className="px-5 py-3 text-right">
                       <Link to={`/class/${student.id}`} className="inline-flex items-center gap-1 text-xs font-semibold text-glow-soft hover:underline">
-                        Ver detalle <ArrowRight className="size-3.5" />
+                        See details <ArrowRight className="size-3.5" />
                       </Link>
                     </td>
                   </tr>

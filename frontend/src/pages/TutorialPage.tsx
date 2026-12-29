@@ -49,30 +49,30 @@ export function TutorialPage() {
     <div className="space-y-6">
       <PageHeader
         eyebrow="Tutorial"
-        title="Aprende a leer cada pantalla"
-        description="Recorridos guiados sobre las pantallas reales: cada zona se ilumina y una burbuja explica qué hace y por qué existe en una planta."
+        title="Learn to read every screen"
+        description="Guided tours over the real screens: each area lights up and a bubble explains what it does and why it exists in a plant."
       />
 
       <section className="panel grid gap-4 p-5 sm:grid-cols-3">
         <div className="flex gap-3">
           <MousePointerClick className="mt-0.5 size-5 shrink-0 text-glow-soft" />
           <p className="text-sm text-mist-300">
-            <span className="font-semibold text-mist-100">Pantalla real de fondo.</span> El tour abre la máquina o el
-            laboratorio y oscurece todo menos la zona que explica.
+            <span className="font-semibold text-mist-100">The real screen behind it.</span> The tour opens the machine or
+            the lab and dims everything except the area it explains.
           </p>
         </div>
         <div className="flex gap-3">
           <Layers className="mt-0.5 size-5 shrink-0 text-glow-soft" />
           <p className="text-sm text-mist-300">
-            <span className="font-semibold text-mist-100">Qué y por qué.</span> Cada burbuja dice qué muestra la zona y la
-            razón por la que existe en un sistema industrial.
+            <span className="font-semibold text-mist-100">What and why.</span> Each bubble says what the area shows and the
+            reason it exists in an industrial system.
           </p>
         </div>
         <div className="flex gap-3">
           <Keyboard className="mt-0.5 size-5 shrink-0 text-glow-soft" />
           <p className="text-sm text-mist-300">
-            <span className="font-semibold text-mist-100">A tu ritmo.</span> Usa los botones o las flechas ← →; Esc para
-            salir. También puedes abrirlo con el botón «Tutorial» de cada pantalla.
+            <span className="font-semibold text-mist-100">At your own pace.</span> Use the buttons or the ← → arrows; Esc to
+            exit. You can also open it with the “Tutorial” button on each screen.
           </p>
         </div>
       </section>
@@ -89,10 +89,10 @@ export function TutorialPage() {
                 </span>
                 {done ? (
                   <span className="chip border-emerald-400/25 bg-emerald-400/10 text-emerald-300">
-                    <CheckCircle2 className="size-3.5" /> Completado
+                    <CheckCircle2 className="size-3.5" /> Completed
                   </span>
                 ) : (
-                  <span className="chip border-white/10 bg-white/[0.03] text-mist-500">{tour.steps.length} pasos</span>
+                  <span className="chip border-white/10 bg-white/[0.03] text-mist-500">{tour.steps.length} steps</span>
                 )}
               </div>
               <div>
@@ -113,7 +113,7 @@ export function TutorialPage() {
                 onClick={() => route && navigate(`${route}?tour=${tour.id}`)}
               >
                 <Play className="size-4" />
-                {route ? (done ? 'Repetir tutorial' : 'Iniciar tutorial') : 'Cargando máquinas…'}
+                {route ? (done ? 'Replay tutorial' : 'Start tutorial') : 'Loading machines…'}
               </button>
             </section>
           )
