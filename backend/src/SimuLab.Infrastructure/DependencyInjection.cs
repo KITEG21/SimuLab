@@ -22,11 +22,18 @@ public static class DependencyInjection
         services.Configure<SimulationOptions>(configuration.GetSection(SimulationOptions.SectionName));
         services.Configure<MqttOptions>(configuration.GetSection(MqttOptions.SectionName));
 
-        var connectionString = configuration.GetConnectionString("Default")
-            ?? throw new InvalidOperationException("Missing connection string 'Default'.");
+        var connectionString = configuration.GetConnectionString("Default");
+        if (string.IsNullOrWhiteSpace(connectionString))
+        {
+            throw new InvalidOperationException("Missing connection string 'Default' (set ConnectionStrings__Default).");
+        }
 
+        // Split queries: several screens load more than one collection per entity, which as a single query
+        // multiplies rows (and EF warns about it on every start).
         services.AddDbContext<AppDbContext>(options =>
-            options.UseNpgsql(connectionString, npgsql => npgsql.EnableRetryOnFailure(3)));
+            options.UseNpgsql(ConnectionStrings.Normalize(connectionString), npgsql => npgsql
+                .EnableRetryOnFailure(3)
+                .UseQuerySplittingBehavior(QuerySplittingBehavior.SplitQuery)));
 
         services.AddSingleton<IPasswordHasher, BcryptPasswordHasher>();
         services.AddSingleton<ITokenService, JwtTokenService>();

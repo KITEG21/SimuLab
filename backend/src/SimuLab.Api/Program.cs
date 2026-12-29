@@ -96,6 +96,11 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
+if (app.Environment.IsProduction() && jwtOptions.SigningKey.Contains("change-me", StringComparison.OrdinalIgnoreCase))
+{
+    app.Logger.LogWarning("Jwt:SigningKey is a sample value. Set JWT_SIGNING_KEY to a random secret before exposing this instance.");
+}
+
 app.UseMiddleware<ApiExceptionMiddleware>();
 app.UseCors("web");
 app.UseRateLimiter();

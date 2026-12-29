@@ -30,8 +30,13 @@ public sealed class IngestController : ControllerBase
         [FromHeader(Name = "X-Ingest-Key")] string? ingestKey,
         CancellationToken cancellationToken)
     {
-        if (!string.IsNullOrWhiteSpace(_options.IngestApiKey) &&
-            !string.Equals(ingestKey, _options.IngestApiKey, StringComparison.Ordinal))
+        // Without a configured key the endpoint is off: an empty key must never mean "anyone may write events".
+        if (string.IsNullOrWhiteSpace(_options.IngestApiKey))
+        {
+            return NotFound(new { message = "HTTP ingestion is disabled." });
+        }
+
+        if (!string.Equals(ingestKey, _options.IngestApiKey, StringComparison.Ordinal))
         {
             return Unauthorized(new { message = "Invalid ingest key." });
         }

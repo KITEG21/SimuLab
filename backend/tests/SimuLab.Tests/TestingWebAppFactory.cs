@@ -34,6 +34,10 @@ public sealed class TestingWebAppFactory : WebApplicationFactory<Program>
     {
         builder.UseEnvironment("Testing");
 
+        // Read by Program before the host is built, so they go in as host settings, not app configuration.
+        builder.UseSetting("ConnectionStrings:Default", "Host=unused;Database=unused");
+        builder.UseSetting("Jwt:SigningKey", "integration-test-signing-key-with-at-least-32-chars");
+
         builder.ConfigureAppConfiguration((_, configuration) =>
         {
             configuration.AddInMemoryCollection(new Dictionary<string, string?>
