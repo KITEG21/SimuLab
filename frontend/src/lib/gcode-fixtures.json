@@ -1,0 +1,93 @@
+[
+  {
+    "name": "arco I/J de un cuarto de circunferencia",
+    "mode": "mill",
+    "program": "G21 G90 G17\nG00 X0 Y0 Z5.\nG00 X30. Y0.\nG01 Z-1. F150.\nG03 X0 Y30. I-30. J0 F400.\nG00 Z5.",
+    "warningLines": [],
+    "cutLength": 53.124
+  },
+  {
+    "name": "G00 en XY dentro del material",
+    "mode": "mill",
+    "program": "G21 G90\nG00 X0 Y0 Z10.\nG01 Z-1. F150.\nG00 X10.",
+    "warningLines": [4],
+    "cutLength": 11
+  },
+  {
+    "name": "G00 bajando por debajo de Z0",
+    "mode": "mill",
+    "program": "G21 G90\nG00 X0 Y0 Z10.\nG00 Z-1.\nG01 X20. F300.",
+    "warningLines": [3],
+    "cutLength": 20
+  },
+  {
+    "name": "cambio de herramienta sin G43",
+    "mode": "mill",
+    "program": "G21 G90\nT1 M06\nG00 X0 Y0\nG00 Z10.\nG01 Z-1. F100.",
+    "warningLines": [4],
+    "cutLength": 11
+  },
+  {
+    "name": "cambio de herramienta con G43",
+    "mode": "mill",
+    "program": "G21 G90\nT1 M06\nG00 X0 Y0\nG43 H1 Z10.\nG01 Z-1. F100.",
+    "warningLines": [],
+    "cutLength": 11
+  },
+  {
+    "name": "corte sin avance y corte en el aire",
+    "mode": "mill",
+    "program": "G21 G90\nG00 X0 Y0 Z5.\nG01 X10.\nG01 X20. F300.",
+    "warningLines": [3, 3, 4],
+    "cutLength": 20
+  },
+  {
+    "name": "radio R incompatible",
+    "mode": "mill",
+    "program": "G21 G90\nG00 X0 Y0 Z2.\nG01 Z-1. F100.\nG02 X40. Y0 R10. F300.",
+    "warningLines": [4],
+    "cutLength": 43
+  },
+  {
+    "name": "incremental modal",
+    "mode": "mill",
+    "program": "G90 G01 X10. Y0. F300.\nG91 X20.\nX20.\nG90",
+    "warningLines": [],
+    "cutLength": 50
+  },
+  {
+    "name": "ciclo G81 con dos agujeros",
+    "mode": "mill",
+    "program": "G21 G90 G17\nG00 X0 Y0 Z20.\nG98 G81 X20. Y20. Z-12. R2. F100.\nX40.\nG80",
+    "warningLines": [],
+    "cutLength": 28
+  },
+  {
+    "name": "comentarios, número de programa y %",
+    "mode": "mill",
+    "program": "%\nO1001 (PRUEBA)\nG21 G90 ; mm absoluto\nG00 X0 Y0 Z2. (aproximación)\nG01 Z-2. F100.\n%",
+    "warningLines": [],
+    "cutLength": 4
+  },
+  {
+    "name": "perfil de torno con G96 y G50",
+    "mode": "lathe",
+    "program": "G21 G18 G40 G99\nG50 S3000\nT0101\nG96 S200 M03\nG00 X42. Z2.\nG00 X26.\nG01 Z0 F0.1\nG01 X30. Z-2.\nG01 Z-25. F0.2\nG01 X36. Z-35.\nG01 X42.\nG00 Z2.",
+    "warningLines": [],
+    "cutLength": 41.268
+  },
+  {
+    "name": "torno sin límite G50",
+    "mode": "lathe",
+    "program": "G21 G18 G40 G99\nT0101\nG96 S200 M03\nG00 X42. Z2.\nG00 X26.\nG01 Z0 F0.1\nG01 X30. Z-2.",
+    "warningLines": [6],
+    "cutLength": 4.828
+  },
+  {
+    "name": "torno incremental con U y W",
+    "mode": "lathe",
+    "program": "G97 S1000 G99\nG00 X30. Z2.\nG01 W-12. F0.2\nU10.",
+    "warningLines": [],
+    "cutLength": 17
+  }
+]
