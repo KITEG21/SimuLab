@@ -19,10 +19,6 @@ public sealed class SimulationEventDto
 
     /// <summary>Active simulated seconds since the session started (excludes pauses). Optional.</summary>
     public double? ElapsedSeconds { get; set; }
-
-    public MachineEventType TypeEnum => MachineEventTypes.TryParseTopicName(Type, out var type)
-        ? type
-        : throw new ArgumentException($"Unknown simulation event type '{Type}'.", nameof(Type));
 }
 
 public sealed record ProductionPayload(int Count, int ScrapCount, double CycleSeconds);

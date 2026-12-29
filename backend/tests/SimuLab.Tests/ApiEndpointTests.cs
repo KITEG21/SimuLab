@@ -418,6 +418,23 @@ public sealed class ApiEndpointTests : IClassFixture<TestingWebAppFactory>
     }
 
     [Fact]
+    public async Task Ingest_answers_malformed_events_with_client_errors_not_500()
+    {
+        var client = _factory.CreateClient();
+
+        // Without the key the request is refused, whatever the body.
+        var anonymous = await client.PostAsJsonAsync("/api/ingest/events", new { });
+        Assert.Equal(HttpStatusCode.Unauthorized, anonymous.StatusCode);
+
+        using var request = new HttpRequestMessage(HttpMethod.Post, "/api/ingest/events")
+        {
+            Content = JsonContent.Create(new { eventId = Guid.NewGuid(), machineCode = "mill-01", type = "not-a-type" })
+        };
+        request.Headers.Add("X-Ingest-Key", TestingWebAppFactory.IngestKey);
+        Assert.Equal(HttpStatusCode.BadRequest, (await client.SendAsync(request)).StatusCode);
+    }
+
+    [Fact]
     public async Task Challenge_submission_returns_criteria_evaluation()
     {
         using var client = await CreateAuthenticatedClientAsync();
