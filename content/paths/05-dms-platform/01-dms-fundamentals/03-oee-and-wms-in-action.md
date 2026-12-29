@@ -1,45 +1,45 @@
 ---
 slug: oee-and-wms-in-action
-title: OEE y WMS en acción
-summary: Por qué un picking tardío arruina la disponibilidad.
+title: OEE and WMS in action
+summary: Why late picking ruins availability.
 order: 3
 minutes: 12
 ---
 
-## Del almacén al OEE
+## From the warehouse to OEE
 
-Crea una orden grande (por ejemplo **60 unidades** del soporte de aluminio), libérala en la fresadora y sube la velocidad: la línea solo tiene material para unas 25 piezas.
+Create a large order (for example **60 units** of the aluminium bracket), release it on the mill and raise the speed: the line only has material for about 25 parts.
 
-1. La máquina consume el material de línea y se detiene: estado **Sin material**.
-2. La parada cuenta como tiempo no operativo y **baja la disponibilidad**.
-3. Pulsa **Reabastecer línea** en el aviso (o ve a **WMS** y haz *picking* manual) y comprueba cómo reanuda.
-4. Compara el OEE antes y después en la pestaña **OEE**.
+1. The machine consumes the line material and stops: state **No material**.
+2. The stop counts as non-operating time and **lowers availability**.
+3. Click **Request material** in the Operator view, then **Pick and deliver** in the Warehouse view (or do a manual *Pick to line* in WMS), and watch it resume.
+4. Compare the OEE before and after in the **Supervisor** view.
 
-### Fórmula
+### Formula
 
 ```text
-Disponibilidad = tiempo operando / (tiempo operando + paradas)   (sobre el tiempo con orden asignada)
-Rendimiento    = (ciclo ideal × piezas) / tiempo operando
-Calidad        = piezas buenas / piezas totales
-OEE            = Disponibilidad × Rendimiento × Calidad
+Availability = time operating / (time operating + stops)   (over the time with an order assigned)
+Performance  = (ideal cycle × parts) / time operating
+Quality      = good parts / total parts
+OEE          = Availability × Performance × Quality
 ```
 
-### Estrategias
+### Strategies
 
-- **Punto de pedido**: pedir antes de llegar a cero.
-- **Lotes de picking** ajustados al consumo de la orden.
-- **Mantenimiento**: las averías también restan disponibilidad.
+- **Reorder point**: order before reaching zero.
+- **Picking batches** sized to the order's consumption.
+- **Maintenance**: breakdowns also take away availability.
 
-Un buen OEE empieza muchas veces en el almacén, no en la máquina.
+A good OEE often starts in the warehouse, not at the machine.
 
-### Comprueba
+### Check yourself
 
 ```widget
 exercise
-question: Una estación ha operado 1400 s y ha estado parada sin material 350 s mientras tenía la orden asignada. ¿Qué disponibilidad tiene? (en %)
+question: A station has operated for 1400 s and has been stopped with no material for 350 s while it had the order assigned. What is its availability? (in %)
 answer: 80
 tolerance: 0
 unit: %
-hint: Disponibilidad = tiempo operando / (operando + paradas).
+hint: Availability = time operating / (operating + stops).
 solution: 1400 / 1750 = 80 %.
 ```

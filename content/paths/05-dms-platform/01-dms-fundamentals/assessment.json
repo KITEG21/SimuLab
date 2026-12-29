@@ -1,11 +1,11 @@
 {
-  "title": "Evaluación: MES, OEE y WMS",
-  "description": "Relaciona producción, eficiencia y logística.",
+  "title": "Assessment: MES, OEE and WMS",
+  "description": "Connect production, efficiency and logistics.",
   "passingScore": 70,
   "timeLimitMinutes": 10,
   "questions": [
     {
-      "prompt": "¿Qué módulo gestiona y registra las órdenes de fabricación en planta?",
+      "prompt": "Which module manages and records the work orders on the shop floor?",
       "options": [
         "MES",
         "WMS",
@@ -13,65 +13,65 @@
         "CAD"
       ],
       "correct": 0,
-      "explanation": "El MES ejecuta las órdenes y registra piezas, tiempos y paradas."
+      "explanation": "The MES executes the orders and records parts, times and stops."
     },
     {
-      "prompt": "Una máquina se detiene por falta de material. ¿Qué factor del OEE se ve afectado?",
+      "prompt": "A machine stops for lack of material. Which OEE factor is affected?",
       "options": [
-        "Disponibilidad",
-        "Rendimiento",
-        "Calidad",
-        "Ninguno"
+        "Availability",
+        "Performance",
+        "Quality",
+        "None"
       ],
       "correct": 0,
-      "explanation": "La parada reduce el tiempo operativo, aunque su causa esté en el almacén."
+      "explanation": "The stop reduces operating time, even though its cause lies in the warehouse."
     },
     {
-      "prompt": "¿Qué hace el picking en el simulador?",
+      "prompt": "What does picking do in the simulator?",
       "options": [
-        "Lleva material del almacén a la línea",
-        "Crea una orden de fabricación nueva",
-        "Repara la máquina tras una avería",
-        "Reduce el scrap de la orden en curso"
+        "Moves material from warehouse to line",
+        "Creates a new work order",
+        "Repairs the machine after a breakdown",
+        "Reduces the scrap of the current order"
       ],
       "correct": 0,
-      "explanation": "La máquina consume de la línea, no del almacén."
+      "explanation": "The machine consumes from the line, not from the warehouse."
     },
     {
-      "prompt": "¿Qué es el punto de pedido de un material?",
+      "prompt": "What is a material's reorder point?",
       "options": [
-        "El stock al que se lanza la reposición",
-        "El stock máximo que cabe en el almacén",
-        "Lo que consume una orden completa",
-        "El momento en que el MES libera la orden"
+        "The stock level that triggers replenishment",
+        "The maximum stock the warehouse can hold",
+        "What a complete order consumes",
+        "The moment the MES releases the order"
       ],
       "correct": 0,
-      "explanation": "Cubre el consumo durante el plazo de reposición más un stock de seguridad."
+      "explanation": "It covers consumption during the replenishment lead time plus a safety stock."
     },
     {
-      "prompt": "Una orden de 60 piezas buenas termina con 64 fabricadas. ¿Por qué?",
+      "prompt": "An order for 60 good parts finishes with 64 made. Why?",
       "options": [
-        "Hubo 4 de scrap y cuentan las buenas",
-        "El MES redondea al múltiplo de 8",
-        "La máquina siempre hace un 5 % más",
-        "El WMS mandó material de sobra"
+        "There were 4 scrap and good ones count",
+        "The MES rounds up to a multiple of 8",
+        "The machine always makes 5 % extra",
+        "The WMS sent too much material"
       ],
       "correct": 0,
-      "explanation": "Cada pieza mala obliga a fabricar otra."
+      "explanation": "Each bad part forces another one to be made."
     },
     {
-      "prompt": "¿Para qué sirve que el operario clasifique cada parada por su causa?",
+      "prompt": "Why should the operator classify each stop by its cause?",
       "options": [
-        "Para hacer un Pareto de pérdidas",
-        "Para que la parada no cuente en el OEE",
-        "Para reiniciar antes la máquina",
-        "Para cambiar el ciclo ideal"
+        "To build a loss Pareto",
+        "So the stop does not count in OEE",
+        "To restart the machine sooner",
+        "To change the ideal cycle"
       ],
       "correct": 0,
-      "explanation": "Sin causa, una parada es tiempo perdido; con causa, un problema priorizable."
+      "explanation": "Without a cause, a stop is lost time; with a cause, a problem that can be prioritised."
     },
     {
-      "prompt": "¿Qué módulo responde a «¿hay material donde se necesita?»",
+      "prompt": "Which module answers “is the material where it is needed?”",
       "options": [
         "WMS",
         "MES",
@@ -79,74 +79,74 @@
         "ERP"
       ],
       "correct": 0,
-      "explanation": "El WMS gestiona ubicaciones, recepciones y picking."
+      "explanation": "The WMS manages locations, receiving and picking."
     },
     {
-      "prompt": "¿Cuántas órdenes atiende a la vez una estación del simulador?",
+      "prompt": "How many orders does a simulator station handle at once?",
       "options": [
-        "Una",
-        "Dos",
-        "Todas las liberadas",
-        "Depende del WMS"
+        "One",
+        "Two",
+        "All released ones",
+        "It depends on the WMS"
       ],
       "correct": 0,
-      "explanation": "Una estación solo atiende una orden a la vez."
+      "explanation": "A station only handles one order at a time."
     },
     {
-      "prompt": "¿Cuál es el ciclo de vida de una orden en el simulador?",
+      "prompt": "What is the lifecycle of an order in the simulator?",
       "options": [
-        "Planificada → En curso → Completada",
-        "En curso → Planificada → Completada",
-        "Liberada → Facturada → Expedida",
-        "Abierta → Cerrada → Archivada"
+        "Planned → In progress → Completed",
+        "In progress → Planned → Completed",
+        "Released → Invoiced → Shipped",
+        "Open → Closed → Archived"
       ],
       "correct": 0,
-      "explanation": "La orden se crea planificada, se libera en una estación y se completa al llegar a las piezas buenas."
+      "explanation": "The order is created planned, released on a station and completed when it reaches the good parts."
     },
     {
-      "prompt": "Un operario pide material y la estación sigue parada. ¿Dónde se resuelve?",
+      "prompt": "An operator requests material and the station stays stopped. Where is it solved?",
       "options": [
-        "En el WMS, preparando el picking",
-        "En el MES, liberando otra orden",
-        "En el OEE, reclasificando la parada",
-        "En el CAD, cambiando la pieza"
+        "In the WMS, by preparing the picking",
+        "In the MES, by releasing another order",
+        "In OEE, by reclassifying the stop",
+        "In CAD, by changing the part"
       ],
       "correct": 0,
-      "explanation": "La petición llega al almacén, que repone la línea."
+      "explanation": "The request reaches the warehouse, which restocks the line."
     },
     {
-      "prompt": "¿Qué estrategia reduce las paradas por falta de material?",
+      "prompt": "Which strategy reduces stops caused by lack of material?",
       "options": [
-        "Reponer antes del punto de pedido",
-        "Subir la velocidad de la máquina",
-        "Clasificar las paradas como otras",
-        "Liberar varias órdenes a la vez"
+        "Restocking before the reorder point",
+        "Raising the speed of the machine",
+        "Classifying the stops as other",
+        "Releasing several orders at once"
       ],
       "correct": 0,
-      "explanation": "Reponer a tiempo evita que la línea se quede vacía."
+      "explanation": "Restocking in time keeps the line from running empty."
     },
     {
-      "prompt": "En el simulador, ¿de dónde consume material cada pieza?",
+      "prompt": "In the simulator, where does each part take its material from?",
       "options": [
-        "De la línea",
-        "Del almacén",
-        "Del proveedor",
-        "Del MES"
+        "The line",
+        "The warehouse",
+        "The supplier",
+        "The MES"
       ],
       "correct": 0,
-      "explanation": "Por eso hace falta picking: el stock del almacén no alimenta directamente la máquina."
+      "explanation": "That is why picking is needed: warehouse stock does not feed the machine directly."
     },
     {
       "generator": "availability",
-      "description": "Disponibilidad de una estación"
+      "description": "Availability of a station"
     },
     {
       "generator": "quality",
-      "description": "Calidad de una orden"
+      "description": "Quality of an order"
     },
     {
       "generator": "oee",
-      "description": "OEE de una estación"
+      "description": "OEE of a station"
     }
   ]
 }
