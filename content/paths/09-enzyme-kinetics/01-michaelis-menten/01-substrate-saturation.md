@@ -1,40 +1,40 @@
 ---
 slug: substrate-saturation
-title: Saturación del sustrato
-summary: Vmax, Km y la curva hiperbólica.
+title: Substrate saturation
+summary: Vmax, Km and the hyperbolic curve.
 order: 1
 minutes: 8
 ---
 
-## La ecuación
+## The equation
 
 ```text
 v = Vmax · [S] / (Km + [S])
 ```
 
-- **Vmax**: velocidad cuando todas las enzimas están ocupadas.
-- **Km**: concentración de sustrato a la que `v = Vmax / 2`. Un Km bajo indica alta afinidad.
+- **Vmax**: the rate when every enzyme is occupied.
+- **Km**: the substrate concentration at which `v = Vmax / 2`. A low Km means high affinity.
 
-### Lectura de la curva
+### Reading the curve
 
-- Con poco sustrato ([S] mucho menor que Km), la velocidad es casi proporcional a [S]: hay enzimas libres de sobra.
-- Con mucho sustrato ([S] mucho mayor que Km), casi todas las enzimas están ocupadas y la velocidad se acerca a Vmax: añadir sustrato apenas cambia nada.
-- Km sirve para comparar enzimas: la hexoquinasa tiene un Km para la glucosa de ~0,1 mM y la glucoquinasa del hígado de ~10 mM, por eso esta última solo trabaja a fondo después de comer.
+- With little substrate ([S] much smaller than Km), the rate is almost proportional to [S]: there are plenty of free enzymes.
+- With a lot of substrate ([S] much larger than Km), almost every enzyme is occupied and the rate approaches Vmax: adding substrate barely changes anything.
+- Km is used to compare enzymes: hexokinase has a Km for glucose of ~0.1 mM and liver glucokinase of ~10 mM, which is why the latter only works at full speed after a meal.
 
-### Practica
+### Practise
 
-Fija el tipo de inhibidor en *Sin inhibidor*, coloca [S] = Km y comprueba que la velocidad es la mitad de Vmax.
+Set the inhibitor type to *No inhibitor*, put [S] = Km and check that the rate is half of Vmax.
 
 ```widget
 simulator
 enzyme-kinetics
 ```
 
-### Comprueba
+### Check yourself
 
 ```widget
 exercise
-question: Con Vmax = 120 µmol/min y Km = 30 µM, ¿qué velocidad hay con [S] = 90 µM?
+question: With Vmax = 120 µmol/min and Km = 30 µM, what is the rate at [S] = 90 µM?
 answer: 90
 tolerance: 0
 unit: µmol/min

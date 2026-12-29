@@ -1,11 +1,11 @@
 {
-  "title": "Evaluación: Cinética enzimática",
-  "description": "Interpreta curvas e inhibidores.",
+  "title": "Assessment: Enzyme kinetics",
+  "description": "Interpret curves and inhibitors.",
   "passingScore": 70,
   "timeLimitMinutes": 10,
   "questions": [
     {
-      "prompt": "Si [S] = Km, ¿cuánto vale la velocidad?",
+      "prompt": "If [S] = Km, what is the rate?",
       "options": [
         "Vmax / 2",
         "Vmax",
@@ -13,54 +13,54 @@
         "2 · Vmax"
       ],
       "correct": 0,
-      "explanation": "Es la definición de Km."
+      "explanation": "That is the definition of Km."
     },
     {
-      "prompt": "Un inhibidor competitivo…",
+      "prompt": "A competitive inhibitor…",
       "options": [
-        "sube el Km aparente; Vmax igual",
-        "baja la Vmax; Km se mantiene igual",
-        "reduce a la vez el Km y la Vmax",
-        "no cambia en nada la curva de velocidad"
+        "raises the apparent Km; Vmax unchanged",
+        "lowers Vmax; Km stays the same",
+        "reduces both Km and Vmax at once",
+        "does not change the rate curve at all"
       ],
       "correct": 0,
-      "explanation": "Compite por el sitio activo: hace falta más sustrato, pero se alcanza Vmax."
+      "explanation": "It competes for the active site: more substrate is needed, but Vmax is reached."
     },
     {
-      "prompt": "¿Cómo se supera la inhibición competitiva?",
+      "prompt": "How is competitive inhibition overcome?",
       "options": [
-        "Con mucho más sustrato",
-        "Bajando la temperatura",
-        "Quitando enzima",
-        "No se puede"
+        "With much more substrate",
+        "By lowering the temperature",
+        "By removing enzyme",
+        "It cannot be"
       ],
       "correct": 0,
-      "explanation": "Con [S] alto el sustrato desplaza al inhibidor."
+      "explanation": "At high [S] the substrate displaces the inhibitor."
     },
     {
-      "prompt": "Un inhibidor no competitivo puro…",
+      "prompt": "A pure non-competitive inhibitor…",
       "options": [
-        "baja la Vmax; Km igual",
-        "sube el Km; Vmax igual",
-        "se supera con más sustrato",
-        "solo actúa con [S] bajo"
+        "lowers Vmax; Km unchanged",
+        "raises Km; Vmax unchanged",
+        "is overcome with more substrate",
+        "only acts at low [S]"
       ],
       "correct": 0,
-      "explanation": "Se une fuera del sitio activo y retira enzima activa."
+      "explanation": "It binds outside the active site and takes active enzyme out of play."
     },
     {
-      "prompt": "Una enzima tiene un Km muy bajo. ¿Qué indica?",
+      "prompt": "An enzyme has a very low Km. What does it indicate?",
       "options": [
-        "Alta afinidad por el sustrato",
-        "Baja afinidad por el sustrato",
-        "Una Vmax muy baja",
-        "Que la enzima está inhibida"
+        "High affinity for the substrate",
+        "Low affinity for the substrate",
+        "A very low Vmax",
+        "That the enzyme is inhibited"
       ],
       "correct": 0,
-      "explanation": "Basta poco sustrato para llegar a Vmax/2."
+      "explanation": "Little substrate is enough to reach Vmax/2."
     },
     {
-      "prompt": "¿Qué fracción de Vmax se alcanza con [S] = 9 · Km?",
+      "prompt": "What fraction of Vmax is reached with [S] = 9 · Km?",
       "options": [
         "90 %",
         "50 %",
@@ -68,10 +68,10 @@
         "9 %"
       ],
       "correct": 0,
-      "explanation": "9Km / (Km + 9Km) = 0,9."
+      "explanation": "9Km / (Km + 9Km) = 0.9."
     },
     {
-      "prompt": "En inhibición competitiva con [I] = Ki, el Km aparente es…",
+      "prompt": "In competitive inhibition with [I] = Ki, the apparent Km is…",
       "options": [
         "2 · Km",
         "Km",
@@ -82,78 +82,78 @@
       "explanation": "Km · (1 + 1) = 2 Km."
     },
     {
-      "prompt": "¿Qué forma tiene la curva v frente a [S]?",
+      "prompt": "What shape does the v versus [S] curve have?",
       "options": [
-        "Hipérbola",
-        "Recta",
-        "Curva en S",
-        "Parábola"
+        "Hyperbola",
+        "Straight line",
+        "S-curve",
+        "Parabola"
       ],
       "correct": 0,
-      "explanation": "Michaelis–Menten describe una hipérbola rectangular que tiende a Vmax."
+      "explanation": "Michaelis–Menten describes a rectangular hyperbola that tends to Vmax."
     },
     {
-      "prompt": "¿Qué representa Vmax?",
+      "prompt": "What does Vmax represent?",
       "options": [
-        "La velocidad con la enzima saturada",
-        "La velocidad con poco sustrato",
-        "La concentración de sustrato",
-        "La afinidad por el inhibidor"
+        "The rate with the enzyme saturated",
+        "The rate with little substrate",
+        "The substrate concentration",
+        "The affinity for the inhibitor"
       ],
       "correct": 0,
-      "explanation": "Con todas las enzimas ocupadas la velocidad no puede crecer más."
+      "explanation": "With every enzyme occupied the rate cannot grow any further."
     },
     {
-      "prompt": "Con [S] mucho menor que Km, la velocidad es…",
+      "prompt": "With [S] much smaller than Km, the rate is…",
       "options": [
-        "casi proporcional a [S]",
-        "casi igual a Vmax",
-        "independiente de [S]",
-        "igual a cero"
+        "nearly proportional to [S]",
+        "almost equal to the Vmax",
+        "fully independent of [S]",
+        "exactly equal to zero"
       ],
       "correct": 0,
-      "explanation": "v ≈ (Vmax/Km)·[S]: tramo casi lineal de la curva."
+      "explanation": "v ≈ (Vmax/Km)·[S]: the almost linear stretch of the curve."
     },
     {
-      "prompt": "Un inhibidor acompetitivo se une…",
+      "prompt": "An uncompetitive inhibitor binds…",
       "options": [
-        "solo al complejo enzima-sustrato",
-        "solo a la enzima libre",
-        "al sustrato antes de llegar",
-        "al sitio activo vacío"
+        "only to the enzyme-substrate complex",
+        "only to the free enzyme",
+        "to the substrate before it arrives",
+        "to the empty active site"
       ],
       "correct": 0,
-      "explanation": "Reduce a la vez Km y Vmax aparentes."
+      "explanation": "It lowers both the apparent Km and Vmax."
     },
     {
-      "prompt": "¿Qué mide Ki?",
+      "prompt": "What does Ki measure?",
       "options": [
-        "La afinidad del inhibidor",
-        "La velocidad máxima",
-        "La afinidad del sustrato",
-        "La cantidad de enzima"
+        "The affinity of the inhibitor",
+        "The maximum rate",
+        "The affinity of the substrate",
+        "The amount of enzyme"
       ],
       "correct": 0,
-      "explanation": "Cuanto menor es Ki, menos inhibidor hace falta para el mismo efecto."
+      "explanation": "The smaller Ki is, the less inhibitor is needed for the same effect."
     },
     {
-      "prompt": "Con inhibidor competitivo, subes [S] hasta un valor muy alto. La velocidad…",
+      "prompt": "With a competitive inhibitor, you raise [S] to a very high value. The rate…",
       "options": [
-        "se acerca a la Vmax original",
-        "se queda fija en Vmax / 2",
-        "baja hasta anularse",
-        "supera la Vmax original"
+        "approaches the original Vmax",
+        "stays fixed at Vmax / 2",
+        "drops all the way to zero",
+        "exceeds the original Vmax"
       ],
       "correct": 0,
-      "explanation": "El sustrato desplaza al inhibidor del sitio activo."
+      "explanation": "The substrate displaces the inhibitor from the active site."
     },
     {
       "generator": "mm-velocity",
-      "description": "Velocidad de Michaelis–Menten con valores concretos"
+      "description": "Michaelis–Menten rate with specific values"
     },
     {
       "generator": "competitive-km",
-      "description": "Km aparente con un inhibidor competitivo"
+      "description": "Apparent Km with a competitive inhibitor"
     }
   ]
 }

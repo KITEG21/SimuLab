@@ -1,35 +1,35 @@
 ---
 slug: enzyme-inhibition
-title: Inhibición enzimática
-summary: Competitiva frente a no competitiva.
+title: Enzyme inhibition
+summary: Competitive versus non-competitive.
 order: 2
 minutes: 8
 ---
 
-## Dos formas de frenar una enzima
+## Two ways of slowing an enzyme down
 
-| Tipo | Se une a | Efecto aparente |
+| Type | Binds to | Apparent effect |
 | --- | --- | --- |
-| **Competitiva** | el sitio activo | Km ↑, Vmax igual |
-| **No competitiva** | otro sitio | Vmax ↓, Km igual |
+| **Competitive** | the active site | Km ↑, Vmax unchanged |
+| **Non-competitive** | another site | Vmax ↓, Km unchanged |
 
-### Comprueba
+### Check it
 
-1. Con inhibidor competitivo, sube [S] hasta 400 µM: la velocidad casi recupera Vmax.
-2. Con inhibidor no competitivo, repite: la velocidad nunca llega a la Vmax original.
+1. With a competitive inhibitor, raise [S] to 400 µM: the rate almost recovers Vmax.
+2. With a non-competitive inhibitor, repeat: the rate never reaches the original Vmax.
 
-El factor de ambos efectos es `1 + [I]/Ki`: con [I] = Ki, el Km aparente (competitiva) o la Vmax aparente (no competitiva pura) cambian en un factor 2.
+The factor behind both effects is `1 + [I]/Ki`: with [I] = Ki, the apparent Km (competitive) or the apparent Vmax (pure non-competitive) change by a factor of 2.
 
-Existen además la inhibición **acompetitiva** (el inhibidor solo se une al complejo enzima-sustrato y reduce Km y Vmax) y la **mixta**; el simulador muestra los dos casos extremos.
+There is also **uncompetitive** inhibition (the inhibitor only binds to the enzyme-substrate complex and lowers both Km and Vmax) and **mixed** inhibition; the simulator shows the two extreme cases.
 
-Muchos fármacos son inhibidores competitivos: las estatinas, por ejemplo, compiten con el sustrato natural de la HMG-CoA reductasa, la enzima clave en la síntesis de colesterol.
+Many drugs are competitive inhibitors: statins, for example, compete with the natural substrate of HMG-CoA reductase, the key enzyme in cholesterol synthesis.
 
 ```widget
 exercise
-question: Km = 20 µM. Con un inhibidor competitivo de Ki = 10 µM a [I] = 30 µM, ¿cuánto vale el Km aparente?
+question: Km = 20 µM. With a competitive inhibitor of Ki = 10 µM at [I] = 30 µM, what is the apparent Km?
 answer: 80
 tolerance: 0
 unit: µM
-hint: Km aparente = Km · (1 + [I]/Ki).
+hint: Apparent Km = Km · (1 + [I]/Ki).
 solution: 20 · (1 + 30/10) = 80 µM.
 ```

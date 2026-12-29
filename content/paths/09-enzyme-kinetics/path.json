@@ -1,7 +1,7 @@
 {
   "slug": "enzyme-kinetics",
-  "title": "Cinética enzimática",
-  "description": "Cómo las enzimas aceleran reacciones y cómo se inhiben.",
+  "title": "Enzyme kinetics",
+  "description": "How enzymes speed up reactions and how they are inhibited.",
   "icon": "leaf",
   "accent": "cyan",
   "order": 9
