@@ -13,9 +13,10 @@ import {
   XCircle,
   Zap,
 } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { useProgress } from '../api/queries'
+import { isGuest, useAuth } from '../auth/auth-context'
 import type { Progress } from '../api/types'
 import { EmptyState, ErrorState, LoadingState, MetricCard, PageHeader, ProgressBar, StatusPill } from '../components/ui'
 import {
@@ -54,7 +55,49 @@ export function ProgressPage() {
     )
   }
 
-  return <ProgressView progress={progressQuery.data} />
+  return (
+    <div className="space-y-6">
+      <ProgressView progress={progressQuery.data} />
+      <DeleteAccount />
+    </div>
+  )
+}
+
+function DeleteAccount() {
+  const { user, deleteAccount } = useAuth()
+  const [deleting, setDeleting] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const guest = isGuest(user?.email)
+
+  async function handleDelete() {
+    const question = guest
+      ? 'Delete this demo account now? Its progress and batches will be removed.'
+      : 'Delete your account? Your progress, batches and attempts will be permanently removed.'
+    if (!window.confirm(question)) return
+    setDeleting(true)
+    setError(null)
+    try {
+      await deleteAccount()
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'Could not delete the account.')
+      setDeleting(false)
+    }
+  }
+
+  return (
+    <section className="panel flex flex-wrap items-center justify-between gap-4 border-rose-400/15 p-5">
+      <div>
+        <h2 className="text-sm font-semibold text-mist-100">Delete account</h2>
+        <p className="mt-1 max-w-xl text-xs text-mist-500">
+          Permanently removes your account with its progress, batches and challenge attempts.
+        </p>
+        {error ? <p className="mt-2 text-xs text-rose-300">{error}</p> : null}
+      </div>
+      <button type="button" className="btn-danger" onClick={() => void handleDelete()} disabled={deleting}>
+        {deleting ? 'Deleting…' : 'Delete account'}
+      </button>
+    </section>
+  )
 }
 
 /** Progress overview; reused by the instructor's view of a learner. */

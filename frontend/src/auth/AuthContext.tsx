@@ -74,9 +74,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [applyToken],
   )
 
+  const startDemo = useCallback(async () => {
+    const response = await api.startDemo()
+    applyToken(response.token)
+    return response
+  }, [applyToken])
+
+  const deleteAccount = useCallback(async () => {
+    await api.deleteAccount()
+    logout()
+  }, [logout])
+
   const value = useMemo<AuthContextValue>(
-    () => ({ user, token, status, login, register, logout }),
-    [user, token, status, login, register, logout],
+    () => ({ user, token, status, login, register, startDemo, deleteAccount, logout }),
+    [user, token, status, login, register, startDemo, deleteAccount, logout],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

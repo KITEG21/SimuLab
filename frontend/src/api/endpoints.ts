@@ -39,6 +39,8 @@ export const api = {
   login: (input: LoginInput) => http.post<AuthResponse>('/api/auth/login', input),
   register: (input: RegisterInput) => http.post<AuthResponse>('/api/auth/register', input),
   me: () => http.get<UserProfile>('/api/auth/me'),
+  startDemo: () => http.post<AuthResponse>('/api/auth/demo'),
+  deleteAccount: () => http.delete<void>('/api/auth/me'),
 
   // Dashboard & progress
   dashboard: () => http.get<Dashboard>('/api/dashboard'),

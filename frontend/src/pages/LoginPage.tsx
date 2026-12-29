@@ -10,18 +10,19 @@ import {
   ShieldCheck,
   User,
 } from 'lucide-react'
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
+import { API_BASE } from '../api/client'
 import { useAuth } from '../auth/auth-context'
 import { Spinner } from '../components/ui'
 
 type Mode = 'login' | 'register'
 
-const demoEmail = 'demo@simulab.dev'
-const demoPassword = 'Demo1234!'
+/** The API sleeps when idle on free hosting; after this long without an answer the page says it is waking up. */
+const WAKE_UP_NOTICE_MS = 2500
 
 export function LoginPage() {
-  const { login, register } = useAuth()
+  const { login, register, startDemo } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
   const from = (location.state as { from?: string } | null)?.from ?? '/'
@@ -32,6 +33,24 @@ export function LoginPage() {
   const [password, setPassword] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
+
+  const [serverWaking, setServerWaking] = useState(false)
+
+  // Wake the API up as soon as the page opens, so it is ready by the time the visitor signs in.
+  useEffect(() => {
+    let answered = false
+    const timer = window.setTimeout(() => {
+      if (!answered) setServerWaking(true)
+    }, WAKE_UP_NOTICE_MS)
+    fetch(`${API_BASE}/health`)
+      .catch(() => undefined)
+      .finally(() => {
+        answered = true
+        window.clearTimeout(timer)
+        setServerWaking(false)
+      })
+    return () => window.clearTimeout(timer)
+  }, [])
 
   const go = () => navigate(from, { replace: true })
 
@@ -58,7 +77,7 @@ export function LoginPage() {
     setError(null)
     setSubmitting(true)
     try {
-      await login({ email: demoEmail, password: demoPassword })
+      await startDemo()
       go()
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not start the demo.')
@@ -245,18 +264,18 @@ export function LoginPage() {
 
           <button type="button" onClick={handleDemo} disabled={submitting} className="btn-secondary w-full">
             <Cpu className="size-4 text-glow-soft" />
-            Sign in with the demo account
+            Try the demo
           </button>
+          <p className="mt-3 text-center text-xs text-mist-500">
+            Opens a private demo account with sample progress, batches and challenges. It is deleted after 24 hours.
+          </p>
 
-          <div className="mt-4 rounded-xl border border-white/[0.06] bg-white/[0.02] px-4 py-3">
-            <p className="text-xs text-mist-500">
-              Demo: <code className="font-mono text-glow-soft">{demoEmail}</code> ·{' '}
-              <code className="font-mono text-glow-soft">{demoPassword}</code>
+          {serverWaking ? (
+            <p role="status" className="mt-4 flex items-start gap-2 rounded-xl border border-amber-400/20 bg-amber-400/[0.06] px-3 py-2.5 text-xs text-amber-200">
+              <Spinner className="mt-0.5 size-3.5 shrink-0 text-amber-300" />
+              Waking up the server… It sleeps when nobody is using it, so the first visit can take up to a minute.
             </p>
-            <p className="mt-1 text-xs text-mist-500">
-              Includes progress, past simulations and passed challenges.
-            </p>
-          </div>
+          ) : null}
         </div>
       </section>
     </div>

@@ -16,8 +16,8 @@ import {
   X,
 } from 'lucide-react'
 import { useState } from 'react'
-import { NavLink, Outlet } from 'react-router-dom'
-import { useAuth } from '../auth/auth-context'
+import { Link, NavLink, Outlet } from 'react-router-dom'
+import { isGuest, useAuth } from '../auth/auth-context'
 import { useRealtime } from '../realtime/realtime-context'
 import { RealtimeProvider } from '../realtime/RealtimeContext'
 
@@ -126,7 +126,7 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
           </div>
           <div className="min-w-0 flex-1">
             <p className="truncate text-xs font-semibold text-mist-100">{user?.displayName ?? 'User'}</p>
-            <p className="truncate text-xs text-mist-500">{user?.email ?? ''}</p>
+            <p className="truncate text-xs text-mist-500">{isGuest(user?.email) ? 'Temporary demo account' : (user?.email ?? '')}</p>
           </div>
           <button
             type="button"
@@ -156,6 +156,19 @@ function MobileTopBar({ onOpen }: { onOpen: () => void }) {
           <Menu className="size-4" />
         </button>
       </div>
+    </div>
+  )
+}
+
+function GuestBanner() {
+  const { user, logout } = useAuth()
+  if (!isGuest(user?.email)) return null
+  return (
+    <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-glow/20 bg-glow/[0.05] px-4 py-3 text-sm text-mist-300">
+      <span>You are exploring a temporary demo account. It is deleted after 24 hours.</span>
+      <Link to="/login" onClick={logout} className="font-semibold text-glow-soft hover:underline">
+        Create your own account
+      </Link>
     </div>
   )
 }
@@ -194,6 +207,7 @@ function Shell() {
       <div className="min-w-0">
         <MobileTopBar onOpen={() => setMobileOpen(true)} />
         <main className="mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-6 lg:px-10 lg:py-10">
+          <GuestBanner />
           <Outlet />
         </main>
       </div>
