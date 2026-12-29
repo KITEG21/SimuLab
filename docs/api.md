@@ -30,7 +30,7 @@ Response `201`:
 
 ```http
 POST /api/auth/login
-{ "email": "demo@simulab.dev", "password": "Demo1234!" }
+{ "email": "operator@example.com", "password": "Test1234!" }
 ```
 
 Every other endpoint requires:
@@ -39,7 +39,13 @@ Every other endpoint requires:
 Authorization: Bearer <token>
 ```
 
-`GET /api/auth/me` returns the token's profile.
+`GET /api/auth/me` returns the token's profile and `DELETE /api/auth/me` deletes the account with all its progress, batches and attempts (`204`).
+
+```http
+POST /api/auth/demo
+```
+
+Creates a private guest account (`guest-…@guest.simulab.dev`) with sample learning progress, batch history and challenge results, and returns the same body as sign-in (`201`). Guest accounts are deleted after `Demo:GuestLifetimeHours` (24 by default) and are not listed in the class view. It shares the sign-in rate limit.
 
 ### Errors
 
@@ -153,6 +159,8 @@ Slugs: `first-production`, `machine-breakdown`, `predictive-maintenance`, `quali
 
 ## Ingestion
 
+The endpoint is only enabled when `Simulation:IngestApiKey` is set; otherwise it answers `404`.
+
 ```http
 POST /api/ingest/events
 X-Ingest-Key: dev-ingest-key
@@ -172,7 +180,7 @@ Responses: `202` accepted, `200` duplicate, `400` invalid, `401` wrong key. See 
 
 ## Instructors
 
-Requires the `Instructor` (or `Admin`) role. An account gets that role when it signs up with an email listed in `Auth:InstructorEmails`; the seed creates `profesor@simulab.dev` / `Profe1234!`.
+Requires the `Instructor` (or `Admin`) role. An account gets that role when it signs up with an email listed in `Auth:InstructorEmails`, or through the seeded instructor account when `Demo:SeedInstructor` is `true`.
 
 | Method | Route | Description |
 | --- | --- | --- |

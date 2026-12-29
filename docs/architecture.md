@@ -137,7 +137,7 @@ Lesson exercises are graded on the server (`LessonTasks`): the API sends the Mar
 - HS256 JWT with `sub`, `nameidentifier`, `name`, `role`, `email`.
 - Issuer, audience, expiry and signature validation.
 - The frontend stores the token in `localStorage`, attaches it to every request and signs out on a `401`.
-- Sign-in and sign-up are rate-limited per IP (`RateLimiting:AuthPermitLimit`).
+- Sign-in, sign-up and demo creation are rate-limited per client IP (`RateLimiting:AuthPermitLimit`); behind a proxy the IP comes from `X-Forwarded-For` (`ASPNETCORE_FORWARDEDHEADERS_ENABLED`).
 - Roles: `Student` by default and `Instructor` for the emails in `Auth:InstructorEmails` (class view).
 
 ## Simulation modes
@@ -151,7 +151,7 @@ Both implement `ISimulationGateway` and produce the same event contract, so the 
 
 ## Testing strategy
 
-- **Backend** (68 tests, xUnit): integration tests start the real pipeline with EF InMemory and a no-op gateway (auth, catalogue, academy, assessments with random draws and hidden solutions, final exams, the simulation lifecycle, idempotency, OEE, tool changes, per-session challenges, the class view and demo progress); domain tests cover the cutting model, the OEE window with pauses and open stops, and the challenge evaluator; content tests enforce the writing rules (banks of 15 or more questions, valid generators, the correct option not standing out by length, well-formed exercises and G-code objectives); the embedded simulator is advanced tick by tick against a fake ingestion service (×1 versus ×10, tool change, simulated clock); and the G-code interpreter runs the shared fixtures.
+- **Backend** (76 tests, xUnit): integration tests start the real pipeline with EF InMemory and a no-op gateway (auth, catalogue, academy, assessments with random draws and hidden solutions, final exams, the simulation lifecycle, idempotency, OEE, tool changes, per-session challenges, the class view, guest demo accounts, account deletion and the proxy-aware rate limit); domain tests cover the cutting model, the OEE window with pauses and open stops, and the challenge evaluator; content tests enforce the writing rules (banks of 15 or more questions, valid generators, the correct option not standing out by length, well-formed exercises and G-code objectives); the embedded simulator is advanced tick by tick against a fake ingestion service (×1 versus ×10, tool change, simulated clock); and the G-code interpreter runs the shared fixtures.
 - **Simulator** (21 tests, pytest): the engine (cycle from Vc and f, wear, life spread, roughness, warning and breakage, tool change, accelerated sessions identical to ×1, planned window, contract). One test reads `CuttingProcess.cs` and compares its constants with the Python ones; .NET and Python also check the same reference values.
 - **Frontend** (36 tests, Vitest): G-code interpreter (with the fixtures shared with the server), process model, lesson tasks, the PLC engine and the content widgets, plus `tsc -b`, the production build and `oxlint`.
 - **CI**: GitHub Actions runs the three suites, the frontend build and lint on every push and pull request.

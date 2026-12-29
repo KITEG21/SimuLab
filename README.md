@@ -4,8 +4,9 @@
 
 A full-stack platform for learning with simulators. Its main area is **manufacturing**: CNC machining, programming, metrology, automation and Industry 4.0, with three simulated CNC machines, real-time OEE, an IIoT lab over MQTT and challenges graded on production results. It also has a **biology** area (genetics, ecology and enzyme kinetics) with in-browser simulators.
 
-> Ready to review: `docker compose up --build` and open <http://localhost:8080>.
-> Demo user: **demo@simulab.dev** / **Demo1234!**
+> Ready to review: `docker compose up --build`, open <http://localhost:8080> and click **Try the demo**: it opens a private account with sample progress, batches and challenges.
+>
+> Deploying it for free (Neon + Render + Vercel): see [`docs/deployment.md`](docs/deployment.md).
 
 ![Machine control screen: live batch, tool condition and alarms](docs/screenshots/machine-operator.png)
 
@@ -97,7 +98,7 @@ Services:
 | PostgreSQL | `127.0.0.1:5432` (local only) · database `simulab` · user `simulab` · password `simulab_dev` |
 | Mosquitto | `127.0.0.1:1883` (local only, authenticated; read-only `lab` / `lab` account) |
 
-The first run applies the migrations and seeds the academy, the machines, the challenges, the demo student account (`demo@simulab.dev` / `Demo1234!`) and an instructor account (`profesor@simulab.dev` / `Profe1234!`).
+The first run applies the migrations and seeds the academy, the machines and the challenges. **Try the demo** on the sign-in page creates a temporary guest account per visitor, with sample activity, which is deleted after 24 hours. An instructor account for the class view can be seeded with `Demo__SeedInstructor=true`.
 
 The academy content lives in [`content/`](content/README.md): it can be edited without touching the code, and `docker compose restart api` is enough to reload it.
 
@@ -215,7 +216,7 @@ Every route except authentication and ingestion requires `Authorization: Bearer 
 
 | Group | Routes |
 | --- | --- |
-| Auth | `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me` |
+| Auth | `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/demo`, `GET /api/auth/me`, `DELETE /api/auth/me` |
 | Academy | `GET /api/learning/paths`, `/paths/{slug}`, `/courses/{slug}`, `/lessons/{id}`, `POST /lessons/{id}/complete`, `GET /assessments/{id}`, `POST /assessments/{id}/submit` |
 | Machines | `GET /api/machines`, `/{id}`, `/{id}/oee`, `/{id}/oee/history`, `/{id}/events`, `/{id}/alarms`, `/{id}/downtimes`, `/{id}/active-session`, `POST /{id}/sessions`, `POST /{id}/reset` |
 | Simulations | `GET /api/simulations`, `/{id}`, `POST /{id}/commands`, `/{id}/events` |
@@ -231,7 +232,7 @@ Detailed contract in [`docs/api.md`](docs/api.md) or in Scalar: <http://localhos
 ## Tests
 
 ```bash
-# Backend: 68 tests (integration, domain, embedded simulator, G-code interpreter and content rules)
+# Backend: 76 tests (integration, domain, accounts, embedded simulator, G-code interpreter and content rules)
 dotnet test backend/SimuLab.slnx
 
 # Simulator: 21 tests of the simulation engine
@@ -287,6 +288,6 @@ docker-compose.yml             Full stack
 
 ## Security notes
 
-This project is an educational demo. The bundled JWT key, PostgreSQL and broker passwords and ingest key are development values: change them through environment variables before deploying.
+Secrets are not part of the base configuration: without a connection string and a JWT signing key the API refuses to start. The values in `appsettings.Development.json` and `docker-compose.yml` are for local use only; the free deployment generates its own (see [`docs/deployment.md`](docs/deployment.md)).
 
-Included measures: an MQTT broker with authentication and per-topic ACLs, PostgreSQL and Mosquitto published only on `127.0.0.1`, rate limiting on sign-in and sign-up, real-time notifications only for the owner of each session, and server-side exercise grading. Still pending for a public deployment: TLS on the broker and the web app, and short-lived tokens with refresh (today the JWT lasts 12 h and is stored in `localStorage`).
+Included measures: per-visitor guest demo accounts (no shared credentials), account deletion, rate limiting on sign-in, sign-up and demo creation that sees the real client IP behind a proxy, security headers (CSP, `X-Frame-Options`, `nosniff`), an MQTT broker with authentication and per-topic ACLs, PostgreSQL, Mosquitto and the API published only on `127.0.0.1` in Compose, an HTTP ingestion endpoint that is off unless a key is configured, real-time notifications only for the owner of each session, and server-side exercise grading. Known trade-off: the JWT lasts 12 h and is stored in `localStorage` (no refresh tokens).
