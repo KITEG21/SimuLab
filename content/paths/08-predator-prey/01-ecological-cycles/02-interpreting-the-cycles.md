@@ -1,25 +1,25 @@
 ---
 slug: interpreting-the-cycles
-title: Interpretar los ciclos
-summary: El retraso entre el pico de presas y el de depredadores.
+title: Interpreting the cycles
+summary: The lag between the prey peak and the predator peak.
 order: 2
 minutes: 8
 ---
 
-## Lee las curvas
+## Read the curves
 
-1. Los depredadores alcanzan su máximo **después** que las presas: siguen creciendo mientras haya más presas que el equilibrio (x > γ/δ), y eso ocurre ya con las presas en descenso.
-2. Al crecer los depredadores, las presas caen y, tras ellas, los depredadores.
-3. En el diagrama de fases el sistema recorre una **órbita cerrada**.
+1. Predators reach their maximum **after** the prey: they keep growing as long as there are more prey than at equilibrium (x > γ/δ), and that is still the case while the prey are already declining.
+2. As predators grow, the prey fall and, after them, the predators.
+3. In the phase diagram the system traces a **closed orbit**.
 
-### Retos
+### Challenges
 
-- Empieza exactamente en el punto de equilibrio: ¿qué ocurre?
-- Aumenta la mortalidad γ: ¿cambia el equilibrio de presas o el de depredadores?
-- Reduce las presas iniciales a 1: ¿por qué la amplitud del ciclo es tan grande?
+- Start exactly at the equilibrium point: what happens?
+- Increase the death rate γ: does the prey equilibrium change, or the predator one?
+- Reduce the initial prey to 1: why is the amplitude of the cycle so large?
 
-### Un caso clásico
+### A classic case
 
-Los registros de pieles de la Compañía de la Bahía de Hudson (siglo XIX) muestran ciclos de unos 10 años en las poblaciones de liebre americana (*Lepus americanus*, la liebre de raquetas) y lince canadiense, con el pico del lince detrás del de la liebre. Es el ejemplo de manual, aunque hoy se sabe que la vegetación y otros factores también intervienen.
+The fur records of the Hudson's Bay Company (19th century) show cycles of about 10 years in the populations of snowshoe hare (*Lepus americanus*) and Canada lynx, with the lynx peak trailing the hare peak. It is the textbook example, although today we know that vegetation and other factors also play a part.
 
-> El modelo es una simplificación: no incluye capacidad de carga ni otros factores del ecosistema real.
+> The model is a simplification: it includes neither carrying capacity nor other factors of the real ecosystem.

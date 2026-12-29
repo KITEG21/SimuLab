@@ -1,143 +1,143 @@
 {
-  "title": "Evaluación: Depredador y presa",
-  "description": "Interpreta los ciclos y el equilibrio del modelo.",
+  "title": "Assessment: Predator and prey",
+  "description": "Interpret the cycles and the equilibrium of the model.",
   "passingScore": 70,
   "timeLimitMinutes": 10,
   "questions": [
     {
-      "prompt": "En el modelo, ¿qué pico ocurre primero?",
+      "prompt": "In the model, which peak comes first?",
       "options": [
-        "El de presas",
-        "El de depredadores",
-        "Ambos a la vez",
-        "Depende solo de α"
+        "The prey peak",
+        "The predator peak",
+        "Both at once",
+        "It depends only on α"
       ],
       "correct": 0,
-      "explanation": "Las presas crecen primero; los depredadores responden con retraso."
+      "explanation": "The prey grow first; the predators respond with a lag."
     },
     {
-      "prompt": "Si aumenta la mortalidad γ de los depredadores, el equilibrio de presas…",
+      "prompt": "If the predator death rate γ increases, the prey equilibrium…",
       "options": [
-        "aumenta",
-        "disminuye",
-        "no cambia",
-        "desaparece"
+        "increases",
+        "decreases",
+        "does not change",
+        "disappears"
       ],
       "correct": 0,
-      "explanation": "x* = γ/δ crece con γ."
+      "explanation": "x* = γ/δ grows with γ."
     },
     {
-      "prompt": "Si aumenta la natalidad α de las presas, ¿qué equilibrio cambia?",
+      "prompt": "If the prey birth rate α increases, which equilibrium changes?",
       "options": [
-        "El de depredadores, que sube",
-        "El de presas, que también sube",
-        "Los dos bajan a la vez",
-        "Ninguno de los dos cambia"
+        "The predators', which goes up",
+        "The prey's, which goes up as well",
+        "Both go down at the same time",
+        "Neither of them changes"
       ],
       "correct": 0,
-      "explanation": "y* = α/β depende de α; x* = γ/δ no."
+      "explanation": "y* = α/β depends on α; x* = γ/δ does not."
     },
     {
-      "prompt": "¿Qué forma tiene el diagrama de fases del modelo?",
+      "prompt": "What shape does the model's phase diagram have?",
       "options": [
-        "Una órbita cerrada",
-        "Una espiral al centro",
-        "Una recta",
-        "Un punto móvil"
+        "A closed orbit",
+        "A spiral to the centre",
+        "A straight line",
+        "A moving point"
       ],
       "correct": 0,
-      "explanation": "El modelo conserva una cantidad y produce ciclos cerrados."
+      "explanation": "The model conserves a quantity and produces closed cycles."
     },
     {
-      "prompt": "Sin depredadores, ¿cómo evolucionan las presas en este modelo?",
+      "prompt": "Without predators, how do the prey evolve in this model?",
       "options": [
-        "Crecen sin límite",
-        "Se estabilizan en K",
-        "Se extinguen",
-        "Oscilan"
+        "They grow unbounded",
+        "They level off at K",
+        "They die out quickly",
+        "They keep oscillating"
       ],
       "correct": 0,
-      "explanation": "dx/dt = α·x: el modelo no tiene capacidad de carga."
+      "explanation": "dx/dt = α·x: the model has no carrying capacity."
     },
     {
-      "prompt": "Sin presas, ¿cómo evolucionan los depredadores?",
+      "prompt": "Without prey, how do the predators evolve?",
       "options": [
-        "Bajan exponencialmente",
-        "Se mantienen constantes",
-        "Suben lentamente",
-        "Oscilan alrededor de y*"
+        "They decline exponentially",
+        "They stay constant",
+        "They rise slowly",
+        "They oscillate around y*"
       ],
       "correct": 0,
       "explanation": "dy/dt = −γ·y."
     },
     {
-      "prompt": "¿Qué representa β?",
+      "prompt": "What does β represent?",
       "options": [
-        "La eficacia de la depredación",
-        "La natalidad de las presas",
-        "La mortalidad del depredador",
-        "La capacidad de carga del medio"
+        "The effectiveness of predation",
+        "The birth rate of the prey",
+        "The death rate of the predator",
+        "The carrying capacity of the habitat"
       ],
       "correct": 0,
-      "explanation": "β·x·y son las presas comidas por unidad de tiempo."
+      "explanation": "β·x·y are the prey eaten per unit of time."
     },
     {
-      "prompt": "¿Qué representa δ?",
+      "prompt": "What does δ represent?",
       "options": [
-        "Crías de depredador por presa comida",
-        "Mortalidad de las presas sin depredador",
-        "Tasa de natalidad de las presas",
-        "Tiempo entre picos de población"
+        "Predator offspring per prey eaten",
+        "Prey death rate without predators",
+        "The birth rate of the prey",
+        "Time between population peaks"
       ],
       "correct": 0,
-      "explanation": "δ·x·y es el crecimiento de los depredadores gracias a las presas."
+      "explanation": "δ·x·y is the predators' growth thanks to the prey."
     },
     {
-      "prompt": "Si empiezas exactamente en el equilibrio, ¿qué ocurre?",
+      "prompt": "If you start exactly at the equilibrium, what happens?",
       "options": [
-        "Las poblaciones no cambian",
-        "Oscilan con mucha amplitud",
-        "Se extinguen",
-        "Crecen las dos"
+        "The populations do not change",
+        "They oscillate with a large amplitude",
+        "They die out quickly",
+        "Both grow"
       ],
       "correct": 0,
-      "explanation": "En el equilibrio las dos derivadas valen cero."
+      "explanation": "At equilibrium both derivatives are zero."
     },
     {
-      "prompt": "¿Por qué siguen creciendo los depredadores cuando las presas ya bajan?",
+      "prompt": "Why do predators keep growing when the prey are already falling?",
       "options": [
-        "Mientras haya más presas que γ/δ",
-        "Porque tardan en reproducirse siempre",
-        "Porque β aumenta con el tiempo",
-        "No ocurre en este modelo"
+        "While there are more prey than γ/δ",
+        "Because they always reproduce slowly",
+        "Because β increases over time",
+        "It does not happen in this model"
       ],
       "correct": 0,
-      "explanation": "dy/dt > 0 mientras x > γ/δ, aunque x ya esté bajando."
+      "explanation": "dy/dt > 0 while x > γ/δ, even if x is already falling."
     },
     {
-      "prompt": "¿Qué simplificación importante tiene el modelo?",
+      "prompt": "What important simplification does the model make?",
       "options": [
-        "No incluye capacidad de carga",
-        "Supone depredadores inmortales",
-        "Ignora a las presas por completo",
-        "Solo vale para poblaciones de bacterias"
+        "It has no carrying capacity",
+        "It assumes immortal predators",
+        "It ignores the prey completely",
+        "It only applies to bacteria populations"
       ],
       "correct": 0,
-      "explanation": "Las presas solo están limitadas por los depredadores."
+      "explanation": "The prey are limited only by the predators."
     },
     {
-      "prompt": "Reduces las presas iniciales a 1. ¿Qué pasa con la amplitud del ciclo?",
+      "prompt": "You reduce the initial prey to 1. What happens to the amplitude of the cycle?",
       "options": [
-        "Aumenta: lejos del equilibrio",
-        "Disminuye: hay menos presas",
-        "No cambia con N₀",
-        "El ciclo desaparece"
+        "It grows: far from equilibrium",
+        "It shrinks: there are fewer prey",
+        "It does not change with N₀",
+        "The cycle disappears"
       ],
       "correct": 0,
-      "explanation": "Cuanto más lejos del equilibrio empiezas, mayor es la órbita."
+      "explanation": "The further from equilibrium you start, the larger the orbit."
     },
     {
-      "prompt": "¿Cuál es el número de presas en el equilibrio?",
+      "prompt": "What is the number of prey at equilibrium?",
       "options": [
         "γ/δ",
         "α/β",
@@ -145,15 +145,15 @@
         "β/δ"
       ],
       "correct": 0,
-      "explanation": "dy/dt = 0 con y ≠ 0 implica x* = γ/δ."
+      "explanation": "dy/dt = 0 with y ≠ 0 implies x* = γ/δ."
     },
     {
       "generator": "lv-equilibrium",
-      "description": "Equilibrio de Lotka–Volterra con parámetros concretos"
+      "description": "Lotka–Volterra equilibrium with specific parameters"
     },
     {
       "generator": "lv-growth",
-      "description": "Variación de presas en un instante"
+      "description": "Change in prey at one instant"
     }
   ]
 }
