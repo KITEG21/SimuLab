@@ -1,0 +1,13 @@
+# The API consumes machine events and sends commands.
+user cnc-api
+topic read cnc/+/events
+topic write cnc/+/commands
+
+# The simulator receives commands and publishes events.
+user cnc-simulator
+topic read cnc/+/commands
+topic write cnc/+/events
+
+# Read-only account for the IIoT lab (mosquitto_sub): it can watch events but never inject them.
+user lab
+topic read cnc/+/events
