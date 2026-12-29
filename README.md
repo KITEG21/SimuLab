@@ -1,37 +1,56 @@
-# SimuLab · Aprende simulando
+# SimuLab · Learn by simulating
 
-Plataforma full-stack para aprender con simuladores. Su área principal es la **fabricación**: mecanizado CNC, programación, metrología, automatización e Industria 4.0, con tres máquinas CNC simuladas, OEE en tiempo real, un laboratorio IIoT sobre MQTT y retos evaluados con los resultados de producción. Incluye además un área de **biología** (genética, ecología y cinética enzimática) con simuladores en el navegador. (El código y los paquetes conservan el nombre técnico `SimuLab`.)
+[![CI](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
 
-> Demo lista para revisar: `docker compose up --build` y abre <http://localhost:8080>.
-> Usuario demo: **demo@simulab.dev** / **Demo1234!**
+A full-stack platform for learning with simulators. Its main area is **manufacturing**: CNC machining, programming, metrology, automation and Industry 4.0, with three simulated CNC machines, real-time OEE, an IIoT lab over MQTT and challenges graded on production results. It also has a **biology** area (genetics, ecology and enzyme kinetics) with in-browser simulators.
 
-## Qué incluye
+> Ready to review: `docker compose up --build` and open <http://localhost:8080>.
+> Demo user: **demo@simulab.dev** / **Demo1234!**
 
-- **Academia**: 9 rutas agrupadas por área (fabricación y biología), 14 cursos (de principiante a avanzado) y 42 lecciones en Markdown con widgets interactivos: visor de G-code para fresadora y torno, calculadora de corte, 14 diagramas SVG y simuladores. Las lecciones incluyen 42 ejercicios numéricos con pista y solución y 7 ejercicios de G-code (corregir un programa o escribirlo a partir de un plano), y no se pueden completar sin resolverlos. Cada curso tiene un banco de al menos 15 preguntas (223 en total, 35 de ellas paramétricas, con números nuevos en cada intento). El servidor sortea 5 por intento y baraja las opciones, y las soluciones se muestran al aprobar o a partir del tercer intento.
-- **Ejercicios de G-code corregidos en el servidor**: un intérprete en C#, gemelo del del visor y verificado con los mismos casos, ejecuta el programa del alumno y compara lo que corta con un programa de referencia que nunca llega al navegador. Cualquier forma correcta de escribirlo vale; borrar las líneas con aviso, no.
-- **Exámenes finales**: las rutas con varios cursos (*Fundamentos CNC* y *Programación CNC*) tienen un examen de 12 preguntas, casi todas casos de taller, sorteadas de un banco de más de 25. Se desbloquea al aprobar todos los cursos de la ruta.
-- **Planta virtual**: 3 máquinas (`mill-01`, `mill-02`, `lathe-01`) con controlador, ejes y ciclo ideal propios.
-- **Simulación industrial**: lotes con objetivo de piezas, ventana planificada, **velocidad de corte y avance** (70–130 % de los nominales), velocidad de simulación (×1 a ×10) y perfiles de fallo. Un modelo de proceso basado en la ecuación de Taylor extendida enlaza esos parámetros con el ciclo real, el desgaste de la herramienta y la rugosidad, y la página de la máquina muestra el programa de la pieza con la S y la F resultantes. Cada herramienta dura distinto: el desgaste se ve en la vibración, la carga y la temperatura, aumenta el scrap y acaba rompiendo la herramienta si el operario no la cambia a tiempo.
-- **OEE en vivo**: disponibilidad × rendimiento × calidad medidos sobre el tiempo que la orden ocupa la máquina, snapshots históricos y gráficas.
-- **Tiempo real**: eventos, telemetría, alarmas, paradas y progreso por SignalR.
-- **Laboratorio IIoT**: tópicos MQTT, contrato de eventos, monitor de tráfico y pipeline explicado.
-- **PLC y lógica ladder**: simulador de un PLC con ciclo de scan real (marcha-paro con enclavamiento, temporizador TON, puerta), ejecución fase a fase y programas con fallos típicos para diagnosticar.
-- **Retos**: 7 desafíos evaluados sobre órdenes individuales (no sobre el histórico acumulado), con XP, insignias e historial.
-- **Progreso**: lecciones, cursos, evaluaciones, sesiones, OEE, retos e insignias en una vista.
+![Machine control screen: live batch, tool condition and alarms](docs/screenshots/machine-operator.png)
+
+## Screenshots
+
+| | |
+| --- | --- |
+| ![Dashboard](docs/screenshots/dashboard.png) | ![Supervisor view: OEE and loss Pareto](docs/screenshots/machine-supervisor.png) |
+| **Dashboard**: next lesson, live batch, next challenge and recent activity | **Supervisor view**: live OEE broken into its three factors, and stopped time by reason |
+| ![Engineer view: telemetry and the running part program](docs/screenshots/machine-engineer.png) | ![IIoT lab: event pipeline and raw MQTT messages](docs/screenshots/lab.png) |
+| **Engineer view**: spindle telemetry against the ISO 10816 zones and the part program with the chosen S and F | **IIoT lab**: follow each event from the simulator through the broker to the screen, with the exact JSON |
+| ![Lesson with exercises and the G-code viewer](docs/screenshots/lesson-gcode.png) | ![PLC ladder logic simulator](docs/screenshots/plc-ladder.png) |
+| **Lessons**: server-graded exercises and an interactive G-code viewer | **PLC simulator**: a real scan cycle, a latched start-stop circuit and faulty programs to diagnose |
+| ![Learning paths](docs/screenshots/academy.png) | ![Plant challenges](docs/screenshots/challenges.png) |
+| **Academy**: 9 paths, 14 courses and 42 lessons | **Challenges**: graded against your completed production orders |
+
+## What's included
+
+- **Academy**: 9 paths grouped by area (manufacturing and biology), 14 courses (beginner to advanced) and 42 Markdown lessons with interactive widgets: a G-code viewer for mill and lathe, a cutting calculator, 14 SVG diagrams and simulators. The lessons include 42 numeric exercises with hints and solutions and 7 G-code exercises (fix a program or write one from a drawing), and they cannot be completed until these are solved. Each course has a bank of at least 15 questions (223 in total, 35 of them parametric, with new numbers on every attempt). The server draws 5 per attempt and shuffles the options, and solutions are shown once you pass or from the third attempt.
+- **G-code exercises graded on the server**: a C# interpreter, twin of the viewer's and checked against the same cases, runs the learner's program and compares what it cuts with a reference program that never reaches the browser. Any correct way of writing it is accepted; deleting the lines with warnings is not.
+- **Final exams**: the paths with several courses (*CNC fundamentals* and *CNC programming*) have a 12-question exam, mostly shop-floor cases, drawn from a bank of more than 25. It unlocks once every course in the path is passed.
+- **Virtual plant**: 3 machines (`mill-01`, `mill-02`, `lathe-01`), each with its own control, axes and ideal cycle. Every learner works on a private instance of each machine.
+- **Industrial simulation**: batches with a target number of parts, a planned window, **cutting speed and feed** (70–130 % of nominal), simulation speed (×1 to ×10) and fault profiles. A process model based on the extended Taylor equation links those parameters to the real cycle, tool wear and roughness, and the machine screen shows the part program with the resulting S and F. Each tool lasts a different time: wear shows up in vibration, load and temperature, increases scrap and eventually breaks the tool if the operator does not change it in time.
+- **Live OEE**: availability × performance × quality measured over the time the order occupies the machine, historical snapshots and charts. Operators classify each stop, which feeds a loss Pareto.
+- **Real time**: events, telemetry, alarms, stops and progress over SignalR.
+- **IIoT lab**: MQTT topics, the event contract, a traffic monitor and the pipeline explained.
+- **PLC and ladder logic**: a PLC simulator with a real scan cycle (latched start-stop, TON timer, door), phase-by-phase execution and programs with typical faults to diagnose.
+- **Challenges**: 7 challenges graded on individual orders (not on accumulated history), with XP, badges and history.
+- **Progress and class view**: lessons, courses, assessments, sessions, OEE, challenges and badges in one view; instructors get a read-only view of each student.
+- **Guided tours** over the real screens explain what each area shows and why it exists in a plant.
 
 ## Stack
 
-| Capa | Tecnología |
+| Layer | Technology |
 | --- | --- |
 | Frontend | React 19, TypeScript, Vite 8, Tailwind CSS 4, React Router 7, TanStack Query, Recharts, SignalR |
 | API | ASP.NET Core 10, JWT, SignalR, Scalar/OpenAPI |
-| Dominio e infraestructura | .NET 10, EF Core 10, Npgsql, BCrypt, MQTTnet |
-| Datos | PostgreSQL 16 |
-| Simulador | Python 3.12, paho-mqtt |
-| Mensajería | Eclipse Mosquitto 2 |
-| Orquestación | Docker Compose + Nginx |
+| Domain and infrastructure | .NET 10, EF Core 10, Npgsql, BCrypt, MQTTnet |
+| Data | PostgreSQL 16 |
+| Simulator | Python 3.12, paho-mqtt |
+| Messaging | Eclipse Mosquitto 2 |
+| Orchestration | Docker Compose + Nginx |
+| CI | GitHub Actions |
 
-## Arquitectura
+## Architecture
 
 ```text
 ┌────────────────────┐        REST /api        ┌──────────────────────┐
@@ -48,58 +67,58 @@ Plataforma full-stack para aprender con simuladores. Su área principal es la **
                                                          │
 ┌────────────────────┐   MQTT cnc/+/events   ┌──────────┴───────────┐
 │ Python simulator   │ ────────────────────▶ │ MqttSimulationGateway│
-│ 3 CNC machines     │ ◀── cnc/+/commands ─── │ (o EmbeddedGateway)  │
+│ 3 CNC machines     │ ◀── cnc/+/commands ─── │ (or EmbeddedGateway) │
 └────────────────────┘                       └──────────────────────┘
 ```
 
-La API soporta dos modos de simulación intercambiables tras `ISimulationGateway`:
+The API supports two interchangeable simulation modes behind `ISimulationGateway`:
 
-- **Embedded** (por defecto en local): motor en proceso, no requiere broker ni Python.
-- **MQTT** (Docker Compose): el simulador Python publica eventos en Mosquitto y la API los ingiere.
+- **Embedded** (default locally): an in-process engine; no broker or Python needed.
+- **MQTT** (Docker Compose): the Python simulator publishes events to Mosquitto and the API ingests them.
 
-Más detalle en [`docs/architecture.md`](docs/architecture.md) y [`docs/mqtt.md`](docs/mqtt.md).
+More detail in [`docs/architecture.md`](docs/architecture.md) and [`docs/mqtt.md`](docs/mqtt.md).
 
-## Arranque rápido con Docker
+## Quick start with Docker
 
-Requisitos: Docker Desktop con Docker Compose v2.
+Requirements: Docker Desktop with Docker Compose v2.
 
 ```bash
 docker compose up --build
 ```
 
-Servicios:
+Services:
 
-| Servicio | URL |
+| Service | URL |
 | --- | --- |
-| Aplicación web | <http://localhost:8080> |
+| Web app | <http://localhost:8080> |
 | API | <http://localhost:5080> |
-| Documentación Scalar | <http://localhost:5080/docs> |
+| Scalar docs | <http://localhost:5080/docs> |
 | Health check | <http://localhost:5080/health> |
-| PostgreSQL | `127.0.0.1:5432` (solo local) · base `simulab` · usuario `simulab` · contraseña `simulab_dev` |
-| Mosquitto | `127.0.0.1:1883` (solo local, con autenticación; cuenta de solo lectura `lab` / `lab`) |
+| PostgreSQL | `127.0.0.1:5432` (local only) · database `simulab` · user `simulab` · password `simulab_dev` |
+| Mosquitto | `127.0.0.1:1883` (local only, authenticated; read-only `lab` / `lab` account) |
 
-La primera ejecución aplica migraciones y siembra la academia, las máquinas, los retos, la cuenta demo de alumno (`demo@simulab.dev` / `Demo1234!`) y una de profesora (`profesor@simulab.dev` / `Profe1234!`).
+The first run applies the migrations and seeds the academy, the machines, the challenges, the demo student account (`demo@simulab.dev` / `Demo1234!`) and an instructor account (`profesor@simulab.dev` / `Profe1234!`).
 
-El contenido de la academia está en [`content/`](content/README.md): se edita sin tocar el código y basta con `docker compose restart api`.
+The academy content lives in [`content/`](content/README.md): it can be edited without touching the code, and `docker compose restart api` is enough to reload it.
 
-Variables opcionales (copia `.env.example` a `.env`):
+Optional variables (copy `.env.example` to `.env`):
 
-| Variable | Por defecto | Uso |
+| Variable | Default | Use |
 | --- | --- | --- |
-| `JWT_SIGNING_KEY` | clave de demo | Firma de tokens; usa ≥32 caracteres en producción |
-| `INGEST_API_KEY` | `dev-ingest-key` | Cabecera `X-Ingest-Key` del endpoint de ingesta HTTP |
-| `MQTT_API_PASSWORD` / `MQTT_SIMULATOR_PASSWORD` | valores de desarrollo | Cuentas del broker para la API y el simulador |
-| `MQTT_LAB_PASSWORD` | `lab` | Cuenta de solo lectura para `mosquitto_sub` en el laboratorio |
+| `JWT_SIGNING_KEY` | demo key | Token signing; use ≥32 characters in production |
+| `INGEST_API_KEY` | `dev-ingest-key` | `X-Ingest-Key` header of the HTTP ingestion endpoint |
+| `MQTT_API_PASSWORD` / `MQTT_SIMULATOR_PASSWORD` | development values | Broker accounts for the API and the simulator |
+| `MQTT_LAB_PASSWORD` | `lab` | Read-only account for `mosquitto_sub` in the lab |
 
-Para parar y borrar datos:
+To stop and delete the data:
 
 ```bash
 docker compose down -v
 ```
 
-## Desarrollo local
+## Local development
 
-### 1. Base de datos
+### 1. Database
 
 ```bash
 docker run --name simulab-postgres -d \
@@ -117,7 +136,7 @@ dotnet run --project backend/src/SimuLab.Api
 
 - API: <http://localhost:5080>
 - Scalar: <http://localhost:5080/docs>
-- Modo por defecto: `Embedded` (la simulación corre dentro de la API).
+- Default mode: `Embedded` (the simulation runs inside the API).
 
 ### 3. Frontend
 
@@ -127,11 +146,11 @@ npm install
 npm run dev
 ```
 
-Abre <http://localhost:5173>. Vite redirige `/api` y `/hubs` a `http://localhost:5080`.
+Open <http://localhost:5173>. Vite proxies `/api` and `/hubs` to `http://localhost:5080`.
 
-### 4. Simulador Python (opcional)
+### 4. Python simulator (optional)
 
-Solo necesario si quieres usar el broker MQTT en lugar del modo embedded.
+Only needed if you want to use the MQTT broker instead of embedded mode.
 
 ```bash
 docker run --name simulab-mosquitto -d -p 1883:1883 \
@@ -144,11 +163,11 @@ python -m venv .venv
 # macOS/Linux: source .venv/bin/activate
 pip install -r requirements-dev.txt
 
-# Arranca el simulador contra Mosquitto
+# Start the simulator against Mosquitto
 python -m cnc_simulator
 ```
 
-Después arranca la API con el modo MQTT:
+Then start the API in MQTT mode:
 
 ```powershell
 $env:Simulation__Mode="Mqtt"
@@ -161,109 +180,113 @@ dotnet run --project backend/src/SimuLab.Api
 Simulation__Mode=Mqtt Mqtt__Host=localhost dotnet run --project backend/src/SimuLab.Api
 ```
 
-## Configuración relevante
+## Relevant configuration
 
 `backend/src/SimuLab.Api/appsettings.json`:
 
-| Clave | Descripción |
+| Key | Description |
 | --- | --- |
-| `ConnectionStrings:Default` | Conexión PostgreSQL |
-| `Jwt:SigningKey` | Clave de firma (mínimo 32 caracteres) |
-| `Jwt:ExpiryMinutes` | Duración del token |
-| `Simulation:Mode` | `Embedded` o `Mqtt` |
-| `Simulation:IngestApiKey` | Clave del endpoint HTTP de ingesta |
-| `Mqtt:Host` / `Mqtt:Port` | Broker MQTT |
-| `Cors:AllowedOrigins` | Orígenes permitidos |
+| `ConnectionStrings:Default` | PostgreSQL connection |
+| `Jwt:SigningKey` | Signing key (at least 32 characters) |
+| `Jwt:ExpiryMinutes` | Token lifetime |
+| `Simulation:Mode` | `Embedded` or `Mqtt` |
+| `Simulation:IngestApiKey` | Key for the HTTP ingestion endpoint |
+| `Mqtt:Host` / `Mqtt:Port` | MQTT broker |
+| `Cors:AllowedOrigins` | Allowed origins |
 
-## Contrato MQTT resumido
+## MQTT contract in brief
 
-- Eventos: `cnc/{machineCode}/events`
-- Comandos: `cnc/{machineCode}/commands`
-- QoS 1, envelope camelCase con `eventId`, `machineCode`, `sessionId`, `type`, `occurredAt` y `data`.
-- Tipos: `session.started`, `state.changed`, `production.cycle`, `alarm.raised`, `alarm.cleared`, `downtime.started`, `downtime.ended`, `telemetry`, `session.completed`, `fault.injected`.
+- Events: `cnc/{machineCode}/events`
+- Commands: `cnc/{machineCode}/commands`
+- QoS 1, camelCase envelope with `eventId`, `machineCode`, `sessionId`, `type`, `occurredAt` and `data`.
+- Types: `session.started`, `state.changed`, `production.cycle`, `alarm.raised`, `alarm.cleared`, `downtime.started`, `downtime.ended`, `telemetry`, `session.completed`, `fault.injected`.
 
-Ejemplo:
+Example:
 
 ```bash
-mosquitto_sub -h localhost -t 'cnc/+/events' -v
+mosquitto_sub -h localhost -u lab -P lab -t 'cnc/+/events' -v
 ```
 
-Detalle completo en [`docs/mqtt.md`](docs/mqtt.md).
+Full detail in [`docs/mqtt.md`](docs/mqtt.md).
 
-## Endpoints principales
+## Main endpoints
 
-Todas las rutas salvo autenticación e ingesta requieren `Authorization: Bearer <token>`.
+Every route except authentication and ingestion requires `Authorization: Bearer <token>`.
 
-| Grupo | Rutas |
+| Group | Routes |
 | --- | --- |
 | Auth | `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me` |
-| Academia | `GET /api/learning/paths`, `/paths/{slug}`, `/courses/{slug}`, `/lessons/{id}`, `POST /lessons/{id}/complete`, `GET /assessments/{id}`, `POST /assessments/{id}/submit` |
-| Máquinas | `GET /api/machines`, `/{id}`, `/{id}/oee`, `/{id}/oee/history`, `/{id}/events`, `/{id}/alarms`, `/{id}/active-session`, `POST /{id}/sessions`, `POST /{id}/reset` |
-| Simulaciones | `GET /api/simulations`, `/{id}`, `POST /{id}/commands`, `/{id}/events` |
-| Retos | `GET /api/challenges`, `/metrics`, `/attempts`, `POST /{slug}/submit` |
-| Progreso | `GET /api/progress`, `GET /api/dashboard` |
-| Laboratorio | `GET /api/lab/overview` |
-| Ingesta | `POST /api/ingest/events` con `X-Ingest-Key` |
-| Tiempo real | SignalR `/hubs/factory` |
+| Academy | `GET /api/learning/paths`, `/paths/{slug}`, `/courses/{slug}`, `/lessons/{id}`, `POST /lessons/{id}/complete`, `GET /assessments/{id}`, `POST /assessments/{id}/submit` |
+| Machines | `GET /api/machines`, `/{id}`, `/{id}/oee`, `/{id}/oee/history`, `/{id}/events`, `/{id}/alarms`, `/{id}/downtimes`, `/{id}/active-session`, `POST /{id}/sessions`, `POST /{id}/reset` |
+| Simulations | `GET /api/simulations`, `/{id}`, `POST /{id}/commands`, `/{id}/events` |
+| Challenges | `GET /api/challenges`, `/metrics`, `/attempts`, `POST /{slug}/submit` |
+| Progress | `GET /api/progress`, `GET /api/dashboard` |
+| Class | `GET /api/class/students`, `/students/{id}/progress` |
+| Lab | `GET /api/lab/overview` |
+| Ingestion | `POST /api/ingest/events` with `X-Ingest-Key` |
+| Real time | SignalR `/hubs/factory` |
 
-Contrato detallado en [`docs/api.md`](docs/api.md) o en Scalar: <http://localhost:5080/docs>.
+Detailed contract in [`docs/api.md`](docs/api.md) or in Scalar: <http://localhost:5080/docs>.
 
-## Pruebas
+## Tests
 
 ```bash
-# Backend: 68 tests (integración, dominio, simulador embebido, intérprete de G-code y reglas de contenido)
+# Backend: 68 tests (integration, domain, embedded simulator, G-code interpreter and content rules)
 dotnet test backend/SimuLab.slnx
 
-# Simulador: 21 tests del motor de simulación
+# Simulator: 21 tests of the simulation engine
 cd simulator
 pip install -r requirements-dev.txt
 python -m pytest tests -q
 
-# Frontend: 36 tests (Vitest), type-check + build de producción y lint
+# Frontend: 36 tests (Vitest), type-check + production build and lint
 cd frontend
 npm test
 npm run build
 npm run lint
 ```
 
-## Estructura del repositorio
+GitHub Actions runs all three suites, the frontend build and lint, and a Docker Compose image build on every push and pull request ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
+
+## Repository layout
 
 ```text
 backend/
-  src/SimuLab.Domain/          Entidades, reglas de negocio, OEE y retos
-  src/SimuLab.Infrastructure/  EF Core, servicios, semillas, simulación, MQTT
+  src/SimuLab.Domain/          Entities, business rules, OEE and challenges
+  src/SimuLab.Infrastructure/  EF Core, services, seeders, simulation, MQTT
   src/SimuLab.Api/             Controllers, DTOs, JWT, SignalR, OpenAPI
-  tests/SimuLab.Tests/         Tests de integración de la API
+  tests/SimuLab.Tests/         Integration, domain and content tests
 simulator/
-  cnc_simulator/                  Motor de simulación CNC y runner MQTT
-  tests/                          Tests del simulador
+  cnc_simulator/               CNC simulation engine and MQTT runner
+  tests/                       Simulator tests
 frontend/
-  src/api/                        Cliente tipado + React Query
-  src/auth/                       Sesión JWT y guards
-  src/realtime/                   Conexión SignalR
-  src/components/                 Sistema de UI y gráficas
-  src/pages/                      Vistas de la aplicación
-content/                          Lecciones, bancos de preguntas y retos (Markdown + JSON)
-infra/mosquitto/                  Broker: configuración, ACL y generación de contraseñas
-docs/                             Arquitectura, MQTT y API
-docker-compose.yml                Stack completo
+  src/api/                     Typed client + React Query
+  src/auth/                    JWT session and guards
+  src/realtime/                SignalR connection
+  src/components/              UI kit, charts and lesson widgets
+  src/simulators/              In-browser simulators
+  src/pages/                   Application screens
+content/                       Lessons, question banks and challenges (Markdown + JSON)
+infra/mosquitto/               Broker: configuration, ACL and password generation
+docs/                          Architecture, MQTT, API and screenshots
+docker-compose.yml             Full stack
 ```
 
-## Decisiones de diseño destacadas
+## Notable design decisions
 
-- **Idempotencia**: `eventId` único en `machine_events`; los duplicados no incrementan producción.
-- **Una máquina virtual por alumno**: una sesión activa por usuario y máquina, así que toda una clase puede practicar a la vez; cada alumno solo ve y recibe en tiempo real lo suyo.
-- **Contenido fuera del código**: `content/` se carga al arrancar y se sincroniza sin tocar el progreso.
-- **Ejercicios corregidos en el servidor**: las respuestas y los programas de referencia no llegan al navegador y la lección no se completa sin resolverlos.
-- **Un intérprete de G-code en dos lenguajes**: `gcode.ts` dibuja en el visor y `GcodeInterpreter.cs` corrige en el servidor; `frontend/src/lib/gcode-fixtures.json` hace que las dos pruebas comprueben los mismos casos.
-- **Dos gateways de simulación**: embedded para demo local y MQTT para la arquitectura industrial.
-- **OEE calculado en el dominio**: ratios 0–1 internamente, porcentajes solo en los DTO.
-- **Migraciones automáticas** al arrancar sobre PostgreSQL; `EnsureCreated` para proveedores de test.
-- **Modelo de proceso compartido**: `CuttingProcess` (.NET) y `process.py` (Python) usan las mismas constantes, así que el modo embedded y el MQTT se comportan igual.
-- **Contenido en español**, con el contraste del texto secundario por encima de WCAG AA y 12 px como tamaño mínimo.
+- **Idempotency**: a unique `eventId` in `machine_events`; duplicates never add production.
+- **One virtual machine per learner**: one active session per user and machine, so a whole class can practise at once; each learner only sees, and receives in real time, their own data.
+- **Content outside the code**: `content/` is loaded at start-up and synced without touching progress.
+- **Exercises graded on the server**: answers and reference programs never reach the browser, and a lesson cannot be completed without solving them.
+- **One G-code interpreter in two languages**: `gcode.ts` draws in the viewer and `GcodeInterpreter.cs` grades on the server; `frontend/src/lib/gcode-fixtures.json` makes both test suites check the same cases.
+- **Two simulation gateways**: embedded for local demos and MQTT for the industrial architecture.
+- **OEE calculated in the domain**: 0–1 ratios internally, percentages only in the DTOs.
+- **Automatic migrations** at start-up on PostgreSQL; `EnsureCreated` for test providers.
+- **Shared process model**: `CuttingProcess` (.NET) and `process.py` (Python) use the same constants, and a test reads the C# file to keep them in sync, so embedded and MQTT modes behave the same.
+- **Accessible dark UI**, with secondary text contrast above WCAG AA and 12 px as the minimum size.
 
-## Notas de seguridad
+## Security notes
 
-Este proyecto es una demo educativa. La clave JWT, las contraseñas de PostgreSQL y del broker y la clave de ingesta incluidas son valores de desarrollo: cámbialas mediante variables de entorno antes de desplegar.
+This project is an educational demo. The bundled JWT key, PostgreSQL and broker passwords and ingest key are development values: change them through environment variables before deploying.
 
-Medidas incluidas: broker MQTT con autenticación y ACL por tema, PostgreSQL y Mosquitto publicados solo en `127.0.0.1`, límite de intentos en login y registro, notificaciones en tiempo real solo para el dueño de cada sesión y ejercicios corregidos en el servidor. Pendiente para un despliegue público: TLS en el broker y en la web, y tokens de corta duración con renovación (hoy el JWT dura 12 h y se guarda en `localStorage`).
+Included measures: an MQTT broker with authentication and per-topic ACLs, PostgreSQL and Mosquitto published only on `127.0.0.1`, rate limiting on sign-in and sign-up, real-time notifications only for the owner of each session, and server-side exercise grading. Still pending for a public deployment: TLS on the broker and the web app, and short-lived tokens with refresh (today the JWT lasts 12 h and is stored in `localStorage`).
