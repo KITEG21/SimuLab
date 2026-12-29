@@ -31,7 +31,7 @@ N20 G01 X42.
 
 ```widget
 diagram
-ciclo-g71
+g71-cycle
 ```
 
 ### G70: acabado
@@ -56,10 +56,10 @@ Ranuras con picoteo en X, útil con herramientas de tronzar o ranurar.
 
 ```widget
 exercise
-pregunta: Cilindras 90 mm con G97 S1500 y G99 F0.2. ¿Cuántos segundos dura la pasada?
-respuesta: 18
-tolerancia: 1
-unidad: s
-pista: F (mm/min) = n · f; t = longitud / F.
-solucion: F = 1500 · 0,2 = 300 mm/min; 90 / 300 = 0,3 min = 18 s.
+question: Cilindras 90 mm con G97 S1500 y G99 F0.2. ¿Cuántos segundos dura la pasada?
+answer: 18
+tolerance: 1
+unit: s
+hint: F (mm/min) = n · f; t = longitud / F.
+solution: F = 1500 · 0,2 = 300 mm/min; 90 / 300 = 0,3 min = 18 s.
 ```

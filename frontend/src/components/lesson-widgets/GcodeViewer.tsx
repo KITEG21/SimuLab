@@ -13,13 +13,13 @@ G01 X10.
 G01 Y10.
 G00 Z10.`
 
-type Goal = 'sin-avisos' | 'trayectoria'
+type Goal = 'no-warnings' | 'toolpath'
 
 /**
- * Leading `@` lines configure the viewer: `@torno` switches to lathe mode (XZ plane, X in diameter) and
- * `@objetivo …` turns it into a task graded by the server:
- * - `sin-avisos`: fix the program until no warning is left, without changing what it machines.
- * - `trayectoria`: write the program that machines the plan. The server sends the plan as `@plano` polylines
+ * Leading `@` lines configure the viewer: `@lathe` switches to lathe mode (XZ plane, X in diameter) and
+ * `@objective …` turns it into a task graded by the server:
+ * - `no-warnings`: fix the program until no warning is left, without changing what it machines.
+ * - `toolpath`: write the program that machines the plan. The server sends the plan as `@plan` polylines
  *   (viewer points «x,y,z»); the reference program itself never reaches the browser.
  */
 function splitPayload(payload: string | undefined): { mode: GcodeMode; goal: Goal | null; plan: Point3[][]; program: string } {
@@ -30,12 +30,12 @@ function splitPayload(payload: string | undefined): { mode: GcodeMode; goal: Goa
   while (lines.length > 0 && lines[0].trim().startsWith('@')) {
     const directive = lines.shift()!.trim()
     const lower = directive.toLowerCase()
-    if (lower === '@torno') mode = 'lathe'
-    else if (lower.startsWith('@objetivo')) goal = lower.endsWith('trayectoria') ? 'trayectoria' : 'sin-avisos'
-    else if (lower.startsWith('@plano ')) {
+    if (lower === '@lathe') mode = 'lathe'
+    else if (lower.startsWith('@objective')) goal = lower.endsWith('toolpath') ? 'toolpath' : 'no-warnings'
+    else if (lower.startsWith('@plan ')) {
       plan.push(
         directive
-          .slice('@plano '.length)
+          .slice('@plan '.length)
           .trim()
           .split(/\s+/)
           .map((point) => {
@@ -66,7 +66,7 @@ export function GcodeViewer({
 }: {
   initialProgram?: string
   solved?: boolean
-  /** Sends the program to the server for grading. Only lesson tasks (`@objetivo`) use it. */
+  /** Sends the program to the server for grading. Only lesson tasks (`@objective`) use it. */
   onCheck?: (program: string) => Promise<LessonTaskCheck>
   readOnly?: boolean
   hideTime?: boolean
@@ -125,7 +125,7 @@ export function GcodeViewer({
           {solved ? <CheckCircle2 className="size-4 shrink-0" /> : <Target className="size-4 shrink-0" />}
           {solved
             ? 'Objetivo cumplido: el servidor ha comprobado tu programa.'
-            : initial.goal === 'trayectoria'
+            : initial.goal === 'toolpath'
               ? 'Objetivo: escribe el programa que mecaniza el plano (trazo verde), sin avisos.'
               : 'Objetivo: corrige el programa hasta que no queden avisos, sin cambiar lo que mecaniza.'}
         </p>

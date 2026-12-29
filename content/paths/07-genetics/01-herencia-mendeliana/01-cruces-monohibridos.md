@@ -41,10 +41,10 @@ genetics
 
 ```widget
 exercise
-pregunta: En un cruce Aa × aa con 80 descendientes, ¿cuántos esperas con el fenotipo recesivo?
-respuesta: 40
-tolerancia: 0
-unidad: descendientes
-pista: Aa × aa da la mitad Aa y la mitad aa.
-solucion: 80 · 1/2 = 40.
+question: En un cruce Aa × aa con 80 descendientes, ¿cuántos esperas con el fenotipo recesivo?
+answer: 40
+tolerance: 0
+unit: descendientes
+hint: Aa × aa da la mitad Aa y la mitad aa.
+solution: 80 · 1/2 = 40.
 ```

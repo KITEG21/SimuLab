@@ -45,12 +45,12 @@ El tiempo de un movimiento G01 es su longitud dividida por F. Una pasada de 100 
 
 ```widget
 exercise
-pregunta: Una pasada de corte de 150 mm se programa a F600. ¿Cuántos segundos dura?
-respuesta: 15
-tolerancia: 0
-unidad: s
-pista: t = longitud / F, con F en mm/min. Pasa los minutos a segundos.
-solucion: 150 / 600 = 0,25 min = 15 s.
+question: Una pasada de corte de 150 mm se programa a F600. ¿Cuántos segundos dura?
+answer: 15
+tolerance: 0
+unit: s
+hint: t = longitud / F, con F en mm/min. Pasa los minutos a segundos.
+solution: 150 / 600 = 0,25 min = 15 s.
 ```
 
 ### Visualiza la trayectoria
@@ -59,7 +59,7 @@ Mueve el deslizador para recorrer el programa paso a paso. Gris discontinuo es G
 
 ```widget
 gcode-viewer
-@objetivo sin-avisos
+@objective no-warnings
 G21 G90
 G00 X0 Y0 Z10.
 G00 X10. Y10.
@@ -69,7 +69,7 @@ G01 Y40.
 G00 X10.
 G01 Y10.
 G00 Z10.
-@solucion
+@solution
 G21 G90
 G00 X0 Y0 Z10.
 G00 X10. Y10.
@@ -93,11 +93,11 @@ El trazo verde del visor es el plano. El servidor da por buena cualquier forma d
 
 ```widget
 gcode-viewer
-@objetivo trayectoria
+@objective toolpath
 G21 G90 G17
 G00 X0 Y0 Z5.
 (escribe aquí la entrada y el contorno)
-@solucion
+@solution
 G21 G90 G17
 G00 X0 Y0 Z5.
 G01 Z-1. F150.

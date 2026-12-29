@@ -16,7 +16,7 @@ Según ISO 841, **A gira alrededor de X, B alrededor de Y y C alrededor de Z**. 
 
 ```widget
 diagram
-cinco-ejes
+five-axis
 ```
 
 ### Configuraciones de máquina
@@ -57,20 +57,20 @@ Estos programas siempre salen del CAM, y la simulación con el modelo real de la
 
 ```widget
 exercise
-pregunta: Gracias al 3+2 puedes acortar la longitud libre de una fresa de 60 a 40 mm. La flexión es proporcional a L³. ¿Qué porcentaje de la flexión inicial queda?
-respuesta: 29.6
-tolerancia: 2
-unidad: %
-pista: Calcula (40 / 60)³.
-solucion: (40 / 60)³ = 0,296: queda un 29,6 % de la flexión, menos de un tercio.
+question: Gracias al 3+2 puedes acortar la longitud libre de una fresa de 60 a 40 mm. La flexión es proporcional a L³. ¿Qué porcentaje de la flexión inicial queda?
+answer: 29.6
+tolerance: 2
+unit: %
+hint: Calcula (40 / 60)³.
+solution: (40 / 60)³ = 0,296: queda un 29,6 % de la flexión, menos de un tercio.
 ```
 
 ```widget
 exercise
-pregunta: Una pieza prismática necesita mecanizar 5 caras. En 3 ejes cada cara exige un amarre; en 5 ejes, un solo amarre basta para las cinco. Si cada amarre extra cuesta 12 minutos, ¿cuántos minutos de preparación ahorras por pieza?
-respuesta: 48
-tolerancia: 0
-unidad: min
-pista: Compara 5 amarres con 1.
-solucion: (5 − 1) · 12 = 48 minutos por pieza.
+question: Una pieza prismática necesita mecanizar 5 caras. En 3 ejes cada cara exige un amarre; en 5 ejes, un solo amarre basta para las cinco. Si cada amarre extra cuesta 12 minutos, ¿cuántos minutos de preparación ahorras por pieza?
+answer: 48
+tolerance: 0
+unit: min
+hint: Compara 5 amarres con 1.
+solution: (5 − 1) · 12 = 48 minutos por pieza.
 ```

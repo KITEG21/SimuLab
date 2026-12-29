@@ -31,10 +31,10 @@ dms-platform
 
 ```widget
 exercise
-pregunta: Una orden pide 40 piezas buenas y el proceso tiene un 5 % de scrap. ¿Cuántas piezas habrá que fabricar, aproximadamente? (redondea hacia arriba)
-respuesta: 43
-tolerancia: 0
-unidad: piezas
-pista: Buenas = fabricadas · 0,95. Despeja las fabricadas.
-solucion: 40 / 0,95 ≈ 42,1 → 43 piezas.
+question: Una orden pide 40 piezas buenas y el proceso tiene un 5 % de scrap. ¿Cuántas piezas habrá que fabricar, aproximadamente? (redondea hacia arriba)
+answer: 43
+tolerance: 0
+unit: piezas
+hint: Buenas = fabricadas · 0,95. Despeja las fabricadas.
+solution: 40 / 0,95 ≈ 42,1 → 43 piezas.
 ```

@@ -44,12 +44,12 @@ Escribe el programa con los dos cambios de herramienta. El visor no simula la co
 
 ```widget
 gcode-viewer
-@objetivo trayectoria
+@objective toolpath
 %
 O2001 (PLACA 80X50)
 G21 G17 G40 G49 G80 G90
 (OP 10 - T1 FRESA D6 RANURA)
-@solucion
+@solution
 %
 O2001 (PLACA 80X50)
 G21 G17 G40 G49 G80 G90

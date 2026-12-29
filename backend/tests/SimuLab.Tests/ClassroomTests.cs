@@ -55,8 +55,8 @@ public sealed class ClassroomTests : IClassFixture<TestingWebAppFactory>
         var lesson = (await client.GetFromJsonAsync<LessonDto>($"/api/learning/lessons/{lessonId}"))!;
 
         Assert.NotEmpty(lesson.TaskKeys);
-        Assert.DoesNotContain("respuesta:", lesson.ContentMarkdown);
-        Assert.DoesNotContain("solucion:", lesson.ContentMarkdown);
+        Assert.DoesNotContain("answer:", lesson.ContentMarkdown);
+        Assert.DoesNotContain("solution:", lesson.ContentMarkdown);
         Assert.Contains($"id: {lesson.TaskKeys[0]}", lesson.ContentMarkdown);
 
         var blocked = await client.PostAsJsonAsync($"/api/learning/lessons/{lessonId}/complete", new { timeSpentSeconds = 300 });
@@ -89,12 +89,12 @@ public sealed class ClassroomTests : IClassFixture<TestingWebAppFactory>
     [Fact]
     public void Exercise_blocks_are_sanitized_with_stable_keys()
     {
-        const string markdown = "Texto\n\n```widget\nexercise\npregunta: ¿2 + 2?\nrespuesta: 4\ntolerancia: 0\nunidad: u\npista: suma\nsolucion: 4\n```\n\n```widget\ngcode-viewer\n@objetivo sin-avisos\nG00 X0\n```\n";
+        const string markdown = "Text\n\n```widget\nexercise\nquestion: 2 + 2?\nanswer: 4\ntolerance: 0\nunit: u\nhint: add\nsolution: 4\n```\n\n```widget\ngcode-viewer\n@objective no-warnings\nG00 X0\n```\n";
         var (sanitized, tasks) = LessonTasks.Parse(markdown);
 
         Assert.Equal(new[] { "t1", "t2" }, tasks.Select(t => t.Key));
         Assert.Equal(LessonTaskKind.GcodeObjective, tasks[1].Kind);
-        Assert.DoesNotMatch(new Regex("respuesta|solucion"), sanitized);
+        Assert.DoesNotMatch(new Regex("answer|solution"), sanitized);
         Assert.Contains("id: t1", sanitized);
         Assert.Contains("@id t2", sanitized);
         Assert.True(LessonTasks.IsCorrect(tasks[0], "4"));

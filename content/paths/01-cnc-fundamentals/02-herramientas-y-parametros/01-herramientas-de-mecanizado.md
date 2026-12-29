@@ -45,10 +45,10 @@ Dos plaquitas del mismo lote no duran lo mismo: el material de la pieza varía, 
 
 ```widget
 exercise
-pregunta: Con metal duro (n = 0,25) bajas la Vc un 10 %. ¿Cuánto dura ahora la herramienta respecto a antes? Responde en %.
-respuesta: 152
-tolerancia: 3
-unidad: %
-pista: T ∝ Vc^(−1/n) = Vc⁻⁴. Calcula 0,9⁻⁴.
-solucion: 0,9⁻⁴ ≈ 1,52: la herramienta dura un 52 % más (152 % de la vida inicial).
+question: Con metal duro (n = 0,25) bajas la Vc un 10 %. ¿Cuánto dura ahora la herramienta respecto a antes? Responde en %.
+answer: 152
+tolerance: 3
+unit: %
+hint: T ∝ Vc^(−1/n) = Vc⁻⁴. Calcula 0,9⁻⁴.
+solution: 0,9⁻⁴ ≈ 1,52: la herramienta dura un 52 % más (152 % de la vida inicial).
 ```

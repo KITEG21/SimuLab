@@ -83,20 +83,20 @@ G80
 
 ```widget
 exercise
-pregunta: Con la llamada G65 P9010 X50. Y40. R30. H6. A0, ¿cuál es la coordenada X del segundo agujero (#30 = 1)?
-respuesta: 65
-tolerancia: 0
-unidad: mm
-pista: #31 = 0 + 1 · 360 / 6 = 60°. X = #24 + #18 · COS[#31].
-solucion: X = 50 + 30 · cos 60° = 50 + 15 = 65.
+question: Con la llamada G65 P9010 X50. Y40. R30. H6. A0, ¿cuál es la coordenada X del segundo agujero (#30 = 1)?
+answer: 65
+tolerance: 0
+unit: mm
+hint: #31 = 0 + 1 · 360 / 6 = 60°. X = #24 + #18 · COS[#31].
+solution: X = 50 + 30 · cos 60° = 50 + 15 = 65.
 ```
 
 ```widget
 exercise
-pregunta: Un bucle WHILE [#5 LE 12.] DO 1 empieza con #5 = 0 y suma 1,5 en cada vuelta. ¿Cuántas veces se ejecuta el cuerpo del bucle?
-respuesta: 9
-tolerancia: 0
-unidad: vueltas
-pista: Se ejecuta con #5 = 0; 1,5; 3; … mientras #5 ≤ 12.
-solucion: Valores 0, 1,5, 3, 4,5, 6, 7,5, 9, 10,5 y 12: nueve vueltas. Con 13,5 la condición ya no se cumple.
+question: Un bucle WHILE [#5 LE 12.] DO 1 empieza con #5 = 0 y suma 1,5 en cada vuelta. ¿Cuántas veces se ejecuta el cuerpo del bucle?
+answer: 9
+tolerance: 0
+unit: vueltas
+hint: Se ejecuta con #5 = 0; 1,5; 3; … mientras #5 ≤ 12.
+solution: Valores 0, 1,5, 3, 4,5, 6, 7,5, 9, 10,5 y 12: nueve vueltas. Con 13,5 la condición ya no se cumple.
 ```

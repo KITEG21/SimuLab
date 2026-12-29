@@ -1,6 +1,6 @@
 /**
  * Lesson tasks are the widgets a learner must solve before completing a lesson: numeric exercises and G-code
- * viewers with an `@objetivo`. The server sends each task block with a stable key (`id: t1` or `@id t2`) and
+ * viewers with an `@objective`. The server sends each task block with a stable key (`id: t1` or `@id t2`) and
  * without answers or solutions; answers are checked through the API.
  */
 
@@ -31,13 +31,13 @@ export function parseExercise(payload: string): ExerciseSpec | null {
     const match = line.match(/^\s*(\w+)\s*:\s*(.*)$/)
     if (match) fields[match[1].toLowerCase()] = match[2].trim()
   }
-  if (!fields.pregunta) return null
-  const tolerance = parseNumber(fields.tolerancia ?? '0')
+  if (!fields.question) return null
+  const tolerance = parseNumber(fields.tolerance ?? '0')
   return {
-    question: fields.pregunta,
+    question: fields.question,
     tolerance: Number.isFinite(tolerance) ? tolerance : 0,
-    unit: fields.unidad ?? '',
-    hint: fields.pista ?? '',
+    unit: fields.unit ?? '',
+    hint: fields.hint ?? '',
   }
 }
 

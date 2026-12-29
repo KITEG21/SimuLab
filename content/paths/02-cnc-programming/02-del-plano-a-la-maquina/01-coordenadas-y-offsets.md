@@ -16,7 +16,7 @@ Guarda la posición del cero de la pieza respecto al cero de máquina. Cada amar
 
 ```widget
 diagram
-cero-maquina-pieza
+machine-work-zero
 ```
 
 ### Longitud de herramienta (G43 H)
@@ -35,7 +35,7 @@ La compensación se activa y se cancela en un **movimiento lineal de entrada y s
 
 ```widget
 diagram
-compensacion-radio
+cutter-compensation
 ```
 
 ### Correctores de desgaste
@@ -56,20 +56,20 @@ Un corrector equivocado provoca una colisión aunque el programa sea perfecto.
 
 ```widget
 exercise
-pregunta: Un contorno exterior sale 0,04 mm grande en diámetro. ¿Cuánto cambias el desgaste de radio de la fresa? (con signo)
-respuesta: -0.02
-tolerancia: 0
-unidad: mm
-pista: El error en diámetro se reparte en dos lados. Si sobra material, la herramienta debe acercarse.
-solucion: −0,04 / 2 = −0,02 mm.
+question: Un contorno exterior sale 0,04 mm grande en diámetro. ¿Cuánto cambias el desgaste de radio de la fresa? (con signo)
+answer: -0.02
+tolerance: 0
+unit: mm
+hint: El error en diámetro se reparte en dos lados. Si sobra material, la herramienta debe acercarse.
+solution: −0,04 / 2 = −0,02 mm.
 ```
 
 ```widget
 exercise
-pregunta: G54 tiene X-312.500. El programa manda G00 X40. ¿En qué X de máquina queda la herramienta?
-respuesta: -272.5
-tolerancia: 0
-unidad: mm
-pista: Posición de máquina = offset + cota programada.
-solucion: −312,5 + 40 = −272,5.
+question: G54 tiene X-312.500. El programa manda G00 X40. ¿En qué X de máquina queda la herramienta?
+answer: -272.5
+tolerance: 0
+unit: mm
+hint: Posición de máquina = offset + cota programada.
+solution: −312,5 + 40 = −272,5.
 ```

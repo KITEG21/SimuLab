@@ -38,7 +38,7 @@ OEE            = 0,909 · 0,90 · 0,97 ≈ 79,4 %
 
 ```widget
 diagram
-oee-tiempos
+oee-times
 ```
 
 ### Las seis grandes pérdidas
@@ -61,22 +61,22 @@ Clasificar cada parada por su causa (lo harás en la vista de operario) es lo qu
 
 ```widget
 exercise
-pregunta: Turno de 8 h con 30 min de descanso programado y 45 min de averías. ¿Qué disponibilidad resulta? (en %)
-respuesta: 90
-tolerancia: 1
-unidad: %
-pista: Tiempo planificado = 480 − 30 min. Tiempo operativo = planificado − averías.
-solucion: (450 − 45) / 450 = 405 / 450 = 90 %.
+question: Turno de 8 h con 30 min de descanso programado y 45 min de averías. ¿Qué disponibilidad resulta? (en %)
+answer: 90
+tolerance: 1
+unit: %
+hint: Tiempo planificado = 480 − 30 min. Tiempo operativo = planificado − averías.
+solution: (450 − 45) / 450 = 405 / 450 = 90 %.
 ```
 
 ```widget
 exercise
-pregunta: Ciclo ideal 30 s. En 405 min operativos se fabricaron 700 piezas. ¿Cuál es el rendimiento? (en %)
-respuesta: 86.4
-tolerancia: 1
-unidad: %
-pista: Rendimiento = ciclo ideal · piezas / tiempo operativo (en las mismas unidades).
-solucion: 30 · 700 = 21 000 s = 350 min; 350 / 405 ≈ 86,4 %.
+question: Ciclo ideal 30 s. En 405 min operativos se fabricaron 700 piezas. ¿Cuál es el rendimiento? (en %)
+answer: 86.4
+tolerance: 1
+unit: %
+hint: Rendimiento = ciclo ideal · piezas / tiempo operativo (en las mismas unidades).
+solution: 30 · 700 = 21 000 s = 350 min; 350 / 405 ≈ 86,4 %.
 ```
 
 ### Cómo se mide en la planta virtual

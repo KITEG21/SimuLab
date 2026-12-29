@@ -25,12 +25,12 @@ Entregan un valor continuo: temperatura, presión, caudal, vibración. La señal
 
 ```widget
 exercise
-pregunta: Un transmisor de temperatura de 0–150 °C (4–20 mA) marca 10 mA. ¿Qué temperatura indica?
-respuesta: 56.25
-tolerancia: 1
-unidad: °C
-pista: Valor = (I − 4) / 16 · rango.
-solucion: (10 − 4) / 16 · 150 = 56,25 °C.
+question: Un transmisor de temperatura de 0–150 °C (4–20 mA) marca 10 mA. ¿Qué temperatura indica?
+answer: 56.25
+tolerance: 1
+unit: °C
+hint: Valor = (I − 4) / 16 · rango.
+solution: (10 − 4) / 16 · 150 = 56,25 °C.
 ```
 
 ### Medida de posición

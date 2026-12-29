@@ -57,7 +57,7 @@ public sealed class ContentRulesTests
         Assert.All(Courses, course =>
         {
             Assert.NotNull(course.Assessment);
-            Assert.True(course.Assessment!.Questions.Count >= 15, $"{course.Slug}: {course.Assessment.Questions.Count} preguntas");
+            Assert.True(course.Assessment!.Questions.Count >= 15, $"{course.Slug}: {course.Assessment.Questions.Count} questions");
         });
     }
 
@@ -142,11 +142,11 @@ public sealed class ContentRulesTests
                 .Select(line => line.Split(':', 2))
                 .Where(parts => parts.Length == 2)
                 .ToDictionary(parts => parts[0].Trim(), parts => parts[1].Trim());
-            Assert.True(fields.ContainsKey("pregunta"), exercise.Slug);
-            Assert.True(double.TryParse(fields.GetValueOrDefault("respuesta"), System.Globalization.NumberStyles.Float,
+            Assert.True(fields.ContainsKey("question"), exercise.Slug);
+            Assert.True(double.TryParse(fields.GetValueOrDefault("answer"), System.Globalization.NumberStyles.Float,
                 System.Globalization.CultureInfo.InvariantCulture, out _), $"{exercise.Slug}: non-numeric answer");
-            Assert.False(string.IsNullOrWhiteSpace(fields.GetValueOrDefault("pista")), exercise.Slug);
-            Assert.False(string.IsNullOrWhiteSpace(fields.GetValueOrDefault("solucion")), exercise.Slug);
+            Assert.False(string.IsNullOrWhiteSpace(fields.GetValueOrDefault("hint")), exercise.Slug);
+            Assert.False(string.IsNullOrWhiteSpace(fields.GetValueOrDefault("solution")), exercise.Slug);
         });
     }
 
@@ -156,7 +156,7 @@ public sealed class ContentRulesTests
         var objectives = Courses.SelectMany(c => c.Lessons)
             .SelectMany(l => System.Text.RegularExpressions.Regex.Matches(l.ContentMarkdown, @"```widget\r?\ngcode-viewer\r?\n([\s\S]*?)```")
                 .Select(m => (l.Slug, Body: m.Groups[1].Value.Replace("\r\n", "\n"))))
-            .Where(x => x.Body.Contains("@objetivo"))
+            .Where(x => x.Body.Contains("@objective"))
             .ToList();
 
         Assert.True(objectives.Count >= 7, $"There are only {objectives.Count} G-code exercises.");
@@ -164,14 +164,14 @@ public sealed class ContentRulesTests
         {
             var (_, tasks) = LessonTasks.Parse($"```widget\ngcode-viewer\n{objective.Body}```");
             var task = Assert.Single(tasks);
-            Assert.False(string.IsNullOrWhiteSpace(task.Solution), $"{objective.Slug}: falta @solucion");
+            Assert.False(string.IsNullOrWhiteSpace(task.Solution), $"{objective.Slug}: falta @solution");
 
             var reference = GcodeInterpreter.Parse(task.Solution!, task.Lathe);
             Assert.True(reference.Warnings.Count == 0, $"{objective.Slug}: the solution has warnings: {string.Join("; ", reference.Warnings.Select(w => w.Message))}");
             Assert.True(LessonTasks.Grade(task, task.Solution).Correct, $"{objective.Slug}: the solution does not pass its own check");
 
             var lines = objective.Body.Split('\n');
-            var start = string.Join('\n', lines.SkipWhile(l => l.StartsWith('@')).TakeWhile(l => !l.StartsWith("@solucion")));
+            var start = string.Join('\n', lines.SkipWhile(l => l.StartsWith('@')).TakeWhile(l => !l.StartsWith("@solution")));
             Assert.False(LessonTasks.Grade(task, start).Correct, $"{objective.Slug}: the starting program already meets the objective");
         });
     }

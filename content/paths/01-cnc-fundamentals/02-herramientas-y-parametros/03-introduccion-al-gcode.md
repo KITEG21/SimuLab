@@ -58,7 +58,7 @@ A este programa le falta algo imprescindible tras el cambio de herramienta. Edí
 
 ```widget
 gcode-viewer
-@objetivo sin-avisos
+@objective no-warnings
 G21 G17 G40 G49 G80 G90
 T1 M06
 G54
@@ -70,7 +70,7 @@ G01 Z-1. F150.
 G01 X110. F600.
 G00 Z50.
 M30
-@solucion
+@solution
 G21 G17 G40 G49 G80 G90
 T1 M06
 G54

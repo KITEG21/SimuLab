@@ -34,10 +34,10 @@ enzyme-kinetics
 
 ```widget
 exercise
-pregunta: Con Vmax = 120 µmol/min y Km = 30 µM, ¿qué velocidad hay con [S] = 90 µM?
-respuesta: 90
-tolerancia: 0
-unidad: µmol/min
-pista: v = Vmax · [S] / (Km + [S]).
-solucion: 120 · 90 / (30 + 90) = 90 µmol/min.
+question: Con Vmax = 120 µmol/min y Km = 30 µM, ¿qué velocidad hay con [S] = 90 µM?
+answer: 90
+tolerance: 0
+unit: µmol/min
+hint: v = Vmax · [S] / (Km + [S]).
+solution: 120 · 90 / (30 + 90) = 90 µmol/min.
 ```

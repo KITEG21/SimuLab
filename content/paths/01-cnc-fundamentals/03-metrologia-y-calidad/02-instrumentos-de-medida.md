@@ -36,20 +36,20 @@ Un calibre digital que muestra 0,01 mm puede tener un error de ±0,02 mm. La pan
 
 ```widget
 exercise
-pregunta: Una cota es 40 ±0,05 mm. Según la regla 10:1, ¿qué resolución máxima (en mm) debe tener el instrumento?
-respuesta: 0.01
-tolerancia: 0
-unidad: mm
-pista: Tolerancia total = 0,10 mm; divide entre 10.
-solucion: 0,10 / 10 = 0,01 mm: sirve un calibre de 0,01 mm o un micrómetro.
+question: Una cota es 40 ±0,05 mm. Según la regla 10:1, ¿qué resolución máxima (en mm) debe tener el instrumento?
+answer: 0.01
+tolerance: 0
+unit: mm
+hint: Tolerancia total = 0,10 mm; divide entre 10.
+solution: 0,10 / 10 = 0,01 mm: sirve un calibre de 0,01 mm o un micrómetro.
 ```
 
 ```widget
 exercise
-pregunta: Mides un eje de acero de 200 mm a 28 °C. ¿Cuántos µm más largo es que a 20 °C? (α = 11,5 µm/m·K)
-respuesta: 18.4
-tolerancia: 3
-unidad: µm
-pista: ΔL = α · L · ΔT, con L en metros.
-solucion: 11,5 · 0,2 · 8 = 18,4 µm.
+question: Mides un eje de acero de 200 mm a 28 °C. ¿Cuántos µm más largo es que a 20 °C? (α = 11,5 µm/m·K)
+answer: 18.4
+tolerance: 3
+unit: µm
+hint: ΔL = α · L · ΔT, con L en metros.
+solution: 11,5 · 0,2 · 8 = 18,4 µm.
 ```

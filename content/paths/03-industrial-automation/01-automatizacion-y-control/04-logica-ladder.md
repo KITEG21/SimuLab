@@ -33,7 +33,7 @@ Es el escalón más famoso de la automatización. Un pulsador de marcha es **mom
 
 ```widget
 diagram
-ladder-marcha-paro
+ladder-start-stop
 ```
 
 Léelo en orden:
@@ -63,20 +63,20 @@ Recuerda además lo visto en la primera lección: la parada de emergencia y los 
 
 ```widget
 exercise
-pregunta: Un PLC tiene un ciclo de scan de 8 ms y la entrada no tiene filtro. ¿Cuánto debe durar como mínimo un pulso para que el PLC lo lea con seguridad?
-respuesta: 8
-tolerancia: 0
-unidad: ms
-pista: Las entradas solo se leen una vez por ciclo. ¿Qué pulso no puede «caer» entre dos lecturas?
-solucion: El pulso debe durar al menos un ciclo completo (8 ms); uno más corto puede empezar justo después de una lectura y terminar antes de la siguiente.
+question: Un PLC tiene un ciclo de scan de 8 ms y la entrada no tiene filtro. ¿Cuánto debe durar como mínimo un pulso para que el PLC lo lea con seguridad?
+answer: 8
+tolerance: 0
+unit: ms
+hint: Las entradas solo se leen una vez por ciclo. ¿Qué pulso no puede «caer» entre dos lecturas?
+solution: El pulso debe durar al menos un ciclo completo (8 ms); uno más corto puede empezar justo después de una lectura y terminar antes de la siguiente.
 ```
 
 ```widget
 exercise
-pregunta: En el escalón marcha-paro, el motor está en marcha y se pulsan a la vez MARCHA y PARO. ¿Qué valor tendrá MOTOR tras el ciclo? (1 o 0)
-respuesta: 0
-tolerancia: 0
-unidad: 
-pista: PARO está en serie con las dos ramas en paralelo.
-solucion: 0: el contacto NC de PARO se abre y corta el escalón entero, venga la corriente por MARCHA o por el enclavamiento. La parada tiene prioridad.
+question: En el escalón marcha-paro, el motor está en marcha y se pulsan a la vez MARCHA y PARO. ¿Qué valor tendrá MOTOR tras el ciclo? (1 o 0)
+answer: 0
+tolerance: 0
+unit: 
+hint: PARO está en serie con las dos ramas en paralelo.
+solution: 0: el contacto NC de PARO se abre y corta el escalón entero, venga la corriente por MARCHA o por el enclavamiento. La parada tiene prioridad.
 ```

@@ -26,10 +26,10 @@ La asociación independiente supone genes en cromosomas distintos (o muy alejado
 
 ```widget
 exercise
-pregunta: En AaBb × AaBb, ¿qué porcentaje de la descendencia es recesiva para los dos caracteres?
-respuesta: 6.25
-tolerancia: 1
-unidad: %
-pista: Multiplica la probabilidad de aa por la de bb.
-solucion: 1/4 · 1/4 = 1/16 = 6,25 %.
+question: En AaBb × AaBb, ¿qué porcentaje de la descendencia es recesiva para los dos caracteres?
+answer: 6.25
+tolerance: 1
+unit: %
+hint: Multiplica la probabilidad de aa por la de bb.
+solution: 1/4 · 1/4 = 1/16 = 6,25 %.
 ```

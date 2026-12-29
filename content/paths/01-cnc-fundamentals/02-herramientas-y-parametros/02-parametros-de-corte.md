@@ -67,32 +67,32 @@ Con f = 0,2 mm/rev y rε = 0,8 mm: Rt ≈ 6,3 µm y Ra ≈ 1,6 µm. En la práct
 
 ```widget
 exercise
-pregunta: Calcula las rpm para una fresa de Ø12 mm con Vc = 150 m/min.
-respuesta: 3979
-tolerancia: 1
-unidad: rpm
-pista: n = 1000 · Vc / (π · D). No olvides π.
-solucion: n = 1000 · 150 / (π · 12) ≈ 3979 rpm.
+question: Calcula las rpm para una fresa de Ø12 mm con Vc = 150 m/min.
+answer: 3979
+tolerance: 1
+unit: rpm
+hint: n = 1000 · Vc / (π · D). No olvides π.
+solution: n = 1000 · 150 / (π · 12) ≈ 3979 rpm.
 ```
 
 ```widget
 exercise
-pregunta: Esa fresa tiene 4 dientes y trabaja con fz = 0,06 mm. ¿Qué avance de mesa F programas? Usa 3979 rpm.
-respuesta: 955
-tolerancia: 1
-unidad: mm/min
-pista: F = n · fz · z.
-solucion: F = 3979 · 0,06 · 4 ≈ 955 mm/min.
+question: Esa fresa tiene 4 dientes y trabaja con fz = 0,06 mm. ¿Qué avance de mesa F programas? Usa 3979 rpm.
+answer: 955
+tolerance: 1
+unit: mm/min
+hint: F = n · fz · z.
+solution: F = 3979 · 0,06 · 4 ≈ 955 mm/min.
 ```
 
 ```widget
 exercise
-pregunta: Si con f = 0,2 mm/rev tienes Ra = 1,6 µm, ¿qué Ra esperas con f = 0,3 mm/rev?
-respuesta: 3.6
-tolerancia: 3
-unidad: µm
-pista: Ra crece con el cuadrado del avance: multiplica por (0,3 / 0,2)².
-solucion: 1,6 · (0,3 / 0,2)² = 1,6 · 2,25 = 3,6 µm.
+question: Si con f = 0,2 mm/rev tienes Ra = 1,6 µm, ¿qué Ra esperas con f = 0,3 mm/rev?
+answer: 3.6
+tolerance: 3
+unit: µm
+hint: Ra crece con el cuadrado del avance: multiplica por (0,3 / 0,2)².
+solution: 1,6 · (0,3 / 0,2)² = 1,6 · 2,25 = 3,6 µm.
 ```
 
 ### Concordancia y oposición
@@ -102,7 +102,7 @@ solucion: 1,6 · (0,3 / 0,2)² = 1,6 · 2,25 = 3,6 µm.
 
 ```widget
 diagram
-concordancia-oposicion
+climb-conventional
 ```
 
 ### Pruébalo

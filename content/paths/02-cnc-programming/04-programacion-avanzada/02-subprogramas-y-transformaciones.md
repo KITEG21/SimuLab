@@ -69,20 +69,20 @@ G52 X0 Y0     (cancela el desplazamiento)
 
 ```widget
 exercise
-pregunta: Hay que bajar un contorno 7,5 mm con pasadas iguales de como máximo 2 mm usando un subprograma incremental. ¿Cuántas repeticiones (L) programas como mínimo?
-respuesta: 4
-tolerancia: 0
-unidad: repeticiones
-pista: Divide la profundidad total entre la máxima por pasada y redondea hacia arriba.
-solucion: 7,5 / 2 = 3,75 → 4 pasadas de 1,875 mm.
+question: Hay que bajar un contorno 7,5 mm con pasadas iguales de como máximo 2 mm usando un subprograma incremental. ¿Cuántas repeticiones (L) programas como mínimo?
+answer: 4
+tolerance: 0
+unit: repeticiones
+hint: Divide la profundidad total entre la máxima por pasada y redondea hacia arriba.
+solution: 7,5 / 2 = 3,75 → 4 pasadas de 1,875 mm.
 ```
 
 ```widget
 exercise
-pregunta: Con G52 X150. activo sobre un G54 que está en X−400 de máquina, el programa manda G00 X20. ¿En qué X de máquina queda la herramienta?
-respuesta: -230
-tolerancia: 0
-unidad: mm
-pista: Suma el cero de pieza, el desplazamiento local y la cota programada.
-solucion: −400 + 150 + 20 = −230.
+question: Con G52 X150. activo sobre un G54 que está en X−400 de máquina, el programa manda G00 X20. ¿En qué X de máquina queda la herramienta?
+answer: -230
+tolerance: 0
+unit: mm
+hint: Suma el cero de pieza, el desplazamiento local y la cota programada.
+solution: −400 + 150 + 20 = −230.
 ```

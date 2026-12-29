@@ -55,20 +55,20 @@ plc-ladder
 
 ```widget
 exercise
-pregunta: Un TON con PT = 2,5 s se evalúa en un PLC con un ciclo de scan de 50 ms. ¿Cuántos ciclos con la entrada activa necesita como mínimo para activar Q?
-respuesta: 50
-tolerancia: 0
-unidad: ciclos
-pista: Divide el tiempo de preselección entre el tiempo de ciclo.
-solucion: 2500 ms / 50 ms = 50 ciclos.
+question: Un TON con PT = 2,5 s se evalúa en un PLC con un ciclo de scan de 50 ms. ¿Cuántos ciclos con la entrada activa necesita como mínimo para activar Q?
+answer: 50
+tolerance: 0
+unit: ciclos
+hint: Divide el tiempo de preselección entre el tiempo de ciclo.
+solution: 2500 ms / 50 ms = 50 ciclos.
 ```
 
 ```widget
 exercise
-pregunta: Un CTU con PV = 24 cuenta piezas para cerrar cajas. Han pasado 100 piezas desde el último reset y el contador se reinicia al cerrar cada caja. ¿Cuántas piezas lleva la caja que se está llenando?
-respuesta: 4
-tolerancia: 0
-unidad: piezas
-pista: Cada 24 piezas se cierra una caja y el contador vuelve a cero.
-solucion: 100 = 4 · 24 + 4: se han cerrado 4 cajas y la quinta lleva 4 piezas.
+question: Un CTU con PV = 24 cuenta piezas para cerrar cajas. Han pasado 100 piezas desde el último reset y el contador se reinicia al cerrar cada caja. ¿Cuántas piezas lleva la caja que se está llenando?
+answer: 4
+tolerance: 0
+unit: piezas
+hint: Cada 24 piezas se cierra una caja y el contador vuelve a cero.
+solution: 100 = 4 · 24 + 4: se han cerrado 4 cajas y la quinta lleva 4 piezas.
 ```

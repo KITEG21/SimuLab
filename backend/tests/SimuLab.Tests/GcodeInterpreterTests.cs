@@ -91,13 +91,13 @@ public sealed class GcodeInterpreterTests
         const string markdown = """
             ```widget
             gcode-viewer
-            @objetivo sin-avisos
+            @objective no-warnings
             G21 G90
             G00 X0 Y0 Z10.
             G01 Z-1. F150.
             G01 X60. F600.
             G00 Y40.
-            @solucion
+            @solution
             G21 G90
             G00 X0 Y0 Z10.
             G01 Z-1. F150.
@@ -108,9 +108,9 @@ public sealed class GcodeInterpreterTests
         var (sanitized, tasks) = LessonTasks.Parse(markdown);
         var task = Assert.Single(tasks);
 
-        Assert.DoesNotContain("@solucion", sanitized);
+        Assert.DoesNotContain("@solution", sanitized);
         Assert.DoesNotContain("G01 Y40.", sanitized);
-        Assert.DoesNotContain("@plano", sanitized);
+        Assert.DoesNotContain("@plan", sanitized);
 
         var original = "G21 G90\nG00 X0 Y0 Z10.\nG01 Z-1. F150.\nG01 X60. F600.\nG00 Y40.";
         var stillWarned = LessonTasks.Grade(task, original);
@@ -127,10 +127,10 @@ public sealed class GcodeInterpreterTests
     [Fact]
     public void Trajectory_objective_sends_the_plan_but_never_the_reference()
     {
-        var markdown = $"```widget\ngcode-viewer\n@objetivo trayectoria\nG21 G90\n@solucion\n{Contour}\n```";
+        var markdown = $"```widget\ngcode-viewer\n@objective toolpath\nG21 G90\n@solution\n{Contour}\n```";
         var (sanitized, tasks) = LessonTasks.Parse(markdown);
 
-        Assert.Contains("@plano ", sanitized);
+        Assert.Contains("@plan ", sanitized);
         Assert.DoesNotContain("G01 X50.", sanitized);
         Assert.Equal(Contour, tasks[0].Solution);
         Assert.False(LessonTasks.Grade(tasks[0], "G21 G90").Correct);

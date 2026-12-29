@@ -29,17 +29,17 @@ Cuando un eje entra en un agujero, la combinación de tolerancias define el **aj
 
 ```widget
 diagram
-tolerancias-ajustes
+tolerances-fits
 ```
 
 ```widget
 exercise
-pregunta: Un agujero Ø20 H7 tiene desviación inferior 0 y una tolerancia IT7 de 21 µm. ¿Cuál es el diámetro máximo admisible?
-respuesta: 20.021
-tolerancia: 0
-unidad: mm
-pista: H significa que la cota mínima es la nominal; suma la tolerancia en mm.
-solucion: 20 + 0,021 = 20,021 mm (el mínimo es 20,000 mm).
+question: Un agujero Ø20 H7 tiene desviación inferior 0 y una tolerancia IT7 de 21 µm. ¿Cuál es el diámetro máximo admisible?
+answer: 20.021
+tolerance: 0
+unit: mm
+hint: H significa que la cota mínima es la nominal; suma la tolerancia en mm.
+solution: 20 + 0,021 = 20,021 mm (el mínimo es 20,000 mm).
 ```
 
 ### Por qué importa en el CNC

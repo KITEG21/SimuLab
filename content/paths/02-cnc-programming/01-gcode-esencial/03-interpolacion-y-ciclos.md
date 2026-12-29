@@ -26,12 +26,12 @@ La herramienta está en X40 Y10 y el bloque es `G03 X20. Y30. I-20. J0`. El cent
 
 ```widget
 exercise
-pregunta: La herramienta está en X50 Y20 y programas G02 … I-15. J10. ¿Cuál es la coordenada X del centro?
-respuesta: 35
-tolerancia: 0
-unidad: mm
-pista: I es la distancia en X desde el punto de inicio hasta el centro.
-solucion: X del centro = 50 + (−15) = 35.
+question: La herramienta está en X50 Y20 y programas G02 … I-15. J10. ¿Cuál es la coordenada X del centro?
+answer: 35
+tolerance: 0
+unit: mm
+hint: I es la distancia en X desde el punto de inicio hasta el centro.
+solution: X del centro = 50 + (−15) = 35.
 ```
 
 ### Dibuja un arco
@@ -55,11 +55,11 @@ Fresa a 1 mm de profundidad (Z−1) el contorno de una placa de 60 × 40 mm con 
 
 ```widget
 gcode-viewer
-@objetivo trayectoria
+@objective toolpath
 G21 G90 G17
 G00 X0 Y0 Z5.
 G01 Z-1. F150.
-@solucion
+@solution
 G21 G90 G17
 G00 X0 Y0 Z5.
 G01 Z-1. F150.
@@ -86,7 +86,7 @@ En `G81 X20. Y20. Z-12. R2. F100.`, **Z** es el fondo del taladro y **R** el pla
 
 ```widget
 diagram
-ciclo-g81
+g81-cycle
 ```
 
 ```widget
@@ -106,13 +106,13 @@ Tras cambiar a la broca (T2), taladra **tres agujeros de 8 mm de profundidad** (
 
 ```widget
 gcode-viewer
-@objetivo trayectoria
+@objective toolpath
 G21 G90 G17
 T2 M06
 S1500 M03
 G00 X15. Y20.
 (completa el programa)
-@solucion
+@solution
 G21 G90 G17
 T2 M06
 S1500 M03

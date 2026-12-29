@@ -64,20 +64,20 @@ El CAM no sustituye al criterio: una estrategia mal elegida produce un programa 
 
 ```widget
 exercise
-pregunta: Acabas con una esférica de Ø8 mm (R = 4) y quieres una cresta de 0,01 mm. ¿Qué paso lateral s programas? Usa h ≈ s² / (8·R).
-respuesta: 0.566
-tolerancia: 2
-unidad: mm
-pista: Despeja s = √(8 · R · h).
-solucion: s = √(8 · 4 · 0,01) = √0,32 ≈ 0,566 mm.
+question: Acabas con una esférica de Ø8 mm (R = 4) y quieres una cresta de 0,01 mm. ¿Qué paso lateral s programas? Usa h ≈ s² / (8·R).
+answer: 0.566
+tolerance: 2
+unit: mm
+hint: Despeja s = √(8 · R · h).
+solution: s = √(8 · 4 · 0,01) = √0,32 ≈ 0,566 mm.
 ```
 
 ```widget
 exercise
-pregunta: Fresa de Ø10 mm con ae = 1 mm. El catálogo pide un espesor de viruta de 0,06 mm. ¿Qué fz programas?
-respuesta: 0.1
-tolerancia: 2
-unidad: mm/diente
-pista: Con ae = 1 y D = 10, el factor √(1 − (1 − 2·ae/D)²) vale 0,6. fz = hex / factor.
-solucion: fz = 0,06 / 0,6 = 0,10 mm por diente.
+question: Fresa de Ø10 mm con ae = 1 mm. El catálogo pide un espesor de viruta de 0,06 mm. ¿Qué fz programas?
+answer: 0.1
+tolerance: 2
+unit: mm/diente
+hint: Con ae = 1 y D = 10, el factor √(1 − (1 − 2·ae/D)²) vale 0,6. fz = hex / factor.
+solution: fz = 0,06 / 0,6 = 0,10 mm por diente.
 ```

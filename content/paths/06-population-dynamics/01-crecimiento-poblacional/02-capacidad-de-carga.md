@@ -23,10 +23,10 @@ El crecimiento por generación (`r · N · (1 − N/K)`) es máximo cuando N = K
 
 ```widget
 exercise
-pregunta: Con r = 0,5 y K = 1000, ¿cuánto crece la población en una generación si N = 500?
-respuesta: 125
-tolerancia: 0
-unidad: individuos
-pista: ΔN = r · N · (1 − N/K).
-solucion: 0,5 · 500 · (1 − 0,5) = 125. Es el máximo posible con esos r y K.
+question: Con r = 0,5 y K = 1000, ¿cuánto crece la población en una generación si N = 500?
+answer: 125
+tolerance: 0
+unit: individuos
+hint: ΔN = r · N · (1 − N/K).
+solution: 0,5 · 500 · (1 − 0,5) = 125. Es el máximo posible con esos r y K.
 ```

@@ -39,12 +39,12 @@ El proceso es muy estrecho (Cp 2,5), pero está desplazado hacia el límite supe
 
 ```widget
 exercise
-pregunta: Cota 20 ±0,02 mm, σ = 0,005 mm, media 20,010 mm. ¿Cuánto vale Cpk?
-respuesta: 0.67
-tolerancia: 2
-unidad: 
-pista: Cpk = mín(LSE − μ, μ − LIE) / 3σ.
-solucion: mín(0,010, 0,030) / 0,015 ≈ 0,67: el proceso fabricará piezas fuera de tolerancia.
+question: Cota 20 ±0,02 mm, σ = 0,005 mm, media 20,010 mm. ¿Cuánto vale Cpk?
+answer: 0.67
+tolerance: 2
+unit: 
+hint: Cpk = mín(LSE − μ, μ − LIE) / 3σ.
+solution: mín(0,010, 0,030) / 0,015 ≈ 0,67: el proceso fabricará piezas fuera de tolerancia.
 ```
 
 ### Deriva por desgaste de herramienta

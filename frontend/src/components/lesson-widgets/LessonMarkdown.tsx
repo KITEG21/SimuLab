@@ -30,7 +30,7 @@ const TaskContext = createContext<TaskState>(noTasks)
  *     G00 X0 Y0
  *     ```
  *
- * `exercise` blocks and G-code viewers with an `@objetivo` are tasks the learner must solve (see lessonTasks).
+ * `exercise` blocks and G-code viewers with an `@objective` are tasks the learner must solve (see lessonTasks).
  */
 function WidgetBlock({ body }: { body: string }) {
   const tasks = useContext(TaskContext)

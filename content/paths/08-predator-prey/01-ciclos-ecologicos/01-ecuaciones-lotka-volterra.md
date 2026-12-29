@@ -28,12 +28,12 @@ Cada término tiene una lectura sencilla: `α·x` son las presas que nacen; `β�
 
 ```widget
 exercise
-pregunta: Con γ = 0,6 y δ = 0,02, ¿cuántas presas hay en el equilibrio?
-respuesta: 30
-tolerancia: 0
-unidad: presas
-pista: Iguala a cero la ecuación de los depredadores.
-solucion: x* = γ / δ = 0,6 / 0,02 = 30.
+question: Con γ = 0,6 y δ = 0,02, ¿cuántas presas hay en el equilibrio?
+answer: 30
+tolerance: 0
+unit: presas
+hint: Iguala a cero la ecuación de los depredadores.
+solution: x* = γ / δ = 0,6 / 0,02 = 30.
 ```
 
 ```widget

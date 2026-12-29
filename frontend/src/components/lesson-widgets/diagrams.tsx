@@ -5,7 +5,7 @@ import type { ReactNode } from 'react'
  *
  *     ```widget
  *     diagram
- *     ejes-fresadora
+ *     mill-axes
  *     ```
  *
  * They are inline SVG drawn with the platform palette, so they scale with the page and need no image files.

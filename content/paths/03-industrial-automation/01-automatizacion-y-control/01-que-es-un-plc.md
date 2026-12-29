@@ -21,19 +21,19 @@ El ciclo dura unos milisegundos y se repite sin fin. Esa repetición predecible 
 
 ```widget
 diagram
-scan-plc
+plc-scan
 ```
 
 En el peor caso, una entrada que cambia justo después de ser leída espera un ciclo completo hasta la lectura siguiente y otro hasta que se escribe la salida: el tiempo de respuesta máximo ronda **dos ciclos de scan más el filtro de la entrada**.
 
 ```widget
 exercise
-pregunta: Un PLC tiene un ciclo de scan de 12 ms y la entrada un filtro de 3 ms. ¿Cuál es el peor tiempo de respuesta entrada → salida?
-respuesta: 27
-tolerancia: 0
-unidad: ms
-pista: Dos ciclos de scan más el filtro.
-solucion: 2 · 12 + 3 = 27 ms.
+question: Un PLC tiene un ciclo de scan de 12 ms y la entrada un filtro de 3 ms. ¿Cuál es el peor tiempo de respuesta entrada → salida?
+answer: 27
+tolerance: 0
+unit: ms
+hint: Dos ciclos de scan más el filtro.
+solution: 2 · 12 + 3 = 27 ms.
 ```
 
 ### Lenguajes (IEC 61131-3)

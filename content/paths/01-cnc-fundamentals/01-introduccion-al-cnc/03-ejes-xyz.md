@@ -25,7 +25,7 @@ Con la mano derecha, el **pulgar** señala X+, el **índice** Y+ y el **corazón
 
 ```widget
 diagram
-ejes-fresadora
+mill-axes
 ```
 
 ### En el torno
@@ -34,7 +34,7 @@ El torno trabaja en **X** (perpendicular al eje de giro) y **Z** (a lo largo del
 
 ```widget
 diagram
-ejes-torno
+lathe-axes
 ```
 
 ### Cero de máquina y cero de pieza
@@ -44,7 +44,7 @@ ejes-torno
 
 ```widget
 diagram
-cero-maquina-pieza
+machine-work-zero
 ```
 
 ### Absoluto e incremental
@@ -58,20 +58,20 @@ Confundirlos es una de las causas más frecuentes de colisión en una máquina r
 
 ```widget
 exercise
-pregunta: La herramienta está en X10. Se ejecuta G91 y después X25. y X-5. ¿En qué X termina?
-respuesta: 30
-tolerancia: 0
-unidad: mm
-pista: En G91 cada cota se suma a la posición actual.
-solucion: 10 + 25 − 5 = 30: la herramienta termina en X30.
+question: La herramienta está en X10. Se ejecuta G91 y después X25. y X-5. ¿En qué X termina?
+answer: 30
+tolerance: 0
+unit: mm
+hint: En G91 cada cota se suma a la posición actual.
+solution: 10 + 25 − 5 = 30: la herramienta termina en X30.
 ```
 
 ```widget
 exercise
-pregunta: En un torno programado en diámetro pasas de X48 a X42. ¿Cuántos mm cortas por el radio?
-respuesta: 3
-tolerancia: 0
-unidad: mm
-pista: X es el diámetro: la profundidad por el radio es la mitad de la diferencia.
-solucion: (48 − 42) / 2 = 3 mm.
+question: En un torno programado en diámetro pasas de X48 a X42. ¿Cuántos mm cortas por el radio?
+answer: 3
+tolerance: 0
+unit: mm
+hint: X es el diámetro: la profundidad por el radio es la mitad de la diferencia.
+solution: (48 − 42) / 2 = 3 mm.
 ```

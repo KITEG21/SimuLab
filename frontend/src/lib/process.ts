@@ -59,7 +59,7 @@ export function partProgram(machineType: string, speedPct: number, feedPct: numb
     return {
       mode: 'lathe' as const,
       summary: `G96 S${vc} (Vc ${vc} m/min) · G99 F${feed} (mm/rev)`,
-      program: `@torno
+      program: `@lathe
 O3001 (EJE ESCALONADO)
 G21 G18 G40 G99
 G50 S3000

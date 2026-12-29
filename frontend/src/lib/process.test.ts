@@ -31,6 +31,6 @@ describe('modelo de proceso (espejo del backend)', () => {
     const lathe = partProgram('Turning', 100, 115)
     expect(lathe.program).toContain('G96 S240')
     expect(lathe.program).toContain('F0.23')
-    expect(parseGcode(lathe.program.replace('@torno\n', ''), 'lathe').warnings).toEqual([])
+    expect(parseGcode(lathe.program.replace('@lathe\n', ''), 'lathe').warnings).toEqual([])
   })
 })

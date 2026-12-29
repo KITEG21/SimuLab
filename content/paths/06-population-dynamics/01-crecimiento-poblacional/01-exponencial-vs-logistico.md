@@ -24,12 +24,12 @@ Un detalle que suele sorprender: en el modelo exponencial con r = 0,1 una poblac
 
 ```widget
 exercise
-pregunta: Una población de 200 individuos crece de forma exponencial con r = 0,1. ¿Cuántos habrá tras 3 generaciones?
-respuesta: 266.2
-tolerancia: 1
-unidad: individuos
-pista: N(t) = N₀ · (1 + r)ᵗ.
-solucion: 200 · 1,1³ = 200 · 1,331 = 266,2.
+question: Una población de 200 individuos crece de forma exponencial con r = 0,1. ¿Cuántos habrá tras 3 generaciones?
+answer: 266.2
+tolerance: 1
+unit: individuos
+hint: N(t) = N₀ · (1 + r)ᵗ.
+solution: 200 · 1,1³ = 200 · 1,331 = 266,2.
 ```
 
 ### Experimenta

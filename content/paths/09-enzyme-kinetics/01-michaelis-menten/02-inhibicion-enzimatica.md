@@ -26,10 +26,10 @@ Muchos fármacos son inhibidores competitivos: las estatinas, por ejemplo, compi
 
 ```widget
 exercise
-pregunta: Km = 20 µM. Con un inhibidor competitivo de Ki = 10 µM a [I] = 30 µM, ¿cuánto vale el Km aparente?
-respuesta: 80
-tolerancia: 0
-unidad: µM
-pista: Km aparente = Km · (1 + [I]/Ki).
-solucion: 20 · (1 + 30/10) = 80 µM.
+question: Km = 20 µM. Con un inhibidor competitivo de Ki = 10 µM a [I] = 30 µM, ¿cuánto vale el Km aparente?
+answer: 80
+tolerance: 0
+unit: µM
+hint: Km aparente = Km · (1 + [I]/Ki).
+solution: 20 · (1 + 30/10) = 80 µM.
 ```

@@ -14,7 +14,7 @@ El torno trabaja en el plano **XZ** (G18). Z sigue el eje de la pieza (Z+ se ale
 
 ```widget
 diagram
-ejes-torno
+lathe-axes
 ```
 
 En los Fanuc de torno (sistema A) el incremental no se escribe con G91, sino con **U** (en X, también en diámetro) y **W** (en Z). Cuidado: en ese sistema **G90 es un ciclo de cilindrado**, no "modo absoluto".
@@ -39,7 +39,7 @@ Cilindrado con chaflán y cono. El visor dibuja Z en horizontal y el radio en ve
 
 ```widget
 gcode-viewer
-@torno
+@lathe
 G21 G18 G40 G99
 G50 S3000
 T0101
@@ -70,14 +70,14 @@ Aproxima en G00 hasta X18. Z2., entra con G01 hasta la cara y recorre el perfil 
 
 ```widget
 gcode-viewer
-@torno
-@objetivo trayectoria
+@lathe
+@objective toolpath
 G21 G18 G40 G99
 G50 S3000
 T0101
 G96 S200 M03
 G00 X18. Z2.
-@solucion
+@solution
 G21 G18 G40 G99
 G50 S3000
 T0101
@@ -97,22 +97,22 @@ G00 Z2.
 
 ```widget
 exercise
-pregunta: Con G50 S3000 y G96 S200, ¿a cuántas rpm gira el husillo en Ø40 mm?
-respuesta: 1592
-tolerancia: 1
-unidad: rpm
-pista: n = 1000 · Vc / (π · D), y luego comprueba si supera el límite de G50.
-solucion: 1000 · 200 / (π · 40) ≈ 1592 rpm, por debajo de 3000.
+question: Con G50 S3000 y G96 S200, ¿a cuántas rpm gira el husillo en Ø40 mm?
+answer: 1592
+tolerance: 1
+unit: rpm
+hint: n = 1000 · Vc / (π · D), y luego comprueba si supera el límite de G50.
+solution: 1000 · 200 / (π · 40) ≈ 1592 rpm, por debajo de 3000.
 ```
 
 ```widget
 exercise
-pregunta: Y en Ø15 mm, ¿a cuántas rpm?
-respuesta: 3000
-tolerancia: 0
-unidad: rpm
-pista: Calcula las rpm de G96 y compáralas con G50.
-solucion: G96 pediría ≈ 4244 rpm; G50 lo limita a 3000 rpm.
+question: Y en Ø15 mm, ¿a cuántas rpm?
+answer: 3000
+tolerance: 0
+unit: rpm
+hint: Calcula las rpm de G96 y compáralas con G50.
+solution: G96 pediría ≈ 4244 rpm; G50 lo limita a 3000 rpm.
 ```
 
 > El sentido G02/G03 en torno se define mirando el plano desde Y+. En un torno con torreta delantera X+ apunta hacia el operario, así que los arcos parecen invertidos respecto a un dibujo con X hacia arriba. Comprueba siempre en la simulación del control.

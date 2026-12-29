@@ -36,10 +36,10 @@ Un buen OEE empieza muchas veces en el almacén, no en la máquina.
 
 ```widget
 exercise
-pregunta: Una estación ha operado 1400 s y ha estado parada sin material 350 s mientras tenía la orden asignada. ¿Qué disponibilidad tiene? (en %)
-respuesta: 80
-tolerancia: 0
-unidad: %
-pista: Disponibilidad = tiempo operando / (operando + paradas).
-solucion: 1400 / 1750 = 80 %.
+question: Una estación ha operado 1400 s y ha estado parada sin material 350 s mientras tenía la orden asignada. ¿Qué disponibilidad tiene? (en %)
+answer: 80
+tolerance: 0
+unit: %
+hint: Disponibilidad = tiempo operando / (operando + paradas).
+solution: 1400 / 1750 = 80 %.
 ```
