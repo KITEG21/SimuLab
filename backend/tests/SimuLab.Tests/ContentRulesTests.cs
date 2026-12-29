@@ -17,7 +17,7 @@ public sealed class ContentRulesTests
     /// <summary>Every question bank: course tests and the final exams of the paths.</summary>
     private static readonly IReadOnlyList<(string Slug, SimuLab.Domain.Learning.Assessment Bank)> Banks = Courses
         .Select(c => (c.Slug, c.Assessment!))
-        .Concat(Paths.Where(p => p.FinalExam is not null).Select(p => ($"{p.Slug} (examen final)", p.FinalExam!)))
+        .Concat(Paths.Where(p => p.FinalExam is not null).Select(p => ($"{p.Slug} (final exam)", p.FinalExam!)))
         .ToList();
 
     [Fact]
