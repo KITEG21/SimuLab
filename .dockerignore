@@ -1,0 +1,25 @@
+# Build output
+**/bin/
+**/obj/
+**/dist/
+**/node_modules/
+**/__pycache__/
+**/.pytest_cache/
+**/*.pyc
+
+# Local configuration and secrets
+.env
+.env.local
+backend/src/CncAcademy.Api/appsettings.Local.json
+frontend/.env.local
+
+# IDE and OS
+.vs/
+.vscode/
+.idea/
+*.user
+Thumbs.db
+.DS_Store
+
+# Logs
+*.log
