@@ -1,0 +1,281 @@
+import type { TourDefinition } from './types'
+
+export const cncMachineTour: TourDefinition = {
+  id: 'cnc-machine',
+  title: 'Máquina CNC',
+  summary: 'Las tres pantallas de una máquina conectada: operario, supervisor e ingeniero.',
+  roleLabels: { operator: 'Operario', supervisor: 'Supervisor', engineer: 'Ingeniero' },
+  steps: [
+    {
+      title: 'Bienvenido a la máquina CNC',
+      what: 'Vas a recorrer la pantalla de una máquina virtual tal como la ven las tres personas que trabajan con ella en una planta.',
+      why: 'Cada zona existe por una razón concreta. Entenderla te permite leer cualquier sistema real de monitorización de máquinas, no solo este.',
+    },
+    {
+      target: 'machine-header',
+      title: 'Identificación y estado',
+      what: 'Código y nombre de la máquina, su estado actual, la celda donde está, el control CNC que la gobierna, su ciclo ideal y cuándo llegó el último evento.',
+      why: 'En planta hay muchas máquinas: lo primero es saber cuál es y si está produciendo, parada o en alarma. El ciclo ideal (con velocidad y avance al máximo del catálogo, 130 %) es la referencia con la que se mide el rendimiento del OEE.',
+    },
+    {
+      target: 'role-tabs',
+      title: 'Una vista para cada rol',
+      what: 'Operario, Supervisor e Ingeniero ven pantallas distintas de la misma máquina.',
+      why: 'Un operario necesita botones grandes y la orden en curso; un supervisor, indicadores; un ingeniero, datos técnicos. Mostrar a cada uno solo lo suyo reduce errores y distracciones.',
+    },
+    {
+      target: 'machine-steps',
+      role: 'operator',
+      title: 'Las fases de un lote',
+      what: 'Configura → Produce → Analiza. El paso actual se resalta y los completados se marcan.',
+      why: 'Producir es un ciclo: preparar, ejecutar y aprender del resultado. Saber en qué fase estás te dice qué toca hacer ahora.',
+    },
+    {
+      target: 'production',
+      role: 'operator',
+      title: 'Lanzar y controlar el lote',
+      what: 'En espera: configuraciones rápidas, velocidad de corte y avance (con el programa de la pieza que resulta), velocidad de simulación, número de piezas, duración planificada y perfil de fallo. Produciendo: contadores de piezas buenas y scrap, el estado de la herramienta y los botones Cambiar herramienta, Pausar y Detener.',
+      why: 'La velocidad de corte decide el compromiso central: más rápido acerca el rendimiento al 100 %, pero gasta antes la herramienta (más scrap y riesgo de rotura). Los perfiles de fallo son un recurso didáctico para entrenar la respuesta a incidencias: en una máquina real nadie elige cuándo se avería.',
+    },
+    {
+      target: 'downtime-reasons',
+      role: 'operator',
+      title: 'Motivos de parada (obligatorio)',
+      what: 'Cada parada muestra el mensaje técnico de la máquina y el operario elige su causa: avería, atasco, herramienta, material…',
+      why: 'La máquina sabe que se paró, pero no por qué en términos de negocio. Sin motivo, el tiempo perdido no se puede analizar. Por eso no se puede lanzar otro lote hasta clasificar las paradas del anterior.',
+    },
+    {
+      target: 'alarms',
+      role: 'operator',
+      title: 'Alarmas',
+      what: 'Código, severidad, mensaje y el intervalo en que estuvo activa cada alarma.',
+      why: 'La alarma es la voz del control CNC: dice qué falló (husillo, vibración…) y cuándo. Es la primera pista para clasificar una parada y para que mantenimiento actúe.',
+    },
+    {
+      target: 'oee-panel',
+      role: 'supervisor',
+      title: 'OEE: la eficiencia en un número',
+      what: 'OEE = Disponibilidad × Rendimiento × Calidad, del lote en curso o del último terminado, con el detalle de cada factor.',
+      why: 'Cada factor apunta a una pérdida distinta: paradas (disponibilidad), lentitud (rendimiento) o piezas malas (calidad). El supervisor mira primero el factor más bajo.',
+    },
+    {
+      target: 'loss-pareto',
+      role: 'supervisor',
+      title: 'Pareto de pérdidas',
+      what: 'Tiempo parado por motivo, ordenado de mayor a menor. Lo no clasificado aparece aparte.',
+      why: 'Pocas causas suelen explicar la mayor parte del tiempo perdido (regla 80/20). Se ataca primero la barra más larga. Esta gráfica solo es fiable si los operarios clasifican sus paradas.',
+    },
+    {
+      target: 'oee-history',
+      role: 'supervisor',
+      title: 'Tendencia del OEE',
+      what: 'Instantáneas del OEE y sus factores a lo largo del tiempo.',
+      why: 'Un buen resultado aislado no demuestra nada; la tendencia dice si una mejora funciona y se mantiene.',
+    },
+    {
+      target: 'telemetry',
+      role: 'engineer',
+      title: 'Telemetría',
+      what: 'Revoluciones del husillo, carga, temperatura y vibración, actualizadas en vivo.',
+      why: 'Estas señales cambian antes de que salte una alarma: aquí la vibración, la carga y la temperatura suben con el desgaste de la herramienta. La gráfica marca las zonas de severidad de ISO 10816-1. Es la base del mantenimiento predictivo.',
+    },
+    {
+      target: 'event-flow',
+      role: 'engineer',
+      title: 'Flujo de eventos',
+      what: 'Cada evento recibido de la máquina (inicio, ciclo, parada, alarma…) con su hora.',
+      why: 'Es la trazabilidad: permite reconstruir qué pasó y en qué orden cuando hay que investigar una incidencia.',
+    },
+    {
+      target: 'integration',
+      role: 'engineer',
+      title: 'Integración y mantenimiento',
+      what: 'Los tópicos MQTT por los que la máquina publica eventos y recibe comandos, un acceso al laboratorio IIoT y el reinicio de la máquina.',
+      why: 'Así se conecta la máquina con la plataforma. El reinicio detiene la sesión y limpia alarmas: es una acción de mantenimiento, por eso no está en la pantalla del operario.',
+    },
+    {
+      target: 'tech-sheet',
+      role: 'engineer',
+      title: 'Ficha técnica',
+      what: 'Tipo de máquina, control, número de ejes, ciclo ideal y ubicación.',
+      why: 'Son los datos de referencia para programar, planificar la capacidad y elegir qué máquina usar para cada pieza.',
+    },
+    {
+      title: '¡Listo!',
+      what: 'Ya conoces cada zona de la máquina. Lanza un «Primer lote» desde la vista Operario y observa cómo cambian las demás vistas.',
+      why: 'Aprender haciendo fija los conceptos: cada número que has visto se explica con lo que ocurre durante el lote.',
+    },
+  ],
+}
+
+export const iiotLabTour: TourDefinition = {
+  id: 'iiot-lab',
+  title: 'Laboratorio IIoT',
+  summary: 'Cómo viaja un evento desde la máquina hasta tu pantalla, capa por capa.',
+  steps: [
+    {
+      title: 'Bienvenido al laboratorio IIoT',
+      what: 'Aquí se ve la «fontanería» de una planta conectada: cómo los datos salen de las máquinas y llegan a las aplicaciones.',
+      why: 'Los paneles de OEE y las alarmas solo funcionan si esta integración funciona. Entenderla es clave para diagnosticar cuando algo no llega.',
+    },
+    {
+      target: 'lab-launch',
+      title: 'Lanzar una prueba',
+      what: 'Eliges una máquina y un perfil de fallo y arrancas un lote corto de 12 piezas.',
+      why: 'Para observar la integración hace falta tráfico real: la prueba genera eventos que podrás seguir en directo.',
+    },
+    {
+      target: 'lab-pipeline',
+      title: 'El recorrido del evento',
+      what: 'Las cinco etapas se iluminan en orden con cada evento: simulador, broker MQTT, API de ingesta, base de datos con difusión en vivo y tu pantalla.',
+      why: 'Cada etapa es una capa con una responsabilidad. Si un dato no aparece, sabes en qué capa buscar el fallo.',
+    },
+    {
+      target: 'lab-events',
+      title: 'Eventos en directo',
+      what: 'La lista de eventos que llegan, con filtros por tipo: producción, telemetría, cambios de estado, alarmas…',
+      why: 'Cada evento es un hecho ocurrido en la máquina. Filtrar por tipo ayuda a encontrar lo relevante entre cientos de mensajes por minuto.',
+    },
+    {
+      target: 'lab-json',
+      title: 'El mensaje real',
+      what: 'El JSON exacto que viajó por el broker y el tópico donde se publicó.',
+      why: 'Es el contrato de integración. El campo eventId permite descartar duplicados: si la red reenvía un mensaje, la producción no se cuenta dos veces (idempotencia).',
+    },
+    {
+      target: 'lab-metrics',
+      title: 'Indicadores del laboratorio',
+      what: 'Sesiones completadas, tipos de evento distintos, alarmas registradas y tiempo de parada no planificada.',
+      why: 'Resumen rápido de la salud del flujo de datos y de la planta.',
+    },
+    {
+      target: 'lab-broker',
+      title: 'La capa MQTT',
+      what: 'Los patrones de tópicos de eventos (de la máquina a la API) y de comandos (de la API a la máquina), y el comando para escucharlos desde tu terminal.',
+      why: 'MQTT desacopla a quien publica de quien consume: una máquina publica una vez y varias aplicaciones pueden suscribirse sin conocerse entre sí.',
+    },
+    {
+      target: 'lab-pipeline-docs',
+      title: 'Del sensor a la pantalla',
+      what: 'Explicación de cada etapa del pipeline: simulador, broker, ingesta idempotente y persistencia con difusión.',
+      why: 'Es la arquitectura de referencia de muchas plantas conectadas. En una real aparecería además una pasarela que traduce el protocolo del control (OPC UA, MTConnect) a MQTT.',
+    },
+    {
+      target: 'lab-devices',
+      title: 'Nodos de la planta',
+      what: 'Cada máquina con su estado y cuándo envió su último evento.',
+      why: 'Saber qué dispositivos están vivos es lo primero al diagnosticar: una máquina que deja de enviar eventos puede estar apagada o desconectada.',
+    },
+    {
+      target: 'lab-contract',
+      title: 'Contrato del evento',
+      what: 'La estructura común de todos los eventos y la lista de tipos disponibles.',
+      why: 'Productores y consumidores deben hablar el mismo idioma; un contrato estable permite añadir máquinas o aplicaciones sin romper nada.',
+    },
+    {
+      target: 'lab-ingest',
+      title: 'Ingesta segura',
+      what: 'El endpoint HTTP alternativo exige una clave y descarta los eventId repetidos.',
+      why: 'Solo los dispositivos autorizados deben poder escribir datos de producción, y los reintentos no deben falsear los contadores.',
+    },
+    {
+      title: '¡Listo!',
+      what: 'Lanza una prueba rápida y pulsa varios eventos para comparar sus mensajes JSON.',
+      why: 'Ver el mismo dato en la máquina, en el broker y en el panel te da la imagen completa de una planta conectada.',
+    },
+  ],
+}
+
+export const dmsTour: TourDefinition = {
+  id: 'dms',
+  title: 'Plataforma DMS',
+  summary: 'MES, OEE y WMS trabajando juntos: órdenes, eficiencia y almacén.',
+  roleLabels: { operator: 'Operario', supervisor: 'Supervisor', warehouse: 'Almacén' },
+  steps: [
+    {
+      title: 'Bienvenido a la plataforma DMS',
+      what: 'Un sistema de gestión de planta con dos estaciones, órdenes de fabricación y un almacén que abastece la línea.',
+      why: 'En una fábrica real, producción, eficiencia y logística dependen unas de otras; aquí puedes verlo en minutos.',
+    },
+    {
+      target: 'dms-guide',
+      title: 'Guía rápida',
+      what: 'Una misión de cuatro pasos que se marcan solos, y escenarios de un clic como «Pedido grande».',
+      why: 'Da un objetivo concreto para explorar sin perderse entre tantas opciones.',
+    },
+    {
+      target: 'dms-controls',
+      title: 'Reloj del turno',
+      what: 'Iniciar o pausar la simulación, reiniciarla y elegir la velocidad. El reloj muestra el tiempo del turno.',
+      why: 'Un turno real dura horas; acelerar el tiempo permite ver en minutos el efecto de cada decisión.',
+    },
+    {
+      target: 'dms-roles',
+      title: 'Tres roles, tres sistemas',
+      what: 'Operario (terminal MES de la estación), Supervisor (planificación y OEE) y Almacén (WMS).',
+      why: 'Cada persona usa su parte del sistema. Los avisos entre roles muestran cómo se comunican, igual que las alertas o los mensajes de un MES real.',
+    },
+    {
+      target: 'dms-orders',
+      role: 'supervisor',
+      title: 'Órdenes de fabricación',
+      what: 'Crear órdenes (producto y cantidad) y liberarlas en una estación libre. Se muestra su progreso, piezas buenas y scrap.',
+      why: 'El MES convierte el plan en trabajo concreto. No se puede liberar una orden en una estación con paradas sin clasificar: así se garantiza que el operario registre lo ocurrido.',
+    },
+    {
+      target: 'dms-stations',
+      role: 'supervisor',
+      title: 'Estado de las estaciones',
+      what: 'Qué hace cada estación, qué orden tiene y el avance del ciclo actual.',
+      why: 'El supervisor necesita ver de un vistazo dónde hay capacidad libre y dónde hay problemas.',
+    },
+    {
+      target: 'dms-oee',
+      role: 'supervisor',
+      title: 'OEE y pérdidas',
+      what: 'El OEE de cada estación con sus tres factores y el Pareto de tiempo parado por motivo.',
+      why: 'Conecta lo que pasa en la línea con una decisión: si «Falta de material» es la barra más larga, el problema está en la logística, no en la máquina.',
+    },
+    {
+      target: 'dms-terminal',
+      role: 'operator',
+      title: 'Terminal de la estación',
+      what: 'La orden asignada, piezas buenas y scrap, cuántas piezas permite el material que queda en línea y el botón «Solicitar material» cuando falta.',
+      why: 'El operario no repone la línea él mismo: pide material y el almacén lo prepara. Mientras espera, la estación pierde disponibilidad.',
+    },
+    {
+      target: 'dms-stops',
+      role: 'operator',
+      title: 'Motivos de parada',
+      what: 'Cada parada de la estación con su mensaje y las categorías para clasificarla.',
+      why: 'Igual que en la máquina CNC: sin motivo no hay análisis de pérdidas, y la estación no puede recibir otra orden.',
+    },
+    {
+      target: 'dms-requests',
+      role: 'warehouse',
+      title: 'Solicitudes de la línea',
+      what: 'Las peticiones de material de los operarios, con cuánto tiempo llevan esperando, y el botón «Preparar y entregar».',
+      why: 'Es la conexión entre MES y WMS: cuanto más tarda el almacén, más tiempo pierde la estación.',
+    },
+    {
+      target: 'dms-stock',
+      role: 'warehouse',
+      title: 'Stock en almacén y en línea',
+      what: 'Existencias en el almacén y junto a la máquina, el punto de pedido, el picking manual y la recepción de proveedor.',
+      why: 'El punto de pedido avisa antes de quedarse sin stock. Separar almacén y línea refleja que el material tiene que moverse físicamente hasta la máquina.',
+    },
+    {
+      target: 'dms-log',
+      title: 'Registro de eventos',
+      what: 'Todo lo que ocurre en el turno, con hora: liberaciones, averías, faltas de material, solicitudes, entregas.',
+      why: 'Es la memoria del turno para entender una secuencia de problemas y comentarla en la reunión de producción.',
+    },
+    {
+      title: '¡Listo!',
+      what: 'Prueba el escenario «Pedido grande» y resuélvelo pasando por los tres roles.',
+      why: 'Así vivirás la cadena completa: la línea se vacía, el operario pide material, el almacén entrega y el supervisor analiza la pérdida.',
+    },
+  ],
+}
+
+export const tours = [cncMachineTour, iiotLabTour, dmsTour]
