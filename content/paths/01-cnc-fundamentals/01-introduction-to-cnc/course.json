@@ -1,8 +1,8 @@
 {
   "slug": "introduction-to-cnc",
-  "title": "Introducción al CNC",
-  "description": "Qué es el control numérico, qué máquinas existen, cómo se orientan sus ejes y cómo se trabaja con seguridad.",
+  "title": "Introduction to CNC",
+  "description": "What numerical control is, which machines exist, how their axes are oriented and how to work safely.",
   "order": 1,
   "estimatedMinutes": 35,
-  "level": "Principiante"
+  "level": "Beginner"
 }

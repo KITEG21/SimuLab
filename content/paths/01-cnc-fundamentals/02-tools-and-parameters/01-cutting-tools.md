@@ -1,54 +1,54 @@
 ---
 slug: cutting-tools
-title: Herramientas de mecanizado
-summary: Materiales, geometrías, recubrimientos y desgaste.
+title: Cutting tools
+summary: Materials, geometries, coatings and wear.
 order: 1
 minutes: 9
 ---
 
-## La herramienta correcta
+## The right tool
 
-La herramienta determina la calidad superficial, la productividad y el coste por pieza. Dos materiales dominan el mecanizado:
+The tool determines surface quality, productivity and cost per part. Two materials dominate machining:
 
-### Acero rápido (HSS)
+### High-speed steel (HSS)
 
-Tenaz y económico. Se usa en brocas, machos de roscar y trabajos a baja velocidad. Pierde dureza por encima de unos 550–600 °C, así que admite velocidades de corte bajas.
+Tough and inexpensive. It is used for drills, taps and low-speed work. It loses hardness above roughly 550–600 °C, so it only tolerates low cutting speeds.
 
-### Metal duro (carburo de tungsteno)
+### Carbide (tungsten carbide)
 
-Mucho más duro y resistente al calor: admite velocidades de corte varias veces mayores que el HSS. Es más frágil ante impactos y vibraciones, por lo que exige una máquina y una sujeción rígidas. Es el material habitual de las plaquitas y de las fresas enterizas modernas.
+Much harder and more heat resistant: it tolerates cutting speeds several times higher than HSS. It is more brittle under impacts and vibration, so it needs a rigid machine and rigid workholding. It is the usual material for inserts and modern solid end mills.
 
-### Geometría y recubrimientos
+### Geometry and coatings
 
-- **Número de filos**: más filos permiten más avance por minuto, pero dejan menos espacio para la viruta. En aluminio se usan 2–3 filos; en acero, 4 o más.
-- **Ángulo de hélice**: ayuda a evacuar la viruta y suaviza la entrada del filo.
-- **Recubrimientos** (TiN, TiAlN, AlCrN, DLC): reducen fricción y desgaste. TiAlN funciona bien en acero en seco; DLC en aluminio.
-- **Radio de punta**: un radio mayor mejora el acabado y la resistencia del filo, pero aumenta las fuerzas y la tendencia a vibrar.
+- **Number of flutes**: more flutes allow more feed per minute but leave less room for the chip. Aluminium uses 2–3 flutes; steel, 4 or more.
+- **Helix angle**: helps evacuate the chip and softens the edge entry.
+- **Coatings** (TiN, TiAlN, AlCrN, DLC): reduce friction and wear. TiAlN works well on steel when cutting dry; DLC on aluminium.
+- **Nose radius**: a larger radius improves the finish and the strength of the edge, but increases the forces and the tendency to vibrate.
 
-### Desgaste y vida útil
+### Wear and tool life
 
-El filo se desgasta por abrasión, adhesión (filo recrecido), difusión a alta temperatura y astillado. Las señales de desgaste son **más vibración y ruido, más carga en el husillo, más temperatura, peor acabado y cotas que se desvían**.
+The edge wears through abrasion, adhesion (built-up edge), diffusion at high temperature and chipping. The signs of wear are **more vibration and noise, more spindle load, more temperature, a worse finish and sizes that drift**.
 
-La vida de la herramienta depende sobre todo de la velocidad de corte. La **ecuación de Taylor** lo resume:
+Tool life depends above all on the cutting speed. **Taylor's equation** sums it up:
 
 ```text
 Vc · Tⁿ = C
 ```
 
-donde `T` es la vida en minutos y `n` vale aproximadamente 0,1–0,15 en HSS y 0,2–0,3 en metal duro. Con n = 0,25, subir Vc un 20 % reduce la vida a la mitad (1,2⁻⁴ ≈ 0,48).
+where `T` is the life in minutes and `n` is roughly 0.1–0.15 for HSS and 0.2–0.3 for carbide. With n = 0.25, raising Vc by 20 % halves the life (1.2⁻⁴ ≈ 0.48).
 
-La forma **extendida** incluye el avance: `Vc · Tⁿ · fᵃ = C`, con `a` del orden de 0,5. Como `a` es menor que 1, subir el avance consume mucha menos vida que subir la velocidad: por eso la regla de taller es *sube primero el avance y después la velocidad*.
+The **extended** form includes the feed: `Vc · Tⁿ · fᵃ = C`, with `a` around 0.5. Since `a` is less than 1, raising the feed consumes much less life than raising the speed: that is why the shop-floor rule is *raise the feed first, then the speed*.
 
-### La vida no es un número fijo
+### Tool life is not a fixed number
 
-Dos plaquitas del mismo lote no duran lo mismo: el material de la pieza varía, el amarre vibra distinto, el filo trae microdefectos. La dispersión típica es de un ±20–50 % alrededor de la vida media. Por eso cambiar "cada N piezas" obliga a quedarse corto (se tira vida útil) o a arriesgarse a la rotura, y las plantas que pueden permitírselo vigilan la **carga y la vibración** de cada herramienta.
+Two inserts from the same batch do not last the same: the workpiece material varies, the clamping vibrates differently, the edge has micro-defects. The typical spread is ±20–50 % around the average life. That is why changing tools "every N parts" forces you either to stop short (wasting useful life) or to risk breakage, and plants that can afford it monitor the **load and vibration** of each tool.
 
 ```widget
 exercise
-question: Con metal duro (n = 0,25) bajas la Vc un 10 %. ¿Cuánto dura ahora la herramienta respecto a antes? Responde en %.
+question: With carbide (n = 0.25) you lower Vc by 10 %. How long does the tool last now compared with before? Answer in %.
 answer: 152
 tolerance: 3
 unit: %
-hint: T ∝ Vc^(−1/n) = Vc⁻⁴. Calcula 0,9⁻⁴.
-solution: 0,9⁻⁴ ≈ 1,52: la herramienta dura un 52 % más (152 % de la vida inicial).
+hint: T ∝ Vc^(−1/n) = Vc⁻⁴. Calculate 0.9⁻⁴.
+solution: 0.9⁻⁴ ≈ 1.52: the tool lasts 52 % longer (152 % of the original life).
 ```

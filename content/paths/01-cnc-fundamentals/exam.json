@@ -1,253 +1,253 @@
 {
-  "title": "Examen final: Fundamentos CNC",
-  "description": "Casos de taller que mezclan máquina, herramientas, parámetros de corte y calidad. Se desbloquea al superar las evaluaciones de los tres cursos.",
+  "title": "Final exam: CNC fundamentals",
+  "description": "Shop-floor cases that mix machine, tools, cutting parameters and quality. It unlocks once you pass the assessments of all three courses.",
   "passingScore": 75,
   "timeLimitMinutes": 30,
   "questionsPerAttempt": 12,
   "questions": [
     {
-      "prompt": "Caso: un operario va a cambiar las mordazas de una fresadora. Pulsa la parada de emergencia y mete las manos en la zona de trabajo. ¿Qué ha hecho mal?",
+      "prompt": "Case: an operator is about to change the jaws on a mill. They press the emergency stop and put their hands in the work area. What did they do wrong?",
       "options": [
-        "La seta no sustituye al bloqueo y etiquetado",
-        "Debía bajar antes el override de avance",
-        "Tenía que activar el modo bloque a bloque",
-        "Nada: la seta corta toda la energía"
+        "The mushroom button does not replace lockout/tagout",
+        "They should have lowered the feed override first",
+        "They had to switch on single-block mode",
+        "Nothing: the mushroom button cuts all energy"
       ],
       "correct": 0,
-      "explanation": "Para intervenir hay que aislar y bloquear cada fuente de energía (LOTO); la parada de emergencia no impide un rearme."
+      "explanation": "To intervene you must isolate and lock out every energy source (LOTO); the emergency stop does not prevent a reset."
     },
     {
-      "prompt": "Caso: en una fresadora vertical con el cero en la cara superior, el programa manda la herramienta a Z−3. ¿Dónde está la punta?",
+      "prompt": "Case: on a vertical mill with the zero on the top face, the program sends the tool to Z−3. Where is the tip?",
       "options": [
-        "3 mm dentro del material",
-        "3 mm por encima de la pieza",
-        "En la cara superior de la pieza",
-        "Depende de si está en G91"
+        "3 mm inside the material",
+        "3 mm above the part",
+        "On the top face of the part",
+        "It depends on whether G91 is on"
       ],
       "correct": 0,
-      "explanation": "Z+ aleja la herramienta de la pieza; con Z0 en la cara superior, cualquier Z negativa está dentro del material (en absoluto)."
+      "explanation": "Z+ moves the tool away from the part; with Z0 on the top face, any negative Z is inside the material (in absolute)."
     },
     {
-      "prompt": "Caso: tras un cambio de serie, la herramienta se queda 50 mm por encima de la pieza en todas las pasadas, pero la forma es correcta. ¿Causa más probable?",
+      "prompt": "Case: after a changeover, the tool stays 50 mm above the part on every pass, but the shape is correct. Most likely cause?",
       "options": [
-        "Corrector de longitud o cero Z mal registrado",
-        "Velocidad de corte demasiado alta para el material",
-        "Programa ejecutado en G91 en lugar de en G90",
-        "Desgaste avanzado del filo de la herramienta"
+        "Length offset or Z zero recorded wrongly",
+        "Cutting speed too high for the material",
+        "Program run in G91 instead of G90",
+        "Advanced wear of the cutting edge"
       ],
       "correct": 0,
-      "explanation": "Un desplazamiento constante en Z con la forma intacta apunta a la referencia de longitud o al cero de pieza en Z."
+      "explanation": "A constant offset in Z with the shape intact points to the length reference or to the work zero in Z."
     },
     {
-      "prompt": "Caso: un torno programado en diámetro pasa de X52 a X46 en una pasada. ¿Qué profundidad de corte da la plaquita?",
+      "prompt": "Case: a lathe programmed in diameter goes from X52 to X46 in one pass. What depth of cut does the insert take?",
       "options": [
-        "3 mm por el radio",
-        "6 mm por el radio",
-        "1,5 mm por el radio",
-        "46 mm por el radio"
+        "3 mm on the radius",
+        "6 mm on the radius",
+        "1.5 mm on the radius",
+        "46 mm on the radius"
       ],
       "correct": 0,
-      "explanation": "(52 − 46) / 2 = 3 mm: X es diámetro."
+      "explanation": "(52 − 46) / 2 = 3 mm: X is a diameter."
     },
     {
-      "prompt": "Caso: en acero, una fresa de HSS dura muy poco y sale azulada, mientras la de metal duro trabaja bien con los mismos datos. ¿Qué ocurre?",
+      "prompt": "Case: in steel, an HSS end mill lasts very little and comes out blue, while a carbide one works fine with the same data. What is happening?",
       "options": [
-        "La Vc supera lo que admite el HSS",
-        "El HSS es más frágil ante impactos",
-        "El metal duro necesita más avance",
-        "El refrigerante ataca al HSS"
+        "Vc exceeds what HSS can take",
+        "HSS is more brittle under impacts",
+        "Carbide needs more feed",
+        "The coolant attacks the HSS"
       ],
       "correct": 0,
-      "explanation": "El HSS pierde dureza por encima de unos 550–600 °C; admite velocidades de corte mucho más bajas que el metal duro."
+      "explanation": "HSS loses hardness above roughly 550–600 °C; it tolerates much lower cutting speeds than carbide."
     },
     {
-      "prompt": "Caso: el ciclo es lento y quieres acortarlo sin perder vida de herramienta ni salirte del acabado del plano. ¿Por dónde empiezas?",
+      "prompt": "Case: the cycle is slow and you want to shorten it without losing tool life or leaving the drawing's finish. Where do you start?",
       "options": [
-        "Subir el avance hasta el límite de Ra",
-        "Subir la Vc al máximo del catálogo",
-        "Duplicar la profundidad de pasada",
-        "Cambiar a una fresa de menos filos"
+        "Raise the feed up to the Ra limit",
+        "Raise Vc to the catalogue maximum",
+        "Double the depth of cut",
+        "Switch to a cutter with fewer flutes"
       ],
       "correct": 0,
-      "explanation": "Por Taylor extendido la vida cae mucho más con la velocidad que con el avance; el avance lo limita la rugosidad."
+      "explanation": "Under extended Taylor, life falls much more with speed than with feed; roughness is what limits the feed."
     },
     {
-      "prompt": "Caso: con f = 0,15 mm/rev el Ra medido es 1,0 µm y el plano pide Ra ≤ 1,6. ¿Puedes subir a f = 0,2?",
+      "prompt": "Case: with f = 0.15 mm/rev the measured Ra is 1.0 µm and the drawing asks for Ra ≤ 1.6. Can you go up to f = 0.2?",
       "options": [
-        "No: Ra subiría a unos 1,8 µm",
-        "Sí: Ra crece solo un 33 %",
-        "Sí: el avance no afecta a Ra",
-        "No: Ra se dispararía a 4 µm"
+        "No: Ra would rise to about 1.8 µm",
+        "Yes: Ra only grows by 33 %",
+        "Yes: the feed does not affect Ra",
+        "No: Ra would shoot up to 4 µm"
       ],
       "correct": 0,
-      "explanation": "Ra crece con f²: 1,0 · (0,2/0,15)² ≈ 1,78 µm, por encima de 1,6. Hay que quedarse por debajo de f ≈ 0,19."
+      "explanation": "Ra grows with f²: 1.0 · (0.2/0.15)² ≈ 1.78 µm, above 1.6. You have to stay below f ≈ 0.19."
     },
     {
-      "prompt": "Caso: en un lote de torneado exterior el diámetro crece 3 µm cada 20 piezas y se acerca al límite superior. ¿Qué haces sin parar la serie?",
+      "prompt": "Case: in an outside turning batch the diameter grows 3 µm every 20 parts and approaches the upper limit. What do you do without stopping the series?",
       "options": [
-        "Ajustar el corrector de desgaste en X",
-        "Cambiar el programa CNC",
-        "Bajar el override de avance al 50 %",
-        "Ampliar la tolerancia del plano"
+        "Adjust the wear offset in X",
+        "Change the CNC program",
+        "Lower the feed override to 50 %",
+        "Widen the tolerance on the drawing"
       ],
       "correct": 0,
-      "explanation": "Es la deriva típica por desgaste: se compensa con el corrector de desgaste y, a su tiempo, se cambia la plaquita."
+      "explanation": "This is the typical wear drift: it is compensated with the wear offset and, in due course, the insert is changed."
     },
     {
-      "prompt": "Caso: un proceso tiene Cp = 2,1 y Cpk = 0,9. ¿Qué acción mejora más el Cpk?",
+      "prompt": "Case: a process has Cp = 2.1 and Cpk = 0.9. Which action improves Cpk the most?",
       "options": [
-        "Centrar la media corrigiendo el desgaste",
-        "Comprar un instrumento más preciso",
-        "Reducir la dispersión cambiando de máquina",
-        "Aumentar el muestreo de piezas"
+        "Centre the mean by correcting the wear",
+        "Buy a more precise instrument",
+        "Reduce the spread by changing machines",
+        "Sample more parts"
       ],
       "correct": 0,
-      "explanation": "Cp alto con Cpk bajo: la dispersión cabe de sobra, pero la media está desplazada. Centrarla sube el Cpk hacia el Cp."
+      "explanation": "High Cp with low Cpk: the spread fits easily, but the mean is shifted. Centring it raises Cpk towards Cp."
     },
     {
-      "prompt": "Caso: hay que controlar 12 ±0,01 mm en un diámetro. ¿Qué instrumento eliges según la regla 10:1?",
+      "prompt": "Case: you have to check 12 ±0.01 mm on a diameter. Which instrument do you choose under the 10:1 rule?",
       "options": [
-        "Micrómetro de 0,001 mm",
-        "Calibre digital de 0,01 mm",
-        "Calibre de 0,02 mm",
-        "Comparador de 0,01 mm"
+        "A 0.001 mm micrometer",
+        "A 0.01 mm digital caliper",
+        "A 0.02 mm caliper",
+        "A 0.01 mm dial indicator"
       ],
       "correct": 0,
-      "explanation": "Tolerancia total 0,02 mm → resolución de 0,002 mm o mejor."
+      "explanation": "Total tolerance 0.02 mm → resolution of 0.002 mm or better."
     },
     {
-      "prompt": "Caso: mides una pieza de acero de 300 mm recién salida de la máquina a 32 °C y da 12 µm más de la cota. ¿Qué haces?",
+      "prompt": "Case: you measure a 300 mm steel part straight off the machine at 32 °C and it reads 12 µm over size. What do you do?",
       "options": [
-        "Esperar a que llegue a 20 °C y medir de nuevo",
-        "Corregir el programa en −12 µm para compensar",
-        "Rechazar la pieza por estar fuera de su cota",
-        "Cambiar a un instrumento con mejor resolución"
+        "Wait for it to reach 20 °C and measure again",
+        "Correct the program by −12 µm to compensate",
+        "Reject the part for being out of tolerance",
+        "Switch to an instrument with better resolution"
       ],
       "correct": 0,
-      "explanation": "Con α ≈ 11,5 µm/m·K, 300 mm a +12 °C crecen unos 41 µm: la medida en caliente no es válida."
+      "explanation": "With α ≈ 11.5 µm/m·K, 300 mm at +12 °C grows about 41 µm: a hot measurement is not valid."
     },
     {
-      "prompt": "Caso: un eje g6 debe deslizar dentro de un agujero H7, pero monta con apriete. ¿Qué es lo primero que compruebas?",
+      "prompt": "Case: a g6 shaft should slide inside an H7 hole, but it assembles with interference. What do you check first?",
       "options": [
-        "Que ambos diámetros estén en su zona ISO",
-        "Que el material del eje sea el correcto",
-        "Que el plano diga H7/p6",
-        "Que la máquina esté en G90"
+        "That both diameters are in their ISO zone",
+        "That the shaft material is the right one",
+        "That the drawing says H7/p6",
+        "That the machine is in G90"
       ],
       "correct": 0,
-      "explanation": "H7/g6 siempre da juego si las dos piezas están en tolerancia: una de ellas está fuera."
+      "explanation": "H7/g6 always gives clearance if both parts are in tolerance: one of them is out."
     },
     {
-      "prompt": "Caso: dos operarios miden la misma pieza con el mismo micrómetro y difieren en 8 µm sobre una tolerancia de 20 µm. ¿Qué indica?",
+      "prompt": "Case: two operators measure the same part with the same micrometer and differ by 8 µm on a 20 µm tolerance. What does it show?",
       "options": [
-        "El sistema de medida aporta demasiada variación",
-        "La pieza está claramente fuera de su tolerancia",
-        "El micrómetro no tiene resolución suficiente",
-        "La máquina no es capaz de mantener la cota"
+        "The measuring system adds too much variation",
+        "The part is clearly out of its tolerance",
+        "The micrometer lacks enough resolution",
+        "The machine cannot hold the dimension"
       ],
       "correct": 0,
-      "explanation": "Es un problema de reproducibilidad: un estudio R&R lo cuantificaría antes de juzgar el proceso."
+      "explanation": "It is a reproducibility problem: a gauge R&R study would quantify it before judging the process."
     },
     {
-      "prompt": "Caso: una fresa en aluminio deja virutas soldadas en el filo y el acabado empeora. ¿Qué cambio ayuda más?",
+      "prompt": "Case: an end mill in aluminium leaves chips welded to the edge and the finish gets worse. Which change helps the most?",
       "options": [
-        "Herramienta de 2–3 filos con DLC",
-        "Más filos para repartir la carga",
-        "Recubrimiento TiAlN y corte en seco",
-        "Bajar la Vc a la mitad"
+        "A 2–3 flute tool with DLC",
+        "More flutes to share the load",
+        "TiAlN coating and dry cutting",
+        "Halving the Vc"
       ],
       "correct": 0,
-      "explanation": "Filo recrecido en aluminio: menos filos para evacuar viruta y un recubrimiento de baja adherencia."
+      "explanation": "Built-up edge in aluminium: fewer flutes to evacuate the chip and a low-adhesion coating."
     },
     {
-      "prompt": "Caso: al fresar con un husillo de bolas sin holgura, el acabado es mejor en un sentido de avance que en otro. ¿Qué sentido aprovechas?",
+      "prompt": "Case: milling with a backlash-free ball screw, the finish is better in one feed direction than the other. Which direction do you use?",
       "options": [
-        "Concordancia: viruta gruesa a fina",
-        "Oposición: viruta fina a gruesa",
-        "Da igual con husillo de bolas",
-        "El que reduzca las rpm"
+        "Climb: thick to thin chip",
+        "Conventional: thin to thick chip",
+        "It makes no difference with ball screws",
+        "Whichever lowers the rpm"
       ],
       "correct": 0,
-      "explanation": "En concordancia el filo no roza al entrar: mejor acabado y más vida. Con M03, G41 lo produce."
+      "explanation": "In climb milling the edge does not rub on entry: better finish and longer life. With M03, G41 produces it."
     },
     {
-      "prompt": "Caso: la máquina solo llega a 6000 rpm y la fresa de Ø6 pide Vc = 150 m/min. ¿Qué pasa?",
+      "prompt": "Case: the machine only reaches 6000 rpm and the Ø6 end mill calls for Vc = 150 m/min. What happens?",
       "options": [
-        "Trabajas a unos 113 m/min, por debajo",
-        "El control eleva las rpm a 7958",
-        "La Vc se mantiene y baja el avance",
-        "La máquina da alarma y para"
+        "You cut at about 113 m/min, below it",
+        "The control raises the rpm to 7958",
+        "Vc is kept and the feed drops",
+        "The machine alarms and stops"
       ],
       "correct": 0,
-      "explanation": "n ideal ≈ 7958 rpm; limitada a 6000, Vc = π · 6 · 6000 / 1000 ≈ 113 m/min."
+      "explanation": "Ideal n ≈ 7958 rpm; capped at 6000, Vc = π · 6 · 6000 / 1000 ≈ 113 m/min."
     },
     {
-      "prompt": "Caso: el programa está simulado y la primera pieza sale bien. ¿Qué falta antes de liberar la serie?",
+      "prompt": "Case: the program has been simulated and the first part comes out fine. What is missing before releasing the series?",
       "options": [
-        "Medir la primera pieza completa frente al plano",
-        "Repetir la simulación completa del programa",
-        "Subir los overrides al 120 % para la serie",
-        "Nada: si la pieza sale bien, ya está validada"
+        "Measuring the whole first part against the drawing",
+        "Running the full program simulation again",
+        "Raising the overrides to 120 % for the series",
+        "Nothing: if the part comes out fine, it is valid"
       ],
       "correct": 0,
-      "explanation": "«Sale bien» no basta: la inspección de primer artículo mide todas las características."
+      "explanation": "“Comes out fine” is not enough: first article inspection measures every characteristic."
     },
     {
-      "prompt": "Caso: la vibración del husillo sube y la carga también, aunque los parámetros no han cambiado. ¿Qué es lo más probable?",
+      "prompt": "Case: spindle vibration goes up and so does the load, even though the parameters have not changed. What is most likely?",
       "options": [
-        "La herramienta se está desgastando",
-        "El material es más blando de lo previsto",
-        "La temperatura del taller ha bajado",
-        "El programa tiene un error de cota"
+        "The tool is wearing out",
+        "The material is softer than expected",
+        "The workshop temperature has dropped",
+        "The program has a dimension error"
       ],
       "correct": 0,
-      "explanation": "Desgaste: más fuerzas, vibración, carga y temperatura, y peor acabado."
+      "explanation": "Wear: more forces, vibration, load and temperature, and a worse finish."
     },
     {
-      "prompt": "Caso: con metal duro (n = 0,25) subes la Vc un 20 % para acabar antes. ¿Qué pasa con la vida de la herramienta?",
+      "prompt": "Case: with carbide (n = 0.25) you raise Vc by 20 % to finish sooner. What happens to tool life?",
       "options": [
-        "Se queda en algo menos de la mitad",
-        "Baja un 20 %",
-        "Baja un 4 %",
-        "No cambia si el avance es el mismo"
+        "It drops to a little under half",
+        "It drops by 20 %",
+        "It drops by 4 %",
+        "It does not change if the feed is the same"
       ],
       "correct": 0,
-      "explanation": "T ∝ Vc⁻⁴: 1,2⁻⁴ ≈ 0,48."
+      "explanation": "T ∝ Vc⁻⁴: 1.2⁻⁴ ≈ 0.48."
     },
     {
-      "prompt": "Caso: el plano indica una perpendicularidad de 0,02 mm entre dos caras, y el calibre da cotas correctas. ¿Está validada la pieza?",
+      "prompt": "Case: the drawing calls for 0.02 mm perpendicularity between two faces, and the caliper gives correct sizes. Is the part validated?",
       "options": [
-        "No: la perpendicularidad se mide aparte",
-        "Sí: si las cotas cuadran, la forma también",
-        "Sí, si las cotas están centradas",
-        "No: hace falta repetir con el calibre"
+        "No: perpendicularity is measured separately",
+        "Yes: if the sizes match, so does the form",
+        "Yes, if the sizes are centred",
+        "No: it has to be repeated with the caliper"
       ],
       "correct": 0,
-      "explanation": "Las tolerancias geométricas controlan forma y orientación; necesitan su propio método (comparador, MMC)."
+      "explanation": "Geometric tolerances control form and orientation; they need their own method (dial indicator, CMM)."
     },
     {
       "generator": "rpm",
-      "description": "Velocidad del husillo a partir de Vc y diámetro"
+      "description": "Spindle speed from Vc and diameter"
     },
     {
       "generator": "table-feed",
-      "description": "Avance de mesa"
+      "description": "Table feed"
     },
     {
       "generator": "taylor",
-      "description": "Vida de la herramienta tras subir la Vc"
+      "description": "Tool life after raising Vc"
     },
     {
       "generator": "cpk",
-      "description": "Capacidad de un proceso descentrado"
+      "description": "Capability of an off-centre process"
     },
     {
       "generator": "lathe-depth",
-      "description": "Profundidad de corte en torno en diámetro"
+      "description": "Depth of cut on a diameter-programmed lathe"
     },
     {
       "generator": "thermal",
-      "description": "Dilatación térmica al medir"
+      "description": "Thermal expansion when measuring"
     }
   ]
 }

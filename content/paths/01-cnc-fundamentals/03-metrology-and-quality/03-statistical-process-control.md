@@ -1,59 +1,59 @@
 ---
 slug: statistical-process-control
-title: Primera pieza y control estadístico
-summary: Cp, Cpk y cómo detectar que el proceso se desvía.
+title: First article and statistical control
+summary: Cp, Cpk and how to tell that the process is drifting.
 order: 3
 minutes: 13
 ---
 
-## Del primer artículo a la serie
+## From the first article to series production
 
-### Inspección de primer artículo
+### First article inspection
 
-Antes de liberar la serie se mide **completamente** la primera pieza frente al plano. Si algo está fuera, se corrige (corrector de herramienta, offset, programa) y se vuelve a medir. Solo entonces se produce.
+Before releasing the series, the first part is measured **completely** against the drawing. If anything is out, it is corrected (tool offset, work offset, program) and measured again. Only then does production start.
 
-### Variación y capacidad
+### Variation and capability
 
-Ningún proceso es perfectamente repetible: las medidas se reparten alrededor de una media μ con una desviación típica σ. Dos índices comparan esa variación con la tolerancia:
-
-```text
-Cp  = (LSE − LIE) / (6σ)
-Cpk = mín(LSE − μ, μ − LIE) / (3σ)
-```
-
-- **Cp** mide si el proceso *cabe* en la tolerancia.
-- **Cpk** mide si además está *centrado*. Cp alto con Cpk bajo significa un proceso estrecho pero desplazado hacia un límite.
-- Un valor habitual de aceptación en automoción es **Cpk ≥ 1,33**.
-
-### Ejemplo resuelto
-
-Cota 30 ±0,03 mm. El proceso tiene media 30,012 mm y σ = 0,004 mm.
+No process is perfectly repeatable: the measurements spread around a mean μ with a standard deviation σ. Two indices compare that variation with the tolerance:
 
 ```text
-Cp  = 0,06 / (6 · 0,004)              = 2,50
-Cpk = mín(30,03 − 30,012, 30,012 − 29,97) / (3 · 0,004)
-    = mín(0,018, 0,042) / 0,012        = 1,50
+Cp  = (USL − LSL) / (6σ)
+Cpk = min(USL − μ, μ − LSL) / (3σ)
 ```
 
-El proceso es muy estrecho (Cp 2,5), pero está desplazado hacia el límite superior. Corrigiendo el desgaste en −0,012 mm la media vuelve al nominal y Cpk sube a 2,5.
+- **Cp** measures whether the process *fits* within the tolerance.
+- **Cpk** also measures whether it is *centred*. A high Cp with a low Cpk means a narrow process shifted towards one limit.
+- A common acceptance value in automotive is **Cpk ≥ 1.33**.
+
+### Worked example
+
+Dimension 30 ±0.03 mm. The process has a mean of 30.012 mm and σ = 0.004 mm.
+
+```text
+Cp  = 0.06 / (6 · 0.004)              = 2.50
+Cpk = min(30.03 − 30.012, 30.012 − 29.97) / (3 · 0.004)
+    = min(0.018, 0.042) / 0.012        = 1.50
+```
+
+The process is very narrow (Cp 2.5) but shifted towards the upper limit. Correcting the wear offset by −0.012 mm brings the mean back to nominal and Cpk rises to 2.5.
 
 ```widget
 exercise
-question: Cota 20 ±0,02 mm, σ = 0,005 mm, media 20,010 mm. ¿Cuánto vale Cpk?
+question: Dimension 20 ±0.02 mm, σ = 0.005 mm, mean 20.010 mm. What is Cpk?
 answer: 0.67
 tolerance: 2
 unit: 
-hint: Cpk = mín(LSE − μ, μ − LIE) / 3σ.
-solution: mín(0,010, 0,030) / 0,015 ≈ 0,67: el proceso fabricará piezas fuera de tolerancia.
+hint: Cpk = min(USL − μ, μ − LSL) / 3σ.
+solution: min(0.010, 0.030) / 0.015 ≈ 0.67: the process will make out-of-tolerance parts.
 ```
 
-### Deriva por desgaste de herramienta
+### Drift caused by tool wear
 
-El desgaste no aumenta la dispersión de golpe: **desplaza la media**. En un torneado exterior el diámetro crece poco a poco a medida que el filo se gasta, hasta salirse de tolerancia. Las respuestas típicas son:
+Wear does not suddenly increase the spread: it **shifts the mean**. In outside turning the diameter grows little by little as the edge wears, until it leaves the tolerance. The typical responses are:
 
-1. Corregir el **corrector de desgaste** de la herramienta en el control.
-2. Cambiar la herramienta antes del final de su vida (por número de piezas o por vigilancia de carga y vibración).
+1. Adjust the tool's **wear offset** on the control.
+2. Change the tool before the end of its life (by part count or by monitoring load and vibration).
 
-### En la planta virtual
+### In the virtual plant
 
-El perfil **deriva de calidad** reproduce este efecto: el scrap crece con el desgaste. La vibración del husillo es tu indicador adelantado; cambiar la herramienta a tiempo cuesta unos segundos de disponibilidad y ahorra muchas piezas malas.
+The **quality drift** profile reproduces this effect: scrap grows with wear. Spindle vibration is your leading indicator; changing the tool in time costs a few seconds of availability and saves many bad parts.

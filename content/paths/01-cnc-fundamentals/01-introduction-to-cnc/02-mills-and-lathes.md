@@ -1,35 +1,35 @@
 ---
 slug: mills-and-lathes
-title: Fresadoras y tornos
-summary: Dos familias de máquinas, dos formas de arrancar viruta.
+title: Mills and lathes
+summary: Two families of machines, two ways of removing chips.
 order: 2
 minutes: 5
 ---
 
-## Fresado y torneado
+## Milling and turning
 
-Las dos máquinas CNC más comunes son la **fresadora** (o centro de mecanizado) y el **torno**. Se diferencian en qué elemento gira.
+The two most common CNC machines are the **mill** (or machining centre) and the **lathe**. They differ in which element rotates.
 
-### Fresadora
+### Mill
 
-La pieza está sujeta a la mesa; la herramienta gira y se desplaza. Permite planear superficies y mecanizar ranuras, cajeras, contornos y taladros.
+The part is clamped to the table; the tool rotates and moves. It can face surfaces and machine slots, pockets, contours and holes.
 
-- Herramienta: fresa de uno o varios filos, broca, macho de roscar.
-- Movimiento de corte: rotación de la herramienta.
-- Operaciones típicas: planeado, contorneado, cajeado, taladrado, roscado.
+- Tool: single- or multi-flute end mill, drill, tap.
+- Cutting motion: rotation of the tool.
+- Typical operations: facing, contouring, pocketing, drilling, tapping.
 
-### Torno
+### Lathe
 
-La pieza gira sujeta en el plato; la herramienta (normalmente una plaquita intercambiable) avanza. Se usa para piezas de revolución: ejes, casquillos, roscas y conos.
+The part rotates, held in the chuck; the tool (usually an indexable insert) feeds. It is used for round parts: shafts, bushings, threads and tapers.
 
-- Herramienta: plaquita de torneado, broca axial, herramienta de ranurar o de roscar.
-- Movimiento de corte: rotación de la pieza.
-- Operaciones típicas: cilindrado, refrentado, ranurado, roscado, taladrado axial.
+- Tool: turning insert, axial drill, grooving or threading tool.
+- Cutting motion: rotation of the part.
+- Typical operations: turning, facing, grooving, threading, axial drilling.
 
-### Ejes adicionales
+### Additional axes
 
-Un cuarto eje (A, giratorio alrededor de X) permite mecanizar varias caras sin desmontar la pieza; las máquinas de 5 ejes orientan además la herramienta. Los tornos con herramienta motorizada y eje C pueden fresar y taladrar fuera del eje.
+A fourth axis (A, rotating around X) lets you machine several faces without unclamping the part; 5-axis machines can also tilt the tool. Lathes with live tooling and a C axis can mill and drill off-centre.
 
-### En la planta virtual
+### In the virtual plant
 
-Hay dos fresadoras (una de ellas con cuarto eje) y un torno. Cada una tiene su propio tiempo de ciclo ideal, que es la referencia del rendimiento en el OEE.
+There are two mills (one of them with a fourth axis) and a lathe. Each has its own ideal cycle time, which is the performance reference in OEE.

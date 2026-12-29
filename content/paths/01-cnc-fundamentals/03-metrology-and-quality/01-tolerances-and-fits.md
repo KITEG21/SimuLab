@@ -1,31 +1,31 @@
 ---
 slug: tolerances-and-fits
-title: Tolerancias y ajustes
-summary: Cotas, tolerancias ISO y cómo encajan dos piezas.
+title: Tolerances and fits
+summary: Dimensions, ISO tolerances and how two parts fit together.
 order: 1
 minutes: 8
 ---
 
-## Ninguna pieza mide exactamente lo que dice el plano
+## No part measures exactly what the drawing says
 
-Toda cota funcional lleva una **tolerancia**: el intervalo dentro del cual la pieza es válida. Una pieza "mala" (scrap) es la que queda fuera de ese intervalo en alguna característica.
+Every functional dimension carries a **tolerance**: the range within which the part is acceptable. A "bad" part (scrap) is one that falls outside that range on some characteristic.
 
-### Formas de indicarla
+### Ways of specifying it
 
-- **Desviaciones explícitas**: `25 ±0,02` o `25 +0,05/0`.
-- **Tolerancias ISO 286** (agujero-eje): `Ø20 H7`, `Ø20 g6`. La letra indica la posición respecto a la cota nominal y el número, el **grado IT** (amplitud). Para Ø20, IT7 son 21 µm.
-- **Tolerancias generales** (ISO 2768-m, por ejemplo): se aplican a las cotas que no llevan tolerancia propia.
-- **Tolerancias geométricas** (ISO 1101): planitud, perpendicularidad, posición, concentricidad… Controlan la forma y la orientación, no solo el tamaño.
+- **Explicit deviations**: `25 ±0.02` or `25 +0.05/0`.
+- **ISO 286 tolerances** (hole-shaft): `Ø20 H7`, `Ø20 g6`. The letter gives the position relative to the nominal size and the number, the **IT grade** (width). For Ø20, IT7 is 21 µm.
+- **General tolerances** (ISO 2768-m, for example): apply to the dimensions that have no tolerance of their own.
+- **Geometric tolerances** (ISO 1101): flatness, perpendicularity, position, concentricity… They control form and orientation, not just size.
 
-### Ajustes
+### Fits
 
-Cuando un eje entra en un agujero, la combinación de tolerancias define el **ajuste**:
+When a shaft goes into a hole, the combination of tolerances defines the **fit**:
 
-| Ajuste | Ejemplo | Comportamiento |
+| Fit | Example | Behaviour |
 | --- | --- | --- |
-| Con juego | H7/g6 | Desliza o gira (guías, ejes de rodadura libre) |
-| De transición | H7/k6 | Puede quedar con poco juego o poco apriete |
-| Con apriete | H7/p6 | Se monta a presión o en caliente |
+| Clearance | H7/g6 | Slides or rotates (guides, free-running shafts) |
+| Transition | H7/k6 | May end up with a little clearance or a little interference |
+| Interference | H7/p6 | Pressed or shrink-fitted |
 
 ```widget
 diagram
@@ -34,14 +34,14 @@ tolerances-fits
 
 ```widget
 exercise
-question: Un agujero Ø20 H7 tiene desviación inferior 0 y una tolerancia IT7 de 21 µm. ¿Cuál es el diámetro máximo admisible?
+question: A Ø20 H7 hole has a lower deviation of 0 and an IT7 tolerance of 21 µm. What is the maximum allowed diameter?
 answer: 20.021
 tolerance: 0
 unit: mm
-hint: H significa que la cota mínima es la nominal; suma la tolerancia en mm.
-solution: 20 + 0,021 = 20,021 mm (el mínimo es 20,000 mm).
+hint: H means the minimum size is the nominal one; add the tolerance in mm.
+solution: 20 + 0.021 = 20.021 mm (the minimum is 20.000 mm).
 ```
 
-### Por qué importa en el CNC
+### Why it matters on CNC
 
-Una tolerancia de ±0,01 mm obliga a controlar el desgaste de la herramienta, la temperatura de la máquina y la medición. Una de ±0,2 mm, no. Pedir más precisión de la necesaria encarece la pieza sin mejorarla.
+A tolerance of ±0.01 mm forces you to control tool wear, machine temperature and measurement. One of ±0.2 mm does not. Asking for more precision than needed makes the part more expensive without making it better.

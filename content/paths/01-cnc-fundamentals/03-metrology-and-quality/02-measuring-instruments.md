@@ -1,55 +1,55 @@
 ---
 slug: measuring-instruments
-title: Instrumentos de medida
-summary: Calibre, micrómetro, comparador y la regla 10:1.
+title: Measuring instruments
+summary: Caliper, micrometer, dial indicator and the 10:1 rule.
 order: 2
 minutes: 10
 ---
 
-## Medir bien antes de corregir
+## Measure well before you correct
 
-### Instrumentos habituales en taller
+### Common shop-floor instruments
 
-| Instrumento | Resolución típica | Uso |
+| Instrument | Typical resolution | Use |
 | --- | --- | --- |
-| Calibre (pie de rey) | 0,02–0,01 mm | Medidas exteriores, interiores y profundidades rápidas |
-| Micrómetro | 0,01–0,001 mm | Diámetros y espesores con tolerancias estrechas |
-| Comparador / reloj | 0,01–0,001 mm | Desviaciones relativas, centrado, planitud |
-| Calibres pasa/no pasa | — | Control rápido en serie |
-| Máquina de medir por coordenadas (MMC) | ≈ 0,001 mm | Geometría completa y tolerancias geométricas |
+| Caliper (vernier) | 0.02–0.01 mm | Quick outside, inside and depth measurements |
+| Micrometer | 0.01–0.001 mm | Diameters and thicknesses with tight tolerances |
+| Dial indicator | 0.01–0.001 mm | Relative deviations, centring, flatness |
+| Go/no-go gauges | — | Fast checks in series production |
+| Coordinate measuring machine (CMM) | ≈ 0.001 mm | Full geometry and geometric tolerances |
 
-### Regla 10:1
+### The 10:1 rule
 
-Como regla práctica, la resolución del instrumento debe ser al menos **diez veces menor que la tolerancia** que se controla. Para `25 ±0,02` (0,04 mm de tolerancia) hace falta un instrumento de 0,004 mm o mejor: un micrómetro de 0,001 mm, no un calibre de 0,01 mm.
+As a rule of thumb, the resolution of the instrument should be at least **ten times smaller than the tolerance** being checked. For `25 ±0.02` (0.04 mm of tolerance) you need an instrument of 0.004 mm or better: a 0.001 mm micrometer, not a 0.01 mm caliper.
 
-### Fuentes de error
+### Sources of error
 
-- **Temperatura**: la referencia es 20 °C (ISO 1). Una pieza de acero de 100 mm crece unos 11 µm por cada 10 °C.
-- **Fuerza de medición y operador**: dos personas pueden medir distinto. Los estudios **R&R** cuantifican la repetibilidad y la reproducibilidad del sistema de medida.
-- **Calibración**: los instrumentos se verifican periódicamente contra patrones trazables.
+- **Temperature**: the reference is 20 °C (ISO 1). A 100 mm steel part grows about 11 µm for every 10 °C.
+- **Measuring force and operator**: two people can measure differently. **Gauge R&R** studies quantify the repeatability and reproducibility of the measuring system.
+- **Calibration**: instruments are checked periodically against traceable standards.
 
-### Resolución no es exactitud
+### Resolution is not accuracy
 
-Un calibre digital que muestra 0,01 mm puede tener un error de ±0,02 mm. La pantalla dice cuántos decimales enseña, no cuántos son ciertos.
+A digital caliper that shows 0.01 mm may have an error of ±0.02 mm. The display tells you how many decimals it shows, not how many are true.
 
-### Comprueba
+### Check yourself
 
 ```widget
 exercise
-question: Una cota es 40 ±0,05 mm. Según la regla 10:1, ¿qué resolución máxima (en mm) debe tener el instrumento?
+question: A dimension is 40 ±0.05 mm. Under the 10:1 rule, what is the coarsest resolution (in mm) the instrument may have?
 answer: 0.01
 tolerance: 0
 unit: mm
-hint: Tolerancia total = 0,10 mm; divide entre 10.
-solution: 0,10 / 10 = 0,01 mm: sirve un calibre de 0,01 mm o un micrómetro.
+hint: Total tolerance = 0.10 mm; divide by 10.
+solution: 0.10 / 10 = 0.01 mm: a 0.01 mm caliper or a micrometer will do.
 ```
 
 ```widget
 exercise
-question: Mides un eje de acero de 200 mm a 28 °C. ¿Cuántos µm más largo es que a 20 °C? (α = 11,5 µm/m·K)
+question: You measure a 200 mm steel shaft at 28 °C. How many µm longer is it than at 20 °C? (α = 11.5 µm/m·K)
 answer: 18.4
 tolerance: 3
 unit: µm
-hint: ΔL = α · L · ΔT, con L en metros.
-solution: 11,5 · 0,2 · 8 = 18,4 µm.
+hint: ΔL = α · L · ΔT, with L in metres.
+solution: 11.5 · 0.2 · 8 = 18.4 µm.
 ```

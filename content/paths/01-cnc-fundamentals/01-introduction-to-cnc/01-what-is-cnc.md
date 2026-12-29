@@ -1,31 +1,31 @@
 ---
 slug: what-is-cnc
-title: ¿Qué es el CNC?
-summary: Del control manual al control numérico por ordenador.
+title: What is CNC?
+summary: From manual control to computer numerical control.
 order: 1
 minutes: 5
 ---
 
-## Control numérico por ordenador
+## Computer numerical control
 
-El **CNC** (*Computer Numerical Control*) es el sistema que gobierna el movimiento de una máquina herramienta a partir de un programa. El operario ya no gira volantes: el programa define coordenadas, velocidades y secuencias, y el controlador ejecuta la trayectoria con precisión repetible.
+**CNC** (*Computer Numerical Control*) is the system that drives the motion of a machine tool from a program. The operator no longer turns handwheels: the program defines coordinates, speeds and sequences, and the control executes the toolpath with repeatable precision.
 
-### Componentes esenciales
+### Essential components
 
-- **Controlador** (Fanuc, Siemens SINUMERIK, Heidenhain…): interpreta el programa y gobierna los servomotores.
-- **Accionamientos y husillo**: convierten las órdenes en movimiento de los ejes y giro de la herramienta o de la pieza.
-- **Sistema de medida**: encóders en los motores y, en máquinas de precisión, reglas ópticas en los ejes.
-- **Máquina herramienta**: bancada, guías, husillos de bolas, mesa, cambiador de herramientas.
-- **Programa CNC**: instrucciones (normalmente G-code ISO) que describen el proceso.
+- **Control** (Fanuc, Siemens SINUMERIK, Heidenhain…): interprets the program and drives the servo motors.
+- **Drives and spindle**: turn the commands into axis motion and rotation of the tool or the part.
+- **Measuring system**: encoders on the motors and, on precision machines, linear scales on the axes.
+- **Machine tool**: bed, guideways, ball screws, table, tool changer.
+- **CNC program**: instructions (usually ISO G-code) that describe the process.
 
-### CAD, CAM y CNC
+### CAD, CAM and CNC
 
-1. **CAD** diseña la pieza en 2D o 3D.
-2. **CAM** calcula las trayectorias de herramienta y genera el programa con un *postprocesador* específico del control.
-3. **CNC** ejecuta el programa en la máquina.
+1. **CAD** designs the part in 2D or 3D.
+2. **CAM** calculates the toolpaths and generates the program with a *post-processor* specific to the control.
+3. **CNC** runs the program on the machine.
 
-### Ventajas y contrapartida
+### Advantages and the catch
 
-Repetibilidad, tolerancias ajustadas, producción flexible y trazabilidad del proceso. La contrapartida es que un error de programación o de preparación se repite con la misma precisión: por eso la verificación previa es obligatoria.
+Repeatability, tight tolerances, flexible production and process traceability. The catch is that a programming or setup mistake is repeated with the same precision: that is why checking the program beforehand is mandatory.
 
-> Todas las máquinas de esta plataforma son virtuales. Los parámetros son didácticos y no sustituyen a los datos del fabricante ni a la formación oficial.
+> Every machine on this platform is virtual. The parameters are for teaching and do not replace manufacturer data or official training.

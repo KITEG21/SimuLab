@@ -1,77 +1,77 @@
 ---
 slug: xyz-axes
-title: Ejes X, Y y Z
-summary: Sentido de los ejes, ceros de máquina y de pieza, absoluto e incremental.
+title: X, Y and Z axes
+summary: Axis directions, machine and work zeros, absolute and incremental.
 order: 3
 minutes: 9
 ---
 
-## El sistema de coordenadas de la máquina
+## The machine coordinate system
 
-Las máquinas herramienta usan un sistema cartesiano **dextrógiro** definido en la norma ISO 841. Dos reglas lo fijan todo:
+Machine tools use a **right-handed** Cartesian system defined in ISO 841. Two rules settle everything:
 
-1. **Z es el eje del husillo.** En una fresadora vertical, Z es vertical.
-2. **El sentido positivo de cada eje es el que aleja la herramienta de la pieza.** Por eso Z+ sube y cualquier cota Z negativa (con el cero en la cara superior de la pieza) está *dentro* del material.
+1. **Z is the spindle axis.** On a vertical mill, Z is vertical.
+2. **The positive direction of each axis is the one that moves the tool away from the part.** That is why Z+ goes up and any negative Z value (with the zero on the top face of the part) is *inside* the material.
 
-En una fresadora vertical de 3 ejes:
+On a 3-axis vertical mill:
 
-- **X**: desplazamiento longitudinal (el recorrido más largo de la mesa).
-- **Y**: desplazamiento transversal.
-- **Z**: desplazamiento vertical del husillo.
+- **X**: longitudinal travel (the longest travel of the table).
+- **Y**: cross travel.
+- **Z**: vertical travel of the spindle.
 
-### Regla de la mano derecha
+### Right-hand rule
 
-Con la mano derecha, el **pulgar** señala X+, el **índice** Y+ y el **corazón** Z+ (en una fresadora vertical, hacia arriba). Es la convención que encontrarás en los manuales de máquina; sirve para no equivocar el signo de una aproximación.
+With your right hand, the **thumb** points to X+, the **index finger** to Y+ and the **middle finger** to Z+ (upwards on a vertical mill). This is the convention you will find in machine manuals; it keeps you from getting the sign of an approach wrong.
 
 ```widget
 diagram
 mill-axes
 ```
 
-### En el torno
+### On the lathe
 
-El torno trabaja en **X** (perpendicular al eje de giro) y **Z** (a lo largo del eje de giro). Z+ se aleja del plato y X+ se aleja del eje de la pieza. Casi todos los tornos programan **X en diámetro**: pasar de X40 a X36 quita 2 mm por el radio.
+The lathe works in **X** (perpendicular to the spindle axis) and **Z** (along the spindle axis). Z+ moves away from the chuck and X+ moves away from the part axis. Almost every lathe programs **X in diameter**: going from X40 to X36 removes 2 mm on the radius.
 
 ```widget
 diagram
 lathe-axes
 ```
 
-### Cero de máquina y cero de pieza
+### Machine zero and work zero
 
-- El **cero de máquina** es una referencia fija definida por el fabricante; la máquina la busca al arrancar (búsqueda de referencia).
-- El **cero de pieza** (*work offset*, G54–G59) lo elige el programador sobre la pieza: una esquina, el centro de un agujero, la cara superior. Durante la preparación se mide su posición respecto al cero de máquina y se guarda en el control.
+- The **machine zero** is a fixed reference defined by the manufacturer; the machine looks for it at start-up (homing).
+- The **work zero** (*work offset*, G54–G59) is chosen by the programmer on the part: a corner, the centre of a hole, the top face. During setup its position relative to the machine zero is measured and stored in the control.
 
 ```widget
 diagram
 machine-work-zero
 ```
 
-### Absoluto e incremental
+### Absolute and incremental
 
-- **G90 (absoluto)**: cada coordenada es una posición respecto al cero de pieza.
-- **G91 (incremental)**: cada coordenada es un desplazamiento desde la posición actual.
+- **G90 (absolute)**: each coordinate is a position relative to the work zero.
+- **G91 (incremental)**: each coordinate is a move from the current position.
 
-Confundirlos es una de las causas más frecuentes de colisión en una máquina real. (En los tornos Fanuc el incremental se escribe con las direcciones **U** y **W**, porque allí G90 es un ciclo de cilindrado.)
+Mixing them up is one of the most frequent causes of collisions on a real machine. (On Fanuc lathes incremental moves are written with the **U** and **W** addresses, because there G90 is a turning cycle.)
 
-### Comprueba
+### Check yourself
 
 ```widget
 exercise
-question: La herramienta está en X10. Se ejecuta G91 y después X25. y X-5. ¿En qué X termina?
+question: The tool is at X10. G91 is executed, followed by X25. and X-5. At which X does it end up?
 answer: 30
 tolerance: 0
 unit: mm
-hint: En G91 cada cota se suma a la posición actual.
-solution: 10 + 25 − 5 = 30: la herramienta termina en X30.
+hint: In G91 each value is added to the current position.
+solution: 10 + 25 − 5 = 30: the tool ends up at X30.
 ```
 
 ```widget
 exercise
-question: En un torno programado en diámetro pasas de X48 a X42. ¿Cuántos mm cortas por el radio?
+question: On a lathe programmed in diameter you go from X48 to X42. How many mm do you cut on the radius?
 answer: 3
 tolerance: 0
 unit: mm
-hint: X es el diámetro: la profundidad por el radio es la mitad de la diferencia.
+hint: X is the diameter: the depth on the radius is half the difference.
 solution: (48 − 42) / 2 = 3 mm.
 ```

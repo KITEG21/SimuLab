@@ -1,8 +1,8 @@
 {
   "slug": "tools-and-parameters",
-  "title": "Herramientas y parámetros de corte",
-  "description": "Elige herramienta, velocidad, avance y profundidad con criterio técnico y entiende su efecto en la vida de la herramienta.",
+  "title": "Tools and cutting parameters",
+  "description": "Choose tool, speed, feed and depth on technical grounds and understand their effect on tool life.",
   "order": 2,
   "estimatedMinutes": 45,
-  "level": "Principiante"
+  "level": "Beginner"
 }

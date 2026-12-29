@@ -1,44 +1,44 @@
 {
-  "title": "Evaluación: Introducción al CNC",
-  "description": "Máquinas, ejes, ceros y seguridad.",
+  "title": "Assessment: Introduction to CNC",
+  "description": "Machines, axes, zeros and safety.",
   "passingScore": 70,
   "timeLimitMinutes": 10,
   "questions": [
     {
-      "prompt": "¿Qué hace el controlador CNC?",
+      "prompt": "What does the CNC control do?",
       "options": [
-        "Interpreta el programa y mueve ejes y husillo",
-        "Calcula las trayectorias a partir del modelo 3D",
-        "Define la geometría de la pieza en el ordenador",
-        "Mide la pieza terminada y la acepta o la rechaza"
+        "Interprets the program and moves axes and spindle",
+        "Calculates the toolpaths from the 3D model",
+        "Defines the geometry of the part on the computer",
+        "Measures the finished part and accepts or rejects it"
       ],
       "correct": 0,
-      "explanation": "Calcular trayectorias es tarea del CAM y definir la geometría, del CAD. El controlador ejecuta el programa."
+      "explanation": "Calculating toolpaths is the job of CAM and defining the geometry is the job of CAD. The control runs the program."
     },
     {
-      "prompt": "En un torno CNC, ¿qué gira para producir el movimiento de corte?",
+      "prompt": "On a CNC lathe, what rotates to produce the cutting motion?",
       "options": [
-        "La pieza",
-        "La herramienta",
-        "La torreta portaherramientas",
-        "El contrapunto"
+        "The part",
+        "The tool",
+        "The tool turret",
+        "The tailstock"
       ],
       "correct": 0,
-      "explanation": "En el torno gira la pieza y la herramienta avanza; en la fresadora gira la herramienta."
+      "explanation": "On the lathe the part rotates and the tool feeds; on the mill the tool rotates."
     },
     {
-      "prompt": "Según ISO 841, ¿hacia dónde apunta Z+ en una fresadora vertical?",
+      "prompt": "According to ISO 841, which way does Z+ point on a vertical mill?",
       "options": [
-        "Hacia arriba, alejándose de la pieza",
-        "Hacia la mesa, entrando en la pieza",
-        "Hacia el puesto del operario",
-        "Lo decide cada programa con G54"
+        "Upwards, away from the part",
+        "Towards the table, into the part",
+        "Towards the operator station",
+        "Each program decides it with G54"
       ],
       "correct": 0,
-      "explanation": "El sentido positivo de cada eje aleja la herramienta de la pieza; las cotas Z negativas están dentro del material."
+      "explanation": "The positive direction of each axis moves the tool away from the part; negative Z values are inside the material."
     },
     {
-      "prompt": "La cara superior de la pieza es Z0 y la herramienta está en Z5. ¿Qué bloque la introduce 2 mm en el material cortando?",
+      "prompt": "The top face of the part is Z0 and the tool is at Z5. Which block takes it 2 mm into the material while cutting?",
       "options": [
         "G01 Z-2. F100.",
         "G01 Z2. F100.",
@@ -46,43 +46,43 @@
         "G01 Z3. F100."
       ],
       "correct": 0,
-      "explanation": "Z-2 está 2 mm por debajo de la cara superior. G00 no debe usarse para entrar en el material."
+      "explanation": "Z-2 is 2 mm below the top face. G00 must not be used to enter the material."
     },
     {
-      "prompt": "Antes de entrar en la zona de trabajo para un mantenimiento, ¿qué garantiza que nadie arranque la máquina?",
+      "prompt": "Before entering the work area for maintenance, what guarantees that nobody starts the machine?",
       "options": [
-        "Bloqueo y etiquetado (LOTO) de cada energía",
-        "Pulsar la parada de emergencia y avisar",
-        "Poner los overrides de avance y rápido a 0 %",
-        "Activar bloque a bloque y abrir la puerta"
+        "Lockout/tagout (LOTO) of every energy source",
+        "Pressing the emergency stop and telling others",
+        "Setting the feed and rapid overrides to 0 %",
+        "Switching on single block and opening the door"
       ],
       "correct": 0,
-      "explanation": "La seta puede rearmarla otra persona; el LOTO aísla la energía con un candado personal."
+      "explanation": "Someone else can reset the mushroom button; LOTO isolates the energy with a personal padlock."
     },
     {
-      "prompt": "¿Qué diferencia al cero de pieza (G54) del cero de máquina?",
+      "prompt": "What sets the work zero (G54) apart from the machine zero?",
       "options": [
-        "Se mide en la preparación sobre la pieza",
-        "Lo fija el fabricante y nunca cambia",
-        "Coincide con la posición de cambio de herramienta",
-        "El control lo recalcula en cada bloque del programa"
+        "It is measured on the part during setup",
+        "The manufacturer sets it and it never changes",
+        "It matches the tool change position",
+        "The control recalculates it in every block"
       ],
       "correct": 0,
-      "explanation": "El cero de máquina es fijo; el de pieza depende del amarre y se registra en G54–G59."
+      "explanation": "The machine zero is fixed; the work zero depends on the clamping and is stored in G54–G59."
     },
     {
-      "prompt": "¿Qué afirmación sobre la parada de emergencia es correcta?",
+      "prompt": "Which statement about the emergency stop is correct?",
       "options": [
-        "Es una parada de categoría 0 o 1 y se prueba periódicamente",
-        "Sustituye al bloqueo y etiquetado durante el mantenimiento",
-        "Pausa el programa para seguir en el mismo bloque al soltarla",
-        "Solo se usa cuando falla el programa, nunca por otros motivos"
+        "It is a category 0 or 1 stop and is tested periodically",
+        "It replaces lockout/tagout during maintenance work",
+        "It pauses the program so it resumes in the same block",
+        "It is only used when the program fails, never otherwise"
       ],
       "correct": 0,
-      "explanation": "IEC 60204-1 exige categoría 0 o 1. No es una pausa ni sustituye al LOTO."
+      "explanation": "IEC 60204-1 requires category 0 or 1. It is not a pause and it does not replace LOTO."
     },
     {
-      "prompt": "¿Qué paso del flujo CAD → CAM → CNC genera el programa con el postprocesador?",
+      "prompt": "Which step of the CAD → CAM → CNC flow generates the program with the post-processor?",
       "options": [
         "CAM",
         "CAD",
@@ -90,70 +90,70 @@
         "MES"
       ],
       "correct": 0,
-      "explanation": "El CAM calcula trayectorias y el postprocesador las traduce al dialecto de cada control."
+      "explanation": "CAM calculates the toolpaths and the post-processor translates them into each control's dialect."
     },
     {
-      "prompt": "¿Qué aporta una regla óptica en un eje respecto al encóder del motor?",
+      "prompt": "What does a linear scale on an axis add compared with the motor encoder?",
       "options": [
-        "Mide la posición real de la mesa",
-        "Aumenta la velocidad de los rápidos",
-        "Sustituye al husillo de bolas del eje",
-        "Permite programar en coordenadas polares"
+        "It measures the real position of the table",
+        "It increases the speed of the rapid moves",
+        "It replaces the ball screw of the axis",
+        "It allows programming in polar coordinates"
       ],
       "correct": 0,
-      "explanation": "El encóder mide el giro del motor; la regla mide la mesa y elimina los errores del husillo."
+      "explanation": "The encoder measures the motor rotation; the scale measures the table and removes ball screw errors."
     },
     {
-      "prompt": "Una fresadora con un cuarto eje A puede…",
+      "prompt": "A mill with a fourth axis A can…",
       "options": [
-        "girar la pieza alrededor de X",
-        "mover la mesa en vertical",
-        "cambiar herramientas más rápido",
-        "trabajar sin cero de pieza"
+        "rotate the part around X",
+        "move the table vertically",
+        "change tools faster",
+        "work without a work zero"
       ],
       "correct": 0,
-      "explanation": "A es el eje rotativo alrededor de X: permite mecanizar varias caras sin desmontar la pieza."
+      "explanation": "A is the rotary axis around X: it lets you machine several faces without unclamping the part."
     },
     {
-      "prompt": "¿Por qué no se retira la viruta con aire comprimido hacia las personas?",
+      "prompt": "Why must chips not be blown towards people with compressed air?",
       "options": [
-        "Proyecta virutas y taladrina a los ojos",
-        "Daña el sensor de puerta de la máquina",
-        "Enfría la pieza y altera las cotas",
-        "Lo impide el enclavamiento de la puerta"
+        "It throws chips and coolant into the eyes",
+        "It damages the machine's door sensor",
+        "It cools the part and changes the sizes",
+        "The door interlock does not allow it"
       ],
       "correct": 0,
-      "explanation": "El aire proyecta fragmentos cortantes y niebla de taladrina. Se usa gancho o cepillo."
+      "explanation": "The air throws sharp fragments and coolant mist. A hook or brush is used instead."
     },
     {
-      "prompt": "En G91, ¿qué significa `X20.`?",
+      "prompt": "In G91, what does `X20.` mean?",
       "options": [
-        "Avanzar 20 mm desde la posición actual",
-        "Ir a la cota X20 del cero de pieza",
-        "Ir a X20 respecto al cero de máquina",
-        "Girar el eje A veinte grados"
+        "Move 20 mm from the current position",
+        "Go to X20 relative to the work zero",
+        "Go to X20 relative to the machine zero",
+        "Rotate the A axis by twenty degrees"
       ],
       "correct": 0,
-      "explanation": "G91 es incremental: cada cota es un desplazamiento desde donde está la herramienta."
+      "explanation": "G91 is incremental: each value is a move from where the tool is."
     },
     {
-      "prompt": "¿Qué impide un enclavamiento de puerta?",
+      "prompt": "What does a door interlock prevent?",
       "options": [
-        "Abrirla con el husillo girando",
-        "Que el programa use G00",
-        "Que se mida la herramienta",
-        "Cargar un programa nuevo"
+        "Opening it while the spindle turns",
+        "The program from running G00 moves",
+        "The tool length from being measured",
+        "A new program from being loaded"
       ],
       "correct": 0,
-      "explanation": "Impide abrir la puerta con movimiento peligroso o arrancar con ella abierta."
+      "explanation": "It prevents opening the door during dangerous motion or starting with it open."
     },
     {
       "generator": "lathe-depth",
-      "description": "Profundidad por el radio al pasar de un diámetro a otro"
+      "description": "Depth on the radius when going from one diameter to another"
     },
     {
       "generator": "gcode-incremental",
-      "description": "Posición final tras mezclar G90 y G91"
+      "description": "Final position after mixing G90 and G91"
     }
   ]
 }

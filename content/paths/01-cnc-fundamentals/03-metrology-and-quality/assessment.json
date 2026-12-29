@@ -1,121 +1,121 @@
 {
-  "title": "Evaluación: Metrología y calidad",
-  "description": "Tolerancias, instrumentos y capacidad de proceso.",
+  "title": "Assessment: Metrology and quality",
+  "description": "Tolerances, instruments and process capability.",
   "passingScore": 70,
   "timeLimitMinutes": 10,
   "questions": [
     {
-      "prompt": "Un eje Ø20 g6 entra en un agujero Ø20 H7. ¿Qué ajuste resulta?",
+      "prompt": "A Ø20 g6 shaft goes into a Ø20 H7 hole. What fit results?",
       "options": [
-        "Con juego: el eje desliza",
-        "Con apriete: a presión",
-        "De transición",
-        "No es un ajuste normalizado"
+        "Clearance: the shaft slides",
+        "Interference: pressed in",
+        "Transition",
+        "It is not a standard fit"
       ],
       "correct": 0,
-      "explanation": "H7/g6 es el ajuste deslizante clásico."
+      "explanation": "H7/g6 is the classic sliding fit."
     },
     {
-      "prompt": "Para controlar `25 ±0,02` con la regla 10:1, ¿qué instrumento eliges?",
+      "prompt": "To check `25 ±0.02` under the 10:1 rule, which instrument do you choose?",
       "options": [
-        "Micrómetro de 0,001 mm",
-        "Calibre digital de 0,01 mm",
-        "Calibre de 0,05 mm",
-        "Regla graduada de 0,5 mm"
+        "A 0.001 mm micrometer",
+        "A 0.01 mm digital caliper",
+        "A 0.05 mm caliper",
+        "A 0.5 mm graduated rule"
       ],
       "correct": 0,
-      "explanation": "La tolerancia total es 0,04 mm; una décima parte son 0,004 mm."
+      "explanation": "The total tolerance is 0.04 mm; a tenth of that is 0.004 mm."
     },
     {
-      "prompt": "¿A qué temperatura de referencia se refieren las cotas de un plano (ISO 1)?",
+      "prompt": "Which reference temperature do the dimensions on a drawing refer to (ISO 1)?",
       "options": [
         "20 °C",
         "0 °C",
         "25 °C",
-        "La del taller"
+        "The workshop's"
       ],
       "correct": 0,
-      "explanation": "ISO 1 fija 20 °C."
+      "explanation": "ISO 1 sets 20 °C."
     },
     {
-      "prompt": "Un proceso tiene Cp = 2,0 pero Cpk = 0,8. ¿Qué indica?",
+      "prompt": "A process has Cp = 2.0 but Cpk = 0.8. What does it show?",
       "options": [
-        "Poca dispersión, pero la media está desplazada",
-        "Demasiada dispersión para esa tolerancia",
-        "Que el instrumento de medida no es fiable",
-        "Que el proceso es excelente y está centrado"
+        "Little spread, but the mean is shifted",
+        "Too much spread for that tolerance",
+        "That the measuring instrument is unreliable",
+        "That the process is excellent and centred"
       ],
       "correct": 0,
-      "explanation": "Cp compara anchos; Cpk penaliza el descentrado. Ajustar el corrector suele bastar."
+      "explanation": "Cp compares widths; Cpk penalises being off-centre. Adjusting the offset is usually enough."
     },
     {
-      "prompt": "En un lote de torneado exterior el diámetro crece poco a poco, pieza a pieza. ¿Causa más probable?",
+      "prompt": "In an outside turning batch the diameter grows little by little, part after part. Most likely cause?",
       "options": [
-        "Desgaste progresivo de la herramienta",
-        "Un error en el cero de pieza G54",
-        "La falta de G43 en el programa",
-        "Un calibre que necesita calibración"
+        "Progressive wear of the tool",
+        "A mistake in the G54 work zero",
+        "G43 missing from the program",
+        "A caliper that needs calibrating"
       ],
       "correct": 0,
-      "explanation": "El desgaste desplaza la media de forma progresiva; un error de offset sería constante desde la primera pieza."
+      "explanation": "Wear shifts the mean progressively; an offset error would be constant from the first part."
     },
     {
-      "prompt": "¿Qué es la inspección de primer artículo?",
+      "prompt": "What is first article inspection?",
       "options": [
-        "Medir toda la primera pieza antes de la serie",
-        "Medir una pieza de cada cien durante la serie",
-        "Simular el programa completo en el CAM",
-        "Calibrar el instrumento al empezar el turno"
+        "Measuring the whole first part before the series",
+        "Measuring one part in every hundred during the series",
+        "Simulating the whole program in CAM",
+        "Calibrating the instrument at the start of the shift"
       ],
       "correct": 0,
-      "explanation": "Valida programa, herramientas y offsets juntos antes de producir."
+      "explanation": "It validates program, tools and offsets together before production."
     },
     {
-      "prompt": "¿Para qué sirve una tolerancia general como ISO 2768-m?",
+      "prompt": "What is a general tolerance such as ISO 2768-m for?",
       "options": [
-        "Cotas que no llevan tolerancia propia",
-        "Sustituir a las tolerancias geométricas",
-        "Definir la rugosidad de las superficies",
-        "Fijar el ajuste entre eje y agujero"
+        "Dimensions without their own tolerance",
+        "Replacing the geometric tolerances",
+        "Defining the roughness of the surfaces",
+        "Setting the fit between shaft and hole"
       ],
       "correct": 0,
-      "explanation": "Cubre las cotas no funcionales sin cargar el plano."
+      "explanation": "It covers non-functional dimensions without cluttering the drawing."
     },
     {
-      "prompt": "¿Qué controla una tolerancia de perpendicularidad?",
+      "prompt": "What does a perpendicularity tolerance control?",
       "options": [
-        "La orientación de una cara respecto a otra",
-        "El diámetro de un agujero respecto al nominal",
-        "La rugosidad media de la superficie",
-        "La temperatura a la que se mide la pieza"
+        "The orientation of one face relative to another",
+        "The diameter of a hole relative to nominal",
+        "The average roughness of the surface",
+        "The temperature at which the part is measured"
       ],
       "correct": 0,
-      "explanation": "Las tolerancias geométricas (ISO 1101) controlan forma, orientación y posición, no el tamaño."
+      "explanation": "Geometric tolerances (ISO 1101) control form, orientation and position, not size."
     },
     {
-      "prompt": "Un calibre digital muestra 0,01 mm. ¿Qué puedes afirmar?",
+      "prompt": "A digital caliper displays 0.01 mm. What can you say?",
       "options": [
-        "Su resolución, no su exactitud",
-        "Que su error máximo es 0,01 mm",
-        "Que cumple la regla 10:1 siempre",
-        "Que no necesita calibración"
+        "Its resolution, not its accuracy",
+        "That its maximum error is 0.01 mm",
+        "That it always meets the 10:1 rule",
+        "That it never needs calibrating"
       ],
       "correct": 0,
-      "explanation": "La pantalla dice cuántos decimales enseña, no cuántos son ciertos."
+      "explanation": "The display tells you how many decimals it shows, not how many are true."
     },
     {
-      "prompt": "¿Qué cuantifica un estudio R&R?",
+      "prompt": "What does a gauge R&R study quantify?",
       "options": [
-        "La variación debida al sistema de medida",
-        "La capacidad del proceso de mecanizado",
-        "La vida útil de la herramienta de corte",
-        "La rugosidad máxima admisible"
+        "The variation due to the measuring system",
+        "The capability of the machining process",
+        "The useful life of the cutting tool",
+        "The maximum allowed roughness"
       ],
       "correct": 0,
-      "explanation": "Repetibilidad (mismo operario) y reproducibilidad (distintos operarios)."
+      "explanation": "Repeatability (same operator) and reproducibility (different operators)."
     },
     {
-      "prompt": "¿Qué combinación de ajuste ISO da un montaje con apriete?",
+      "prompt": "Which ISO fit combination gives an interference assembly?",
       "options": [
         "H7/p6",
         "H7/g6",
@@ -123,30 +123,30 @@
         "H7/f7"
       ],
       "correct": 0,
-      "explanation": "p6 queda por encima del agujero H7: hay que montarlo a presión o en caliente."
+      "explanation": "p6 sits above the H7 hole: it has to be pressed or shrink-fitted."
     },
     {
-      "prompt": "¿Qué respuesta corrige mejor una deriva por desgaste sin parar la serie?",
+      "prompt": "Which response best corrects a wear drift without stopping the series?",
       "options": [
-        "Ajustar el corrector de desgaste",
-        "Cambiar el cero de pieza G54",
-        "Bajar el override de rápidos",
-        "Reprogramar la pieza en CAM"
+        "Adjusting the wear offset",
+        "Changing the G54 work zero",
+        "Lowering the rapid override",
+        "Reprogramming the part in CAM"
       ],
       "correct": 0,
-      "explanation": "El corrector de desgaste compensa el filo gastado; cuando no basta, se cambia la herramienta."
+      "explanation": "The wear offset compensates the worn edge; when that is not enough, the tool is changed."
     },
     {
       "generator": "cp",
-      "description": "Cp a partir de la tolerancia y σ"
+      "description": "Cp from the tolerance and σ"
     },
     {
       "generator": "cpk",
-      "description": "Cpk de un proceso descentrado"
+      "description": "Cpk of an off-centre process"
     },
     {
       "generator": "thermal",
-      "description": "Dilatación térmica de una pieza de acero"
+      "description": "Thermal expansion of a steel part"
     }
   ]
 }
