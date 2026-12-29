@@ -1,27 +1,27 @@
-# API REST
+# REST API
 
-Documentación interactiva completa: <http://localhost:5080/docs> (Scalar, generado desde OpenAPI en `/openapi/v1.json`).
+Full interactive documentation: <http://localhost:5080/docs> (Scalar, generated from OpenAPI at `/openapi/v1.json`).
 
-## Autenticación
+## Authentication
 
 ```http
 POST /api/auth/register
 Content-Type: application/json
 
 {
-  "email": "operador@example.com",
-  "displayName": "Operador",
+  "email": "operator@example.com",
+  "displayName": "Operator",
   "password": "Test1234!"
 }
 ```
 
-Respuesta `201`:
+Response `201`:
 
 ```json
 {
   "userId": "…",
-  "email": "operador@example.com",
-  "displayName": "Operador",
+  "email": "operator@example.com",
+  "displayName": "Operator",
   "role": "Student",
   "token": "eyJ…",
   "expiresAt": "2026-12-12T06:00:00Z"
@@ -33,62 +33,69 @@ POST /api/auth/login
 { "email": "demo@simulab.dev", "password": "Demo1234!" }
 ```
 
-El resto de endpoints requieren:
+Every other endpoint requires:
 
 ```http
 Authorization: Bearer <token>
 ```
 
-`GET /api/auth/me` devuelve el perfil del token.
+`GET /api/auth/me` returns the token's profile.
 
-### Errores
+### Errors
 
-Los errores de dominio se traducen a un JSON uniforme:
+Domain errors are translated into a uniform JSON body:
 
 ```json
 {
   "status": 400,
-  "message": "Descripción del error",
+  "message": "Description of the error",
   "traceId": "0HN…"
 }
 ```
 
-Códigos: `400` dominio/validación, `401` no autenticado o clave de ingesta inválida, `403` prohibido, `404` no encontrado, `409` conflicto (por ejemplo, sesión activa), `500` error interno.
+Codes: `400` domain/validation, `401` not authenticated or invalid ingest key, `403` forbidden, `404` not found, `409` conflict (for example, an active session), `500` internal error.
 
-## Academia
+## Academy
 
-| Método | Ruta | Descripción |
+| Method | Route | Description |
 | --- | --- | --- |
-| GET | `/api/learning/paths` | Rutas con progreso del usuario |
-| GET | `/api/learning/paths/{slug}` | Detalle de ruta con cursos |
-| GET | `/api/learning/courses/{slug}` | Curso, lecciones y evaluación |
-| GET | `/api/learning/lessons/{id}` | Lección con Markdown, ruta y curso |
-| POST | `/api/learning/lessons/{id}/tasks/{taskKey}/check` | Corrige un ejercicio; body `{ "answer": "3979" }`, o el programa completo para un objetivo de G-code. Si un programa no vale, `feedback` explica por qué (aviso pendiente, corte que falta o que sobra) |
-| POST | `/api/learning/lessons/{id}/complete` | Marca completada; body `{ "timeSpentSeconds": 120 }`. `400` si quedan ejercicios sin resolver |
-| GET | `/api/learning/assessments/{id}` | Evaluación con preguntas y opciones |
-| POST | `/api/learning/assessments/{id}/submit` | Body `{ "attemptToken": "…", "answers": [{ "questionId": "…", "selectedIndex": 2 }, …] }`; devuelve la nota |
+| GET | `/api/learning/paths` | Paths with the user's progress |
+| GET | `/api/learning/paths/{slug}` | Path detail with courses |
+| GET | `/api/learning/courses/{slug}` | Course, lessons and assessment |
+| GET | `/api/learning/lessons/{id}` | Lesson with Markdown, path and course |
+| POST | `/api/learning/lessons/{id}/tasks/{taskKey}/check` | Grades an exercise; body `{ "answer": "3979" }`, or the full program for a G-code objective. If a program is not accepted, `feedback` explains why (a remaining warning, a missing cut or an extra cut) |
+| POST | `/api/learning/lessons/{id}/complete` | Marks it completed; body `{ "timeSpentSeconds": 120 }`. `400` if exercises are still unsolved |
+| GET | `/api/learning/assessments/{id}` | Assessment with questions and options |
+| POST | `/api/learning/assessments/{id}/submit` | Body `{ "attemptToken": "…", "answers": [{ "questionId": "…", "selectedIndex": 2 }, …] }`; returns the score |
 
-`GET /api/learning/assessments/{id}` devuelve un sorteo nuevo en cada llamada, identificado por `attemptToken`: 5 preguntas del banco en las evaluaciones de curso (12 en los exámenes finales de ruta, `isFinalExam`) (`questionBankSize`, al menos 15), con las opciones **ya barajadas por el servidor**. Las preguntas paramétricas se generan con números distintos en cada sorteo. No se guarda nada: al corregir, el servidor reconstruye el mismo sorteo a partir del token y rechaza (`400`) respuestas a preguntas que no son de ese sorteo. `selectedIndex` y `correctIndex` se refieren al orden mostrado. Las soluciones solo se devuelven si el intento aprueba, si ya hubo un aprobado o a partir del tercer intento (`solutionsRevealed`, `revealAfterAttempts`); hasta entonces llegan a `null`.
+`GET /api/learning/assessments/{id}` returns a fresh draw on every call, identified by `attemptToken`: 5 questions from the bank for course assessments (12 for path final exams, `isFinalExam`) (`questionBankSize`, at least 15), with the options **already shuffled by the server**. Parametric questions are generated with different numbers on every draw. Nothing is stored: when grading, the server rebuilds the same draw from the token and rejects (`400`) answers to questions that are not part of it. `selectedIndex` and `correctIndex` refer to the displayed order. Solutions are only returned if the attempt passes, if there was already a pass or from the third attempt onwards (`solutionsRevealed`, `revealAfterAttempts`); until then they come back as `null`.
 
-La lección se devuelve **sin respuestas ni soluciones**: cada bloque de ejercicio lleva una clave (`id: t1`), y la lección incluye `taskKeys` y `solvedTasks`. La corrección devuelve `{ correct, attempts, solution, pendingTasks }`; `solution` solo llega cuando la respuesta es correcta o tras dos intentos fallidos.
+The lesson is returned **without answers or solutions**: each exercise block carries a key (`id: t1`), and the lesson includes `taskKeys` and `solvedTasks`. Grading returns `{ correct, attempts, solution, pendingTasks }`; `solution` only arrives when the answer is correct or after two wrong attempts.
 
-Slugs sembrados: `cnc-fundamentals`, `cnc-programming`, `industrial-automation`, `industry-4-0`, y cursos como `introduccion-al-cnc`, `herramientas-y-parametros`, `gcode-esencial`, `del-plano-a-la-maquina`, `automatizacion-y-control`, `fabrica-conectada`.
+Seeded slugs: `cnc-fundamentals`, `cnc-programming`, `industrial-automation`, `industry-4-0`, and courses such as `introduction-to-cnc`, `tools-and-parameters`, `essential-gcode`, `from-drawing-to-machine`, `automation-and-control`, `connected-factory`.
 
-## Máquinas y sesiones
+### Path final exams
 
-| Método | Ruta | Descripción |
+`GET /api/learning/paths/{slug}` includes `finalExam` (or `null`) with its `id`, the bank size, the questions per attempt, the passing score, `locked`, `pendingCourses` (titles of the courses whose assessment is still to be passed), `passed` and `bestScore`. The exam is requested and submitted with the same endpoints as a course assessment. While it is locked, `GET /api/learning/assessments/{id}` returns `locked: true`, `pendingCourses` and no questions, and submitting answers `400`. For exams, `courseId` and `courseSlug` are `null`; `pathSlug` and `pathTitle` identify the path.
+
+## Machines and sessions
+
+| Method | Route | Description |
 | --- | --- | --- |
-| GET | `/api/machines` | Catálogo tal como lo ve el usuario: estado, sesión activa, OEE vivo y alarmas de **su** instancia de cada máquina |
-| GET | `/api/machines/{id}` | Detalle de máquina |
-| GET | `/api/machines/{id}/oee` | OEE actual de la sesión activa (o último cierre) |
-| GET | `/api/machines/{id}/oee/history?from=` | Snapshots históricos |
-| GET | `/api/machines/{id}/events?take=50` | Feed de eventos |
-| GET | `/api/machines/{id}/alarms?take=50` | Alarmas |
-| GET | `/api/machines/{id}/active-session` | `200` con sesión o `204` |
-| POST | `/api/machines/{id}/sessions` | Inicia lote |
-| POST | `/api/machines/{id}/reset` | Cierra sesión y limpia alarmas |
+| GET | `/api/machines` | The catalogue as the user sees it: state, active session, live OEE and alarms of **their** instance of each machine |
+| GET | `/api/machines/{id}` | Machine detail |
+| GET | `/api/machines/{id}/oee` | Current OEE of the active session (or the last closed one) |
+| GET | `/api/machines/{id}/oee/history?from=` | Historical snapshots |
+| GET | `/api/machines/{id}/events?take=50` | Event feed |
+| GET | `/api/machines/{id}/alarms?take=50` | Alarms |
+| GET | `/api/machines/downtime-reasons` | Stop reason catalogue |
+| GET | `/api/machines/{id}/downtimes?take=50` | Stops of the user's sessions on that machine |
+| POST | `/api/machines/{id}/downtimes/{downtimeId}/classify` | Body `{ "reasonCode": "breakdown" }`; only the session's operator may classify |
+| GET | `/api/machines/{id}/active-session` | `200` with the session or `204` |
+| POST | `/api/machines/{id}/sessions` | Starts a batch |
+| POST | `/api/machines/{id}/reset` | Closes the session and clears alarms |
 
-Inicio de lote:
+Starting a batch:
 
 ```json
 {
@@ -103,48 +110,48 @@ Inicio de lote:
 
 `faultProfile`: `none`, `random`, `breakdown`, `quality-drift`, `planned-maintenance`.
 
-- `cuttingSpeedPct` y `feedPct` (opcionales, 70–130, por defecto 100): velocidad de corte y avance como porcentaje de los nominales del catálogo. Fijan el ciclo real (el ciclo ideal de la máquina corresponde a los dos al 130 %), el desgaste por pieza (∝ Vc³·f, Taylor extendido) y la rugosidad (∝ f²; al 130 % de avance aparecen rechazos).
-- `simulationSpeed` (opcional, 1, 2, 5 o 10): segundos simulados por segundo real. El OEE se mide en tiempo simulado, así que el resultado no depende de la aceleración.
+- `cuttingSpeedPct` and `feedPct` (optional, 70–130, default 100): cutting speed and feed as a percentage of the catalogue nominal values. They set the real cycle (the machine's ideal cycle corresponds to both at 130 %), the wear per part (∝ Vc³·f, extended Taylor) and the roughness (∝ f²; at 130 % feed, rejects appear).
+- `simulationSpeed` (optional, 1, 2, 5 or 10): simulated seconds per real second. OEE is measured in simulated time, so the result does not depend on the acceleration.
 
-`POST /api/machines/{id}/sessions` devuelve `201` con la sesión. Si la máquina ya tiene una sesión activa, devuelve `409`.
+`POST /api/machines/{id}/sessions` returns `201` with the session. If the user already has an active session on that machine, it returns `409`.
 
-## Simulaciones
+## Simulations
 
-| Método | Ruta | Descripción |
+| Method | Route | Description |
 | --- | --- | --- |
-| GET | `/api/simulations?take=20` | Sesiones del usuario |
-| GET | `/api/simulations/{id}` | Sesión + OEE |
-| POST | `/api/simulations/{id}/commands` | `{ "command": "pause" \| "resume" \| "stop" \| "reset" \| "tool-change" }`. `tool-change` solo se acepta con la sesión en marcha y sin parada en curso |
-| GET | `/api/simulations/{id}/events?take=100` | Eventos de la sesión |
+| GET | `/api/simulations?take=20` | The user's sessions |
+| GET | `/api/simulations/{id}` | Session + OEE |
+| POST | `/api/simulations/{id}/commands` | `{ "command": "pause" \| "resume" \| "stop" \| "reset" \| "tool-change" }`. `tool-change` is only accepted while the session is running and no stop is in progress |
+| GET | `/api/simulations/{id}/events?take=100` | Session events |
 
-## Retos
+## Challenges
 
-| Método | Ruta | Descripción |
+| Method | Route | Description |
 | --- | --- | --- |
-| GET | `/api/challenges` | Catálogo con criterios, estado y mejores puntuaciones |
-| GET | `/api/challenges/metrics` | Métricas agregadas del usuario |
-| GET | `/api/challenges/attempts` | Intentos |
-| POST | `/api/challenges/{slug}/submit` | Evalúa las sesiones completadas del usuario y registra el intento |
+| GET | `/api/challenges` | Catalogue with criteria, state and best scores |
+| GET | `/api/challenges/metrics` | The user's aggregated metrics |
+| GET | `/api/challenges/attempts` | Attempts |
+| POST | `/api/challenges/{slug}/submit` | Evaluates the user's completed sessions and records the attempt |
 
-Cada reto se evalúa **por sesión**: una orden completada debe cumplir todos los criterios a la vez con sus valores finales. El criterio `SessionsCompleted` cuenta cuántas órdenes los cumplen (una si no aparece). `Profile:<perfil>` exige un perfil de fallo concreto.
+Each challenge is evaluated **per session**: one completed order must meet every criterion at once with its final values. The `SessionsCompleted` criterion counts how many orders meet them (one if it is absent). `Profile:<profile>` requires a specific fault profile.
 
 Slugs: `first-production`, `machine-breakdown`, `predictive-maintenance`, `quality-control`, `improve-oee`, `mqtt-explorer`, `factory-optimization`.
 
-## Progreso
+## Progress
 
-| Método | Ruta | Descripción |
+| Method | Route | Description |
 | --- | --- | --- |
-| GET | `/api/progress` | Academia, simulaciones, OEE, retos, XP, insignias e historial |
-| GET | `/api/dashboard` | Resumen para el panel principal |
+| GET | `/api/progress` | Academy, simulations, OEE, challenges, XP, badges and history |
+| GET | `/api/dashboard` | Summary for the main dashboard |
 
-## Laboratorio
+## Lab
 
-| Método | Ruta | Descripción |
+| Method | Route | Description |
 | --- | --- | --- |
-| GET | `/api/lab/overview` | Máquinas, eventos recientes, métricas y topología MQTT |
-| GET | `/api/lab/events?take=50` | Eventos recientes del usuario |
+| GET | `/api/lab/overview` | Machines, recent events, metrics and MQTT topology |
+| GET | `/api/lab/events?take=50` | The user's recent events |
 
-## Ingesta
+## Ingestion
 
 ```http
 POST /api/ingest/events
@@ -161,38 +168,38 @@ Content-Type: application/json
 }
 ```
 
-Respuestas: `202` aceptado, `200` duplicado, `400` inválido, `401` clave incorrecta. Ver [`mqtt.md`](mqtt.md) para el contrato completo.
+Responses: `202` accepted, `200` duplicate, `400` invalid, `401` wrong key. See [`mqtt.md`](mqtt.md) for the full contract.
 
-## Profesorado
+## Instructors
 
-Requiere el rol `Instructor` (o `Admin`). Una cuenta recibe ese rol al registrarse con un correo listado en `Auth:InstructorEmails`; la semilla crea `profesor@simulab.dev` / `Profe1234!`.
+Requires the `Instructor` (or `Admin`) role. An account gets that role when it signs up with an email listed in `Auth:InstructorEmails`; the seed creates `profesor@simulab.dev` / `Profe1234!`.
 
-| Método | Ruta | Descripción |
+| Method | Route | Description |
 | --- | --- | --- |
-| GET | `/api/class/students` | Un resumen por alumno: lecciones, evaluaciones, órdenes, retos, mejor OEE final y última actividad |
-| GET | `/api/class/students/{id}/progress` | Progreso completo de un alumno (mismo formato que `/api/progress`) |
+| GET | `/api/class/students` | One summary per student: lessons, assessments, orders, challenges, best final OEE and last activity |
+| GET | `/api/class/students/{id}/progress` | A student's full progress (same format as `/api/progress`) |
 
-## Límite de peticiones
+## Rate limiting
 
-`POST /api/auth/login` y `POST /api/auth/register` admiten `RateLimiting:AuthPermitLimit` peticiones por minuto y por IP (10 por defecto); por encima responden `429`.
+`POST /api/auth/login` and `POST /api/auth/register` allow `RateLimiting:AuthPermitLimit` requests per minute per IP (10 by default); above that they answer `429`.
 
 ## SignalR
 
 Hub: `/hubs/factory?access_token=<jwt>`
 
-Cada notificación se envía **solo al usuario dueño de la sesión** a la que pertenece; nadie recibe la telemetría de otro alumno.
+Each notification is sent **only to the user who owns the session** it belongs to; nobody receives another student's telemetry.
 
-Eventos servidor → cliente:
+Server → client events:
 
-| Evento | Contenido |
+| Event | Content |
 | --- | --- |
-| `MachineEvent` | Envelope con `eventId`, `machineCode`, `type`, `occurredAt`, `data` |
-| `Production` | Contadores tras un ciclo |
-| `Telemetry` | RPM, temperatura, vibración, carga y contadores |
-| `Alarm` | Alarma creada o cerrada |
-| `Downtime` | Parada iniciada o finalizada |
-| `OeeUpdated` | Nueva evaluación de OEE |
-| `SessionState` | Estado de sesión/máquina |
+| `MachineEvent` | Envelope with `eventId`, `machineCode`, `type`, `occurredAt`, `data` |
+| `Production` | Counters after a cycle |
+| `Telemetry` | RPM, temperature, vibration, load and counters |
+| `Alarm` | Alarm raised or cleared |
+| `Downtime` | Stop started or ended |
+| `OeeUpdated` | New OEE evaluation |
+| `SessionState` | Session/machine state |
 
 ## Health
 
@@ -200,7 +207,3 @@ Eventos servidor → cliente:
 GET /health
 → 200 { "status": "ok", "utc": "2026-12-11T…" }
 ```
-
-### Exámenes finales de ruta
-
-`GET /api/learning/paths/{slug}` incluye `finalExam` (o `null`) con su `id`, el tamaño del banco, las preguntas por intento, la nota mínima, `locked`, `pendingCourses` (títulos de los cursos cuya evaluación falta aprobar), `passed` y `bestScore`. El examen se pide y se envía con los mismos endpoints que una evaluación de curso. Mientras está bloqueado, `GET /api/learning/assessments/{id}` devuelve `locked: true`, `pendingCourses` y ninguna pregunta, y el envío responde `400`. En los exámenes, `courseId` y `courseSlug` son `null`; `pathSlug` y `pathTitle` identifican la ruta.

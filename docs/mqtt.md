@@ -1,17 +1,17 @@
-# Contrato MQTT
+# MQTT contract
 
-## Tópicos
+## Topics
 
-| Dirección | Tópico | QoS | Retenido |
+| Direction | Topic | QoS | Retained |
 | --- | --- | --- | --- |
-| Simulador → API | `cnc/{machineCode}/events` | 1 | No |
-| API → simulador | `cnc/{machineCode}/commands` | 1 | No |
+| Simulator → API | `cnc/{machineCode}/events` | 1 | No |
+| API → simulator | `cnc/{machineCode}/commands` | 1 | No |
 
-Máquinas sembradas: `mill-01`, `mill-02`, `lathe-01`. El prefijo es configurable con `Simulation:TopicPrefix` en la API y `TOPIC_PREFIX` en el simulador.
+Seeded machines: `mill-01`, `mill-02`, `lathe-01`. The prefix is configurable with `Simulation:TopicPrefix` in the API and `TOPIC_PREFIX` in the simulator.
 
-La API se suscribe a `cnc/+/events` al conectar. El simulador se suscribe a `cnc/{code}/commands` para cada máquina activa.
+The API subscribes to `cnc/+/events` when it connects. The simulator subscribes to `cnc/{code}/commands` for each active machine.
 
-## Envelope de evento
+## Event envelope
 
 ```json
 {
@@ -28,30 +28,30 @@ La API se suscribe a `cnc/+/events` al conectar. El simulador se suscribe a `cnc
 }
 ```
 
-- `eventId` debe ser único. La API ignora duplicados y responde `duplicate` si se ingiere por HTTP.
-- `machineCode` debe existir en la base de datos.
-- `sessionId` es obligatorio para eventos de sesión, producción, paradas y alarmas.
-- `occurredAt` se normaliza a UTC si viene vacío.
-- `data` es específico del tipo y se persiste como `jsonb`.
+- `eventId` must be unique. The API ignores duplicates and answers `duplicate` when ingested over HTTP.
+- `machineCode` must exist in the database.
+- `sessionId` is required for session, production, downtime and alarm events.
+- `occurredAt` is normalised to UTC if it is empty.
+- `data` is type-specific and is stored as `jsonb`.
 
-## Tipos de evento
+## Event types
 
-| Tipo | `data` | Efecto en la API |
+| Type | `data` | Effect in the API |
 | --- | --- | --- |
-| `session.started` | `{ "targetCount": 24 }` | Marca la máquina en marcha y actualiza `lastEventAt` |
-| `state.changed` | `{ "state": "Running" }` | Actualiza el estado operativo (`Running`, `Paused`, `Idle`, `Alarm`, `Maintenance`) |
-| `production.cycle` | `{ "count": 1, "scrapCount": 0, "cycleSeconds": 6.2 }` | Suma producción, crea `ProductionRecord` y recalcula OEE |
-| `alarm.raised` | `{ "code": "SPINDLE_OVERLOAD", "severity": "Critical", "message": "...", "source": "simulator" }` | Crea alarma y pone la máquina en `Alarm` |
-| `alarm.cleared` | `{ "code": "SPINDLE_OVERLOAD" }` | Cierra la alarma activa más reciente con ese código |
-| `downtime.started` | `{ "reason": "Sobrecarga del husillo", "category": "Unplanned" }` | Abre `DowntimeRecord`; `Planned` → `Maintenance`, resto → `Alarm` |
-| `downtime.ended` | `{ "reason": "Sobrecarga del husillo" }` | Cierra la parada abierta y acumula segundos en la sesión |
-| `telemetry` | `{ "spindleRpm": 7800, "temperatureC": 41.2, "vibrationMmS": 1.4, "loadPct": 58, "totalCount": 12, "goodCount": 12 }` | Se difunde por SignalR; se persiste solo si `PersistTelemetryEvents=true` |
-| `session.completed` | `{ "reason": "Objetivo de producción alcanzado", "totalCount": 24, "goodCount": 23 }` | Completa la sesión, genera snapshot final y libera la máquina |
-| `fault.injected` | `{ "fault": "Mantenimiento preventivo programado", "code": "PLANNED_MAINTENANCE", "severity": "Info", "message": "..." }` | Se audita y difunde; útil para el laboratorio y el reto de exploración |
+| `session.started` | `{ "targetCount": 24 }` | Marks the machine as running and updates `lastEventAt` |
+| `state.changed` | `{ "state": "Running" }` | Updates the operating state (`Running`, `Paused`, `Idle`, `Alarm`, `Maintenance`) |
+| `production.cycle` | `{ "count": 1, "scrapCount": 0, "cycleSeconds": 6.2 }` | Adds production, creates a `ProductionRecord` and recalculates OEE |
+| `alarm.raised` | `{ "code": "SPINDLE_OVERLOAD", "severity": "Critical", "message": "...", "source": "simulator" }` | Creates an alarm and puts the machine in `Alarm` |
+| `alarm.cleared` | `{ "code": "SPINDLE_OVERLOAD" }` | Closes the most recent active alarm with that code |
+| `downtime.started` | `{ "reason": "Spindle overload", "category": "Unplanned" }` | Opens a `DowntimeRecord`; `Planned` → `Maintenance`, otherwise → `Alarm` |
+| `downtime.ended` | `{ "reason": "Spindle overload" }` | Closes the open stop and adds its seconds to the session |
+| `telemetry` | `{ "spindleRpm": 7800, "temperatureC": 41.2, "vibrationMmS": 1.4, "loadPct": 58, "totalCount": 12, "goodCount": 12 }` | Broadcast over SignalR; only stored if `PersistTelemetryEvents=true` |
+| `session.completed` | `{ "reason": "Production target reached", "totalCount": 24, "goodCount": 23 }` | Completes the session, takes a final snapshot and frees the machine |
+| `fault.injected` | `{ "fault": "Scheduled preventive maintenance", "code": "PLANNED_MAINTENANCE", "severity": "Info", "message": "..." }` | Audited and broadcast; useful for the lab and the explorer challenge |
 
-## Comandos
+## Commands
 
-Envelope enviado por la API al simulador:
+Envelope sent by the API to the simulator:
 
 ```json
 {
@@ -72,48 +72,48 @@ Envelope enviado por la API al simulador:
 }
 ```
 
-| Comando | Efecto |
+| Command | Effect |
 | --- | --- |
-| `start` | Crea el simulador de la sesión y emite `session.started` |
-| `pause` | Pausa el avance; emite `state.changed` |
-| `resume` | Reanuda la producción |
-| `tool-change` | En el siguiente tick inicia una parada no planificada de 8 s y repone la herramienta (desgaste a 0) |
-| `stop` | Detiene la sesión desde el simulador |
-| `reset` | Descarta el simulador local |
+| `start` | Creates the session's simulator and emits `session.started` |
+| `pause` | Pauses progress; emits `state.changed` |
+| `resume` | Resumes production |
+| `tool-change` | On the next tick starts an 8 s unplanned stop and replaces the tool (wear back to 0) |
+| `stop` | Stops the session from the simulator |
+| `reset` | Discards the local simulator |
 
-Solo `start` requiere `config`; en los demás casos el simulador usa el `sessionId` para localizar la sesión activa.
+Only `start` needs `config`; in every other case the simulator uses the `sessionId` to find the active session.
 
-## Modelo de proceso
+## Process model
 
-Las dos implementaciones (`CuttingProcess` en .NET y `cnc_simulator/process.py`) comparten las mismas constantes:
+Both implementations (`CuttingProcess` in .NET and `cnc_simulator/process.py`) share the same constants:
 
-- **Ciclo real** = ciclo ideal × (0,35 + 0,65 × 1,3² / (v · f)), con v y f relativos al nominal. El ciclo ideal corresponde a Vc y f al 130 %.
-- **Desgaste por pieza** = base del perfil × v³ × f / vida de la herramienta (Taylor extendido, n = 0,25 y a = 0,5).
-- **Vida de la herramienta**: cada herramienta nueva sortea su vida relativa (normal, σ = 0,25, entre 0,55 y 1,5). El contador de piezas no predice la rotura; la vibración, sí.
-- **Rugosidad** Ra = 2,0 µm × f²; por encima de 0,95 × 3,2 µm aparecen rechazos.
-- **Scrap** = tasa base + sensibilidad × desgaste³ + rechazos por rugosidad.
-- **Tiempo simulado**: cada evento lleva `elapsedSeconds` (segundos activos de la sesión). La API mide el OEE y la duración de las paradas con ese reloj. Las sesiones aceleradas avanzan en sub-pasos de 1 s, así que dan el mismo resultado a ×1 que a ×10.
-- **Telemetría**: rpm ∝ Vc (8000 rpm nominales en fresadora, 2400 en torno); vibración, carga y temperatura crecen con el desgaste. Cada muestra incluye `partsSinceToolChange`.
-- Con desgaste ≥ 0,6 se emite la alarma `TOOL_WEAR` (`Warning`, la máquina sigue cortando). Con desgaste ≥ 1 la herramienta rompe: alarma crítica `SPINDLE_OVERLOAD` y 20 s de parada no planificada; tras la reparación la herramienta es nueva.
-- Al agotarse la ventana planificada la orden se cierra con lo producido (`Tiempo planificado agotado`).
+- **Real cycle** = ideal cycle × (0.35 + 0.65 × 1.3² / (v · f)), with v and f relative to nominal. The ideal cycle corresponds to Vc and f at 130 %.
+- **Wear per part** = profile base × v³ × f / tool life (extended Taylor, n = 0.25 and a = 0.5).
+- **Tool life**: each new tool draws its relative life (normal, σ = 0.25, between 0.55 and 1.5). The part counter does not predict breakage; the vibration does.
+- **Roughness** Ra = 2.0 µm × f²; above 0.95 × 3.2 µm rejects appear.
+- **Scrap** = base rate + sensitivity × wear³ + roughness rejects.
+- **Simulated time**: each event carries `elapsedSeconds` (active seconds of the session). The API measures OEE and stop durations with that clock. Accelerated sessions advance in 1 s sub-steps, so they give the same result at ×1 as at ×10.
+- **Telemetry**: rpm ∝ Vc (8000 rpm nominal on the mill, 2400 on the lathe); vibration, load and temperature grow with wear. Each sample includes `partsSinceToolChange`.
+- With wear ≥ 0.6 the `TOOL_WEAR` alarm is raised (`Warning`, the machine keeps cutting). With wear ≥ 1 the tool breaks: critical `SPINDLE_OVERLOAD` alarm and a 20 s unplanned stop; after the repair the tool is new.
+- When the planned window runs out the order closes with what was produced (`Planned time elapsed`).
 
-## Perfiles de fallo
+## Fault profiles
 
-| Perfil | Comportamiento |
+| Profile | Behaviour |
 | --- | --- |
-| `none` | Desgaste lento (0,012 por pieza a Vc nominal); scrap base 0,4 % |
-| `random` | Scrap base 2 %; atascos de viruta esporádicos con alarma crítica `RANDOM_STOP` (6–14 s) |
-| `breakdown` | La herramienta empieza al 50 % de desgaste: sin cambio a tiempo, rompe tras unas pocas piezas |
-| `quality-drift` | Desgaste rápido (0,04 por pieza) y scrap muy sensible al desgaste |
-| `planned-maintenance` | Parada planificada de 8 s al 25 % del lote, que incluye cambio de herramienta |
+| `none` | Slow wear (0.012 per part at nominal Vc); base scrap 0.4 % |
+| `random` | Base scrap 2 %; occasional chip jams with a critical `RANDOM_STOP` alarm (6–14 s) |
+| `breakdown` | The tool starts at 50 % wear: without a timely change, it breaks after a few parts |
+| `quality-drift` | Fast wear (0.04 per part) and scrap very sensitive to wear |
+| `planned-maintenance` | An 8 s planned stop at 25 % of the batch, including a tool change |
 
-## Probar el flujo
+## Try the flow
 
 ```bash
-# Escuchar eventos de todas las máquinas (cuenta de solo lectura)
+# Listen to the events of every machine (read-only account)
 mosquitto_sub -h localhost -u lab -P lab -t 'cnc/+/events' -v
 
-# Publicar un evento manual: solo la cuenta del simulador puede hacerlo
+# Publish a manual event: only the simulator account can do it
 mosquitto_pub -h localhost -u simulab-simulator -P "$MQTT_SIMULATOR_PASSWORD" -t 'cnc/mill-01/events' -q 1 -m '{
   "eventId": "11111111-1111-1111-1111-111111111111",
   "machineCode": "mill-01",
@@ -124,43 +124,43 @@ mosquitto_pub -h localhost -u simulab-simulator -P "$MQTT_SIMULATOR_PASSWORD" -t
 }'
 ```
 
-> Un evento manual con un `sessionId` inexistente o inactivo se rechaza/ignora según el tipo. Para ver el flujo completo, inicia una sesión desde la UI o publica el comando `start`.
+> A manual event with a non-existent or inactive `sessionId` is rejected or ignored depending on its type. To see the full flow, start a session from the UI or publish the `start` command.
 
-## Configuración del simulador
+## Simulator configuration
 
-| Variable | Por defecto | Descripción |
+| Variable | Default | Description |
 | --- | --- | --- |
-| `MQTT_HOST` | `localhost` | Host del broker |
-| `MQTT_PORT` | `1883` | Puerto |
-| `MQTT_USERNAME` / `MQTT_PASSWORD` | vacío | Credenciales (en Docker Compose, `simulab-simulator` y `MQTT_SIMULATOR_PASSWORD`) |
+| `MQTT_HOST` | `localhost` | Broker host |
+| `MQTT_PORT` | `1883` | Port |
+| `MQTT_USERNAME` / `MQTT_PASSWORD` | empty | Credentials (in Docker Compose, `simulab-simulator` and `MQTT_SIMULATOR_PASSWORD`) |
 | `MQTT_CLIENT_ID` | `simulab-simulator` | Client ID |
-| `TOPIC_PREFIX` | `cnc` | Prefijo de tópicos |
-| `MACHINES` | `mill-01,mill-02,lathe-01` | Máquinas a simular |
-| `TICK_SECONDS` | `1.0` | Intervalo del bucle |
-| `SIMULATOR_TIME_SCALE` | `1.0` | Aceleración del tiempo simulado |
-| `LOG_LEVEL` | `INFO` | Nivel de log |
+| `TOPIC_PREFIX` | `cnc` | Topic prefix |
+| `MACHINES` | `mill-01,mill-02,lathe-01` | Machines to simulate |
+| `TICK_SECONDS` | `1.0` | Loop interval |
+| `SIMULATOR_TIME_SCALE` | `1.0` | Acceleration of simulated time |
+| `LOG_LEVEL` | `INFO` | Log level |
 
-## Fallback HTTP
+## HTTP fallback
 
-Para entornos donde el simulador no puede alcanzar el broker, existe `POST /api/ingest/events` con la cabecera `X-Ingest-Key`. Acepta el mismo envelope y devuelve:
+For environments where the simulator cannot reach the broker, there is `POST /api/ingest/events` with the `X-Ingest-Key` header. It accepts the same envelope and returns:
 
-- `202 Accepted` para eventos aplicados.
-- `200 OK` con `outcome: "Duplicate"` para duplicados.
-- `400 Bad Request` para eventos inválidos.
-- `401 Unauthorized` si la clave no coincide.
+- `202 Accepted` for applied events.
+- `200 OK` with `outcome: "Duplicate"` for duplicates.
+- `400 Bad Request` for invalid events.
+- `401 Unauthorized` if the key does not match.
 
-La ruta MQTT es la recomendada en la demo; la ruta HTTP sirve para integraciones puntuales y pruebas.
+The MQTT route is the recommended one for the demo; the HTTP route is for one-off integrations and tests.
 
-## Seguridad
+## Security
 
-El broker incluido **no admite clientes anónimos**. Las contraseñas se generan al arrancar a partir de variables de entorno (`infra/mosquitto/entrypoint.sh`), y una ACL limita qué puede hacer cada cuenta:
+The bundled broker **does not accept anonymous clients**. Passwords are generated at start-up from environment variables (`infra/mosquitto/entrypoint.sh`), and an ACL limits what each account can do:
 
-| Cuenta | Lee | Escribe |
+| Account | Reads | Writes |
 | --- | --- | --- |
 | `simulab-api` | `cnc/+/events` | `cnc/+/commands` |
 | `simulab-simulator` | `cnc/+/commands` | `cnc/+/events` |
 | `lab` | `cnc/+/events` | — |
 
-La cuenta `lab` es para el laboratorio IIoT: los alumnos pueden observar el tráfico, pero no inyectar eventos ni detener sesiones ajenas. En Docker Compose, el puerto 1883 solo escucha en `127.0.0.1`.
+The `lab` account is for the IIoT lab: students can watch the traffic, but cannot inject events or stop other people's sessions. In Docker Compose, port 1883 only listens on `127.0.0.1`.
 
-Para un despliegue real, añade TLS al listener, cambia las contraseñas por defecto (`MQTT_API_PASSWORD`, `MQTT_SIMULATOR_PASSWORD`, `MQTT_LAB_PASSWORD`) y mantén la ingesta HTTP detrás de la red interna rotando `X-Ingest-Key`.
+For a real deployment, add TLS to the listener, change the default passwords (`MQTT_API_PASSWORD`, `MQTT_SIMULATOR_PASSWORD`, `MQTT_LAB_PASSWORD`) and keep HTTP ingestion behind the internal network while rotating `X-Ingest-Key`.

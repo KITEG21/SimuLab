@@ -1,166 +1,165 @@
-# Arquitectura
+# Architecture
 
-## Vista general
+## Overview
 
-La solución separa el dominio educativo-industrial de la infraestructura y de la API HTTP, manteniendo la simulación detrás de una interfaz para poder ejecutarla en proceso o sobre MQTT.
+The solution separates the educational and industrial domain from the infrastructure and the HTTP API, and keeps the simulation behind an interface so it can run in-process or over MQTT.
 
 ```text
 SimuLab.Domain
   ├─ Learning: LearningPath, Course, Lesson, LessonProgress, Assessment...
-  ├─ Machines: Machine, SimulationSession, MachineEvent, Alarm, Downtime...
+  ├─ Machines: Machine, SimulationSession, MachineEvent, Alarm, Downtime, CuttingProcess...
   ├─ Oee: OeeCalculator
   ├─ Challenges: Challenge, ChallengeAttempt, ChallengeEvaluator
   └─ Users: User, UserRoles
 
 SimuLab.Infrastructure
-  ├─ Persistence: AppDbContext, configuraciones EF, semillas y migraciones
+  ├─ Persistence: AppDbContext, EF configurations, content loader, seeders and migrations
   ├─ Auth: BCrypt + JWT
-  ├─ Services: Auth, Academy, Simulation, Oee, Challenge, Progress
+  ├─ Services: Auth, Academy, Simulation, Oee, Challenge, Progress, Class, G-code interpreter, lesson tasks
   ├─ Simulation: EmbeddedSimulationGateway / MqttSimulationGateway
   ├─ Ingestion: EventIngestionService
-  └─ Hosted: OeeMonitorService, SessionWatchdogService
+  └─ Hosted: OeeMonitorService, SessionWatchdogService, TelemetryRetentionService
 
 SimuLab.Api
-  ├─ Controllers REST
+  ├─ REST controllers
   ├─ SignalR FactoryHub + SignalRRealtimePublisher
   ├─ DTOs + mapping
-  └─ JWT, CORS, ProblemDetails, Scalar/OpenAPI
+  └─ JWT, CORS, rate limiting, error middleware, Scalar/OpenAPI
 
 SimuLab.Tests
-  └─ Tests de integración con WebApplicationFactory + InMemory
+  └─ Integration tests with WebApplicationFactory + EF InMemory, domain and content tests
 ```
 
-Dependencias: `Api → Infrastructure → Domain`. El dominio no conoce EF Core, HTTP ni MQTT.
+Dependencies: `Api → Infrastructure → Domain`. The domain knows nothing about EF Core, HTTP or MQTT.
 
-## Flujo de una simulación
+## Lifecycle of a simulation
 
-1. El operador configura `targetCount`, `plannedMinutes` y `faultProfile` en el frontend.
-2. `POST /api/machines/{id}/sessions` crea una `SimulationSession` y valida que la máquina no tenga otra activa.
-3. `ISimulationGateway.PublishCommandAsync` envía `start`:
-   - **Embedded**: el motor C# crea un simulador en memoria.
-   - **MQTT**: se publica en `cnc/{code}/commands` y el simulador Python lo consume.
-4. El simulador emite eventos (`session.started`, `production.cycle`, `telemetry`, alarmas, paradas...).
-5. `EventIngestionService` valida, deduplica por `eventId`, aplica el evento al agregado, persiste y publica por SignalR.
-6. `OeeMonitorService` genera snapshots periódicos; `SessionWatchdogService` cierra sesiones inactivas.
-7. Al completarse el objetivo o detenerse la sesión se guarda un snapshot final y se libera la máquina.
+1. The operator sets `targetCount`, `plannedMinutes`, `faultProfile`, cutting speed, feed and simulation speed in the frontend.
+2. `POST /api/machines/{id}/sessions` creates a `SimulationSession` and checks that the user has no other active session on that machine.
+3. `ISimulationGateway.PublishCommandAsync` sends `start`:
+   - **Embedded**: the C# engine creates an in-memory simulator.
+   - **MQTT**: it is published on `cnc/{code}/commands` and the Python simulator consumes it.
+4. The simulator emits events (`session.started`, `production.cycle`, `telemetry`, alarms, stops...).
+5. `EventIngestionService` validates, deduplicates by `eventId`, applies the event to the aggregate, persists it and publishes it over SignalR.
+6. `OeeMonitorService` takes periodic snapshots; `SessionWatchdogService` closes inactive sessions.
+7. When the target is reached or the session is stopped, a final snapshot is stored and the machine is freed.
 
-## Modelo de datos
+## Data model
 
-| Tabla | Propósito |
+| Table | Purpose |
 | --- | --- |
-| `users` | Operadores y roles (`Student`, `Instructor`, `Admin`) |
-| `learning_paths`, `courses`, `lessons` | Contenido académico jerárquico |
-| `lesson_progresses` | Estado, tiempo y fecha de finalización por usuario/lección |
-| `assessments`, `assessment_questions`, `assessment_attempts` | Evaluaciones, opciones y corrección |
-| `machines` | Catálogo físico-virtual con estado operativo |
-| `simulation_sessions` | Órdenes de producción con contadores y paradas |
-| `machine_events` | Auditoría append-only de eventos del simulador |
-| `production_records` | Lotes de piezas buenas/scrap |
-| `downtime_records` | Paradas planificadas y no planificadas |
-| `alarms` | Alarmas con severidad y ciclo de vida |
-| `oee_snapshots` | Histórico de disponibilidad, rendimiento, calidad y OEE |
-| `challenges`, `challenge_attempts` | Retos, criterios y evaluaciones |
+| `users` | Operators and roles (`Student`, `Instructor`, `Admin`) |
+| `learning_paths`, `courses`, `lessons` | Hierarchical academic content |
+| `lesson_progresses`, `lesson_task_progress` | State, time and completion date per user/lesson; attempts per exercise |
+| `assessments`, `assessment_questions`, `assessment_attempts` | Assessments, options and grading |
+| `machines` | Physical/virtual catalogue |
+| `simulation_sessions` | Production orders with counters, stops and the state of the learner's machine instance |
+| `machine_events` | Append-only audit of simulator events |
+| `production_records` | Good/scrap batches |
+| `downtime_records` | Planned and unplanned stops, with the reason the operator classifies |
+| `alarms` | Alarms with severity and lifecycle |
+| `oee_snapshots` | History of availability, performance, quality and OEE |
+| `challenges`, `challenge_attempts` | Challenges, criteria and evaluations |
 
-Índices y restricciones relevantes:
+Relevant indexes and constraints:
 
-- `machine_events.event_id` es único → idempotencia de ingesta.
-- `simulation_sessions.active_machine_id` es único cuando no es nulo → una sola sesión activa por máquina.
-- Índices por `machine_id + occurred_at` para consultas de histórico y feed.
-- Enums persistidos como texto; payloads JSON como `jsonb`.
+- `machine_events.event_id` is unique → idempotent ingestion.
+- `(user_id, active_machine_id)` on `simulation_sessions` is unique when not null → one active session per learner and machine.
+- Indexes on `machine_id + occurred_at` for history and feed queries.
+- Enums stored as text; JSON payloads as `jsonb`.
 
-## Reglas de negocio
+## Business rules
 
-### Sesión
+### Session
 
-- Solo puede existir una sesión activa por máquina.
-- `Pause`/`Resume` cambian el estado de la sesión y de la máquina.
-- `Stop` cierra la orden y conserva los contadores.
-- `Complete` ocurre al alcanzar el objetivo, agotar el tiempo o por watchdog.
-- El cierre de una parada activa se registra antes de calcular el snapshot final.
+- A learner can only have one active session per machine.
+- `Pause`/`Resume` change the state of the session and of the learner's machine instance.
+- `Stop` closes the order and keeps the counters.
+- `Complete` happens when the target is reached, when the time runs out or through the watchdog.
+- An open stop is closed before the final snapshot is calculated.
 
 ### OEE
 
-El OEE de una orden se mide sobre el **tiempo que la orden ocupa la máquina**. Cuando el simulador informa de su reloj (`elapsedSeconds` en cada evento) se usa ese tiempo simulado, lo que permite acelerar las sesiones sin falsear el resultado; si no, se usa el reloj de pared desde el arranque, sin pausas. Las paradas en curso se cuentan antes de terminar. `plannedMinutes` es la ventana máxima de la orden, no el denominador.
+The OEE of an order is measured over **the time the order occupies the machine**. When the simulator reports its clock (`elapsedSeconds` on every event), that simulated time is used, which lets sessions be sped up without distorting the result; otherwise, the wall clock since the start is used, excluding pauses. Stops in progress are counted before they end. `plannedMinutes` is the maximum window of the order, not the denominator.
 
 ```text
-Ventana                          = tiempo activo de la orden (sin pausas)
-Tiempo de producción planificado = max(0, ventana − paradas planificadas)
-Tiempo operando                  = max(0, planificado − paradas no planificadas)
+Window                     = active time of the order (excluding pauses)
+Planned production time    = max(0, window − planned downtime)
+Operating time             = max(0, planned − unplanned downtime)
 
-Disponibilidad = operando / planificado
-Rendimiento    = (ciclo ideal × piezas totales) / operando
-Calidad        = piezas buenas / piezas totales
-OEE            = disponibilidad × rendimiento × calidad
+Availability = operating / planned
+Performance  = (ideal cycle × total parts) / operating
+Quality      = good parts / total parts
+OEE          = availability × performance × quality
 ```
 
-Los tres factores se limitan a `[0, 1]`; los DTO los exponen en porcentaje. El cálculo vive en `OeeCalculator` y no depende de EF Core.
+The three factors are clamped to `[0, 1]`; the DTOs expose them as percentages. The calculation lives in `OeeCalculator` and does not depend on EF Core.
 
-### Retos
+### Challenges
 
-`ChallengeEvaluator` evalúa cada sesión completada por separado contra criterios declarativos (`gte`, `lte`, `eq`). Un reto se supera cuando suficientes sesiones (criterio `SessionsCompleted`, una por defecto) cumplen todos los demás criterios a la vez con sus valores finales; así el historial no penaliza un resultado nuevo ni un pico aislado aprueba un reto. Cada intento guarda el resultado, de modo que el histórico es auditable aunque las sesiones cambien después.
+`ChallengeEvaluator` evaluates each completed session separately against declarative criteria (`gte`, `lte`, `eq`). A challenge is passed when enough sessions (the `SessionsCompleted` criterion, one by default) meet every other criterion at once with their final values; that way history does not penalise a new result and a single spike does not pass a challenge. Each attempt stores its result, so the history is auditable even if sessions change later.
 
-## Ingesta idempotente
+## Idempotent ingestion
 
-`EventIngestionService` es el único punto de escritura de eventos. Los eventos de una misma sesión se aplican en orden (64 bloqueos repartidos por sesión); los de sesiones distintas se procesan en paralelo. `TelemetryRetentionService` borra cada hora la telemetría con más de `Simulation:TelemetryRetentionDays` días (7 por defecto) y conserva producción, alarmas, paradas y snapshots.
+`EventIngestionService` is the only write path for events. Events of the same session are applied in order (64 locks striped by session); events of different sessions are processed in parallel. `TelemetryRetentionService` deletes telemetry older than `Simulation:TelemetryRetentionDays` days (7 by default) every hour and keeps production, alarms, stops and snapshots.
 
-1. Rechaza `eventId` vacío o tipos desconocidos.
-2. Comprueba duplicados por `eventId`.
-3. Resuelve máquina y sesión.
-4. Aplica el evento al agregado (producción, estado, alarmas, paradas...).
-5. Inserta la fila de auditoría y guarda.
-6. Publica notificaciones SignalR (`MachineEvent`, `Production`, `OeeUpdated`, `Alarm`, `Downtime`, `SessionState`).
+1. Rejects an empty `eventId` or unknown types.
+2. Checks for duplicates by `eventId`.
+3. Resolves machine and session.
+4. Applies the event to the aggregate (production, state, alarms, stops...).
+5. Inserts the audit row and saves.
+6. Publishes SignalR notifications (`MachineEvent`, `Production`, `OeeUpdated`, `Alarm`, `Downtime`, `SessionState`).
 
-Un `SemaphoreSlim` estático serializa la secuencia lectura-comprobación-escritura dentro de una instancia; el índice único protege ante duplicados entre instancias. La telemetría puede no persistirse (`PersistTelemetryEvents=false`) pero siempre se difunde en vivo.
+The striped locks serialise the read-check-write sequence within an instance; the unique index protects against duplicates across instances. Telemetry can be left unpersisted (`PersistTelemetryEvents=false`) but is always broadcast live.
 
-## Una instancia de máquina por alumno
+## One machine instance per learner
 
-Las máquinas del catálogo son plantillas compartidas, pero cada alumno trabaja sobre su propia instancia virtual. La restricción es "una sesión activa por **usuario** y máquina" (índice único `(UserId, ActiveMachineId)`), así que una clase entera puede usar el torno a la vez. El estado operativo (en marcha, alarma, mantenimiento) se guarda en la sesión (`SimulationSession.MachineState`). Todas las consultas de máquina (eventos, alarmas, paradas, histórico de OEE) y las notificaciones en tiempo real se filtran por el usuario.
+The catalogue machines are shared templates, but every learner works on their own virtual instance. The constraint is "one active session per **user** and machine" (unique index on `(UserId, ActiveMachineId)`), so a whole class can use the lathe at the same time. The operating state (running, alarm, maintenance) is stored on the session (`SimulationSession.MachineState`). Every machine query (events, alarms, stops, OEE history) and every real-time notification is filtered by user.
 
-## Contenido
+## Content
 
-Las lecciones, los bancos de preguntas y los retos viven en `content/` (Markdown con cabecera y JSON; ver `content/README.md`). `ContentLoader` los carga al arrancar y el seeder los sincroniza con la base de datos sin tocar el progreso. En Docker Compose la carpeta se monta en la API, así que editar y reiniciar basta para actualizar la academia. Los tests de contenido validan las reglas de redacción y el cargador informa del fichero exacto si algo está mal formado.
+Lessons, question banks and challenges live in `content/` (Markdown with front matter and JSON; see `content/README.md`). `ContentLoader` loads them at start-up and the seeder syncs them with the database without touching progress. In Docker Compose the folder is mounted into the API, so editing and restarting is enough to update the academy. The content tests enforce the writing rules and the loader reports the exact file if something is malformed.
 
-Los ejercicios de las lecciones se corrigen en el servidor (`LessonTasks`): la API envía el Markdown sin respuestas ni soluciones, guarda los intentos en `lesson_task_progress` y no permite completar una lección con ejercicios pendientes. Los objetivos de G-code los verifica el intérprete del navegador y el servidor solo registra el resultado.
+Lesson exercises are graded on the server (`LessonTasks`): the API sends the Markdown without answers or solutions, stores the attempts in `lesson_task_progress` and does not allow a lesson to be completed with exercises pending. G-code objectives are run through `GcodeInterpreter.cs`, a twin of the viewer's `gcode.ts`; both are tested against the same fixtures (`frontend/src/lib/gcode-fixtures.json`).
 
-## Tiempo real
+## Real time
 
-`FactoryHub` es un hub autenticado. El cliente envía el JWT como query string (`access_token`) porque el handshake WebSocket no admite cabeceras personalizadas. El frontend:
+`FactoryHub` is an authenticated hub. The client sends the JWT as a query string (`access_token`) because the WebSocket handshake does not allow custom headers. The frontend:
 
-- recibe solo las notificaciones de sus propias sesiones (`Clients.User`, identificado por el claim `nameidentifier`);
-- escucha `MachineEvent`, `Telemetry`, `Production`, `Alarm`, `Downtime`, `OeeUpdated` y `SessionState`;
-- mantiene un buffer acotado de eventos y telemetría;
-- invalida consultas de React Query con throttling para no saturar la API.
+- only receives the notifications of its own sessions (`Clients.User`, identified by the `nameidentifier` claim);
+- listens to `MachineEvent`, `Telemetry`, `Production`, `Alarm`, `Downtime`, `OeeUpdated` and `SessionState`;
+- keeps a bounded buffer of events and telemetry;
+- invalidates React Query queries with throttling so the API is not flooded.
 
-## Autenticación
+## Authentication
 
-- Registro/login con BCrypt.
-- JWT HS256 con `sub`, `nameidentifier`, `name`, `role`, `email`.
-- Validación de issuer, audience, expiración y firma.
-- El frontend guarda el token en `localStorage`, lo inyecta en cada petición y reacciona a `401` cerrando sesión.
-- Login y registro tienen un límite de peticiones por IP (`RateLimiting:AuthPermitLimit`).
-- Roles: `Student` por defecto e `Instructor` para los correos de `Auth:InstructorEmails` (vista de clase).
+- Sign-up/sign-in with BCrypt.
+- HS256 JWT with `sub`, `nameidentifier`, `name`, `role`, `email`.
+- Issuer, audience, expiry and signature validation.
+- The frontend stores the token in `localStorage`, attaches it to every request and signs out on a `401`.
+- Sign-in and sign-up are rate-limited per IP (`RateLimiting:AuthPermitLimit`).
+- Roles: `Student` by default and `Instructor` for the emails in `Auth:InstructorEmails` (class view).
 
-## Modos de simulación
+## Simulation modes
 
-| Modo | Uso | Dependencias |
+| Mode | Use | Dependencies |
 | --- | --- | --- |
-| `Embedded` | Desarrollo local, tests, demo sin broker | Ninguna |
-| `Mqtt` | Docker Compose / integración industrial | Mosquitto + simulador Python |
+| `Embedded` | Local development, tests, demo without a broker | None |
+| `Mqtt` | Docker Compose / industrial integration | Mosquitto + Python simulator |
 
-Ambos implementan `ISimulationGateway` y producen el mismo contrato de eventos, por lo que la API y el frontend no cambian.
+Both implement `ISimulationGateway` and produce the same event contract, so the API and the frontend do not change.
 
-## Estrategia de pruebas
+## Testing strategy
 
-- **Contenido**: tests que imponen las reglas de redacción (bancos de 15 preguntas o más, generadores válidos, la correcta no destaca por longitud, ejercicios bien formados).
-- **Backend**: 44 tests. Los de integración levantan el pipeline real con EF InMemory y un gateway no-op (auth, catálogo, academia, evaluaciones con sorteo y soluciones ocultas, ciclo de simulación, idempotencia, OEE, cambio de herramienta, retos por sesión y progreso demo); los de dominio cubren el modelo de corte, la ventana de OEE con pausas y paradas en curso y el evaluador de retos.
-- **Simulador**: 21 tests unitarios del motor (ciclo según Vc y f, desgaste, dispersión de vida, rugosidad, aviso y rotura, cambio de herramienta, sesiones aceleradas idénticas a ×1, ventana planificada, contrato). Uno lee `CuttingProcess.cs` y compara sus constantes con las de Python; .NET y Python comprueban además los mismos valores de referencia.
-- **Frontend**: 14 tests con Vitest (intérprete de G-code, modelo de proceso, tareas de lección), además de `tsc -b`, el build de producción y `oxlint`.
-- **Simulador embebido**: tests que lo avanzan tick a tick contra una ingesta falsa (×1 frente a ×10, cambio de herramienta, reloj simulado).
+- **Backend** (68 tests, xUnit): integration tests start the real pipeline with EF InMemory and a no-op gateway (auth, catalogue, academy, assessments with random draws and hidden solutions, final exams, the simulation lifecycle, idempotency, OEE, tool changes, per-session challenges, the class view and demo progress); domain tests cover the cutting model, the OEE window with pauses and open stops, and the challenge evaluator; content tests enforce the writing rules (banks of 15 or more questions, valid generators, the correct option not standing out by length, well-formed exercises and G-code objectives); the embedded simulator is advanced tick by tick against a fake ingestion service (×1 versus ×10, tool change, simulated clock); and the G-code interpreter runs the shared fixtures.
+- **Simulator** (21 tests, pytest): the engine (cycle from Vc and f, wear, life spread, roughness, warning and breakage, tool change, accelerated sessions identical to ×1, planned window, contract). One test reads `CuttingProcess.cs` and compares its constants with the Python ones; .NET and Python also check the same reference values.
+- **Frontend** (36 tests, Vitest): G-code interpreter (with the fixtures shared with the server), process model, lesson tasks, the PLC engine and the content widgets, plus `tsc -b`, the production build and `oxlint`.
+- **CI**: GitHub Actions runs the three suites, the frontend build and lint on every push and pull request.
 
-## Límites conocidos y siguientes pasos
+## Known limits and next steps
 
-- Hay un rol de profesor, pero no grupos: un profesor ve a todos los alumnos de la instancia.
-- La simulación es determinista solo si se fija `seed`; en producción se usa aleatoria.
-- Los snapshots se generan por tiempo y al cerrar sesión; un histórico analítico más rico requeriría agregaciones por turno.
-- No hay refresh tokens; el token dura 12 horas por configuración de demo.
-- El despliegue Compose es de una sola instancia; la deduplicación entre réplicas depende del índice único de PostgreSQL.
+- There is an instructor role, but no groups: an instructor sees every student in the instance.
+- The Python simulator is only deterministic when `seed` is set (the tests do so); normal runs use a random seed.
+- Snapshots are taken on a timer and when a session closes; richer analytical history would need per-shift aggregations.
+- There are no refresh tokens; the token lasts 12 hours as a demo setting.
+- The Compose deployment is single-instance; deduplication across replicas relies on PostgreSQL's unique index.

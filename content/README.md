@@ -1,74 +1,76 @@
-# Contenido de la academia
+# Academy content
 
-Todo lo que se enseña en la plataforma vive en esta carpeta: lecciones, bancos de preguntas y retos. Para cambiarlo no hace falta tocar el código. Basta con editar estos ficheros y reiniciar la API (`docker compose restart api`). Al arrancar, la API sincroniza el contenido con la base de datos sin borrar el progreso de los alumnos.
+Everything taught on the platform lives in this folder: lessons, question banks and challenges. Changing it does not require touching the code. Edit these files and restart the API (`docker compose restart api`). On start-up, the API syncs the content with the database without deleting the students' progress.
 
-## Estructura
+## Structure
 
 ```text
 content/
-  challenges.json                      Retos de planta
+  challenges.json                      Plant challenges
   paths/
-    01-cnc-fundamentals/               Una carpeta por ruta (el número fija el orden en el disco)
-      path.json                        slug, título, descripción, icono, color y orden
-      exam.json                        Examen final de la ruta (opcional)
-      01-introduccion-al-cnc/          Una carpeta por curso
-        course.json                    slug, título, descripción, orden, minutos y nivel
-        01-que-es-el-cnc.md            Una lección por fichero
-        assessment.json                Banco de preguntas del curso
+    01-cnc-fundamentals/               One folder per path (the number sets the order on disk)
+      path.json                        slug, title, description, icon, colour and order
+      exam.json                        Final exam of the path (optional)
+      01-introduction-to-cnc/          One folder per course
+        course.json                    slug, title, description, order, minutes and level
+        01-what-is-cnc.md              One lesson per file
+        assessment.json                The course's question bank
 ```
 
-El `slug` identifica cada ruta, curso, lección y reto. **No lo cambies** en contenido ya publicado: el progreso de los alumnos está ligado a él. Si cambias un slug, la plataforma lo tratará como contenido nuevo.
+The `slug` identifies each path, course, lesson and challenge. **Do not change it** on published content: students' progress is tied to it. If you change a slug, the platform will treat it as new content.
 
-## Lecciones
+`level` takes `Beginner`, `Intermediate` or `Advanced`.
 
-Cada lección es Markdown con una cabecera:
+## Lessons
+
+Each lesson is Markdown with front matter:
 
 ```markdown
 ---
 slug: cutting-parameters
-title: Parámetros de corte
-summary: Velocidad de corte, avance y profundidad.
+title: Cutting parameters
+summary: Cutting speed, feed and depth.
 order: 2
 minutes: 16
 ---
 
-## Texto de la lección en Markdown…
+## Lesson text in Markdown…
 ```
 
 ### Widgets
 
-Los widgets se insertan con un bloque de código de lenguaje `widget`. La primera línea indica el tipo de widget.
+Widgets are inserted with a code block whose language is `widget`. The first line gives the widget type.
 
-**Ejercicio numérico.** La respuesta y la solución nunca llegan al navegador: la API corrige. La lección no se puede completar sin resolver todos sus ejercicios.
+**Numeric exercise.** The answer and the solution never reach the browser: the API grades it. The lesson cannot be completed until all its exercises are solved.
 
 ````markdown
 ```widget
 exercise
-pregunta: Calcula las rpm para una fresa de Ø12 mm con Vc = 150 m/min.
-respuesta: 3979
-tolerancia: 1
-unidad: rpm
-pista: n = 1000 · Vc / (π · D).
-solucion: n = 1000 · 150 / (π · 12) ≈ 3979 rpm.
+question: Calculate the rpm for a Ø12 mm end mill with Vc = 150 m/min.
+answer: 3979
+tolerance: 1
+unit: rpm
+hint: n = 1000 · Vc / (π · D).
+solution: n = 1000 · 150 / (π · 12) ≈ 3979 rpm.
 ```
 ````
 
-`tolerancia` es el margen admitido en %, y `0` exige el valor exacto. Se aceptan la coma decimal y el signo −.
+`tolerance` is the accepted margin in %, and `0` requires the exact value. Thousands separators (`1,146`), a decimal comma (`3,6`) and the − sign are accepted in answers.
 
-**Visor de G-code.** `@torno` activa el modo torno (X en diámetro). Con `@objetivo` se convierte en un ejercicio que corrige el servidor:
+**G-code viewer.** `@lathe` switches on lathe mode (X in diameter). With `@objective` it becomes an exercise graded by the server:
 
-- `@objetivo sin-avisos`: hay que corregir el programa hasta que no queden avisos **sin cambiar lo que mecaniza**.
-- `@objetivo trayectoria`: hay que escribir el programa que mecaniza un plano. El visor dibuja en verde el corte que hay que reproducir.
+- `@objective no-warnings`: the program has to be fixed until no warnings are left **without changing what it machines**.
+- `@objective toolpath`: the learner has to write the program that machines a drawing. The viewer draws the cut to reproduce in green.
 
-Todo objetivo lleva, tras una línea `@solucion`, el programa de referencia. El servidor lo quita antes de enviar la lección (al navegador solo llega el plano, como líneas `@plano`), ejecuta el programa del alumno con el mismo intérprete que el visor y lo da por bueno si no tiene avisos y corta lo mismo que la referencia, con una tolerancia de 0,05 mm. No importa cómo esté escrito (absoluto o incremental, I/J o R, en un sentido u otro). Solo cuenta el corte dentro del material (Z ≤ 0 en fresadora, por delante de la cara Z0 en torno), así que las aproximaciones son libres, pero **el punto de entrada sí cuenta**: indícalo en el enunciado. La solución se muestra al acertar o tras tres intentos.
+Every objective carries the reference program after an `@solution` line. The server removes it before sending the lesson (only the drawing reaches the browser, as `@plan` lines), runs the learner's program with the same interpreter as the viewer and accepts it if it has no warnings and cuts the same as the reference, with a tolerance of 0.05 mm. How it is written does not matter (absolute or incremental, I/J or R, one direction or the other). Only the cut inside the material counts (Z ≤ 0 on the mill, beyond the Z0 face on the lathe), so approaches are free, but **the entry point does count**: state it in the exercise text. The solution is shown on success or after three attempts.
 
 ````markdown
 ```widget
 gcode-viewer
-@objetivo trayectoria
+@objective toolpath
 G21 G90 G17
 G00 X0 Y0 Z5.
-@solucion
+@solution
 G21 G90 G17
 G00 X0 Y0 Z5.
 G01 Z-1. F150.
@@ -80,47 +82,46 @@ G00 Z5.
 ```
 ````
 
-Las pruebas exigen que la solución no tenga avisos y que el programa inicial no cumpla ya el objetivo.
+The tests require the solution to have no warnings and the starting program not to meet the objective already.
 
-**Diagrama.** Esquemas SVG integrados, con los colores de la plataforma. El catálogo está en `frontend/src/components/lesson-widgets/diagramCatalog.ts`: `ejes-fresadora`, `ejes-torno`, `cero-maquina-pieza`, `compensacion-radio`, `concordancia-oposicion`, `ciclo-g81`, `ciclo-g71`, `tolerancias-ajustes`, `scan-plc`, `isa95`, `mqtt-pubsub`, `oee-tiempos`, `ladder-marcha-paro` y `cinco-ejes`.
+**Diagram.** Built-in SVG schematics in the platform colours. The catalogue is in `frontend/src/components/lesson-widgets/diagramCatalog.ts`: `mill-axes`, `lathe-axes`, `machine-work-zero`, `cutter-compensation`, `climb-conventional`, `g81-cycle`, `g71-cycle`, `tolerances-fits`, `plc-scan`, `isa95`, `mqtt-pubsub`, `oee-times`, `ladder-start-stop` and `five-axis`.
 
 ````markdown
 ```widget
 diagram
-ejes-fresadora
+mill-axes
 ```
 ````
 
-**Otros widgets:** `cutting-calculator` (calculadora de corte) y `simulator` seguido del slug de un simulador (`dms-platform`, `plc-ladder`, `population-dynamics`, `genetics`, `predator-prey`, `enzyme-kinetics`). Las pruebas del frontend comprueban que cada diagrama y simulador citado existe.
+**Other widgets:** `cutting-calculator` (cutting calculator) and `simulator` followed by a simulator slug (`dms-platform`, `plc-ladder`, `population-dynamics`, `genetics`, `predator-prey`, `enzyme-kinetics`). The frontend tests check that every referenced diagram and simulator exists.
 
-## Bancos de preguntas (`assessment.json` y `exam.json`)
+## Question banks (`assessment.json` and `exam.json`)
 
-Cada intento sortea 5 preguntas del banco; el servidor baraja las opciones. Los tests exigen al menos 15 preguntas por banco y que la opción correcta no destaque por su longitud.
+Each attempt draws 5 questions from the bank; the server shuffles the options. The tests require at least 15 questions per bank and that the correct option does not stand out by its length.
 
 ```json
 {
-  "title": "Evaluación: …",
+  "title": "Assessment: …",
   "description": "…",
   "passingScore": 70,
   "timeLimitMinutes": 10,
   "questions": [
-    { "prompt": "¿…?", "options": ["Correcta", "Distractor", "Distractor", "Distractor"], "correct": 0, "explanation": "…" },
-    { "generator": "rpm", "description": "Pregunta paramétrica: números nuevos en cada intento" }
+    { "prompt": "…?", "options": ["Correct", "Distractor", "Distractor", "Distractor"], "correct": 0, "explanation": "…" },
+    { "generator": "rpm", "description": "Parametric question: new numbers on every attempt" }
   ]
 }
 ```
 
-Los generadores disponibles están en `backend/src/SimuLab.Infrastructure/Services/QuestionGenerators.cs` (`rpm`, `table-feed`, `availability`, `cp`, `mm-velocity`…).
+The available generators are in `backend/src/SimuLab.Infrastructure/Services/QuestionGenerators.cs` (`rpm`, `table-feed`, `availability`, `cp`, `mm-velocity`…).
 
-## Comprobar los cambios
+### Path final exam (`exam.json`)
+
+It has the same format as `assessment.json` plus `questionsPerAttempt` (questions per attempt). It unlocks once the student passes the assessment of every course in the path. The tests require at least 10 questions per attempt, a bank twice that size and a passing score of at least 70. Today *CNC fundamentals* and *CNC programming* have one, the paths with several courses: in a single-course path, the course assessment already plays that role.
+
+## Checking your changes
 
 ```bash
 dotnet test backend/SimuLab.slnx --filter ContentRulesTests
 ```
 
-Si un fichero está mal formado, la API no arranca y el error indica el fichero y el problema.
-
-### Examen final de la ruta (`exam.json`)
-
-Tiene el mismo formato que `assessment.json` más `questionsPerAttempt` (preguntas por intento). Se desbloquea cuando el alumno aprueba la evaluación de cada curso de la ruta. Las pruebas exigen al menos 10 preguntas por intento, un banco del doble de tamaño y una nota mínima de 70. Hoy lo tienen *Fundamentos CNC* y *Programación CNC*, las rutas con varios cursos: en una ruta de un solo curso, la evaluación del curso ya cumple esa función.
-
+If a file is malformed, the API does not start and the error names the file and the problem.
