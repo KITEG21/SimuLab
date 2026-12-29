@@ -1,7 +1,7 @@
 import { ArrowLeft, BookOpen, Target, Trophy } from 'lucide-react'
 import { Suspense } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
-import { usePath } from '../api/queries'
+import { usePath, usePaths } from '../api/queries'
 import { EmptyState, LoadingState, PageHeader, ProgressBar } from '../components/ui'
 import { findSimulator } from '../simulators/registry'
 import { categoryLabels } from '../simulators/types'
@@ -9,8 +9,11 @@ import { categoryLabels } from '../simulators/types'
 export function SimulatorPage() {
   const { slug } = useParams()
   const simulator = findSimulator(slug)
-  // Lessons for a simulator live in the learning path that shares its slug (404 = no lessons yet).
-  const pathQuery = usePath(simulator && !simulator.externalRoute ? simulator.slug : '')
+  // Lessons for a simulator live in the learning path that shares its slug. Only ask for it when that path
+  // exists: some simulators (the PLC, used inside the automation path) have no path of their own.
+  const paths = usePaths()
+  const hasPath = Boolean(simulator && !simulator.externalRoute && paths.data?.some((path) => path.slug === simulator.slug))
+  const pathQuery = usePath(hasPath && simulator ? simulator.slug : '')
   const learningPath = pathQuery.data
 
   if (!simulator) {
