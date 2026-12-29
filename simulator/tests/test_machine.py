@@ -117,7 +117,7 @@ def test_session_completes_when_target_is_reached() -> None:
     completed = payloads(events, contract.SESSION_COMPLETED)
     assert len(completed) == 1
     assert completed[0]["totalCount"] == 2
-    assert completed[0]["reason"] == "Objetivo de producción alcanzado"
+    assert completed[0]["reason"] == "Production target reached"
 
 
 def test_session_closes_when_the_planned_window_runs_out() -> None:
@@ -128,7 +128,7 @@ def test_session_closes_when_the_planned_window_runs_out() -> None:
         simulator.tick(1.0)
 
     assert simulator.status == "Completed"
-    assert payloads(events, contract.SESSION_COMPLETED)[0]["reason"] == "Tiempo planificado agotado"
+    assert payloads(events, contract.SESSION_COMPLETED)[0]["reason"] == "Planned time elapsed"
 
 
 def test_wear_warning_precedes_tool_breakage() -> None:
@@ -145,7 +145,7 @@ def test_wear_warning_precedes_tool_breakage() -> None:
     assert alarms[0]["severity"] == "Warning"
     assert alarms[1]["severity"] == "Critical"
     assert payloads(events, contract.DOWNTIME_STARTED)[0] == {
-        "reason": "Rotura de herramienta: sobrecarga del husillo",
+        "reason": "Tool breakage: spindle overload",
         "category": "Unplanned",
     }
 
@@ -174,7 +174,7 @@ def test_tool_change_prevents_the_breakdown() -> None:
     assert simulator.produced == 40
     assert "SPINDLE_OVERLOAD" not in [alarm["code"] for alarm in payloads(events, contract.ALARM_RAISED)]
     reasons = [stop["reason"] for stop in payloads(events, contract.DOWNTIME_STARTED)]
-    assert reasons and all(reason == "Cambio de herramienta (operador)" for reason in reasons)
+    assert reasons and all(reason == "Tool change (operator)" for reason in reasons)
 
 
 def test_vibration_rises_with_tool_wear() -> None:
@@ -240,7 +240,7 @@ def test_constants_match_the_dotnet_model() -> None:
     if not DOTNET_MODEL.exists():
         import pytest
 
-        pytest.skip("Fuera del repositorio: no hay código .NET con el que comparar.")
+        pytest.skip("Outside the repository: there is no .NET code to compare against.")
     source = DOTNET_MODEL.read_text(encoding="utf-8")
     found = dict(re.findall(r"public const (?:int|double) (\w+) = ([\d.]+);", source))
     for dotnet_name, python_name in SHARED_CONSTANTS.items():

@@ -159,7 +159,7 @@ public sealed class SimulationService : ISimulationService
     {
         if (targetCount is < MinTargetCount or > 10_000)
         {
-            throw new DomainException($"El objetivo de producción debe estar entre {MinTargetCount} y 10.000 piezas.");
+            throw new DomainException($"The production target must be between {MinTargetCount} and 10,000 parts.");
         }
 
         if (plannedMinutes is < 1 or > 480)
@@ -170,38 +170,38 @@ public sealed class SimulationService : ISimulationService
         faultProfile = string.IsNullOrWhiteSpace(faultProfile) ? "none" : faultProfile.Trim().ToLowerInvariant();
         if (!FaultProfiles.Contains(faultProfile))
         {
-            throw new DomainException($"Perfil de fallos no válido: '{faultProfile}'.");
+            throw new DomainException($"Invalid fault profile: '{faultProfile}'.");
         }
 
         if (!CuttingProcess.IsValidSpeed(cuttingSpeedPct))
         {
             throw new DomainException(
-                $"La velocidad de corte debe estar entre {CuttingProcess.MinSpeedPct} % y {CuttingProcess.MaxSpeedPct} % de la nominal.");
+                $"The cutting speed must be between {CuttingProcess.MinSpeedPct} % and {CuttingProcess.MaxSpeedPct} % of nominal.");
         }
 
         if (!CuttingProcess.IsValidPct(feedPct))
         {
             throw new DomainException(
-                $"El avance debe estar entre {CuttingProcess.MinPct} % y {CuttingProcess.MaxPct} % del nominal.");
+                $"The feed must be between {CuttingProcess.MinPct} % and {CuttingProcess.MaxPct} % of nominal.");
         }
 
         if (!CuttingProcess.IsValidSimulationSpeed(simulationSpeed))
         {
-            throw new DomainException("La velocidad de simulación debe ser ×1, ×2, ×5 o ×10.");
+            throw new DomainException("The simulation speed must be ×1, ×2, ×5 or ×10.");
         }
 
         var machine = await _db.Machines.FirstOrDefaultAsync(m => m.Id == machineId, cancellationToken)
-            ?? throw new NotFoundException("La máquina no existe.");
+            ?? throw new NotFoundException("The machine does not exist.");
 
         if (!_gateway.IsAvailable)
         {
-            throw new ConflictException("El simulador no está disponible. Comprueba el broker MQTT o el modo de simulación.");
+            throw new ConflictException("The simulator is not available. Check the MQTT broker or the simulation mode.");
         }
 
         // Each learner has a private instance of every machine: only their own active session blocks a new one.
         if (await _db.SimulationSessions.AnyAsync(s => s.ActiveMachineId == machineId && s.UserId == userId, cancellationToken))
         {
-            throw new ConflictException("Ya tienes una simulación activa en esta máquina. Detén o reinicia la sesión actual.");
+            throw new ConflictException("You already have an active simulation on this machine. Stop or reset the current session.");
         }
 
         var now = DateTimeOffset.UtcNow;
@@ -230,7 +230,7 @@ public sealed class SimulationService : ISimulationService
         catch (DbUpdateException ex)
         {
             _logger.LogWarning(ex, "Concurrent simulation start rejected for machine {MachineId}.", machineId);
-            throw new ConflictException("Ya tienes una simulación activa en esta máquina.");
+            throw new ConflictException("You already have an active simulation on this machine.");
         }
 
         var command = new SimulationCommandDto
@@ -258,10 +258,10 @@ public sealed class SimulationService : ISimulationService
         catch (Exception ex)
         {
             _logger.LogError(ex, "Failed to start simulator for session {SessionId}.", session.Id);
-            session.Fail(now, "No se pudo contactar con el simulador.");
+            session.Fail(now, "Could not reach the simulator.");
             machine.State = MachineOperationalState.Idle;
             await _db.SaveChangesAsync(cancellationToken);
-            throw new ConflictException("No se pudo iniciar el simulador. Inténtalo de nuevo.");
+            throw new ConflictException("Could not start the simulator. Please try again.");
         }
 
         await _realtime.PublishAsync("SessionState", EventIngestionService.ToSessionState(machine, session), session.UserId, cancellationToken);
@@ -295,29 +295,29 @@ public sealed class SimulationService : ISimulationService
         var session = await _db.SimulationSessions
             .Include(s => s.Machine)
             .FirstOrDefaultAsync(s => s.Id == sessionId, cancellationToken)
-            ?? throw new NotFoundException("La simulación no existe.");
+            ?? throw new NotFoundException("The simulation does not exist.");
 
         if (session.UserId != userId)
         {
-            throw new ForbiddenException("Solo el operador de la simulación puede controlarla.");
+            throw new ForbiddenException("Only the operator of the simulation can control it.");
         }
 
         command = (command ?? string.Empty).Trim().ToLowerInvariant();
         if (command is not ("pause" or "resume" or "stop" or "reset" or "tool-change"))
         {
-            throw new DomainException($"Comando no soportado: '{command}'.");
+            throw new DomainException($"Unsupported command: '{command}'.");
         }
 
         if (command == "tool-change")
         {
             if (session.Status != SimulationStatus.Running)
             {
-                throw new DomainException("Solo se puede cambiar la herramienta con la simulación en marcha.");
+                throw new DomainException("The tool can only be changed while the simulation is running.");
             }
 
             if (session.CurrentDowntimeStartedAt is not null)
             {
-                throw new DomainException("La máquina ya está detenida; espera a que termine la parada en curso.");
+                throw new DomainException("The machine is already stopped; wait for the current stop to end.");
             }
         }
 
@@ -334,7 +334,7 @@ public sealed class SimulationService : ISimulationService
             await _db.SaveChangesAsync(cancellationToken);
             await _gateway.PublishCommandAsync(session.Machine.Code, BuildCommand(command, session), cancellationToken);
             await _realtime.PublishAsync("SessionState", EventIngestionService.ToSessionState(session.Machine, session), session.UserId, cancellationToken);
-            return new CommandResult(session, null, "Máquina reiniciada.");
+            return new CommandResult(session, null, "Machine reset.");
         }
 
         switch (command)
@@ -354,7 +354,7 @@ public sealed class SimulationService : ISimulationService
                 session.ToolChanges++;
                 break;
             case "stop":
-                session.Stop(now, "Detenido por el operador");
+                session.Stop(now, "Stopped by the operator");
                 session.Machine.State = MachineOperationalState.Idle;
                 session.MachineState = MachineOperationalState.Idle;
                 await ClearActiveDowntimeAsync(session, now, cancellationToken);
@@ -364,7 +364,7 @@ public sealed class SimulationService : ISimulationService
             case "reset":
                 if (session.IsActive)
                 {
-                    session.Stop(now, "Reinicio del operador");
+                    session.Stop(now, "Operator reset");
                     session.Machine.State = MachineOperationalState.Idle;
                     session.MachineState = MachineOperationalState.Idle;
                     await ClearActiveDowntimeAsync(session, now, cancellationToken);
@@ -405,7 +405,7 @@ public sealed class SimulationService : ISimulationService
     public async Task<ResetResult> ResetMachineAsync(Guid userId, Guid machineId, CancellationToken cancellationToken = default)
     {
         var machine = await _db.Machines.FirstOrDefaultAsync(m => m.Id == machineId, cancellationToken)
-            ?? throw new NotFoundException("La máquina no existe.");
+            ?? throw new NotFoundException("The machine does not exist.");
 
         var active = await _db.SimulationSessions
             .FirstOrDefaultAsync(s => s.MachineId == machineId && s.ActiveMachineId != null && s.UserId == userId, cancellationToken);
@@ -415,7 +415,7 @@ public sealed class SimulationService : ISimulationService
 
         if (active is not null)
         {
-            active.Stop(now, "Reinicio del operador");
+            active.Stop(now, "Operator reset");
             await ClearActiveDowntimeAsync(active, now, cancellationToken);
             _db.OeeSnapshots.Add(_oee.CreateSnapshot(active, machine.IdealCycleTimeSeconds, now));
             sessionId = active.Id;
@@ -500,12 +500,12 @@ public sealed class SimulationService : ISimulationService
         var downtime = await _db.DowntimeRecords
             .Include(d => d.SimulationSession)
             .FirstOrDefaultAsync(d => d.Id == downtimeId && d.MachineId == machineId, cancellationToken)
-            ?? throw new NotFoundException("Parada no encontrada en esta máquina.");
+            ?? throw new NotFoundException("Stop not found on this machine.");
 
         // Only the operator who ran the batch can explain its stops.
         if (downtime.SimulationSession.UserId != userId)
         {
-            throw new ForbiddenException("Solo el operador de la sesión puede clasificar sus paradas.");
+            throw new ForbiddenException("Only the operator of the session can classify its stops.");
         }
 
         downtime.Classify(reasonCode, userId, DateTimeOffset.UtcNow);
@@ -523,7 +523,7 @@ public sealed class SimulationService : ISimulationService
     public async Task<OeeResult> GetMachineOeeAsync(Guid machineId, Guid userId, CancellationToken cancellationToken = default)
     {
         var machine = await _db.Machines.AsNoTracking().FirstOrDefaultAsync(m => m.Id == machineId, cancellationToken)
-            ?? throw new NotFoundException("La máquina no existe.");
+            ?? throw new NotFoundException("The machine does not exist.");
 
         var active = await _db.SimulationSessions
             .AsNoTracking()

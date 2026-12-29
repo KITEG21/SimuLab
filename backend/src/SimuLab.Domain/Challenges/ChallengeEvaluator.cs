@@ -105,7 +105,7 @@ public static class ChallengeEvaluator
             "gte" => actual >= criterion.Target,
             "lte" => actual <= criterion.Target,
             "eq" => Math.Abs(actual - criterion.Target) < 0.0001,
-            _ => throw new DomainException($"Comparador de desafío no soportado: {criterion.Comparison}")
+            _ => throw new DomainException($"Unsupported challenge comparator: {criterion.Comparison}")
         };
 
         return new CriterionResult(
@@ -142,7 +142,7 @@ public static class ChallengeEvaluator
             "RecoveredFromBreakdown" => m.RecoveredFromBreakdown ? 1 : 0,
             "ToolChanges" => m.ToolChanges,
             "CuttingSpeedPct" => m.CuttingSpeedPct,
-            _ => throw new DomainException($"Métrica de desafío desconocida: {metric}")
+            _ => throw new DomainException($"Unknown challenge metric: {metric}")
         };
     }
 }

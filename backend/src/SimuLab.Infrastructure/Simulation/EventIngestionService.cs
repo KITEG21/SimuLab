@@ -72,12 +72,12 @@ public sealed class EventIngestionService : IEventIngestionService
     {
         if (envelope.EventId == Guid.Empty)
         {
-            return new IngestionResult(IngestionOutcome.Rejected, "El evento no tiene un identificador válido.");
+            return new IngestionResult(IngestionOutcome.Rejected, "The event does not have a valid identifier.");
         }
 
         if (!MachineEventTypes.TryParseTopicName(envelope.Type, out var eventType))
         {
-            return new IngestionResult(IngestionOutcome.Rejected, $"Tipo de evento desconocido: '{envelope.Type}'.");
+            return new IngestionResult(IngestionOutcome.Rejected, $"Unknown event type: '{envelope.Type}'.");
         }
 
         var gate = GateFor(envelope);
@@ -93,7 +93,7 @@ public sealed class EventIngestionService : IEventIngestionService
                 .FirstOrDefaultAsync(m => m.Code == envelope.MachineCode, cancellationToken);
             if (machine is null)
             {
-                return new IngestionResult(IngestionOutcome.Rejected, $"Máquina desconocida: '{envelope.MachineCode}'.");
+                return new IngestionResult(IngestionOutcome.Rejected, $"Unknown machine: '{envelope.MachineCode}'.");
             }
 
             SimulationSession? session = null;
@@ -494,7 +494,7 @@ public sealed class EventIngestionService : IEventIngestionService
         }
 
         var payload = Deserialize<SessionCompletedPayload>(envelope.Data);
-        var reason = string.IsNullOrWhiteSpace(payload?.Reason) ? "Ciclo de producción finalizado" : payload!.Reason;
+        var reason = string.IsNullOrWhiteSpace(payload?.Reason) ? "Production cycle finished" : payload!.Reason;
 
         session.Complete(occurredAt, reason);
         machine.State = MachineOperationalState.Idle;

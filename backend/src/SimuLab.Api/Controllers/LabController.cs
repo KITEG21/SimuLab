@@ -45,7 +45,7 @@ public sealed class LabController : ControllerBase
         var metrics = await _challenges.ComputeMetricsAsync(userId, cancellationToken);
 
         var broker = new LabBrokerInfoDto(
-            _options.IsMqtt ? "MQTT · Mosquitto" : "Simulador embebido",
+            _options.IsMqtt ? "MQTT · Mosquitto" : "Embedded simulator",
             _options.TopicPrefix,
             $"{_options.TopicPrefix}/{{machineCode}}/events",
             $"{_options.TopicPrefix}/{{machineCode}}/commands",

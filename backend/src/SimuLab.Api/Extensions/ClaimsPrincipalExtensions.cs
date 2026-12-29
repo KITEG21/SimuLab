@@ -12,7 +12,7 @@ public static class ClaimsPrincipalExtensions
 
         if (!Guid.TryParse(value, out var userId))
         {
-            throw new UnauthorizedAccessException("El token no contiene un identificador de usuario válido.");
+            throw new UnauthorizedAccessException("The token does not contain a valid user identifier.");
         }
 
         return userId;

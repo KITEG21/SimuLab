@@ -185,12 +185,12 @@ public static partial class GcodeInterpreter
             {
                 if (cycleZ is not { } bottom || cycleR is not { } approach)
                 {
-                    Warn(line, "Ciclo de taladrado sin Z (fondo) o sin R (plano de aproximación).");
+                    Warn(line, "Drilling cycle without Z (depth) or R (retract plane).");
                     continue;
                 }
 
-                if (feed is not > 0) Warn(line, "Ciclo de taladrado sin avance F.", "drill-feed");
-                if (toolChanged && !lengthComp) Warn(line, "Taladrado tras un cambio de herramienta sin G43 H: la longitud no está compensada.", "g43");
+                if (feed is not > 0) Warn(line, "Drilling cycle without a feed F.", "drill-feed");
+                if (toolChanged && !lengthComp) Warn(line, "Drilling after a tool change without G43 H: tool length is not compensated.", "g43");
                 if (target.X != position.X || target.Y != position.Y) AddSegment(GcodeSegmentKind.Rapid, line, [target with { Z = position.Z }]);
                 AddSegment(GcodeSegmentKind.Rapid, line, [position with { Z = approach }]);
                 AddSegment(GcodeSegmentKind.Cut, line, [position with { Z = bottom }]);
@@ -202,33 +202,33 @@ public static partial class GcodeInterpreter
             var isCut = motion != 0;
             if (isCut && feed is not > 0)
             {
-                Warn(line, "Movimiento de corte sin avance F definido.");
+                Warn(line, "Cutting move without a feed F defined.");
             }
 
             if (!lathe)
             {
                 if (toolChanged && !lengthComp && target.Z != position.Z)
                 {
-                    Warn(line, "Movimiento en Z tras un cambio de herramienta sin G43 H: el control no compensa la longitud de la herramienta.", "g43");
+                    Warn(line, "Z move after a tool change without G43 H: the control does not compensate the tool length.", "g43");
                 }
 
                 if (motion == 0 && position.Z < 0 && (target.X != position.X || target.Y != position.Y))
                 {
-                    Warn(line, "G00 en XY con la herramienta dentro del material (Z < 0): riesgo de colisión.");
+                    Warn(line, "G00 in XY with the tool inside the material (Z < 0): collision risk.");
                 }
                 else if (motion == 0 && target.Z < 0 && target.Z < position.Z)
                 {
-                    Warn(line, "G00 bajando por debajo de Z0: la entrada en el material se hace con G01.");
+                    Warn(line, "G00 plunging below Z0: entering the material must be done with G01.");
                 }
 
                 if (motion == 1 && target.Z > 0 && position.Z > 0)
                 {
-                    Warn(line, "G01 por encima de la pieza (Z > 0): corte en el aire.");
+                    Warn(line, "G01 above the part (Z > 0): cutting air.");
                 }
             }
             else if (isCut && css && maxRpm is null)
             {
-                Warn(line, "G96 activo sin límite G50 S: al acercarse al centro las rpm crecerían sin límite.", "g50");
+                Warn(line, "G96 active without a G50 S limit: rpm would grow without bound near the centre.", "g50");
             }
 
             // ---- geometry
@@ -252,11 +252,11 @@ public static partial class GcodeInterpreter
                 else if (r is { } radius)
                 {
                     center = RadiusCenter(position, target, radius, clockwise);
-                    if (center is null) Warn(line, "Radio R incompatible con los puntos inicial y final.");
+                    if (center is null) Warn(line, "Radius R is incompatible with the start and end points.");
                 }
                 else
                 {
-                    Warn(line, lathe ? "Arco sin centro (I/K) ni radio (R)." : "Arco sin centro (I/J) ni radio (R).");
+                    Warn(line, lathe ? "Arc without a centre (I/K) or radius (R)." : "Arc without a centre (I/J) or radius (R).");
                 }
 
                 points = center is { } c ? ArcPoints(position, target, c, clockwise, arcStep) : [target];

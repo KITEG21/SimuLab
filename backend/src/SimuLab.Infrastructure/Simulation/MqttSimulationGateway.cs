@@ -66,7 +66,7 @@ public sealed class MqttSimulationGateway : BackgroundService, ISimulationGatewa
     {
         if (!_client.IsConnected)
         {
-            throw new InvalidOperationException("El broker MQTT no está disponible.");
+            throw new InvalidOperationException("The MQTT broker is not available.");
         }
 
         command.MachineCode = machineCode;

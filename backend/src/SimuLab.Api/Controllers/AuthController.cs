@@ -40,7 +40,7 @@ public sealed class AuthController : ControllerBase
         var result = await _auth.LoginAsync(request.Email, request.Password, cancellationToken);
         if (result is null)
         {
-            return Unauthorized(new { message = "Correo o contraseña incorrectos." });
+            return Unauthorized(new { message = "Incorrect email or password." });
         }
 
         return Ok(result.ToDto());

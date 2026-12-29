@@ -33,7 +33,7 @@ public class DowntimeRecord : Entity
     {
         if (!DowntimeReasons.IsValid(reasonCode))
         {
-            throw new DomainException($"Motivo de parada desconocido: '{reasonCode}'.");
+            throw new DomainException($"Unknown downtime reason: '{reasonCode}'.");
         }
 
         ReasonCode = reasonCode;
@@ -45,12 +45,12 @@ public class DowntimeRecord : Entity
     {
         if (EndedAt is not null)
         {
-            throw new DomainException("La parada ya fue cerrada.");
+            throw new DomainException("The stop has already been closed.");
         }
 
         if (endedAt < StartedAt)
         {
-            throw new DomainException("La fecha de fin no puede ser anterior al inicio.");
+            throw new DomainException("The end time cannot be earlier than the start time.");
         }
 
         EndedAt = endedAt;

@@ -180,7 +180,7 @@ class MachineSimulator:
                 {
                     "code": TOOL_WEAR_ALARM,
                     "severity": "Warning",
-                    "message": "Vibración elevada: posible desgaste de herramienta",
+                    "message": "High vibration: possible tool wear",
                     "source": "condition-monitoring",
                 },
             )
@@ -188,7 +188,7 @@ class MachineSimulator:
         self._maybe_telemetry()
 
         if self.produced >= self.config.target_count:
-            self._complete("Objetivo de producción alcanzado")
+            self._complete("Production target reached")
             return
 
         self._maybe_window_elapsed()
@@ -218,7 +218,7 @@ class MachineSimulator:
         if self.tool_change_requested:
             self.tool_change_requested = False
             self._start_downtime(
-                Stop("Cambio de herramienta (operador)", "Unplanned", process.TOOL_CHANGE_SECONDS, None, True, "Maintenance")
+                Stop("Tool change (operator)", "Unplanned", process.TOOL_CHANGE_SECONDS, None, True, "Maintenance")
             )
             return True
 
@@ -227,15 +227,15 @@ class MachineSimulator:
         ):
             self.planned_maintenance_done = True
             self._start_downtime(
-                Stop("Mantenimiento preventivo programado", "Planned", process.PLANNED_MAINTENANCE_SECONDS, None, True, "Maintenance")
+                Stop("Scheduled preventive maintenance", "Planned", process.PLANNED_MAINTENANCE_SECONDS, None, True, "Maintenance")
             )
             self.emit(
                 contract.FAULT_INJECTED,
                 {
-                    "fault": "Mantenimiento preventivo programado",
+                    "fault": "Scheduled preventive maintenance",
                     "code": "PLANNED_MAINTENANCE",
                     "severity": "Info",
-                    "message": "Parada planificada: incluye cambio de herramienta.",
+                    "message": "Planned stop: includes a tool change.",
                 },
             )
             return True
@@ -243,7 +243,7 @@ class MachineSimulator:
         if self.tool_wear >= process.WEAR_BREAKAGE:
             self._start_downtime(
                 Stop(
-                    "Rotura de herramienta: sobrecarga del husillo",
+                    "Tool breakage: spindle overload",
                     "Unplanned",
                     process.BREAKAGE_REPAIR_SECONDS,
                     SPINDLE_OVERLOAD_ALARM,
@@ -255,7 +255,7 @@ class MachineSimulator:
 
         if profile == "random" and self.random.random() < RANDOM_STOP_PROBABILITY_PER_TICK:
             self._start_downtime(
-                Stop("Atasco de viruta", "Unplanned", 6 + self.random.random() * 8, "RANDOM_STOP", False, "Alarm")
+                Stop("Chip jam", "Unplanned", 6 + self.random.random() * 8, "RANDOM_STOP", False, "Alarm")
             )
             return True
 
@@ -295,7 +295,7 @@ class MachineSimulator:
             return
         if self.downtime is not None:
             self._end_downtime()
-        self._complete("Tiempo planificado agotado")
+        self._complete("Planned time elapsed")
 
     def _complete(self, reason: str) -> None:
         if self.wear_warning_active:

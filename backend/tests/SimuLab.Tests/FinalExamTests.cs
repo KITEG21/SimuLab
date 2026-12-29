@@ -79,7 +79,7 @@ public sealed class FinalExamTests : IClassFixture<TestingWebAppFactory>
     private async Task<HttpClient> RegisterAsync(string email)
     {
         var client = _factory.CreateClient();
-        var response = await client.PostAsJsonAsync("/api/auth/register", new { email, displayName = "Alumno de examen", password = "Prueba1234!" });
+        var response = await client.PostAsJsonAsync("/api/auth/register", new { email, displayName = "Exam Student", password = "Prueba1234!" });
         response.EnsureSuccessStatusCode();
         var auth = (await response.Content.ReadFromJsonAsync<AuthDto>())!;
         client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", auth.Token);

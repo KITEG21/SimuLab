@@ -27,7 +27,7 @@ public class Machine : Entity
     public string Controller { get; set; } = string.Empty;
     public int AxisCount { get; set; }
     public double IdealCycleTimeSeconds { get; set; }
-    public string Location { get; set; } = "Planta virtual";
+    public string Location { get; set; } = "Virtual plant";
     public bool IsActive { get; set; } = true;
     public MachineOperationalState State { get; set; } = MachineOperationalState.Idle;
     public string ImageKey { get; set; } = "mill";

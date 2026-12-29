@@ -144,7 +144,7 @@ public sealed class DomainModelTests
     {
         var criteria = new[]
         {
-            ChallengeCriterion.AtLeast("SessionsCompleted", 2, "Dos órdenes"),
+            ChallengeCriterion.AtLeast("SessionsCompleted", 2, "Two orders"),
             ChallengeCriterion.AtLeast("OeePct", 85, "OEE")
         };
 

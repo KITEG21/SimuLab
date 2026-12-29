@@ -115,11 +115,11 @@ public sealed class GcodeInterpreterTests
         var original = "G21 G90\nG00 X0 Y0 Z10.\nG01 Z-1. F150.\nG01 X60. F600.\nG00 Y40.";
         var stillWarned = LessonTasks.Grade(task, original);
         Assert.False(stillWarned.Correct);
-        Assert.Contains("línea 5", stillWarned.Feedback);
+        Assert.Contains("line 5", stillWarned.Feedback);
 
         var deleted = LessonTasks.Grade(task, "G21 G90\nG00 X0 Y0 Z10.\nG01 Z-1. F150.\nG01 X60. F600.");
         Assert.False(deleted.Correct);
-        Assert.Contains("falta corte", deleted.Feedback);
+        Assert.Contains("a cut is missing", deleted.Feedback);
 
         Assert.True(LessonTasks.Grade(task, original.Replace("G00 Y40.", "G01 Y40.")).Correct);
     }
@@ -172,6 +172,6 @@ public sealed class GcodeInterpreterTests
             }
         }
 
-        throw new FileNotFoundException("No se encuentra frontend/src/lib/gcode-fixtures.json.");
+        throw new FileNotFoundException("frontend/src/lib/gcode-fixtures.json not found.");
     }
 }

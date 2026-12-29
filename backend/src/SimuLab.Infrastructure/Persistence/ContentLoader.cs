@@ -49,7 +49,7 @@ public sealed class ContentLoader
         }
 
         throw new DirectoryNotFoundException(
-            "No se encuentra la carpeta de contenido (content/paths). Configura Content:Path con su ruta.");
+            "Content folder (content/paths) not found. Set Content:Path to its location.");
     }
 
     public IReadOnlyList<LearningPath> LoadPaths()
@@ -74,7 +74,7 @@ public sealed class ContentLoader
             Briefing = c.Briefing ?? string.Empty,
             Difficulty = Enum.TryParse<ChallengeDifficulty>(c.Difficulty, true, out var difficulty)
                 ? difficulty
-                : throw Invalid(file, $"dificultad desconocida «{c.Difficulty}» en el reto {c.Slug}"),
+                : throw Invalid(file, $"unknown difficulty '{c.Difficulty}' in challenge {c.Slug}"),
             XpReward = c.Xp,
             Order = c.Order,
             CriteriaJson = JsonSerializer.Serialize(c.Criteria.Select(x => new ChallengeCriterion
@@ -126,7 +126,7 @@ public sealed class ContentLoader
             Description = meta.Description ?? string.Empty,
             Order = meta.Order,
             EstimatedMinutes = meta.EstimatedMinutes,
-            Level = meta.Level ?? "Principiante"
+            Level = meta.Level ?? "Beginner"
         };
 
         foreach (var lessonFile in Directory.GetFiles(dir, "*.md").Order(StringComparer.Ordinal))
@@ -148,13 +148,13 @@ public sealed class ContentLoader
         var text = File.ReadAllText(file).Replace("\r\n", "\n");
         if (!text.StartsWith("---\n", StringComparison.Ordinal))
         {
-            throw Invalid(file, "falta la cabecera (front matter) entre líneas «---»");
+            throw Invalid(file, "missing front matter between '---' lines");
         }
 
         var end = text.IndexOf("\n---\n", 4, StringComparison.Ordinal);
         if (end < 0)
         {
-            throw Invalid(file, "la cabecera no se cierra con «---»");
+            throw Invalid(file, "front matter is not closed with '---'");
         }
 
         var fields = text[4..end]
@@ -169,7 +169,7 @@ public sealed class ContentLoader
             Slug = Required(fields.GetValueOrDefault("slug"), file, "slug"),
             Title = Required(fields.GetValueOrDefault("title"), file, "title"),
             Summary = fields.GetValueOrDefault("summary") ?? string.Empty,
-            Order = int.TryParse(fields.GetValueOrDefault("order"), out var order) ? order : throw Invalid(file, "«order» no es un número"),
+            Order = int.TryParse(fields.GetValueOrDefault("order"), out var order) ? order : throw Invalid(file, "'order' is not a number"),
             EstimatedMinutes = int.TryParse(fields.GetValueOrDefault("minutes"), out var minutes) ? minutes : 5,
             ContentMarkdown = body
         };
@@ -195,12 +195,12 @@ public sealed class ContentLoader
 
             if (q.Options is not { Count: >= 2 } options || q.Correct is not { } correct || correct < 0 || correct >= options.Count)
             {
-                throw Invalid(file, $"la pregunta {index + 1} necesita al menos dos opciones y un índice «correct» válido");
+                throw Invalid(file, $"question {index + 1} needs at least two options and a valid 'correct' index");
             }
 
             return new AssessmentQuestion
             {
-                Prompt = Required(q.Prompt, file, $"prompt de la pregunta {index + 1}"),
+                Prompt = Required(q.Prompt, file, $"prompt of question {index + 1}"),
                 Options = options,
                 CorrectIndex = correct,
                 Explanation = q.Explanation ?? string.Empty,
@@ -216,7 +216,7 @@ public sealed class ContentLoader
             TimeLimitMinutes = meta.TimeLimitMinutes,
             QuestionsPerAttempt = meta.QuestionsPerAttempt is >= 1 and var perAttempt && perAttempt <= questions.Count
                 ? perAttempt
-                : throw Invalid(file, $"«questionsPerAttempt» debe estar entre 1 y el número de preguntas ({questions.Count})"),
+                : throw Invalid(file, $"'questionsPerAttempt' must be between 1 and the number of questions ({questions.Count})"),
             Questions = questions
         };
     }
@@ -225,16 +225,16 @@ public sealed class ContentLoader
     {
         if (!File.Exists(file))
         {
-            throw Invalid(file, "no existe");
+            throw Invalid(file, "does not exist");
         }
 
         try
         {
-            return JsonSerializer.Deserialize<T>(File.ReadAllText(file), Json) ?? throw Invalid(file, "está vacío");
+            return JsonSerializer.Deserialize<T>(File.ReadAllText(file), Json) ?? throw Invalid(file, "is empty");
         }
         catch (JsonException ex)
         {
-            throw Invalid(file, $"JSON no válido: {ex.Message}");
+            throw Invalid(file, $"invalid JSON: {ex.Message}");
         }
     }
 
@@ -242,7 +242,7 @@ public sealed class ContentLoader
         => string.IsNullOrWhiteSpace(value) ? throw Invalid(file, $"falta «{field}»") : value;
 
     private static InvalidDataException Invalid(string file, string problem)
-        => new($"Contenido no válido en {file}: {problem}.");
+        => new($"Invalid content in {file}: {problem}.");
 
     private sealed record PathFile(string? Slug, string? Title, string? Description, string? Icon, string? Accent, int Order);
 

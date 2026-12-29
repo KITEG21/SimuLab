@@ -520,11 +520,11 @@ public sealed class AcademyService : IAcademyService
         CancellationToken cancellationToken = default)
     {
         var lesson = await _db.Lessons.AsNoTracking().FirstOrDefaultAsync(l => l.Id == lessonId, cancellationToken)
-            ?? throw new NotFoundException("La lección no existe.");
+            ?? throw new NotFoundException("The lesson does not exist.");
 
         var tasks = LessonTasks.Parse(lesson.ContentMarkdown).Tasks;
         var task = tasks.FirstOrDefault(t => t.Key == taskKey)
-            ?? throw new NotFoundException("El ejercicio no existe.");
+            ?? throw new NotFoundException("The exercise does not exist.");
 
         var progress = await _db.LessonTaskProgress
             .FirstOrDefaultAsync(t => t.UserId == userId && t.LessonId == lessonId && t.TaskKey == taskKey, cancellationToken);
@@ -571,7 +571,7 @@ public sealed class AcademyService : IAcademyService
         CancellationToken cancellationToken = default)
     {
         var lesson = await _db.Lessons.AsNoTracking().FirstOrDefaultAsync(l => l.Id == lessonId, cancellationToken)
-            ?? throw new DomainException("La lección no existe.");
+            ?? throw new DomainException("The lesson does not exist.");
 
         // A lesson with exercises is completed by solving them, not by clicking a button.
         var taskKeys = LessonTasks.Parse(lesson.ContentMarkdown).Tasks.Select(t => t.Key).ToList();
@@ -585,8 +585,8 @@ public sealed class AcademyService : IAcademyService
             if (pending > 0)
             {
                 throw new DomainException(pending == 1
-                    ? "Resuelve el ejercicio pendiente para completar la lección."
-                    : $"Resuelve los {pending} ejercicios pendientes para completar la lección.");
+                    ? "Solve the pending exercise to complete the lesson."
+                    : $"Solve the {pending} pending exercises to complete the lesson.");
             }
         }
 
@@ -688,17 +688,17 @@ public sealed class AcademyService : IAcademyService
 
         if (assessment is null)
         {
-            throw new DomainException("La evaluación no existe.");
+            throw new DomainException("The assessment does not exist.");
         }
 
         if (assessment.Questions.Count == 0)
         {
-            throw new DomainException("La evaluación no tiene preguntas.");
+            throw new DomainException("The assessment has no questions.");
         }
 
         if (attemptToken == Guid.Empty)
         {
-            throw new DomainException("Falta el identificador del intento.");
+            throw new DomainException("The attempt identifier is missing.");
         }
 
         if (assessment.LearningPathId is { } pathId)
@@ -706,7 +706,7 @@ public sealed class AcademyService : IAcademyService
             var pending = await PendingCourseTestsAsync(userId, pathId, cancellationToken);
             if (pending.Count > 0)
             {
-                throw new DomainException($"El examen final se desbloquea al superar las evaluaciones de todos los cursos de la ruta. Te faltan: {string.Join(", ", pending)}.");
+                throw new DomainException($"The final exam unlocks once you pass the assessments of every course in the path. Still pending: {string.Join(", ", pending)}.");
             }
         }
 
@@ -716,7 +716,7 @@ public sealed class AcademyService : IAcademyService
             || answers.Select(a => a.QuestionId).Distinct().Count() != answers.Count
             || answers.Any(a => !drawn.ContainsKey(a.QuestionId)))
         {
-            throw new DomainException($"Debes responder las {drawn.Count} preguntas de este intento.");
+            throw new DomainException($"You must answer all {drawn.Count} questions of this attempt.");
         }
 
         var previous = await _db.AssessmentAttempts

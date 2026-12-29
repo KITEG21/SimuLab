@@ -231,7 +231,7 @@ public sealed class EmbeddedSimulationGateway : BackgroundService, ISimulationGa
         if (run.ToolChangeRequested)
         {
             run.ToolChangeRequested = false;
-            await StartDowntimeAsync(run, new Stop("Cambio de herramienta (operador)", DowntimeCategory.Unplanned,
+            await StartDowntimeAsync(run, new Stop("Tool change (operator)", DowntimeCategory.Unplanned,
                 CuttingProcess.ToolChangeSeconds, AlarmCode: null, ResetsTool: true, State: "Maintenance"), cancellationToken);
             return true;
         }
@@ -240,28 +240,28 @@ public sealed class EmbeddedSimulationGateway : BackgroundService, ISimulationGa
             run.Produced >= Math.Max(1, (int)Math.Ceiling(run.TargetCount * 0.25)))
         {
             run.PlannedMaintenanceDone = true;
-            await StartDowntimeAsync(run, new Stop("Mantenimiento preventivo programado", DowntimeCategory.Planned,
+            await StartDowntimeAsync(run, new Stop("Scheduled preventive maintenance", DowntimeCategory.Planned,
                 CuttingProcess.PlannedMaintenanceSeconds, AlarmCode: null, ResetsTool: true, State: "Maintenance"), cancellationToken);
             await EmitAsync(run, "fault.injected", new
             {
-                Fault = "Mantenimiento preventivo programado",
+                Fault = "Scheduled preventive maintenance",
                 Code = "PLANNED_MAINTENANCE",
                 Severity = "Info",
-                Message = "Parada planificada: incluye cambio de herramienta."
+                Message = "Planned stop: includes a tool change."
             }, cancellationToken);
             return true;
         }
 
         if (run.ToolWear >= CuttingProcess.WearBreakage)
         {
-            await StartDowntimeAsync(run, new Stop("Rotura de herramienta: sobrecarga del husillo", DowntimeCategory.Unplanned,
+            await StartDowntimeAsync(run, new Stop("Tool breakage: spindle overload", DowntimeCategory.Unplanned,
                 CuttingProcess.BreakageRepairSeconds, SpindleOverloadAlarm, ResetsTool: true, State: "Alarm"), cancellationToken);
             return true;
         }
 
         if (run.FaultProfile == "random" && run.Random.NextDouble() < 0.004)
         {
-            await StartDowntimeAsync(run, new Stop("Atasco de viruta", DowntimeCategory.Unplanned,
+            await StartDowntimeAsync(run, new Stop("Chip jam", DowntimeCategory.Unplanned,
                 6 + run.Random.NextDouble() * 8, "RANDOM_STOP", ResetsTool: false, State: "Alarm"), cancellationToken);
             return true;
         }
@@ -308,7 +308,7 @@ public sealed class EmbeddedSimulationGateway : BackgroundService, ISimulationGa
             {
                 Code = ToolWearAlarm,
                 Severity = "Warning",
-                Message = "Vibración elevada: posible desgaste de herramienta",
+                Message = "High vibration: possible tool wear",
                 Source = "condition-monitoring"
             }, cancellationToken);
         }
@@ -317,7 +317,7 @@ public sealed class EmbeddedSimulationGateway : BackgroundService, ISimulationGa
 
         if (run.Produced >= run.TargetCount)
         {
-            await CompleteAsync(run, "Objetivo de producción alcanzado", cancellationToken);
+            await CompleteAsync(run, "Production target reached", cancellationToken);
             return false;
         }
 
@@ -337,7 +337,7 @@ public sealed class EmbeddedSimulationGateway : BackgroundService, ISimulationGa
             await EndDowntimeAsync(run, cancellationToken);
         }
 
-        await CompleteAsync(run, "Tiempo planificado agotado", cancellationToken);
+        await CompleteAsync(run, "Planned time elapsed", cancellationToken);
         return true;
     }
 

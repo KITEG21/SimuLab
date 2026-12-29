@@ -47,7 +47,7 @@ public sealed class ApiEndpointTests : IClassFixture<TestingWebAppFactory>
         var response = await client.PostAsJsonAsync("/api/auth/register", new
         {
             email,
-            displayName = "Cadete de prueba",
+            displayName = "Test Cadet",
             password = "Test1234!"
         });
 
@@ -60,7 +60,7 @@ public sealed class ApiEndpointTests : IClassFixture<TestingWebAppFactory>
 
         Assert.NotNull(profile);
         Assert.Equal(email, profile!.Email);
-        Assert.Equal("Cadete de prueba", profile.DisplayName);
+        Assert.Equal("Test Cadet", profile.DisplayName);
     }
 
     [Fact]
@@ -201,7 +201,7 @@ public sealed class ApiEndpointTests : IClassFixture<TestingWebAppFactory>
             positions.AddRange((await FailAttemptAsync()).Results.Select(r => r.CorrectIndex!.Value));
         }
 
-        Assert.True(positions.Distinct().Count() > 1, "La respuesta correcta siempre ocupa la misma posición.");
+        Assert.True(positions.Distinct().Count() > 1, "The correct answer always sits in the same position.");
     }
 
     [Fact]
@@ -281,7 +281,7 @@ public sealed class ApiEndpointTests : IClassFixture<TestingWebAppFactory>
             sessionId = session.Id,
             type = "downtime.started",
             occurredAt = startedAt,
-            data = new { reason = "Sobrecarga del husillo", category = "Unplanned" }
+            data = new { reason = "Spindle overload", category = "Unplanned" }
         }));
         Assert.Equal("Accepted", await IngestAsync(client, new
         {
@@ -290,7 +290,7 @@ public sealed class ApiEndpointTests : IClassFixture<TestingWebAppFactory>
             sessionId = session.Id,
             type = "downtime.ended",
             occurredAt = startedAt.AddSeconds(15),
-            data = new { reason = "Sobrecarga del husillo" }
+            data = new { reason = "Spindle overload" }
         }));
 
         var downtimes = await client.GetFromJsonAsync<List<DowntimeDto>>($"/api/machines/{machine.Id}/downtimes");
@@ -311,7 +311,7 @@ public sealed class ApiEndpointTests : IClassFixture<TestingWebAppFactory>
         classified.EnsureSuccessStatusCode();
         var result = await classified.Content.ReadFromJsonAsync<DowntimeDto>();
         Assert.Equal("breakdown", result!.ReasonCode);
-        Assert.Equal("Avería de máquina", result.ReasonLabel);
+        Assert.Equal("Machine breakdown", result.ReasonLabel);
         Assert.NotNull(result.ClassifiedAt);
 
         // Each learner works on a private instance of the machine: other people's stops are not even listed.
@@ -383,7 +383,7 @@ public sealed class ApiEndpointTests : IClassFixture<TestingWebAppFactory>
             sessionId = session.Id,
             type = "session.completed",
             occurredAt = DateTimeOffset.UtcNow,
-            data = new { reason = "Objetivo alcanzado", totalCount = 3, goodCount = 2 }
+            data = new { reason = "Target reached", totalCount = 3, goodCount = 2 }
         });
         Assert.Equal("Accepted", completed);
 
@@ -457,7 +457,7 @@ public sealed class ApiEndpointTests : IClassFixture<TestingWebAppFactory>
             Assert.Equal("Accepted", await IngestAsync(client, new
             {
                 eventId = Guid.NewGuid(), machineCode = "lathe-01", sessionId = session.Id, type = "session.completed",
-                occurredAt = DateTimeOffset.UtcNow, data = new { reason = "Objetivo alcanzado", totalCount = count, goodCount = count - scrap }
+                occurredAt = DateTimeOffset.UtcNow, data = new { reason = "Target reached", totalCount = count, goodCount = count - scrap }
             }));
         }
 
@@ -498,15 +498,15 @@ public sealed class ApiEndpointTests : IClassFixture<TestingWebAppFactory>
 
         // 600 simulated seconds pass in a moment of real time: 90 parts, then a 60 s stop.
         Assert.Equal("Accepted", await IngestAsync(client, Event("production.cycle", 540, new { count = 90, scrapCount = 0, cycleSeconds = 6 })));
-        Assert.Equal("Accepted", await IngestAsync(client, Event("downtime.started", 540, new { reason = "Atasco de viruta", category = "Unplanned" })));
-        Assert.Equal("Accepted", await IngestAsync(client, Event("downtime.ended", 600, new { reason = "Atasco de viruta" })));
+        Assert.Equal("Accepted", await IngestAsync(client, Event("downtime.started", 540, new { reason = "Chip jam", category = "Unplanned" })));
+        Assert.Equal("Accepted", await IngestAsync(client, Event("downtime.ended", 600, new { reason = "Chip jam" })));
 
         var oee = (await client.GetFromJsonAsync<OeeDto>($"/api/machines/{machine.Id}/oee"))!;
         Assert.InRange(oee.AvailabilityPct, 89.9, 90.1);   // 540 / 600
         Assert.InRange(oee.PerformancePct, 83.2, 83.4);   // 90 × 5 s (lathe ideal cycle) / 540
 
         // Free the machine for the other tests that share this database.
-        Assert.Equal("Accepted", await IngestAsync(client, Event("session.completed", 600, new { reason = "Fin", totalCount = 90, goodCount = 90 })));
+        Assert.Equal("Accepted", await IngestAsync(client, Event("session.completed", 600, new { reason = "Done", totalCount = 90, goodCount = 90 })));
     }
 
     [Fact]
@@ -569,7 +569,7 @@ public sealed class ApiEndpointTests : IClassFixture<TestingWebAppFactory>
         var response = await client.PostAsJsonAsync("/api/auth/register", new
         {
             email = UniqueEmail(),
-            displayName = "Cadete de prueba",
+            displayName = "Test Cadet",
             password = "Test1234!"
         });
 

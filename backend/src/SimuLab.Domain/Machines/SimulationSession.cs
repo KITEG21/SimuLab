@@ -92,7 +92,7 @@ public class SimulationSession : Entity
     {
         if (Status != SimulationStatus.Pending)
         {
-            throw new DomainException("La simulación ya ha sido iniciada.");
+            throw new DomainException("The simulation has already started.");
         }
 
         Status = SimulationStatus.Running;
@@ -105,7 +105,7 @@ public class SimulationSession : Entity
     {
         if (Status != SimulationStatus.Running)
         {
-            throw new DomainException("Solo se puede pausar una simulación en ejecución.");
+            throw new DomainException("Only a running simulation can be paused.");
         }
 
         Status = SimulationStatus.Paused;
@@ -116,7 +116,7 @@ public class SimulationSession : Entity
     {
         if (Status != SimulationStatus.Paused)
         {
-            throw new DomainException("Solo se puede reanudar una simulación pausada.");
+            throw new DomainException("Only a paused simulation can be resumed.");
         }
 
         Status = SimulationStatus.Running;
@@ -194,7 +194,7 @@ public class SimulationSession : Entity
     {
         if (!IsActive)
         {
-            throw new DomainException("La simulación no está activa.");
+            throw new DomainException("The simulation is not active.");
         }
     }
 

@@ -39,11 +39,11 @@ public sealed class ContentRulesTests
         Directory.CreateDirectory(course);
         File.WriteAllText(Path.Combine(dir, "paths", "01-test", "path.json"), "{ \"slug\": \"test\", \"title\": \"Test\", \"order\": 1 }");
         File.WriteAllText(Path.Combine(course, "course.json"), "{ \"slug\": \"curso\", \"title\": \"Curso\", \"order\": 1 }");
-        File.WriteAllText(Path.Combine(course, "01-leccion.md"), "sin cabecera");
+        File.WriteAllText(Path.Combine(course, "01-lesson.md"), "no front matter");
         try
         {
             var error = Assert.Throws<InvalidDataException>(() => new ContentLoader(dir).LoadPaths());
-            Assert.Contains("01-leccion.md", error.Message);
+            Assert.Contains("01-lesson.md", error.Message);
         }
         finally
         {
@@ -69,8 +69,8 @@ public sealed class ContentRulesTests
         Assert.All(exams, path =>
         {
             var exam = path.FinalExam!;
-            Assert.True(exam.QuestionsPerAttempt >= 10, $"{path.Slug}: solo {exam.QuestionsPerAttempt} preguntas por intento");
-            Assert.True(exam.Questions.Count >= 2 * exam.QuestionsPerAttempt, $"{path.Slug}: banco de {exam.Questions.Count}");
+            Assert.True(exam.QuestionsPerAttempt >= 10, $"{path.Slug}: only {exam.QuestionsPerAttempt} questions per attempt");
+            Assert.True(exam.Questions.Count >= 2 * exam.QuestionsPerAttempt, $"{path.Slug}: bank of {exam.Questions.Count}");
             Assert.True(exam.PassingScore >= 70, path.Slug);
         });
     }
@@ -122,8 +122,8 @@ public sealed class ContentRulesTests
             }
         }
 
-        Assert.True(offenders.Count == 0, "Correcta claramente más larga:\n" + string.Join("\n", offenders));
-        Assert.True(longest <= statics.Count * 0.35, $"La correcta es la más larga en {longest} de {statics.Count} preguntas.");
+        Assert.True(offenders.Count == 0, "Correct option clearly longer:\n" + string.Join("\n", offenders));
+        Assert.True(longest <= statics.Count * 0.35, $"The correct option is the longest in {longest} of {statics.Count} questions.");
     }
 
     [Fact]
@@ -135,7 +135,7 @@ public sealed class ContentRulesTests
                 .Select(m => (l.Slug, Body: m.Groups[1].Value)))
             .ToList();
 
-        Assert.True(exercises.Count >= 30, $"Solo hay {exercises.Count} ejercicios en las lecciones.");
+        Assert.True(exercises.Count >= 30, $"There are only {exercises.Count} exercises in the lessons.");
         Assert.All(exercises, exercise =>
         {
             var fields = exercise.Body.Split('\n')
@@ -144,7 +144,7 @@ public sealed class ContentRulesTests
                 .ToDictionary(parts => parts[0].Trim(), parts => parts[1].Trim());
             Assert.True(fields.ContainsKey("pregunta"), exercise.Slug);
             Assert.True(double.TryParse(fields.GetValueOrDefault("respuesta"), System.Globalization.NumberStyles.Float,
-                System.Globalization.CultureInfo.InvariantCulture, out _), $"{exercise.Slug}: respuesta no numérica");
+                System.Globalization.CultureInfo.InvariantCulture, out _), $"{exercise.Slug}: non-numeric answer");
             Assert.False(string.IsNullOrWhiteSpace(fields.GetValueOrDefault("pista")), exercise.Slug);
             Assert.False(string.IsNullOrWhiteSpace(fields.GetValueOrDefault("solucion")), exercise.Slug);
         });
@@ -159,7 +159,7 @@ public sealed class ContentRulesTests
             .Where(x => x.Body.Contains("@objetivo"))
             .ToList();
 
-        Assert.True(objectives.Count >= 7, $"Solo hay {objectives.Count} ejercicios de G-code.");
+        Assert.True(objectives.Count >= 7, $"There are only {objectives.Count} G-code exercises.");
         Assert.All(objectives, objective =>
         {
             var (_, tasks) = LessonTasks.Parse($"```widget\ngcode-viewer\n{objective.Body}```");
@@ -167,12 +167,12 @@ public sealed class ContentRulesTests
             Assert.False(string.IsNullOrWhiteSpace(task.Solution), $"{objective.Slug}: falta @solucion");
 
             var reference = GcodeInterpreter.Parse(task.Solution!, task.Lathe);
-            Assert.True(reference.Warnings.Count == 0, $"{objective.Slug}: la solución tiene avisos: {string.Join("; ", reference.Warnings.Select(w => w.Message))}");
-            Assert.True(LessonTasks.Grade(task, task.Solution).Correct, $"{objective.Slug}: la solución no se aprueba a sí misma");
+            Assert.True(reference.Warnings.Count == 0, $"{objective.Slug}: the solution has warnings: {string.Join("; ", reference.Warnings.Select(w => w.Message))}");
+            Assert.True(LessonTasks.Grade(task, task.Solution).Correct, $"{objective.Slug}: the solution does not pass its own check");
 
             var lines = objective.Body.Split('\n');
             var start = string.Join('\n', lines.SkipWhile(l => l.StartsWith('@')).TakeWhile(l => !l.StartsWith("@solucion")));
-            Assert.False(LessonTasks.Grade(task, start).Correct, $"{objective.Slug}: el programa inicial ya cumple el objetivo");
+            Assert.False(LessonTasks.Grade(task, start).Correct, $"{objective.Slug}: the starting program already meets the objective");
         });
     }
 

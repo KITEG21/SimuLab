@@ -54,7 +54,7 @@ public sealed class EmbeddedSimulatorTests
 
         Assert.False(gateway.IsRunning(sessionId));
         Assert.DoesNotContain(store, e => IsAlarm(e, "alarm.raised", "SPINDLE_OVERLOAD"));
-        Assert.Contains(store, e => e.Type == "downtime.started" && e.Data.GetProperty("reason").GetString() == "Cambio de herramienta (operador)");
+        Assert.Contains(store, e => e.Type == "downtime.started" && e.Data.GetProperty("reason").GetString() == "Tool change (operator)");
         Assert.Equal(30, Produced(store));
     }
 

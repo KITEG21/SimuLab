@@ -33,7 +33,7 @@ public sealed class IngestController : ControllerBase
         if (!string.IsNullOrWhiteSpace(_options.IngestApiKey) &&
             !string.Equals(ingestKey, _options.IngestApiKey, StringComparison.Ordinal))
         {
-            return Unauthorized(new { message = "Clave de ingesta no válida." });
+            return Unauthorized(new { message = "Invalid ingest key." });
         }
 
         var result = await _ingestion.IngestAsync(envelope, cancellationToken);

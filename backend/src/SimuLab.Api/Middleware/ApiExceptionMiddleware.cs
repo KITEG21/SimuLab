@@ -50,7 +50,7 @@ public sealed class ApiExceptionMiddleware
             }
 
             var message = status >= 500
-                ? "Se ha producido un error interno. Inténtalo de nuevo."
+                ? "An internal error occurred. Please try again."
                 : exception.Message;
 
             context.Response.Clear();

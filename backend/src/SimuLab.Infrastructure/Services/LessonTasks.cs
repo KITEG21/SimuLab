@@ -123,12 +123,12 @@ public static partial class LessonTasks
     {
         if (string.IsNullOrWhiteSpace(program))
         {
-            return new LessonTaskGrade(false, "Envía el programa para comprobarlo.");
+            return new LessonTaskGrade(false, "Submit the program to check it.");
         }
 
         if (program.Length > GcodeInterpreter.MaxLength || program.Count(c => c == '\n') >= GcodeInterpreter.MaxLines)
         {
-            return new LessonTaskGrade(false, $"El programa es demasiado largo (máximo {GcodeInterpreter.MaxLines} líneas).");
+            return new LessonTaskGrade(false, $"The program is too long (maximum {GcodeInterpreter.MaxLines} lines).");
         }
 
         var learner = GcodeInterpreter.Parse(program, task.Lathe, Math.PI / 180);
@@ -136,8 +136,8 @@ public static partial class LessonTasks
         {
             var first = learner.Warnings[0];
             return new LessonTaskGrade(false, learner.Warnings.Count == 1
-                ? $"Queda un aviso (línea {first.Line}): {first.Message}"
-                : $"Quedan {learner.Warnings.Count} avisos; el primero, en la línea {first.Line}: {first.Message}");
+                ? $"One warning left (line {first.Line}): {first.Message}"
+                : $"{learner.Warnings.Count} warnings left; the first one is on line {first.Line}: {first.Message}");
         }
 
         if (task.Solution is null)
@@ -153,8 +153,8 @@ public static partial class LessonTasks
         }
 
         return new LessonTaskGrade(false, match.Missing is { } missing
-            ? $"Sin avisos, pero falta corte: la pieza debe mecanizarse en {Describe(missing, task.Lathe)} y tu programa no corta ahí."
-            : $"Sin avisos, pero sobra corte: tu programa corta en {Describe(match.Extra!.Value, task.Lathe)}, fuera de lo previsto.");
+            ? $"No warnings, but a cut is missing: the part must be machined at {Describe(missing, task.Lathe)} and your program does not cut there."
+            : $"No warnings, but there is an extra cut: your program cuts at {Describe(match.Extra!.Value, task.Lathe)}, outside the intended toolpath.");
     }
 
     private static string Describe(GcodePoint point, bool lathe)

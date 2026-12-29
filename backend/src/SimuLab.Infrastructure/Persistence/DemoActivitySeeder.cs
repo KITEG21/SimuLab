@@ -32,7 +32,7 @@ public static class DemoActivitySeeder
             db.Users.Add(new User
             {
                 Email = InstructorEmail,
-                DisplayName = "Profesora Demo",
+                DisplayName = "Demo Instructor",
                 PasswordHash = hasher.Hash(InstructorPassword),
                 Role = UserRoles.Instructor,
                 CreatedAt = DateTimeOffset.UtcNow.AddDays(-30)
@@ -56,7 +56,7 @@ public static class DemoActivitySeeder
         var user = new User
         {
             Email = DemoEmail,
-            DisplayName = "Operador Demo",
+            DisplayName = "Demo Operator",
             PasswordHash = hasher.Hash(DemoPassword),
             Role = UserRoles.Student,
             CreatedAt = now.AddDays(-30),
@@ -229,7 +229,7 @@ public static class DemoActivitySeeder
         var cycle = CuttingProcess.CycleSeconds(machine.IdealCycleTimeSeconds, batch.SpeedPct, batch.FeedPct);
         var activeSeconds = batch.Total * cycle + batch.PlannedDowntime + batch.UnplannedDowntime;
         var endedAt = startedAt.AddSeconds(activeSeconds);
-        var stopReason = batch.Breakdown ? "Rotura de herramienta: sobrecarga del husillo" : "Cambio de herramienta (operador)";
+        var stopReason = batch.Breakdown ? "Tool breakage: spindle overload" : "Tool change (operator)";
 
         var session = new SimulationSession
         {
@@ -252,7 +252,7 @@ public static class DemoActivitySeeder
         session.PlannedDowntimeSeconds = batch.PlannedDowntime;
         session.UnplannedDowntimeSeconds = batch.UnplannedDowntime;
         session.SimulatedSeconds = activeSeconds;
-        session.Complete(endedAt, "Objetivo de producción alcanzado");
+        session.Complete(endedAt, "Production target reached");
 
         for (var i = 0; i < 3; i++)
         {
@@ -275,7 +275,7 @@ public static class DemoActivitySeeder
             {
                 MachineId = machine.Id,
                 SimulationSessionId = session.Id,
-                Reason = "Mantenimiento preventivo programado",
+                Reason = "Scheduled preventive maintenance",
                 Category = DowntimeCategory.Planned,
                 StartedAt = stopStart,
                 EndedAt = stopStart.AddSeconds(batch.PlannedDowntime),
@@ -313,7 +313,7 @@ public static class DemoActivitySeeder
                 SimulationSessionId = session.Id,
                 Code = "TOOL_WEAR",
                 Severity = AlarmSeverity.Warning,
-                Message = "Vibración elevada: posible desgaste de herramienta",
+                Message = "High vibration: possible tool wear",
                 Source = "condition-monitoring",
                 RaisedAt = warningAt,
                 ClearedAt = stopStart.AddSeconds(batch.UnplannedDowntime),
@@ -398,7 +398,7 @@ public static class DemoActivitySeeder
             {
                 code = "TOOL_WEAR",
                 severity = "Warning",
-                message = "Vibración elevada: posible desgaste de herramienta",
+                message = "High vibration: possible tool wear",
                 source = "condition-monitoring"
             });
             AddEvent(db, machine, session, MachineEventType.DowntimeStarted, stopStart, payload: new { reason = stopReason, category = "Unplanned" });
@@ -408,13 +408,13 @@ public static class DemoActivitySeeder
 
         if (batch.PlannedDowntime > 0)
         {
-            AddEvent(db, machine, session, MachineEventType.DowntimeStarted, stopStart, payload: new { reason = "Mantenimiento preventivo programado", category = "Planned" });
-            AddEvent(db, machine, session, MachineEventType.DowntimeEnded, stopStart.AddSeconds(batch.PlannedDowntime), payload: new { reason = "Mantenimiento preventivo programado" });
+            AddEvent(db, machine, session, MachineEventType.DowntimeStarted, stopStart, payload: new { reason = "Scheduled preventive maintenance", category = "Planned" });
+            AddEvent(db, machine, session, MachineEventType.DowntimeEnded, stopStart.AddSeconds(batch.PlannedDowntime), payload: new { reason = "Scheduled preventive maintenance" });
         }
 
         AddEvent(db, machine, session, MachineEventType.SessionCompleted, endedAt, payload: new
         {
-            reason = "Objetivo de producción alcanzado",
+            reason = "Production target reached",
             totalCount = batch.Total,
             goodCount = batch.Good
         });

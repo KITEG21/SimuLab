@@ -75,7 +75,7 @@ public sealed class ProgressService : IProgressService
     public async Task<ProgressOverview> GetProgressAsync(Guid userId, CancellationToken cancellationToken = default)
     {
         var user = await _db.Users.AsNoTracking().FirstOrDefaultAsync(u => u.Id == userId, cancellationToken)
-            ?? throw new NotFoundException("El usuario no existe.");
+            ?? throw new NotFoundException("The user does not exist.");
 
         var academy = await _academy.GetAcademyProgressAsync(userId, cancellationToken);
         var challenges = await _challenges.GetOverviewAsync(userId, cancellationToken);
@@ -239,29 +239,29 @@ public sealed class ProgressService : IProgressService
 
         return new List<BadgeView>
         {
-            new("first-steps", "Primeros pasos", "Completa tu primera lección.", "book",
+            new("first-steps", "First steps", "Complete your first lesson.", "book",
                 academy.CompletedLessons >= 1),
-            new("apprentice", "Aprendiz", "Completa 5 lecciones.", "graduation",
+            new("apprentice", "Apprentice", "Complete 5 lessons.", "graduation",
                 academy.CompletedLessons >= 5),
-            new("course-finisher", "Curso superado", "Completa un curso entero.", "award",
+            new("course-finisher", "Course finisher", "Complete a whole course.", "award",
                 academy.CompletedCourses >= 1),
-            new("cnc-scholar", "Erudito", "Completa todas las lecciones de la academia.", "brain",
+            new("cnc-scholar", "Scholar", "Complete every lesson in the academy.", "brain",
                 academy.TotalLessons > 0 && academy.CompletedLessons >= academy.TotalLessons),
-            new("first-run", "Primera producción", "Finaliza tu primera simulación.", "play",
+            new("first-run", "First production", "Finish your first simulation.", "play",
                 completed >= 1),
-            new("operator", "Operador", "Finaliza 3 simulaciones.", "factory",
+            new("operator", "Operator", "Finish 3 simulations.", "factory",
                 completed >= 3),
-            new("oee-analyst", "Analista OEE", "Termina una orden con un OEE final del 75 %.", "chart",
+            new("oee-analyst", "OEE analyst", "Finish an order with a final OEE of 75 %.", "chart",
                 bestOee >= 75),
-            new("quality-star", "Calidad estrella", $"Termina una orden de al menos {MinPartsForQualityBadge} piezas con un 98 % de calidad.", "shield",
+            new("quality-star", "Quality star", $"Finish an order of at least {MinPartsForQualityBadge} parts with 98 % quality.", "shield",
                 bestQuality >= 98),
-            new("fault-hunter", "Cazador de fallos", "Supera el desafío Avería de máquina.", "wrench",
+            new("fault-hunter", "Fault hunter", "Pass the Machine breakdown challenge.", "wrench",
                 ChallengePassed("machine-breakdown")),
-            new("connected-factory", "Fábrica conectada", "Supera el desafío Explorador MQTT.", "wifi",
+            new("connected-factory", "Connected factory", "Pass the MQTT explorer challenge.", "wifi",
                 ChallengePassed("mqtt-explorer")),
-            new("oee-master", "Maestro del OEE", "Supera el desafío Mejora el OEE.", "target",
+            new("oee-master", "OEE master", "Pass the Improve the OEE challenge.", "target",
                 ChallengePassed("improve-oee")),
-            new("factory-optimizer", "Optimizador", "Supera el desafío Optimiza la fábrica.", "settings",
+            new("factory-optimizer", "Optimizer", "Pass the Optimize the factory challenge.", "settings",
                 ChallengePassed("factory-optimization"))
         };
     }

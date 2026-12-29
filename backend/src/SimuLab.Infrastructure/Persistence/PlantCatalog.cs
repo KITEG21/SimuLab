@@ -13,39 +13,39 @@ public static class PlantCatalog
         new()
         {
             Code = "mill-01",
-            Name = "Fresadora VMC-01",
+            Name = "VMC-01 Mill",
             Type = MachineType.Milling,
-            Description = "Centro de mecanizado vertical de 3 ejes para planeado, contorneado y taladrado.",
+            Description = "3-axis vertical machining centre for facing, contouring and drilling.",
             Controller = "Fanuc 0i-MF",
             AxisCount = 3,
             IdealCycleTimeSeconds = 6,
-            Location = "Celda A · Fresado",
+            Location = "Cell A · Milling",
             ImageKey = "mill",
             State = MachineOperationalState.Idle
         },
         new()
         {
             Code = "mill-02",
-            Name = "Fresadora VMC-02",
+            Name = "VMC-02 Mill",
             Type = MachineType.Milling,
-            Description = "Centro vertical con cuarto eje para piezas prismáticas complejas.",
+            Description = "Vertical machining centre with a fourth axis for complex prismatic parts.",
             Controller = "Siemens SINUMERIK 828D",
             AxisCount = 4,
             IdealCycleTimeSeconds = 8,
-            Location = "Celda A · Fresado",
+            Location = "Cell A · Milling",
             ImageKey = "mill",
             State = MachineOperationalState.Idle
         },
         new()
         {
             Code = "lathe-01",
-            Name = "Torno CNC TL-01",
+            Name = "TL-01 CNC Lathe",
             Type = MachineType.Turning,
-            Description = "Torno de dos ejes para cilindrado, refrentado y roscado de piezas de revolución.",
+            Description = "Two-axis lathe for turning, facing and threading round parts.",
             Controller = "Fanuc 0i-TF",
             AxisCount = 2,
             IdealCycleTimeSeconds = 5,
-            Location = "Celda B · Torneado",
+            Location = "Cell B · Turning",
             ImageKey = "lathe",
             State = MachineOperationalState.Idle
         }

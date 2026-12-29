@@ -12,7 +12,7 @@ public sealed record QuestionInstance(string Prompt, IReadOnlyList<string> Optio
 /// </summary>
 public static class QuestionGenerators
 {
-    private static readonly CultureInfo Es = CultureInfo.GetCultureInfo("es-ES");
+    private static readonly CultureInfo En = CultureInfo.GetCultureInfo("en-US");
 
     private static readonly Dictionary<string, Func<Random, QuestionInstance>> Generators = new()
     {
@@ -78,11 +78,11 @@ public static class QuestionGenerators
 
     private static int Between(Random r, int min, int max, int step = 1) => min + step * r.Next((max - min) / step + 1);
 
-    private static string N(double value, int decimals = 0) => value.ToString("N" + decimals, Es);
+    private static string N(double value, int decimals = 0) => value.ToString("N" + decimals, En);
 
     private static QuestionInstance Q(string prompt, string explanation, params string[] options) => new(prompt, options, explanation);
 
-    // ---------------------------------------------------------------- mecanizado
+    // ---------------------------------------------------------------- machining
 
     private static QuestionInstance Rpm(Random r)
     {
@@ -90,8 +90,8 @@ public static class QuestionGenerators
         var d = Pick(r, 6, 8, 10, 12, 16, 20);
         var n = 1000.0 * vc / (Math.PI * d);
         return Q(
-            $"Una fresa de Ø{d} mm debe trabajar a Vc = {vc} m/min. ¿A qué velocidad debe girar el husillo?",
-            $"n = 1000 · Vc / (π · D) = 1000 · {vc} / (π · {d}) ≈ {N(n)} rpm. Sin π saldría {N(1000.0 * vc / d)} rpm.",
+            $"A Ø{d} mm end mill must cut at Vc = {vc} m/min. How fast must the spindle turn?",
+            $"n = 1000 · Vc / (π · D) = 1000 · {vc} / (π · {d}) ≈ {N(n)} rpm. Without π you would get {N(1000.0 * vc / d)} rpm.",
             $"{N(n)} rpm", $"{N(1000.0 * vc / d)} rpm", $"{N(2 * n)} rpm", $"{N(n / 2)} rpm");
     }
 
@@ -102,8 +102,8 @@ public static class QuestionGenerators
         var fz = Pick(r, 0.03, 0.04, 0.05, 0.06, 0.08, 0.1);
         var f = n * fz * z;
         return Q(
-            $"Una fresa de {z} dientes gira a {N(n)} rpm con fz = {N(fz, 2)} mm/diente. ¿Qué avance de mesa F debe programarse?",
-            $"F = n · fz · z = {N(n)} · {N(fz, 2)} · {z} = {N(f)} mm/min. Olvidar los dientes da {N(n * fz)} mm/min.",
+            $"A {z}-flute end mill turns at {N(n)} rpm with fz = {N(fz, 2)} mm/tooth. What table feed F should be programmed?",
+            $"F = n · fz · z = {N(n)} · {N(fz, 2)} · {z} = {N(f)} mm/min. Forgetting the flutes gives {N(n * fz)} mm/min.",
             $"{N(f)} mm/min", $"{N(n * fz)} mm/min", $"{N(f * 2)} mm/min", $"{N(f / 60, 1)} mm/min");
     }
 
@@ -120,20 +120,20 @@ public static class QuestionGenerators
 
         var real = Math.PI * d * max / 1000;
         return Q(
-            $"Programas Vc = {vc} m/min con una fresa de Ø{d} mm, pero la máquina solo llega a {N(max)} rpm. ¿A qué velocidad de corte trabajas realmente?",
-            $"Las rpm ideales serían {N(ideal)}; limitadas a {N(max)} rpm, Vc = π · D · n / 1000 = π · {d} · {N(max)} / 1000 ≈ {N(real)} m/min.",
+            $"You program Vc = {vc} m/min with a Ø{d} mm end mill, but the machine only reaches {N(max)} rpm. What cutting speed are you actually running?",
+            $"The ideal speed would be {N(ideal)} rpm; capped at {N(max)} rpm, Vc = π · D · n / 1000 = π · {d} · {N(max)} / 1000 ≈ {N(real)} m/min.",
             $"{N(real)} m/min", $"{N(vc)} m/min", $"{N(real / 2)} m/min", $"{N(real * 2)} m/min");
     }
 
     private static QuestionInstance Taylor(Random r)
     {
         var up = Pick(r, 10, 15, 20, 25, 30);
-        var (material, n) = Pick(r, ("metal duro", 0.25), ("HSS", 0.125));
+        var (material, n) = Pick(r, ("carbide", 0.25), ("HSS", 0.125));
         var factor = Math.Pow(1 + up / 100.0, -1 / n);
-        string Pct(double value) => $"Al {N(value * 100)} % de la vida inicial";
+        string Pct(double value) => $"{N(value * 100)} % of the original life";
         return Q(
-            $"Con una herramienta de {material} (exponente de Taylor n = {N(n, n < 0.2 ? 3 : 2)}) subes la velocidad de corte un {up} %. ¿Cuánto dura ahora la herramienta?",
-            $"De V·Tⁿ = C se obtiene T ∝ V^(−1/n): (1 + {N(up / 100.0, 2)})^(−{N(1 / n)}) ≈ {N(factor, 2)}. Una subida pequeña de velocidad consume mucha vida.",
+            $"With a {material} tool (Taylor exponent n = {N(n, n < 0.2 ? 3 : 2)}) you raise the cutting speed by {up} %. How long does the tool last now?",
+            $"From V·Tⁿ = C it follows that T ∝ V^(−1/n): (1 + {N(up / 100.0, 2)})^(−{N(1 / n)}) ≈ {N(factor, 2)}. A small speed increase burns a lot of tool life.",
             Pct(factor), Pct(1 - up / 100.0), Pct(1 / (1 + up / 100.0)), Pct(Math.Pow(1 + up / 100.0, -n)));
     }
 
@@ -143,8 +143,8 @@ public static class QuestionGenerators
         var cut = Pick(r, 1, 2, 3, 4, 5, 6);
         var to = from - cut;
         return Q(
-            $"En un torno programado en diámetro, la herramienta pasa de X{from} a X{to} en una pasada de cilindrado. ¿Qué profundidad de corte da por el radio?",
-            $"X es diámetro: {from} − {to} = {cut} mm de diámetro, es decir, {N(cut / 2.0, 1)} mm por el radio.",
+            $"On a lathe programmed in diameter, the tool goes from X{from} to X{to} in one turning pass. What depth of cut is that on the radius?",
+            $"X is a diameter: {from} − {to} = {cut} mm on the diameter, that is, {N(cut / 2.0, 1)} mm on the radius.",
             $"{N(cut / 2.0, 1)} mm", $"{N(cut, 1)} mm", $"{N(cut / 4.0, 2)} mm", $"{N(to / 2.0, 1)} mm");
     }
 
@@ -154,8 +154,8 @@ public static class QuestionGenerators
         var b = Between(r, 5, 40, 5);
         var c = Pick(r, -15, -10, -5, 5, 10, 15, 20);
         return Q(
-            $"Se ejecutan en orden `G90 G01 X{a}. F300.`, `G91 X{b}.` y `X{c}.`. ¿En qué X termina la herramienta?",
-            $"G91 es modal: tras X{a} (absoluto) se suman {b} y {c}: X = {a + b + c}.",
+            $"The blocks `G90 G01 X{a}. F300.`, `G91 X{b}.` and `X{c}.` run in that order. At which X does the tool end up?",
+            $"G91 is modal: after X{a} (absolute), {b} and {c} are added: X = {a + b + c}.",
             $"X{a + b + c}", $"X{c}", $"X{a + b}", $"X{b + c}");
     }
 
@@ -166,8 +166,8 @@ public static class QuestionGenerators
         var i = Pick(r, -30, -20, -15, -10, 10, 15, 20, 30);
         var j = Pick(r, -20, -10, 0, 10, 20);
         return Q(
-            $"La herramienta está en X{x0} Y{y0} y el bloque es `G02 … I{i}. J{j}.`. ¿Dónde está el centro del arco?",
-            $"I y J son incrementales desde el punto de inicio: centro = (X{x0} + {i}, Y{y0} + {j}) = X{x0 + i} Y{y0 + j}.",
+            $"The tool is at X{x0} Y{y0} and the block is `G02 … I{i}. J{j}.`. Where is the centre of the arc?",
+            $"I and J are incremental from the start point: centre = (X{x0} + {i}, Y{y0} + {j}) = X{x0 + i} Y{y0 + j}.",
             $"X{x0 + i} Y{y0 + j}", $"X{i} Y{j}", $"X{x0 - i} Y{y0 - j}", $"X{x0 + j} Y{y0 + i}");
     }
 
@@ -176,8 +176,8 @@ public static class QuestionGenerators
         var offset = -Between(r, 200, 500, 5) - 0.5 * r.Next(2);
         var x = Between(r, 10, 80, 5);
         return Q(
-            $"El cero de pieza G54 está en X{N(offset, 3)} (coordenadas de máquina). El programa manda `G54 G00 X{x}.`. ¿En qué X de máquina queda la herramienta?",
-            $"Posición de máquina = offset + cota programada = {N(offset, 3)} + {x} = {N(offset + x, 3)}.",
+            $"The G54 work zero is at X{N(offset, 3)} (machine coordinates). The program commands `G54 G00 X{x}.`. At which machine X does the tool stop?",
+            $"Machine position = offset + programmed value = {N(offset, 3)} + {x} = {N(offset + x, 3)}.",
             $"X{N(offset + x, 3)}", $"X{N(offset - x, 3)}", $"X{N(-offset + x, 3)}", $"X{N(x, 3)}");
     }
 
@@ -185,14 +185,14 @@ public static class QuestionGenerators
     {
         var error = Pick(r, 0.02, 0.03, 0.04, 0.05, 0.06, 0.08);
         var outside = r.Next(2) == 0;
-        var part = outside ? "Un contorno exterior mide" : "Una cajera mide";
+        var part = outside ? "An outside contour measures" : "A pocket measures";
         var sign = outside ? -1 : 1;
         string Mm(double v) => $"{(v > 0 ? "+" : "")}{N(v, 3)} mm";
         return Q(
-            $"{part} {N(error, 2)} mm más de lo previsto en diámetro (o ancho). ¿Cuánto corriges en el desgaste de radio (D) de la fresa?",
+            $"{part} {N(error, 2)} mm more than intended in diameter (or width). How much do you correct the cutter's radius wear offset (D)?",
             outside
-                ? $"Un exterior grande significa que la herramienta se quedó lejos: cada lado lleva la mitad del error, así que el radio efectivo debe bajar {Mm(-error / 2)}."
-                : $"Una cajera grande significa que la herramienta cortó de más: cada pared se desplazó la mitad del error, así que el radio efectivo debe subir {Mm(error / 2)} para cortar menos.",
+                ? $"An oversized outside contour means the tool stayed too far away: each side carries half the error, so the effective radius must go down by {Mm(-error / 2)}."
+                : $"An oversized pocket means the tool cut too much: each wall moved by half the error, so the effective radius must go up by {Mm(error / 2)} to cut less.",
             Mm(sign * error / 2), Mm(sign * error), Mm(-sign * error / 2), Mm(-sign * error));
     }
 
@@ -204,10 +204,10 @@ public static class QuestionGenerators
         var ideal = 1000.0 * vc / (Math.PI * d);
         var real = Math.Min(ideal, limit);
         return Q(
-            $"El torno trabaja con `G50 S{limit}` y `G96 S{vc}`. ¿A cuántas rpm gira cuando la herramienta está en Ø{d} mm?",
+            $"The lathe runs with `G50 S{limit}` and `G96 S{vc}`. How many rpm does it turn when the tool is at Ø{d} mm?",
             ideal > limit
-                ? $"G96 pediría 1000 · {vc} / (π · {d}) ≈ {N(ideal)} rpm, pero G50 limita a {N(limit)} rpm."
-                : $"n = 1000 · {vc} / (π · {d}) ≈ {N(ideal)} rpm, por debajo del límite de {N(limit)} rpm de G50.",
+                ? $"G96 would ask for 1000 · {vc} / (π · {d}) ≈ {N(ideal)} rpm, but G50 caps it at {N(limit)} rpm."
+                : $"n = 1000 · {vc} / (π · {d}) ≈ {N(ideal)} rpm, below the G50 limit of {N(limit)} rpm.",
             $"{N(real)} rpm",
             ideal > limit ? $"{N(ideal)} rpm" : $"{N(limit)} rpm",
             $"{N(1000.0 * vc / d)} rpm",
@@ -221,7 +221,7 @@ public static class QuestionGenerators
         var n = Between(r, 800, 2400, 200);
         var minutes = length / (f * n);
         return Q(
-            $"Cilindras {length} mm con G97 S{n} y G99 F{N(f, 2)}. ¿Cuánto dura la pasada?",
+            $"You turn {length} mm with G97 S{n} and G99 F{N(f, 2)}. How long does the pass take?",
             $"F = n · f = {n} · {N(f, 2)} = {N(n * f)} mm/min; t = {length} / {N(n * f)} = {N(minutes, 3)} min ≈ {N(minutes * 60, 1)} s.",
             $"{N(minutes * 60, 1)} s", $"{N(minutes, 2)} s", $"{N(length / (double)n * 60, 1)} s", $"{N(minutes * 120, 1)} s");
     }
@@ -232,8 +232,8 @@ public static class QuestionGenerators
         var height = Pick(r, 0.002, 0.003, 0.005, 0.008, 0.01);
         var step = Math.Sqrt(8 * radius * height);
         return Q(
-            $"Acabas con una fresa esférica de Ø{2 * radius} mm y el plano admite una cresta de {N(height, 3)} mm. ¿Qué paso lateral máximo programas? (h ≈ s² / 8R)",
-            $"s = √(8 · R · h) = √(8 · {radius} · {N(height, 3)}) ≈ {N(step, 3)} mm. Con el diámetro en lugar del radio saldría {N(Math.Sqrt(16 * radius * height), 3)} mm.",
+            $"You finish with a Ø{2 * radius} mm ball-nose end mill and the drawing allows a {N(height, 3)} mm scallop. What is the maximum stepover? (h ≈ s² / 8R)",
+            $"s = √(8 · R · h) = √(8 · {radius} · {N(height, 3)}) ≈ {N(step, 3)} mm. Using the diameter instead of the radius would give {N(Math.Sqrt(16 * radius * height), 3)} mm.",
             $"{N(step, 3)} mm", $"{N(Math.Sqrt(16 * radius * height), 3)} mm", $"{N(8 * radius * height, 3)} mm", $"{N(step / 2, 3)} mm");
     }
 
@@ -249,15 +249,15 @@ public static class QuestionGenerators
         var angle = start + index * 360.0 / holes;
         var x = Clean(centre + radius * Math.Cos(Rad(angle)));
         return Q(
-            $"Un círculo de {holes} taladros de radio {radius} mm tiene el centro en X{centre} Y0 y el primer agujero (número 0) a {start}°. Se numeran en sentido antihorario. ¿Cuál es la X del agujero número {index}?",
-            $"Ángulo = {start} + {index} · 360 / {holes} = {N(angle, 1)}°; X = {centre} + {radius} · cos {N(angle, 1)}° ≈ {N(x, 2)}.",
+            $"A bolt circle of {holes} holes with radius {radius} mm is centred at X{centre} Y0 and the first hole (number 0) is at {start}°. Holes are numbered counterclockwise. What is the X of hole number {index}?",
+            $"Angle = {start} + {index} · 360 / {holes} = {N(angle, 1)}°; X = {centre} + {radius} · cos {N(angle, 1)}° ≈ {N(x, 2)}.",
             $"X{N(x, 2)}",
             $"X{N(Clean(centre + radius * Math.Sin(Rad(angle))), 2)}",
             $"X{N(Clean(radius * Math.Cos(Rad(angle))), 2)}",
             $"X{N(Clean(centre + radius * Math.Cos(Rad(start + (index + 1) * 360.0 / holes))), 2)}");
     }
 
-    // ---------------------------------------------------------------- metrología
+    // ---------------------------------------------------------------- metrology
 
     private static QuestionInstance Cp(Random r)
     {
@@ -265,8 +265,8 @@ public static class QuestionGenerators
         var sigma = Pick(r, 0.004, 0.005, 0.006, 0.008, 0.01);
         var cp = tolerance / (6 * sigma);
         return Q(
-            $"Una cota tiene {N(tolerance, 2)} mm de tolerancia total y el proceso tiene σ = {N(sigma, 3)} mm. ¿Cuánto vale Cp?",
-            $"Cp = tolerancia / (6σ) = {N(tolerance, 2)} / {N(6 * sigma, 3)} ≈ {N(cp, 2)}.",
+            $"A dimension has a total tolerance of {N(tolerance, 2)} mm and the process has σ = {N(sigma, 3)} mm. What is Cp?",
+            $"Cp = tolerance / (6σ) = {N(tolerance, 2)} / {N(6 * sigma, 3)} ≈ {N(cp, 2)}.",
             N(cp, 2), N(tolerance / (3 * sigma), 2), N(6 * sigma / tolerance, 2), N(tolerance / sigma, 2));
     }
 
@@ -283,8 +283,8 @@ public static class QuestionGenerators
         var far = Math.Max(usl - mean, mean - lsl) / (3 * sigma);
         var cp = 2 * half / (6 * sigma);
         return Q(
-            $"Cota {nominal} ±{N(half, 2)} mm. El proceso tiene media {N(mean, 3)} mm y σ = {N(sigma, 3)} mm. ¿Cuánto vale Cpk?",
-            $"Cpk = mín(LSE − μ, μ − LIE) / 3σ = {N(Math.Min(usl - mean, mean - lsl), 3)} / {N(3 * sigma, 3)} ≈ {N(cpk, 2)}. El Cp ({N(cp, 2)}) ignora el descentrado.",
+            $"Dimension {nominal} ±{N(half, 2)} mm. The process has a mean of {N(mean, 3)} mm and σ = {N(sigma, 3)} mm. What is Cpk?",
+            $"Cpk = min(USL − μ, μ − LSL) / 3σ = {N(Math.Min(usl - mean, mean - lsl), 3)} / {N(3 * sigma, 3)} ≈ {N(cpk, 2)}. Cp ({N(cp, 2)}) ignores the off-centre shift.",
             N(cpk, 2), N(cp, 2), N(far, 2), N(cpk / 2, 2));
     }
 
@@ -294,12 +294,12 @@ public static class QuestionGenerators
         var delta = Pick(r, 5, 8, 10, 12, 15);
         var microns = 11.5e-6 * length * delta * 1000;
         return Q(
-            $"Mides una pieza de acero de {length} mm a {20 + delta} °C en lugar de a 20 °C. ¿Cuánto más larga es por la dilatación? (α ≈ 11,5 µm/m·K)",
-            $"ΔL = α · L · ΔT = 11,5·10⁻⁶ · {length} mm · {delta} K ≈ {N(microns, 1)} µm.",
+            $"You measure a {length} mm steel part at {20 + delta} °C instead of 20 °C. How much longer is it because of thermal expansion? (α ≈ 11.5 µm/m·K)",
+            $"ΔL = α · L · ΔT = 11.5·10⁻⁶ · {length} mm · {delta} K ≈ {N(microns, 1)} µm.",
             $"{N(microns, 1)} µm", $"{N(microns * 10, 1)} µm", $"{N(microns / 10, 2)} µm", $"{N(microns * 2, 1)} µm");
     }
 
-    // ---------------------------------------------------------------- automatización
+    // ---------------------------------------------------------------- automation
 
     private static QuestionInstance MaScaling(Random r)
     {
@@ -307,8 +307,8 @@ public static class QuestionGenerators
         var current = Pick(r, 6, 8, 10, 12, 14, 16, 18);
         var value = (current - 4) / 16.0 * range;
         return Q(
-            $"Un transmisor de 0–{range} {unit} con salida 4–20 mA marca {current} mA. ¿Qué valor indica?",
-            $"Valor = (I − 4) / 16 · rango = ({current} − 4) / 16 · {range} = {N(value, 1)} {unit}.",
+            $"A 0–{range} {unit} transmitter with a 4–20 mA output reads {current} mA. What value does it indicate?",
+            $"Value = (I − 4) / 16 · range = ({current} − 4) / 16 · {range} = {N(value, 1)} {unit}.",
             $"{N(value, 1)} {unit}", $"{N(current / 20.0 * range, 1)} {unit}", $"{N((current - 4) / 20.0 * range, 1)} {unit}", $"{N(current / 16.0 * range, 1)} {unit}");
     }
 
@@ -318,8 +318,8 @@ public static class QuestionGenerators
         var filter = Pick(r, 2, 3, 5, 10);
         var worst = 2 * scan + filter;
         return Q(
-            $"Un PLC tiene un ciclo de scan de {scan} ms y la entrada un filtro de {filter} ms. ¿Cuál es, aproximadamente, el peor tiempo de respuesta entrada → salida?",
-            $"En el peor caso la señal cambia justo después de leer las entradas: espera un ciclo entero hasta la lectura siguiente y otro hasta que se escribe la salida. 2 · {scan} + {filter} = {worst} ms.",
+            $"A PLC has a {scan} ms scan cycle and the input has a {filter} ms filter. What is, roughly, the worst-case input → output response time?",
+            $"In the worst case the signal changes right after the inputs are read: it waits a full cycle until the next read and another until the output is written. 2 · {scan} + {filter} = {worst} ms.",
             $"{worst} ms", $"{scan} ms", $"{scan + filter} ms", $"{2 * scan} ms");
     }
 
@@ -333,8 +333,8 @@ public static class QuestionGenerators
         var a = (window - planned - unplanned) / (double)(window - planned);
         string P(double v) => $"{N(v * 100, 1)} %";
         return Q(
-            $"Ventana de {N(window)} s con {N(planned)} s de mantenimiento planificado y {N(unplanned)} s de averías. ¿Qué disponibilidad resulta?",
-            $"Tiempo planificado = {N(window)} − {N(planned)} = {N(window - planned)} s; operativo = {N(window - planned - unplanned)} s; {N(window - planned - unplanned)} / {N(window - planned)} = {P(a)}.",
+            $"A {N(window)} s window with {N(planned)} s of planned maintenance and {N(unplanned)} s of breakdowns. What is the availability?",
+            $"Planned time = {N(window)} − {N(planned)} = {N(window - planned)} s; operating = {N(window - planned - unplanned)} s; {N(window - planned - unplanned)} / {N(window - planned)} = {P(a)}.",
             P(a), P((window - planned - unplanned) / (double)window), P((window - unplanned) / (double)window), P(unplanned / (double)(window - planned)));
     }
 
@@ -346,8 +346,8 @@ public static class QuestionGenerators
         var p = cycle * parts / (double)operating;
         string P(double v) => $"{N(v * 100, 1)} %";
         return Q(
-            $"Ciclo ideal {cycle} s; la máquina ha producido {parts} piezas en {N(operating)} s de tiempo operativo. ¿Cuál es el rendimiento?",
-            $"Rendimiento = ciclo ideal · piezas / tiempo operativo = {cycle} · {parts} / {N(operating)} = {P(p)}.",
+            $"Ideal cycle {cycle} s; the machine produced {parts} parts in {N(operating)} s of operating time. What is the performance?",
+            $"Performance = ideal cycle · parts / operating time = {cycle} · {parts} / {N(operating)} = {P(p)}.",
             P(p), P(1 / p), P(p * p), P(Math.Min(0.99, p + 0.08)));
     }
 
@@ -358,8 +358,8 @@ public static class QuestionGenerators
         var q = Pick(r, 0.95, 0.97, 0.98, 0.99);
         string P(double v) => $"{N(v * 100, 1)} %";
         return Q(
-            $"Disponibilidad {P(a)}, rendimiento {P(p)} y calidad {P(q)}. ¿Cuánto vale el OEE?",
-            $"OEE = {N(a, 2)} · {N(p, 2)} · {N(q, 2)} = {P(a * p * q)}. La media ({P((a + p + q) / 3)}) oculta cuánto se pierde.",
+            $"Availability {P(a)}, performance {P(p)} and quality {P(q)}. What is the OEE?",
+            $"OEE = {N(a, 2)} · {N(p, 2)} · {N(q, 2)} = {P(a * p * q)}. The average ({P((a + p + q) / 3)}) hides how much is lost.",
             P(a * p * q), P((a + p + q) / 3), P(a * p), P(Math.Min(a, Math.Min(p, q))));
     }
 
@@ -370,12 +370,12 @@ public static class QuestionGenerators
         var q = (total - scrap) / (double)total;
         string P(double v) => $"{N(v * 100, 1)} %";
         return Q(
-            $"De {total} piezas fabricadas, {scrap} son scrap. ¿Qué calidad resulta?",
-            $"Calidad = buenas / totales = {total - scrap} / {total} = {P(q)}.",
+            $"Out of {total} parts produced, {scrap} are scrap. What is the quality?",
+            $"Quality = good / total = {total - scrap} / {total} = {P(q)}.",
             P(q), P(scrap / (double)total), P((total - scrap) / (double)(total + scrap)), P(1 - scrap / (double)(total - scrap)));
     }
 
-    // ---------------------------------------------------------------- biología
+    // ---------------------------------------------------------------- biology
 
     private static QuestionInstance ExpGrowth(Random r)
     {
@@ -384,8 +384,8 @@ public static class QuestionGenerators
         var t = Pick(r, 2, 3, 4);
         var n = n0 * Math.Pow(1 + rate, t);
         return Q(
-            $"Una población de {n0} individuos crece de forma exponencial con r = {N(rate, 2)} por generación. ¿Cuántos habrá tras {t} generaciones?",
-            $"N(t) = N₀ · (1 + r)ᵗ = {n0} · {N(1 + rate, 2)}^{t} ≈ {N(n)}. Sumar r·N₀ cada generación (crecimiento lineal) daría {N(n0 * (1 + rate * t))}.",
+            $"A population of {n0} individuals grows exponentially with r = {N(rate, 2)} per generation. How many will there be after {t} generations?",
+            $"N(t) = N₀ · (1 + r)ᵗ = {n0} · {N(1 + rate, 2)}^{t} ≈ {N(n)}. Adding r·N₀ every generation (linear growth) would give {N(n0 * (1 + rate * t))}.",
             N(n), N(n0 * (1 + rate * t)), N(n0 * Math.Pow(1 + rate, t - 1)), N(n0 * rate * t));
     }
 
@@ -396,7 +396,7 @@ public static class QuestionGenerators
         var rate = Pick(r, 0.2, 0.3, 0.4, 0.5);
         var dn = rate * n * (1 - n / (double)k);
         return Q(
-            $"Modelo logístico discreto con r = {N(rate, 1)} y K = {N(k)}. Si N = {N(n)}, ¿cuánto crece la población en la siguiente generación?",
+            $"Discrete logistic model with r = {N(rate, 1)} and K = {N(k)}. If N = {N(n)}, how much does the population grow in the next generation?",
             $"ΔN = r · N · (1 − N/K) = {N(rate, 1)} · {N(n)} · (1 − {N(n)}/{N(k)}) = {N(dn)}.",
             N(dn), N(rate * n), N(rate * n * n / k), N(rate * (k - n)));
     }
@@ -417,8 +417,8 @@ public static class QuestionGenerators
         string P(double v) => $"{N(v * 100)} %";
         var distractors = all.Where(v => Math.Abs(v - p) > 1e-9).OrderBy(_ => r.Next()).Take(3).Select(P);
         return Q(
-            $"Cruce {a} × {b}, con A dominante sobre a. ¿Qué proporción de la descendencia muestra el fenotipo recesivo?",
-            $"Hace falta recibir a de los dos progenitores: {N(Recessive(a), 2)} · {N(Recessive(b), 2)} = {P(p)}.",
+            $"Cross {a} × {b}, with A dominant over a. What proportion of the offspring shows the recessive phenotype?",
+            $"An offspring must receive a from both parents: {N(Recessive(a), 2)} · {N(Recessive(b), 2)} = {P(p)}.",
             new[] { P(p) }.Concat(distractors).ToArray());
     }
 
@@ -426,16 +426,16 @@ public static class QuestionGenerators
     {
         var classes = new (string Label, int Ninths)[]
         {
-            ("dominante para los dos caracteres", 9),
-            ("dominante para A y recesivo para B", 3),
-            ("recesivo para A y dominante para B", 3),
-            ("recesivo para los dos caracteres", 1),
+            ("dominant for both traits", 9),
+            ("dominant for A and recessive for B", 3),
+            ("recessive for A and dominant for B", 3),
+            ("recessive for both traits", 1),
         };
         var target = Pick(r, classes);
         var others = new[] { 9, 3, 1, 4, 6, 12 }.Where(v => v != target.Ninths).OrderBy(_ => r.Next()).Take(3);
         return Q(
-            $"En un cruce AaBb × AaBb con asociación independiente, ¿qué fracción de la descendencia es {target.Label}?",
-            $"Cada carácter se reparte 3/4 dominante y 1/4 recesivo; las probabilidades se multiplican: {target.Ninths}/16.",
+            $"In an AaBb × AaBb cross with independent assortment, what fraction of the offspring is {target.Label}?",
+            $"Each trait splits 3/4 dominant and 1/4 recessive; the probabilities multiply: {target.Ninths}/16.",
             new[] { $"{target.Ninths}/16" }.Concat(others.Select(v => $"{v}/16")).ToArray());
     }
 
@@ -448,7 +448,7 @@ public static class QuestionGenerators
         var prey = r.Next(2) == 0;
         var answer = prey ? gamma / delta : alpha / beta;
         return Q(
-            $"Lotka–Volterra con α = {N(alpha, 1)}, β = {N(beta, 3)}, γ = {N(gamma, 1)} y δ = {N(delta, 3)}. ¿Cuántos {(prey ? "presas" : "depredadores")} hay en el equilibrio?",
+            $"Lotka–Volterra with α = {N(alpha, 1)}, β = {N(beta, 3)}, γ = {N(gamma, 1)} and δ = {N(delta, 3)}. How many {(prey ? "prey" : "predators")} are there at equilibrium?",
             prey
                 ? $"x* = γ / δ = {N(gamma, 1)} / {N(delta, 3)} = {N(gamma / delta)}."
                 : $"y* = α / β = {N(alpha, 1)} / {N(beta, 3)} = {N(alpha / beta)}.",
@@ -463,7 +463,7 @@ public static class QuestionGenerators
         var y = Between(r, 5, 30, 5);
         var dx = alpha * x - beta * x * y;
         return Q(
-            $"Con α = {N(alpha, 1)} y β = {N(beta, 2)}, hay {x} presas y {y} depredadores. ¿Cuánto vale dx/dt (variación de presas por unidad de tiempo)?",
+            $"With α = {N(alpha, 1)} and β = {N(beta, 2)}, there are {x} prey and {y} predators. What is dx/dt (change in prey per unit of time)?",
             $"dx/dt = α·x − β·x·y = {N(alpha * x, 1)} − {N(beta * x * y, 1)} = {N(dx, 1)}.",
             N(dx, 1), N(alpha * x, 1), N(alpha * x + beta * x * y, 1), N(-beta * x * y, 1));
     }
@@ -475,7 +475,7 @@ public static class QuestionGenerators
         var s = Pick(r, 5, 10, 20, 40, 80, 100);
         var v = vmax * s / (double)(km + s);
         return Q(
-            $"Una enzima tiene Vmax = {vmax} µmol/min y Km = {km} µM. ¿Qué velocidad alcanza con [S] = {s} µM?",
+            $"An enzyme has Vmax = {vmax} µmol/min and Km = {km} µM. What velocity does it reach at [S] = {s} µM?",
             $"v = Vmax · [S] / (Km + [S]) = {vmax} · {s} / ({km} + {s}) ≈ {N(v, 1)} µmol/min.",
             $"{N(v, 1)} µmol/min", $"{N(Math.Min(vmax * s / (double)km, 999), 1)} µmol/min", $"{N(vmax / 2.0, 1)} µmol/min", $"{N(vmax * km / (double)(km + s), 1)} µmol/min");
     }
@@ -487,8 +487,8 @@ public static class QuestionGenerators
         var inhibitor = Pick(r, 5, 10, 20, 40);
         var apparent = km * (1 + inhibitor / (double)ki);
         return Q(
-            $"Km = {km} µM. Añades un inhibidor competitivo con Ki = {ki} µM a [I] = {inhibitor} µM. ¿Cuál es el Km aparente?",
-            $"Km aparente = Km · (1 + [I]/Ki) = {km} · (1 + {inhibitor}/{ki}) = {N(apparent, 1)} µM. Vmax no cambia.",
+            $"Km = {km} µM. You add a competitive inhibitor with Ki = {ki} µM at [I] = {inhibitor} µM. What is the apparent Km?",
+            $"Apparent Km = Km · (1 + [I]/Ki) = {km} · (1 + {inhibitor}/{ki}) = {N(apparent, 1)} µM. Vmax does not change.",
             $"{N(apparent, 1)} µM", $"{N(km, 1)} µM", $"{N(km * inhibitor / (double)ki, 1)} µM", $"{N(km / (1 + inhibitor / (double)ki), 1)} µM");
     }
 }

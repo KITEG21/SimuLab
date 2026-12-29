@@ -44,22 +44,22 @@ public sealed class AuthService : IAuthService
 
         if (!IsValidEmail(email))
         {
-            throw new DomainException("El correo electrónico no es válido.");
+            throw new DomainException("The email address is not valid.");
         }
 
         if (displayName.Length is < 2 or > 120)
         {
-            throw new DomainException("El nombre debe tener entre 2 y 120 caracteres.");
+            throw new DomainException("The name must be between 2 and 120 characters.");
         }
 
         if (password.Length < 8)
         {
-            throw new DomainException("La contraseña debe tener al menos 8 caracteres.");
+            throw new DomainException("The password must be at least 8 characters long.");
         }
 
         if (await _db.Users.AnyAsync(u => u.Email == email, cancellationToken))
         {
-            throw new DomainException("Ya existe una cuenta con ese correo electrónico.");
+            throw new DomainException("An account with that email address already exists.");
         }
 
         var user = new User

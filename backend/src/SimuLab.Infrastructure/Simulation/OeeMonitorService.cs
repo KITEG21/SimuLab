@@ -179,7 +179,7 @@ public sealed class SessionWatchdogService : BackgroundService
 
         foreach (var session in stale)
         {
-            session.Fail(now, "El simulador dejó de enviar telemetría.");
+            session.Fail(now, "The simulator stopped sending telemetry.");
             session.Machine.State = MachineOperationalState.Idle;
             session.MachineState = MachineOperationalState.Idle;
             db.OeeSnapshots.Add(oee.CreateSnapshot(session, session.Machine.IdealCycleTimeSeconds, now));

@@ -138,7 +138,7 @@ public sealed class ClassroomTests : IClassFixture<TestingWebAppFactory>
         var response = await client.PostAsJsonAsync("/api/auth/register", new
         {
             email = $"aula-{Guid.NewGuid():N}@test.dev",
-            displayName = "Alumno de prueba",
+            displayName = "Test Student",
             password = "Prueba1234!"
         });
         response.EnsureSuccessStatusCode();

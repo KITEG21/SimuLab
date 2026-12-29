@@ -83,7 +83,7 @@ public sealed class ChallengeService : IChallengeService
     {
         var challenge = await _db.Challenges
             .FirstOrDefaultAsync(c => c.Slug == slug && c.IsActive, cancellationToken)
-            ?? throw new NotFoundException("El desafío no existe.");
+            ?? throw new NotFoundException("The challenge does not exist.");
 
         var sessions = await ComputeSessionMetricsAsync(userId, cancellationToken);
         var metrics = Aggregate(sessions);
