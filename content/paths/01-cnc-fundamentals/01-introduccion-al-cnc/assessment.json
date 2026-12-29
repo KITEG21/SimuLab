@@ -1,0 +1,159 @@
+{
+  "title": "Evaluación: Introducción al CNC",
+  "description": "Máquinas, ejes, ceros y seguridad.",
+  "passingScore": 70,
+  "timeLimitMinutes": 10,
+  "questions": [
+    {
+      "prompt": "¿Qué hace el controlador CNC?",
+      "options": [
+        "Interpreta el programa y mueve ejes y husillo",
+        "Calcula las trayectorias a partir del modelo 3D",
+        "Define la geometría de la pieza en el ordenador",
+        "Mide la pieza terminada y la acepta o la rechaza"
+      ],
+      "correct": 0,
+      "explanation": "Calcular trayectorias es tarea del CAM y definir la geometría, del CAD. El controlador ejecuta el programa."
+    },
+    {
+      "prompt": "En un torno CNC, ¿qué gira para producir el movimiento de corte?",
+      "options": [
+        "La pieza",
+        "La herramienta",
+        "La torreta portaherramientas",
+        "El contrapunto"
+      ],
+      "correct": 0,
+      "explanation": "En el torno gira la pieza y la herramienta avanza; en la fresadora gira la herramienta."
+    },
+    {
+      "prompt": "Según ISO 841, ¿hacia dónde apunta Z+ en una fresadora vertical?",
+      "options": [
+        "Hacia arriba, alejándose de la pieza",
+        "Hacia la mesa, entrando en la pieza",
+        "Hacia el puesto del operario",
+        "Lo decide cada programa con G54"
+      ],
+      "correct": 0,
+      "explanation": "El sentido positivo de cada eje aleja la herramienta de la pieza; las cotas Z negativas están dentro del material."
+    },
+    {
+      "prompt": "La cara superior de la pieza es Z0 y la herramienta está en Z5. ¿Qué bloque la introduce 2 mm en el material cortando?",
+      "options": [
+        "G01 Z-2. F100.",
+        "G01 Z2. F100.",
+        "G00 Z-2.",
+        "G01 Z3. F100."
+      ],
+      "correct": 0,
+      "explanation": "Z-2 está 2 mm por debajo de la cara superior. G00 no debe usarse para entrar en el material."
+    },
+    {
+      "prompt": "Antes de entrar en la zona de trabajo para un mantenimiento, ¿qué garantiza que nadie arranque la máquina?",
+      "options": [
+        "Bloqueo y etiquetado (LOTO) de cada energía",
+        "Pulsar la parada de emergencia y avisar",
+        "Poner los overrides de avance y rápido a 0 %",
+        "Activar bloque a bloque y abrir la puerta"
+      ],
+      "correct": 0,
+      "explanation": "La seta puede rearmarla otra persona; el LOTO aísla la energía con un candado personal."
+    },
+    {
+      "prompt": "¿Qué diferencia al cero de pieza (G54) del cero de máquina?",
+      "options": [
+        "Se mide en la preparación sobre la pieza",
+        "Lo fija el fabricante y nunca cambia",
+        "Coincide con la posición de cambio de herramienta",
+        "El control lo recalcula en cada bloque del programa"
+      ],
+      "correct": 0,
+      "explanation": "El cero de máquina es fijo; el de pieza depende del amarre y se registra en G54–G59."
+    },
+    {
+      "prompt": "¿Qué afirmación sobre la parada de emergencia es correcta?",
+      "options": [
+        "Es una parada de categoría 0 o 1 y se prueba periódicamente",
+        "Sustituye al bloqueo y etiquetado durante el mantenimiento",
+        "Pausa el programa para seguir en el mismo bloque al soltarla",
+        "Solo se usa cuando falla el programa, nunca por otros motivos"
+      ],
+      "correct": 0,
+      "explanation": "IEC 60204-1 exige categoría 0 o 1. No es una pausa ni sustituye al LOTO."
+    },
+    {
+      "prompt": "¿Qué paso del flujo CAD → CAM → CNC genera el programa con el postprocesador?",
+      "options": [
+        "CAM",
+        "CAD",
+        "CNC",
+        "MES"
+      ],
+      "correct": 0,
+      "explanation": "El CAM calcula trayectorias y el postprocesador las traduce al dialecto de cada control."
+    },
+    {
+      "prompt": "¿Qué aporta una regla óptica en un eje respecto al encóder del motor?",
+      "options": [
+        "Mide la posición real de la mesa",
+        "Aumenta la velocidad de los rápidos",
+        "Sustituye al husillo de bolas del eje",
+        "Permite programar en coordenadas polares"
+      ],
+      "correct": 0,
+      "explanation": "El encóder mide el giro del motor; la regla mide la mesa y elimina los errores del husillo."
+    },
+    {
+      "prompt": "Una fresadora con un cuarto eje A puede…",
+      "options": [
+        "girar la pieza alrededor de X",
+        "mover la mesa en vertical",
+        "cambiar herramientas más rápido",
+        "trabajar sin cero de pieza"
+      ],
+      "correct": 0,
+      "explanation": "A es el eje rotativo alrededor de X: permite mecanizar varias caras sin desmontar la pieza."
+    },
+    {
+      "prompt": "¿Por qué no se retira la viruta con aire comprimido hacia las personas?",
+      "options": [
+        "Proyecta virutas y taladrina a los ojos",
+        "Daña el sensor de puerta de la máquina",
+        "Enfría la pieza y altera las cotas",
+        "Lo impide el enclavamiento de la puerta"
+      ],
+      "correct": 0,
+      "explanation": "El aire proyecta fragmentos cortantes y niebla de taladrina. Se usa gancho o cepillo."
+    },
+    {
+      "prompt": "En G91, ¿qué significa `X20.`?",
+      "options": [
+        "Avanzar 20 mm desde la posición actual",
+        "Ir a la cota X20 del cero de pieza",
+        "Ir a X20 respecto al cero de máquina",
+        "Girar el eje A veinte grados"
+      ],
+      "correct": 0,
+      "explanation": "G91 es incremental: cada cota es un desplazamiento desde donde está la herramienta."
+    },
+    {
+      "prompt": "¿Qué impide un enclavamiento de puerta?",
+      "options": [
+        "Abrirla con el husillo girando",
+        "Que el programa use G00",
+        "Que se mida la herramienta",
+        "Cargar un programa nuevo"
+      ],
+      "correct": 0,
+      "explanation": "Impide abrir la puerta con movimiento peligroso o arrancar con ella abierta."
+    },
+    {
+      "generator": "lathe-depth",
+      "description": "Profundidad por el radio al pasar de un diámetro a otro"
+    },
+    {
+      "generator": "gcode-incremental",
+      "description": "Posición final tras mezclar G90 y G91"
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+[
+  {
+    "slug": "first-production",
+    "title": "Primera producción",
+    "description": "Ejecuta tu primera orden completa sin comprometer la calidad.",
+    "briefing": "## Tu primera orden\n\nElige una máquina, usa el preset **Primer lote** (o define tú el lote) y deja que la orden termine.\n\n### Objetivos (en una misma orden)\n- Completar la orden.\n- Producir al menos 15 piezas.\n- Mantener una calidad de al menos el 90 %.\n\n### Pistas\nEl perfil **sin fallos** con velocidad y avance nominales (100 %) es el punto de partida más estable. Observa cómo evoluciona el OEE en vivo y por qué el rendimiento ronda el 69 % con los parámetros nominales.",
+    "difficulty": "Beginner",
+    "xp": 120,
+    "order": 1,
+    "criteria": [
+      {
+        "metric": "SessionsCompleted",
+        "comparison": "Gte",
+        "target": 1,
+        "label": "Completa una orden que cumpla todo"
+      },
+      {
+        "metric": "TotalCount",
+        "comparison": "Gte",
+        "target": 15,
+        "label": "Al menos 15 piezas"
+      },
+      {
+        "metric": "QualityPct",
+        "comparison": "Gte",
+        "target": 90,
+        "label": "Calidad ≥ 90 %"
+      }
+    ]
+  },
+  {
+    "slug": "machine-breakdown",
+    "title": "Avería de máquina",
+    "description": "Vive una parada no planificada y comprueba su efecto en la disponibilidad.",
+    "briefing": "## Cuando todo se detiene\n\nLanza una orden con el perfil **avería**: la herramienta montada ya está medio gastada. No intervengas y deja que llegue al final de su vida.\n\n### Objetivos (en una misma orden)\n- Sufrir una parada crítica (rotura de herramienta).\n- Completar la orden después de la reparación.\n\n### Pistas\nAntes de la rotura verás subir la vibración, la carga y la temperatura, y saltará un aviso de desgaste. Después, clasifica la parada en la vista de operario y compara la disponibilidad con la de una orden sin fallos.",
+    "difficulty": "Beginner",
+    "xp": 120,
+    "order": 2,
+    "criteria": [
+      {
+        "metric": "SessionsCompleted",
+        "comparison": "Gte",
+        "target": 1,
+        "label": "Completa una orden que cumpla todo"
+      },
+      {
+        "metric": "HasBreakdown",
+        "comparison": "Gte",
+        "target": 1,
+        "label": "Sufre una parada crítica"
+      }
+    ]
+  },
+  {
+    "slug": "predictive-maintenance",
+    "title": "Mantenimiento predictivo",
+    "description": "Detecta el desgaste a tiempo y evita la avería que el reto anterior te dejó sufrir.",
+    "briefing": "## Adelántate a la rotura\n\nRepite el perfil **avería**, pero esta vez vigila la telemetría. Cuando la vibración entre en zona C o salte el aviso de desgaste, pulsa **Cambiar herramienta**.\n\n### Objetivos (en una misma orden)\n- Usar el perfil avería.\n- Producir al menos 20 piezas.\n- Cambiar la herramienta al menos una vez.\n- Terminar sin ninguna parada crítica.\n\n### Pistas\nEl cambio cuesta unos segundos de disponibilidad; la rotura, mucho más. A más velocidad de corte, antes llega el desgaste.",
+    "difficulty": "Intermediate",
+    "xp": 180,
+    "order": 3,
+    "criteria": [
+      {
+        "metric": "SessionsCompleted",
+        "comparison": "Gte",
+        "target": 1,
+        "label": "Completa una orden que cumpla todo"
+      },
+      {
+        "metric": "Profile:breakdown",
+        "comparison": "Gte",
+        "target": 1,
+        "label": "Perfil avería"
+      },
+      {
+        "metric": "TotalCount",
+        "comparison": "Gte",
+        "target": 20,
+        "label": "Al menos 20 piezas"
+      },
+      {
+        "metric": "ToolChanges",
+        "comparison": "Gte",
+        "target": 1,
+        "label": "Al menos un cambio de herramienta"
+      },
+      {
+        "metric": "HasBreakdown",
+        "comparison": "Lte",
+        "target": 0,
+        "label": "Sin paradas críticas"
+      }
+    ]
+  },
+  {
+    "slug": "quality-control",
+    "title": "Control de calidad",
+    "description": "Mantén la calidad bajo control mientras la herramienta se desgasta.",
+    "briefing": "## Calidad en serie\n\nEl perfil **deriva de calidad** reproduce lo que pasa en un torneado o fresado real: a medida que el filo se gasta, aumentan las piezas fuera de tolerancia.\n\n### Objetivos (en una misma orden)\n- Usar el perfil deriva de calidad.\n- Producir al menos 40 piezas.\n- Alcanzar una calidad de al menos el 97 %.\n\n### Pistas\nEl scrap crece con el cubo del desgaste: al principio apenas se nota y luego se dispara. El aviso de desgaste está pensado para evitar la rotura y llega tarde para la calidad: cuando salta, ya fabricas en torno a un 10 % de piezas malas. Usa la tendencia de la vibración y el contador de piezas desde el último cambio para cambiar la herramienta antes. Necesitarás una ventana de al menos 10 minutos.",
+    "difficulty": "Intermediate",
+    "xp": 180,
+    "order": 4,
+    "criteria": [
+      {
+        "metric": "SessionsCompleted",
+        "comparison": "Gte",
+        "target": 1,
+        "label": "Completa una orden que cumpla todo"
+      },
+      {
+        "metric": "Profile:quality-drift",
+        "comparison": "Gte",
+        "target": 1,
+        "label": "Perfil deriva de calidad"
+      },
+      {
+        "metric": "TotalCount",
+        "comparison": "Gte",
+        "target": 40,
+        "label": "Al menos 40 piezas"
+      },
+      {
+        "metric": "QualityPct",
+        "comparison": "Gte",
+        "target": 97,
+        "label": "Calidad ≥ 97 %"
+      }
+    ]
+  },
+  {
+    "slug": "improve-oee",
+    "title": "Mejora el OEE",
+    "description": "Supera el 80 % de OEE en una orden completa.",
+    "briefing": "## Mejorar el indicador\n\nCon velocidad y avance nominales el rendimiento se queda en torno al 69 %, así que con los parámetros por defecto no llegarás. Tendrás que decidir.\n\n### Objetivos (en una misma orden)\n- Producir al menos 20 piezas.\n- Terminar con un OEE de al menos el 80 %.\n\n### Pistas\nNecesitas subir velocidad **y** avance. La velocidad desgasta mucho la herramienta (Vc³); el avance poco, pero al 130 % el acabado se sale del plano. Busca la combinación y vigila la vibración para cambiar la herramienta a tiempo.",
+    "difficulty": "Intermediate",
+    "xp": 200,
+    "order": 5,
+    "criteria": [
+      {
+        "metric": "SessionsCompleted",
+        "comparison": "Gte",
+        "target": 1,
+        "label": "Completa una orden que cumpla todo"
+      },
+      {
+        "metric": "TotalCount",
+        "comparison": "Gte",
+        "target": 20,
+        "label": "Al menos 20 piezas"
+      },
+      {
+        "metric": "OeePct",
+        "comparison": "Gte",
+        "target": 80,
+        "label": "OEE final ≥ 80 %"
+      }
+    ]
+  },
+  {
+    "slug": "mqtt-explorer",
+    "title": "Explorador MQTT",
+    "description": "Provoca y observa los distintos eventos que publica una máquina.",
+    "briefing": "## Bucea en los temas\n\nLanza una orden con algún perfil con incidencias y sigue sus mensajes en el **Laboratorio IIoT**.\n\n### Objetivos (en una misma orden)\n- Generar al menos 6 tipos de eventos distintos.\n- Registrar al menos una alarma.\n\n### Pistas\nLos tipos incluyen `session.started`, `state.changed`, `production.cycle`, `telemetry`, `alarm.raised`, `alarm.cleared`, `downtime.started`, `downtime.ended` y `session.completed`. Un cambio de herramienta genera varios de ellos.",
+    "difficulty": "Beginner",
+    "xp": 100,
+    "order": 6,
+    "criteria": [
+      {
+        "metric": "SessionsCompleted",
+        "comparison": "Gte",
+        "target": 1,
+        "label": "Completa una orden que cumpla todo"
+      },
+      {
+        "metric": "DistinctEventTypes",
+        "comparison": "Gte",
+        "target": 6,
+        "label": "6 tipos de evento"
+      },
+      {
+        "metric": "AlarmCount",
+        "comparison": "Gte",
+        "target": 1,
+        "label": "Al menos una alarma"
+      }
+    ]
+  },
+  {
+    "slug": "factory-optimization",
+    "title": "Optimiza la fábrica",
+    "description": "Repite un OEE alto en órdenes largas: un buen resultado aislado no basta.",
+    "briefing": "## Resultados repetibles\n\nDemuestra que sabes gestionar velocidad y desgaste en lotes largos, donde la herramienta no aguanta toda la orden.\n\n### Objetivos (en dos órdenes distintas, cada una cumpliéndolo todo)\n- Al menos 40 piezas por orden.\n- OEE final de al menos el 80 %.\n- Disponibilidad de al menos el 90 %.\n\n### Pistas\nCon lotes largos tendrás que cambiar la herramienta, y cada herramienta dura distinto: decide por la vibración, no solo por el contador. Una rotura (20 s) casi garantiza no llegar al 90 % de disponibilidad. Puedes acelerar la simulación sin cambiar el resultado.",
+    "difficulty": "Advanced",
+    "xp": 250,
+    "order": 7,
+    "criteria": [
+      {
+        "metric": "SessionsCompleted",
+        "comparison": "Gte",
+        "target": 2,
+        "label": "Dos órdenes que cumplan todo"
+      },
+      {
+        "metric": "TotalCount",
+        "comparison": "Gte",
+        "target": 40,
+        "label": "Al menos 40 piezas por orden"
+      },
+      {
+        "metric": "OeePct",
+        "comparison": "Gte",
+        "target": 80,
+        "label": "OEE final ≥ 80 %"
+      },
+      {
+        "metric": "AvailabilityPct",
+        "comparison": "Gte",
+        "target": 90,
+        "label": "Disponibilidad ≥ 90 %"
+      }
+    ]
+  }
+]

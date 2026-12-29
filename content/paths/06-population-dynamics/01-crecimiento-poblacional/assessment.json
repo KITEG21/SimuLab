@@ -1,0 +1,159 @@
+{
+  "title": "Evaluación: Crecimiento poblacional",
+  "description": "Interpreta las curvas exponencial y logística.",
+  "passingScore": 70,
+  "timeLimitMinutes": 10,
+  "questions": [
+    {
+      "prompt": "¿Qué representa K en el modelo logístico?",
+      "options": [
+        "La capacidad de carga",
+        "La tasa de crecimiento",
+        "La población inicial",
+        "Las generaciones"
+      ],
+      "correct": 0,
+      "explanation": "K es la población máxima que el entorno puede sostener."
+    },
+    {
+      "prompt": "Con N = K, ¿cuánto vale el crecimiento neto?",
+      "options": [
+        "Cero",
+        "Máximo",
+        "Negativo",
+        "Igual a r"
+      ],
+      "correct": 0,
+      "explanation": "El factor (1 − N/K) se anula."
+    },
+    {
+      "prompt": "¿Qué forma tiene la curva logística?",
+      "options": [
+        "En S",
+        "Recta",
+        "Parábola",
+        "Exponencial"
+      ],
+      "correct": 0,
+      "explanation": "Crece despacio, acelera y frena al acercarse a K."
+    },
+    {
+      "prompt": "En el modelo logístico discreto, ¿qué ocurre con 1 < r < 2?",
+      "options": [
+        "Oscila amortiguada alrededor de K",
+        "La población se extingue enseguida",
+        "La población crece sin ningún límite",
+        "La capacidad de carga K aumenta"
+      ],
+      "correct": 0,
+      "explanation": "Con r < 1 no oscila; entre 1 y 2 oscila amortiguada; por encima de 2 aparecen ciclos y caos."
+    },
+    {
+      "prompt": "¿Con qué tamaño de población es máximo el crecimiento por generación?",
+      "options": [
+        "N = K/2",
+        "N = K",
+        "N ≈ 0",
+        "N = 2K"
+      ],
+      "correct": 0,
+      "explanation": "r · N · (1 − N/K) tiene su máximo en K/2."
+    },
+    {
+      "prompt": "Si N supera K, la generación siguiente…",
+      "options": [
+        "baja",
+        "sube",
+        "no cambia",
+        "se duplica"
+      ],
+      "correct": 0,
+      "explanation": "(1 − N/K) es negativo: la población decrece hacia K."
+    },
+    {
+      "prompt": "Duplicas K partiendo de una población muy pequeña. ¿Qué cambia sobre todo?",
+      "options": [
+        "El valor de equilibrio",
+        "El crecimiento inicial",
+        "La tasa r",
+        "Nada"
+      ],
+      "correct": 0,
+      "explanation": "Con N mucho menor que K, el crecimiento inicial ≈ r·N no depende de K."
+    },
+    {
+      "prompt": "¿Qué ocurre en el modelo discreto con r ≈ 2,3?",
+      "options": [
+        "Alterna entre dos valores",
+        "Se estabiliza sin oscilar",
+        "Se extingue de inmediato",
+        "Crece sin límite"
+      ],
+      "correct": 0,
+      "explanation": "Entre 2 y ≈2,45 la población alterna entre dos valores (ciclo de periodo 2)."
+    },
+    {
+      "prompt": "¿Qué factor frena el crecimiento logístico?",
+      "options": [
+        "(1 − N/K)",
+        "(1 + r)",
+        "N₀",
+        "r · t"
+      ],
+      "correct": 0,
+      "explanation": "Se acerca a cero al acercarse N a K."
+    },
+    {
+      "prompt": "¿Qué supone el modelo exponencial sobre los recursos?",
+      "options": [
+        "Que son ilimitados",
+        "Que se agotan en K",
+        "Que oscilan",
+        "Que no importan para r"
+      ],
+      "correct": 0,
+      "explanation": "Sin límite de recursos la población crece en proporción a su tamaño."
+    },
+    {
+      "prompt": "Una población arranca con N₀ = 1. ¿Qué se observa al principio?",
+      "options": [
+        "Una fase lenta de arranque",
+        "Un salto inmediato hasta K",
+        "Oscilaciones fuertes",
+        "Un descenso hasta cero"
+      ],
+      "correct": 0,
+      "explanation": "Con pocos individuos el crecimiento absoluto es pequeño hasta que la población despega."
+    },
+    {
+      "prompt": "¿Qué produce, en poblaciones reales, efectos parecidos a las oscilaciones del modelo discreto?",
+      "options": [
+        "Los retardos de reproducción",
+        "Una K infinita",
+        "Un r igual a cero",
+        "La ausencia de depredadores"
+      ],
+      "correct": 0,
+      "explanation": "La respuesta con retraso hace que la población sobrepase el equilibrio."
+    },
+    {
+      "prompt": "¿En qué punto de la curva en S el crecimiento es más rápido?",
+      "options": [
+        "En el punto de inflexión",
+        "Al principio, con N₀",
+        "Al final, cerca de K",
+        "Igual en toda la curva"
+      ],
+      "correct": 0,
+      "explanation": "En N = K/2, el punto de inflexión."
+    },
+    {
+      "generator": "exp-growth",
+      "description": "Crecimiento exponencial durante varias generaciones"
+    },
+    {
+      "generator": "logistic-step",
+      "description": "Crecimiento logístico en una generación"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "slug": "michaelis-menten",
+  "title": "Michaelis–Menten",
+  "description": "Saturación del sustrato e inhibición enzimática.",
+  "order": 1,
+  "estimatedMinutes": 25,
+  "level": "Intermedio"
+}

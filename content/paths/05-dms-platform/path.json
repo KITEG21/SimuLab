@@ -1,0 +1,8 @@
+{
+  "slug": "dms-platform",
+  "title": "Plataforma DMS",
+  "description": "Entiende cómo MES, OEE y WMS trabajan juntos para llevar una orden desde el almacén hasta la pieza terminada.",
+  "icon": "chip",
+  "accent": "amber",
+  "order": 5
+}

@@ -1,0 +1,8 @@
+{
+  "slug": "industry-4-0",
+  "title": "Industria 4.0",
+  "description": "Telemetría, alarmas y OEE para una fábrica conectada y medible.",
+  "icon": "network",
+  "accent": "violet",
+  "order": 4
+}

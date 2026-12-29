@@ -1,0 +1,159 @@
+{
+  "title": "Evaluación: Del plano a la máquina",
+  "description": "Correctores, compensaciones y verificación.",
+  "passingScore": 70,
+  "timeLimitMinutes": 10,
+  "questions": [
+    {
+      "prompt": "El programa usa G54 y se activa por error G55, registrado para otra mordaza. ¿Qué ocurre?",
+      "options": [
+        "Todo el programa se desplaza al otro cero",
+        "El control da una alarma y no ejecuta",
+        "Solo cambia la cota Z del programa",
+        "Nada: G54 y G55 son equivalentes"
+      ],
+      "correct": 0,
+      "explanation": "Cada G5x guarda un cero distinto."
+    },
+    {
+      "prompt": "El corrector H1 vale 120,500 mm. ¿Qué representa?",
+      "options": [
+        "La longitud de la herramienta 1",
+        "El radio de la herramienta 1",
+        "La distancia al cero de pieza",
+        "El desgaste acumulado del filo"
+      ],
+      "correct": 0,
+      "explanation": "H guarda la longitud que G43 suma para que la punta llegue a la cota."
+    },
+    {
+      "prompt": "¿Qué hace G41?",
+      "options": [
+        "Herramienta a la izquierda, según el avance",
+        "Herramienta a la izquierda, vista desde el operario",
+        "Activa el corrector de longitud de la herramienta",
+        "Invierte el sentido de giro del husillo"
+      ],
+      "correct": 0,
+      "explanation": "Izquierda o derecha se definen mirando en el sentido de avance."
+    },
+    {
+      "prompt": "¿Por qué la compensación de radio necesita un movimiento de entrada?",
+      "options": [
+        "Para desplazarse el radio antes del contorno",
+        "Porque G41 solo funciona dentro de un G00",
+        "Porque así el control mide el radio real",
+        "No lo necesita: se activa en mitad de un arco"
+      ],
+      "correct": 0,
+      "explanation": "Activarla en el propio contorno deja marcas o da alarma de interferencia."
+    },
+    {
+      "prompt": "¿En qué consiste la prueba en vacío (dry run)?",
+      "options": [
+        "Ejecutar con avance de prueba, en el aire",
+        "Ejecutar sin herramientas a avance real",
+        "Simular el programa solo en el CAM",
+        "Cortar una pieza de material blando"
+      ],
+      "correct": 0,
+      "explanation": "El dry run sustituye los avances programados por uno de prueba."
+    },
+    {
+      "prompt": "¿Qué hace el modo bloque a bloque?",
+      "options": [
+        "Ejecuta una línea y espera a Marcha",
+        "Ejecuta el programa sin mover ejes",
+        "Salta todos los bloques comentados",
+        "Ejecuta solo los movimientos G00"
+      ],
+      "correct": 0,
+      "explanation": "Permite revisar cada movimiento antes de que ocurra."
+    },
+    {
+      "prompt": "El programa está verificado pero la herramienta 3 no se ha medido. ¿Qué haces?",
+      "options": [
+        "Medirla y registrar su corrector",
+        "Ejecutar con el override al 50 %",
+        "Usar el corrector de la herramienta 2",
+        "Confiar en la longitud que da el CAM"
+      ],
+      "correct": 0,
+      "explanation": "Un corrector incorrecto provoca una colisión aunque el programa sea perfecto."
+    },
+    {
+      "prompt": "¿Dónde se guarda la posición del cero de pieza?",
+      "options": [
+        "En la tabla G54–G59",
+        "En el corrector H",
+        "En el corrector D",
+        "En el propio programa"
+      ],
+      "correct": 0,
+      "explanation": "Los G5x guardan la distancia del cero de pieza al cero de máquina."
+    },
+    {
+      "prompt": "¿Con qué se mide habitualmente la longitud de una herramienta fuera de la máquina?",
+      "options": [
+        "Con un presetter",
+        "Con un comparador",
+        "Con un micrómetro",
+        "Con una galga"
+      ],
+      "correct": 0,
+      "explanation": "El presetter mide longitud y radio y los pasa al control."
+    },
+    {
+      "prompt": "¿Qué conviene vigilar en el control durante la primera ejecución real?",
+      "options": [
+        "La cota restante del movimiento",
+        "El número de línea del CAM",
+        "La temperatura del armario",
+        "El contador de piezas del turno"
+      ],
+      "correct": 0,
+      "explanation": "La distancia por recorrer avisa de un error antes de que la herramienta llegue a la pieza."
+    },
+    {
+      "prompt": "¿Qué cancela G40?",
+      "options": [
+        "La compensación de radio",
+        "La compensación de longitud",
+        "Los ciclos fijos",
+        "El modo incremental"
+      ],
+      "correct": 0,
+      "explanation": "G40 radio, G49 longitud, G80 ciclos."
+    },
+    {
+      "prompt": "¿Qué debe comprobarse antes de la serie aunque el programa esté simulado?",
+      "options": [
+        "El primer artículo, medido entero",
+        "Solo la cota de la primera cara",
+        "El tiempo de ciclo del CAM",
+        "Que el refrigerante esté frío"
+      ],
+      "correct": 0,
+      "explanation": "El primer artículo valida todo el sistema: programa, herramientas, correctores y amarre."
+    },
+    {
+      "prompt": "Un buscabordes sirve para…",
+      "options": [
+        "localizar el cero de pieza",
+        "medir la rugosidad",
+        "medir la vida de la fresa",
+        "equilibrar la herramienta"
+      ],
+      "correct": 0,
+      "explanation": "Se toca cada borde para registrar el cero de pieza en G54."
+    },
+    {
+      "generator": "work-offset",
+      "description": "Posición de máquina a partir del G54 y la cota programada"
+    },
+    {
+      "generator": "wear-offset",
+      "description": "Corrección del desgaste de radio tras medir una pieza"
+    }
+  ]
+}

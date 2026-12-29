@@ -1,0 +1,159 @@
+{
+  "title": "Evaluación: Cinética enzimática",
+  "description": "Interpreta curvas e inhibidores.",
+  "passingScore": 70,
+  "timeLimitMinutes": 10,
+  "questions": [
+    {
+      "prompt": "Si [S] = Km, ¿cuánto vale la velocidad?",
+      "options": [
+        "Vmax / 2",
+        "Vmax",
+        "Vmax / 4",
+        "2 · Vmax"
+      ],
+      "correct": 0,
+      "explanation": "Es la definición de Km."
+    },
+    {
+      "prompt": "Un inhibidor competitivo…",
+      "options": [
+        "sube el Km aparente; Vmax igual",
+        "baja la Vmax; Km se mantiene igual",
+        "reduce a la vez el Km y la Vmax",
+        "no cambia en nada la curva de velocidad"
+      ],
+      "correct": 0,
+      "explanation": "Compite por el sitio activo: hace falta más sustrato, pero se alcanza Vmax."
+    },
+    {
+      "prompt": "¿Cómo se supera la inhibición competitiva?",
+      "options": [
+        "Con mucho más sustrato",
+        "Bajando la temperatura",
+        "Quitando enzima",
+        "No se puede"
+      ],
+      "correct": 0,
+      "explanation": "Con [S] alto el sustrato desplaza al inhibidor."
+    },
+    {
+      "prompt": "Un inhibidor no competitivo puro…",
+      "options": [
+        "baja la Vmax; Km igual",
+        "sube el Km; Vmax igual",
+        "se supera con más sustrato",
+        "solo actúa con [S] bajo"
+      ],
+      "correct": 0,
+      "explanation": "Se une fuera del sitio activo y retira enzima activa."
+    },
+    {
+      "prompt": "Una enzima tiene un Km muy bajo. ¿Qué indica?",
+      "options": [
+        "Alta afinidad por el sustrato",
+        "Baja afinidad por el sustrato",
+        "Una Vmax muy baja",
+        "Que la enzima está inhibida"
+      ],
+      "correct": 0,
+      "explanation": "Basta poco sustrato para llegar a Vmax/2."
+    },
+    {
+      "prompt": "¿Qué fracción de Vmax se alcanza con [S] = 9 · Km?",
+      "options": [
+        "90 %",
+        "50 %",
+        "99 %",
+        "9 %"
+      ],
+      "correct": 0,
+      "explanation": "9Km / (Km + 9Km) = 0,9."
+    },
+    {
+      "prompt": "En inhibición competitiva con [I] = Ki, el Km aparente es…",
+      "options": [
+        "2 · Km",
+        "Km",
+        "Km / 2",
+        "Km + Ki"
+      ],
+      "correct": 0,
+      "explanation": "Km · (1 + 1) = 2 Km."
+    },
+    {
+      "prompt": "¿Qué forma tiene la curva v frente a [S]?",
+      "options": [
+        "Hipérbola",
+        "Recta",
+        "Curva en S",
+        "Parábola"
+      ],
+      "correct": 0,
+      "explanation": "Michaelis–Menten describe una hipérbola rectangular que tiende a Vmax."
+    },
+    {
+      "prompt": "¿Qué representa Vmax?",
+      "options": [
+        "La velocidad con la enzima saturada",
+        "La velocidad con poco sustrato",
+        "La concentración de sustrato",
+        "La afinidad por el inhibidor"
+      ],
+      "correct": 0,
+      "explanation": "Con todas las enzimas ocupadas la velocidad no puede crecer más."
+    },
+    {
+      "prompt": "Con [S] mucho menor que Km, la velocidad es…",
+      "options": [
+        "casi proporcional a [S]",
+        "casi igual a Vmax",
+        "independiente de [S]",
+        "igual a cero"
+      ],
+      "correct": 0,
+      "explanation": "v ≈ (Vmax/Km)·[S]: tramo casi lineal de la curva."
+    },
+    {
+      "prompt": "Un inhibidor acompetitivo se une…",
+      "options": [
+        "solo al complejo enzima-sustrato",
+        "solo a la enzima libre",
+        "al sustrato antes de llegar",
+        "al sitio activo vacío"
+      ],
+      "correct": 0,
+      "explanation": "Reduce a la vez Km y Vmax aparentes."
+    },
+    {
+      "prompt": "¿Qué mide Ki?",
+      "options": [
+        "La afinidad del inhibidor",
+        "La velocidad máxima",
+        "La afinidad del sustrato",
+        "La cantidad de enzima"
+      ],
+      "correct": 0,
+      "explanation": "Cuanto menor es Ki, menos inhibidor hace falta para el mismo efecto."
+    },
+    {
+      "prompt": "Con inhibidor competitivo, subes [S] hasta un valor muy alto. La velocidad…",
+      "options": [
+        "se acerca a la Vmax original",
+        "se queda fija en Vmax / 2",
+        "baja hasta anularse",
+        "supera la Vmax original"
+      ],
+      "correct": 0,
+      "explanation": "El sustrato desplaza al inhibidor del sitio activo."
+    },
+    {
+      "generator": "mm-velocity",
+      "description": "Velocidad de Michaelis–Menten con valores concretos"
+    },
+    {
+      "generator": "competitive-km",
+      "description": "Km aparente con un inhibidor competitivo"
+    }
+  ]
+}

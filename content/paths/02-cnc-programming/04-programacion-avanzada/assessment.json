@@ -1,0 +1,192 @@
+{
+  "title": "Evaluación: Programación avanzada",
+  "description": "Macros, subprogramas, transformaciones, CAM y 5 ejes.",
+  "passingScore": 70,
+  "timeLimitMinutes": 12,
+  "questions": [
+    {
+      "prompt": "En Fanuc Custom Macro B, ¿qué variables conservan su valor al apagar el control?",
+      "options": [
+        "#500–#999",
+        "#1–#33",
+        "#100–#199",
+        "#5001–#5005"
+      ],
+      "correct": 0,
+      "explanation": "Las comunes retenidas (#500–#999) sobreviven al apagado; #100–#199 se borran y #1–#33 son locales."
+    },
+    {
+      "prompt": "En la llamada `G65 P9010 R30. H6.`, ¿en qué variables recibe la macro el radio y el número de agujeros?",
+      "options": [
+        "#18 y #11",
+        "#30 y #6",
+        "#1 y #2",
+        "#24 y #25"
+      ],
+      "correct": 0,
+      "explanation": "Cada letra de argumento va a una variable local fija: R → #18 y H → #11."
+    },
+    {
+      "prompt": "¿Qué hace `IF [#1 GT 10.] GOTO 100`?",
+      "options": [
+        "Salta a N100 si #1 es mayor que 10",
+        "Repite el bloque 100 veces",
+        "Asigna 10 a #1 y salta a N100",
+        "Salta a N100 si #1 vale exactamente 10"
+      ],
+      "correct": 0,
+      "explanation": "GT significa «mayor que»; si la condición se cumple, el programa sigue en el bloque N100."
+    },
+    {
+      "prompt": "Una macro recibe un número de agujeros vacío o negativo. ¿Qué conviene programar?",
+      "options": [
+        "Una alarma con #3000 y un mensaje",
+        "Un valor por defecto de 1000 agujeros",
+        "Un salto al final sin avisar",
+        "Nada: el control lo detecta solo"
+      ],
+      "correct": 0,
+      "explanation": "Validar argumentos y parar con una alarma clara evita movimientos imprevistos."
+    },
+    {
+      "prompt": "Un subprograma baja en G91 Z-1.5 y recorre un contorno. ¿Qué error típico provoca colisiones?",
+      "options": [
+        "No volver a G90 antes de mover en XY",
+        "Usar M99 al final del subprograma",
+        "Llamarlo con M98 en lugar de G65",
+        "Repetirlo más de dos veces"
+      ],
+      "correct": 0,
+      "explanation": "Si el contorno se ejecuta en incremental, las cotas XY se suman a la posición actual en cada llamada."
+    },
+    {
+      "prompt": "¿Para qué sirve `G52 X100. Y0`?",
+      "options": [
+        "Desplaza el cero temporalmente sin tocar G54",
+        "Gira el sistema de coordenadas 100° en el plano",
+        "Guarda X100 como nuevo valor del corrector G54",
+        "Activa la imagen especular respecto a X = 100"
+      ],
+      "correct": 0,
+      "explanation": "G52 es un cero local que se suma al cero de pieza activo; G52 X0 Y0 lo cancela."
+    },
+    {
+      "prompt": "Al activar una simetría con G51.1, ¿qué cambia en el mecanizado?",
+      "options": [
+        "Se invierten G02/G03 y G41/G42",
+        "Solo cambia el signo de las cotas Z",
+        "Los avances se reducen a la mitad",
+        "No cambia nada en la trayectoria"
+      ],
+      "correct": 0,
+      "explanation": "La imagen especular invierte el sentido de giro: una pasada en concordancia pasa a ser en oposición."
+    },
+    {
+      "prompt": "¿Qué caracteriza a un desbaste trocoidal o adaptativo?",
+      "options": [
+        "ae pequeño, ap grande y carga constante",
+        "ae del 100 % del diámetro y ap mínimo",
+        "Avances muy bajos para no romper el filo",
+        "Que solo se emplea en el acabado 3D"
+      ],
+      "correct": 0,
+      "explanation": "Mantiene constante el contacto y aprovecha toda la longitud del filo."
+    },
+    {
+      "prompt": "Con ae muy pequeño, ¿qué pasa si programas el fz del catálogo sin corregirlo?",
+      "options": [
+        "La viruta real es fina y el filo frota",
+        "La viruta es más gruesa y rompe el filo",
+        "El acabado mejora sin desventajas",
+        "La máquina reduce las rpm sola"
+      ],
+      "correct": 0,
+      "explanation": "Por el adelgazamiento de viruta hay que subir fz para mantener el espesor recomendado."
+    },
+    {
+      "prompt": "En acabado con fresa esférica, si reduces el paso lateral a la mitad, la altura de cresta…",
+      "options": [
+        "baja a la cuarta parte",
+        "baja exactamente a la mitad",
+        "se mantiene sin cambios",
+        "se duplica por el roce"
+      ],
+      "correct": 0,
+      "explanation": "h ≈ s² / (8·R): depende del cuadrado del paso."
+    },
+    {
+      "prompt": "¿Qué hace el postprocesador de un CAM?",
+      "options": [
+        "Traduce las trayectorias al dialecto del control",
+        "Calcula las trayectorias sobre el modelo",
+        "Mide las herramientas en la máquina",
+        "Simula la eliminación de material"
+      ],
+      "correct": 0,
+      "explanation": "El mismo cálculo de trayectorias sale distinto para Fanuc, Siemens o Heidenhain gracias al postprocesador."
+    },
+    {
+      "prompt": "Una tolerancia de cálculo del CAM demasiado pequeña puede provocar…",
+      "options": [
+        "bloques tan cortos que el avance real cae",
+        "una pieza facetada y fuera de cota",
+        "que el control ignore la compensación",
+        "que las rpm superen el máximo"
+      ],
+      "correct": 0,
+      "explanation": "Programas enormes con segmentos diminutos que el control no procesa a la velocidad programada."
+    },
+    {
+      "prompt": "Según ISO 841, ¿alrededor de qué eje gira el eje C?",
+      "options": [
+        "Z",
+        "X",
+        "Y",
+        "Ninguno: es lineal"
+      ],
+      "correct": 0,
+      "explanation": "A gira alrededor de X, B de Y y C de Z."
+    },
+    {
+      "prompt": "¿Qué es el mecanizado 3+2?",
+      "options": [
+        "Orientar los rotativos y cortar en 3 ejes",
+        "Mover los cinco ejes a la vez",
+        "Usar dos husillos y tres mesas",
+        "Mecanizar 3 piezas con 2 herramientas"
+      ],
+      "correct": 0,
+      "explanation": "Los rotativos se posicionan y bloquean; el corte se hace en un plano inclinado."
+    },
+    {
+      "prompt": "¿Qué hace la función TCP (G43.4 en Fanuc) en 5 ejes continuos?",
+      "options": [
+        "Mantiene la punta en la trayectoria al girar",
+        "Compensa el radio de la fresa en XY",
+        "Bloquea los ejes rotativos durante el corte",
+        "Calcula el desgaste de la herramienta"
+      ],
+      "correct": 0,
+      "explanation": "Recalcula los ejes lineales según la orientación para que la punta siga lo programado."
+    },
+    {
+      "prompt": "¿Por qué el 5 ejes permite usar herramientas más cortas?",
+      "options": [
+        "Inclinando se alcanzan zonas profundas",
+        "Los husillos de 5 ejes son más cortos",
+        "El CAM acorta las herramientas",
+        "Porque giran a más rpm"
+      ],
+      "correct": 0,
+      "explanation": "Una herramienta más corta flexiona mucho menos: la flexión crece con L³."
+    },
+    {
+      "generator": "scallop",
+      "description": "Paso lateral para una altura de cresta con fresa esférica"
+    },
+    {
+      "generator": "bolt-circle",
+      "description": "Coordenada de un agujero en un círculo de taladros"
+    }
+  ]
+}

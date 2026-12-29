@@ -1,0 +1,152 @@
+{
+  "title": "Evaluación: Metrología y calidad",
+  "description": "Tolerancias, instrumentos y capacidad de proceso.",
+  "passingScore": 70,
+  "timeLimitMinutes": 10,
+  "questions": [
+    {
+      "prompt": "Un eje Ø20 g6 entra en un agujero Ø20 H7. ¿Qué ajuste resulta?",
+      "options": [
+        "Con juego: el eje desliza",
+        "Con apriete: a presión",
+        "De transición",
+        "No es un ajuste normalizado"
+      ],
+      "correct": 0,
+      "explanation": "H7/g6 es el ajuste deslizante clásico."
+    },
+    {
+      "prompt": "Para controlar `25 ±0,02` con la regla 10:1, ¿qué instrumento eliges?",
+      "options": [
+        "Micrómetro de 0,001 mm",
+        "Calibre digital de 0,01 mm",
+        "Calibre de 0,05 mm",
+        "Regla graduada de 0,5 mm"
+      ],
+      "correct": 0,
+      "explanation": "La tolerancia total es 0,04 mm; una décima parte son 0,004 mm."
+    },
+    {
+      "prompt": "¿A qué temperatura de referencia se refieren las cotas de un plano (ISO 1)?",
+      "options": [
+        "20 °C",
+        "0 °C",
+        "25 °C",
+        "La del taller"
+      ],
+      "correct": 0,
+      "explanation": "ISO 1 fija 20 °C."
+    },
+    {
+      "prompt": "Un proceso tiene Cp = 2,0 pero Cpk = 0,8. ¿Qué indica?",
+      "options": [
+        "Poca dispersión, pero la media está desplazada",
+        "Demasiada dispersión para esa tolerancia",
+        "Que el instrumento de medida no es fiable",
+        "Que el proceso es excelente y está centrado"
+      ],
+      "correct": 0,
+      "explanation": "Cp compara anchos; Cpk penaliza el descentrado. Ajustar el corrector suele bastar."
+    },
+    {
+      "prompt": "En un lote de torneado exterior el diámetro crece poco a poco, pieza a pieza. ¿Causa más probable?",
+      "options": [
+        "Desgaste progresivo de la herramienta",
+        "Un error en el cero de pieza G54",
+        "La falta de G43 en el programa",
+        "Un calibre que necesita calibración"
+      ],
+      "correct": 0,
+      "explanation": "El desgaste desplaza la media de forma progresiva; un error de offset sería constante desde la primera pieza."
+    },
+    {
+      "prompt": "¿Qué es la inspección de primer artículo?",
+      "options": [
+        "Medir toda la primera pieza antes de la serie",
+        "Medir una pieza de cada cien durante la serie",
+        "Simular el programa completo en el CAM",
+        "Calibrar el instrumento al empezar el turno"
+      ],
+      "correct": 0,
+      "explanation": "Valida programa, herramientas y offsets juntos antes de producir."
+    },
+    {
+      "prompt": "¿Para qué sirve una tolerancia general como ISO 2768-m?",
+      "options": [
+        "Cotas que no llevan tolerancia propia",
+        "Sustituir a las tolerancias geométricas",
+        "Definir la rugosidad de las superficies",
+        "Fijar el ajuste entre eje y agujero"
+      ],
+      "correct": 0,
+      "explanation": "Cubre las cotas no funcionales sin cargar el plano."
+    },
+    {
+      "prompt": "¿Qué controla una tolerancia de perpendicularidad?",
+      "options": [
+        "La orientación de una cara respecto a otra",
+        "El diámetro de un agujero respecto al nominal",
+        "La rugosidad media de la superficie",
+        "La temperatura a la que se mide la pieza"
+      ],
+      "correct": 0,
+      "explanation": "Las tolerancias geométricas (ISO 1101) controlan forma, orientación y posición, no el tamaño."
+    },
+    {
+      "prompt": "Un calibre digital muestra 0,01 mm. ¿Qué puedes afirmar?",
+      "options": [
+        "Su resolución, no su exactitud",
+        "Que su error máximo es 0,01 mm",
+        "Que cumple la regla 10:1 siempre",
+        "Que no necesita calibración"
+      ],
+      "correct": 0,
+      "explanation": "La pantalla dice cuántos decimales enseña, no cuántos son ciertos."
+    },
+    {
+      "prompt": "¿Qué cuantifica un estudio R&R?",
+      "options": [
+        "La variación debida al sistema de medida",
+        "La capacidad del proceso de mecanizado",
+        "La vida útil de la herramienta de corte",
+        "La rugosidad máxima admisible"
+      ],
+      "correct": 0,
+      "explanation": "Repetibilidad (mismo operario) y reproducibilidad (distintos operarios)."
+    },
+    {
+      "prompt": "¿Qué combinación de ajuste ISO da un montaje con apriete?",
+      "options": [
+        "H7/p6",
+        "H7/g6",
+        "H7/h6",
+        "H7/f7"
+      ],
+      "correct": 0,
+      "explanation": "p6 queda por encima del agujero H7: hay que montarlo a presión o en caliente."
+    },
+    {
+      "prompt": "¿Qué respuesta corrige mejor una deriva por desgaste sin parar la serie?",
+      "options": [
+        "Ajustar el corrector de desgaste",
+        "Cambiar el cero de pieza G54",
+        "Bajar el override de rápidos",
+        "Reprogramar la pieza en CAM"
+      ],
+      "correct": 0,
+      "explanation": "El corrector de desgaste compensa el filo gastado; cuando no basta, se cambia la herramienta."
+    },
+    {
+      "generator": "cp",
+      "description": "Cp a partir de la tolerancia y σ"
+    },
+    {
+      "generator": "cpk",
+      "description": "Cpk de un proceso descentrado"
+    },
+    {
+      "generator": "thermal",
+      "description": "Dilatación térmica de una pieza de acero"
+    }
+  ]
+}

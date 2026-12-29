@@ -1,0 +1,8 @@
+{
+  "slug": "predator-prey",
+  "title": "Depredador y presa",
+  "description": "Ciclos ecológicos con las ecuaciones de Lotka–Volterra.",
+  "icon": "leaf",
+  "accent": "amber",
+  "order": 8
+}

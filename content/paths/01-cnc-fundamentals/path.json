@@ -1,0 +1,8 @@
+{
+  "slug": "cnc-fundamentals",
+  "title": "Fundamentos CNC",
+  "description": "Cómo funciona una máquina CNC, sus ejes, herramientas, parámetros de corte y cómo se mide lo que fabrica.",
+  "icon": "cog",
+  "accent": "cyan",
+  "order": 1
+}

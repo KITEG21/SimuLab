@@ -1,0 +1,8 @@
+{
+  "slug": "automatizacion-y-control",
+  "title": "Automatización y control",
+  "description": "Cómo se gobierna una célula de fabricación, cómo se programa en ladder y cómo se comunica.",
+  "order": 1,
+  "estimatedMinutes": 65,
+  "level": "Principiante"
+}

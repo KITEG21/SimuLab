@@ -1,0 +1,152 @@
+{
+  "title": "Evaluación: MES, OEE y WMS",
+  "description": "Relaciona producción, eficiencia y logística.",
+  "passingScore": 70,
+  "timeLimitMinutes": 10,
+  "questions": [
+    {
+      "prompt": "¿Qué módulo gestiona y registra las órdenes de fabricación en planta?",
+      "options": [
+        "MES",
+        "WMS",
+        "ERP",
+        "CAD"
+      ],
+      "correct": 0,
+      "explanation": "El MES ejecuta las órdenes y registra piezas, tiempos y paradas."
+    },
+    {
+      "prompt": "Una máquina se detiene por falta de material. ¿Qué factor del OEE se ve afectado?",
+      "options": [
+        "Disponibilidad",
+        "Rendimiento",
+        "Calidad",
+        "Ninguno"
+      ],
+      "correct": 0,
+      "explanation": "La parada reduce el tiempo operativo, aunque su causa esté en el almacén."
+    },
+    {
+      "prompt": "¿Qué hace el picking en el simulador?",
+      "options": [
+        "Lleva material del almacén a la línea",
+        "Crea una orden de fabricación nueva",
+        "Repara la máquina tras una avería",
+        "Reduce el scrap de la orden en curso"
+      ],
+      "correct": 0,
+      "explanation": "La máquina consume de la línea, no del almacén."
+    },
+    {
+      "prompt": "¿Qué es el punto de pedido de un material?",
+      "options": [
+        "El stock al que se lanza la reposición",
+        "El stock máximo que cabe en el almacén",
+        "Lo que consume una orden completa",
+        "El momento en que el MES libera la orden"
+      ],
+      "correct": 0,
+      "explanation": "Cubre el consumo durante el plazo de reposición más un stock de seguridad."
+    },
+    {
+      "prompt": "Una orden de 60 piezas buenas termina con 64 fabricadas. ¿Por qué?",
+      "options": [
+        "Hubo 4 de scrap y cuentan las buenas",
+        "El MES redondea al múltiplo de 8",
+        "La máquina siempre hace un 5 % más",
+        "El WMS mandó material de sobra"
+      ],
+      "correct": 0,
+      "explanation": "Cada pieza mala obliga a fabricar otra."
+    },
+    {
+      "prompt": "¿Para qué sirve que el operario clasifique cada parada por su causa?",
+      "options": [
+        "Para hacer un Pareto de pérdidas",
+        "Para que la parada no cuente en el OEE",
+        "Para reiniciar antes la máquina",
+        "Para cambiar el ciclo ideal"
+      ],
+      "correct": 0,
+      "explanation": "Sin causa, una parada es tiempo perdido; con causa, un problema priorizable."
+    },
+    {
+      "prompt": "¿Qué módulo responde a «¿hay material donde se necesita?»",
+      "options": [
+        "WMS",
+        "MES",
+        "OEE",
+        "ERP"
+      ],
+      "correct": 0,
+      "explanation": "El WMS gestiona ubicaciones, recepciones y picking."
+    },
+    {
+      "prompt": "¿Cuántas órdenes atiende a la vez una estación del simulador?",
+      "options": [
+        "Una",
+        "Dos",
+        "Todas las liberadas",
+        "Depende del WMS"
+      ],
+      "correct": 0,
+      "explanation": "Una estación solo atiende una orden a la vez."
+    },
+    {
+      "prompt": "¿Cuál es el ciclo de vida de una orden en el simulador?",
+      "options": [
+        "Planificada → En curso → Completada",
+        "En curso → Planificada → Completada",
+        "Liberada → Facturada → Expedida",
+        "Abierta → Cerrada → Archivada"
+      ],
+      "correct": 0,
+      "explanation": "La orden se crea planificada, se libera en una estación y se completa al llegar a las piezas buenas."
+    },
+    {
+      "prompt": "Un operario pide material y la estación sigue parada. ¿Dónde se resuelve?",
+      "options": [
+        "En el WMS, preparando el picking",
+        "En el MES, liberando otra orden",
+        "En el OEE, reclasificando la parada",
+        "En el CAD, cambiando la pieza"
+      ],
+      "correct": 0,
+      "explanation": "La petición llega al almacén, que repone la línea."
+    },
+    {
+      "prompt": "¿Qué estrategia reduce las paradas por falta de material?",
+      "options": [
+        "Reponer antes del punto de pedido",
+        "Subir la velocidad de la máquina",
+        "Clasificar las paradas como otras",
+        "Liberar varias órdenes a la vez"
+      ],
+      "correct": 0,
+      "explanation": "Reponer a tiempo evita que la línea se quede vacía."
+    },
+    {
+      "prompt": "En el simulador, ¿de dónde consume material cada pieza?",
+      "options": [
+        "De la línea",
+        "Del almacén",
+        "Del proveedor",
+        "Del MES"
+      ],
+      "correct": 0,
+      "explanation": "Por eso hace falta picking: el stock del almacén no alimenta directamente la máquina."
+    },
+    {
+      "generator": "availability",
+      "description": "Disponibilidad de una estación"
+    },
+    {
+      "generator": "quality",
+      "description": "Calidad de una orden"
+    },
+    {
+      "generator": "oee",
+      "description": "OEE de una estación"
+    }
+  ]
+}

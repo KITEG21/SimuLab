@@ -1,0 +1,159 @@
+{
+  "title": "Evaluación: Depredador y presa",
+  "description": "Interpreta los ciclos y el equilibrio del modelo.",
+  "passingScore": 70,
+  "timeLimitMinutes": 10,
+  "questions": [
+    {
+      "prompt": "En el modelo, ¿qué pico ocurre primero?",
+      "options": [
+        "El de presas",
+        "El de depredadores",
+        "Ambos a la vez",
+        "Depende solo de α"
+      ],
+      "correct": 0,
+      "explanation": "Las presas crecen primero; los depredadores responden con retraso."
+    },
+    {
+      "prompt": "Si aumenta la mortalidad γ de los depredadores, el equilibrio de presas…",
+      "options": [
+        "aumenta",
+        "disminuye",
+        "no cambia",
+        "desaparece"
+      ],
+      "correct": 0,
+      "explanation": "x* = γ/δ crece con γ."
+    },
+    {
+      "prompt": "Si aumenta la natalidad α de las presas, ¿qué equilibrio cambia?",
+      "options": [
+        "El de depredadores, que sube",
+        "El de presas, que también sube",
+        "Los dos bajan a la vez",
+        "Ninguno de los dos cambia"
+      ],
+      "correct": 0,
+      "explanation": "y* = α/β depende de α; x* = γ/δ no."
+    },
+    {
+      "prompt": "¿Qué forma tiene el diagrama de fases del modelo?",
+      "options": [
+        "Una órbita cerrada",
+        "Una espiral al centro",
+        "Una recta",
+        "Un punto móvil"
+      ],
+      "correct": 0,
+      "explanation": "El modelo conserva una cantidad y produce ciclos cerrados."
+    },
+    {
+      "prompt": "Sin depredadores, ¿cómo evolucionan las presas en este modelo?",
+      "options": [
+        "Crecen sin límite",
+        "Se estabilizan en K",
+        "Se extinguen",
+        "Oscilan"
+      ],
+      "correct": 0,
+      "explanation": "dx/dt = α·x: el modelo no tiene capacidad de carga."
+    },
+    {
+      "prompt": "Sin presas, ¿cómo evolucionan los depredadores?",
+      "options": [
+        "Bajan exponencialmente",
+        "Se mantienen constantes",
+        "Suben lentamente",
+        "Oscilan alrededor de y*"
+      ],
+      "correct": 0,
+      "explanation": "dy/dt = −γ·y."
+    },
+    {
+      "prompt": "¿Qué representa β?",
+      "options": [
+        "La eficacia de la depredación",
+        "La natalidad de las presas",
+        "La mortalidad del depredador",
+        "La capacidad de carga del medio"
+      ],
+      "correct": 0,
+      "explanation": "β·x·y son las presas comidas por unidad de tiempo."
+    },
+    {
+      "prompt": "¿Qué representa δ?",
+      "options": [
+        "Crías de depredador por presa comida",
+        "Mortalidad de las presas sin depredador",
+        "Tasa de natalidad de las presas",
+        "Tiempo entre picos de población"
+      ],
+      "correct": 0,
+      "explanation": "δ·x·y es el crecimiento de los depredadores gracias a las presas."
+    },
+    {
+      "prompt": "Si empiezas exactamente en el equilibrio, ¿qué ocurre?",
+      "options": [
+        "Las poblaciones no cambian",
+        "Oscilan con mucha amplitud",
+        "Se extinguen",
+        "Crecen las dos"
+      ],
+      "correct": 0,
+      "explanation": "En el equilibrio las dos derivadas valen cero."
+    },
+    {
+      "prompt": "¿Por qué siguen creciendo los depredadores cuando las presas ya bajan?",
+      "options": [
+        "Mientras haya más presas que γ/δ",
+        "Porque tardan en reproducirse siempre",
+        "Porque β aumenta con el tiempo",
+        "No ocurre en este modelo"
+      ],
+      "correct": 0,
+      "explanation": "dy/dt > 0 mientras x > γ/δ, aunque x ya esté bajando."
+    },
+    {
+      "prompt": "¿Qué simplificación importante tiene el modelo?",
+      "options": [
+        "No incluye capacidad de carga",
+        "Supone depredadores inmortales",
+        "Ignora a las presas por completo",
+        "Solo vale para poblaciones de bacterias"
+      ],
+      "correct": 0,
+      "explanation": "Las presas solo están limitadas por los depredadores."
+    },
+    {
+      "prompt": "Reduces las presas iniciales a 1. ¿Qué pasa con la amplitud del ciclo?",
+      "options": [
+        "Aumenta: lejos del equilibrio",
+        "Disminuye: hay menos presas",
+        "No cambia con N₀",
+        "El ciclo desaparece"
+      ],
+      "correct": 0,
+      "explanation": "Cuanto más lejos del equilibrio empiezas, mayor es la órbita."
+    },
+    {
+      "prompt": "¿Cuál es el número de presas en el equilibrio?",
+      "options": [
+        "γ/δ",
+        "α/β",
+        "α·γ",
+        "β/δ"
+      ],
+      "correct": 0,
+      "explanation": "dy/dt = 0 con y ≠ 0 implica x* = γ/δ."
+    },
+    {
+      "generator": "lv-equilibrium",
+      "description": "Equilibrio de Lotka–Volterra con parámetros concretos"
+    },
+    {
+      "generator": "lv-growth",
+      "description": "Variación de presas en un instante"
+    }
+  ]
+}

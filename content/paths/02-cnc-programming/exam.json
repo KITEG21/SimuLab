@@ -1,0 +1,264 @@
+{
+  "title": "Examen final: Programación CNC",
+  "description": "Casos de programación y puesta a punto en fresadora y torno, de G-code esencial a macros y 5 ejes. Se desbloquea al superar las evaluaciones de los cuatro cursos.",
+  "passingScore": 75,
+  "timeLimitMinutes": 30,
+  "questionsPerAttempt": 12,
+  "questions": [
+    {
+      "prompt": "Caso: en un programa aparece `G01 X80. F600.` y la línea siguiente es `G00 Y40.` con la herramienta en Z−2. ¿Qué ocurre?",
+      "options": [
+        "Movimiento en rápido dentro del material",
+        "Corte en recta a F600 hasta Y40",
+        "El control ignora la línea por estar en Z−2",
+        "Se activa un ciclo fijo de taladrado"
+      ],
+      "correct": 0,
+      "explanation": "G00 cambia el modo a rápido: con la herramienta dentro del material, es una colisión segura."
+    },
+    {
+      "prompt": "Caso: tras `T3 M06` el programa baja con `G00 Z2.` sin `G43 H3`. ¿Cuál es el riesgo?",
+      "options": [
+        "El control no compensa la longitud de T3",
+        "La herramienta gira en sentido contrario",
+        "Se pierde el cero de pieza G54",
+        "El avance pasa a ser por vuelta"
+      ],
+      "correct": 0,
+      "explanation": "Sin corrector de longitud, la punta no llega a la cota programada o choca con la pieza."
+    },
+    {
+      "prompt": "Caso: un programa escrito para un control con punto decimal obligatorio tiene `X25` en lugar de `X25.` y la máquina se mueve solo 0,025 mm. ¿Por qué?",
+      "options": [
+        "Sin punto se lee en la unidad mínima",
+        "El control está en pulgadas",
+        "El programa está en G91",
+        "La máquina está en prueba en vacío"
+      ],
+      "correct": 0,
+      "explanation": "En muchos Fanuc una cota sin punto se interpreta en micras (0,001 mm)."
+    },
+    {
+      "prompt": "Caso: quieres un arco de 270° con R y el control dibuja el de 90°. ¿Qué has olvidado?",
+      "options": [
+        "Poner R en negativo",
+        "Cambiar G02 por G03",
+        "Añadir I y J además de R",
+        "Activar G17"
+      ],
+      "correct": 0,
+      "explanation": "Con R positivo el control elige el arco de 180° o menos; para más de 180°, R negativo."
+    },
+    {
+      "prompt": "Caso: entre dos agujeros de un patrón hay un amarre más alto que el plano R. ¿Qué programas para pasar de uno a otro?",
+      "options": [
+        "G98: retirada al plano inicial",
+        "G99: retirada al plano R",
+        "G80 y G00 en XY a Z−5",
+        "G83 con picadas más cortas"
+      ],
+      "correct": 0,
+      "explanation": "G98 retira al plano inicial, por encima del amarre; G99 solo sube hasta R."
+    },
+    {
+      "prompt": "Caso: un contorno exterior mide 0,06 mm de más en diámetro. ¿Qué corrección haces en el desgaste de radio D?",
+      "options": [
+        "−0,03 mm",
+        "−0,06 mm",
+        "+0,03 mm",
+        "+0,06 mm"
+      ],
+      "correct": 0,
+      "explanation": "El error se reparte en dos lados; si sobra material, la herramienta debe acercarse: −0,06 / 2."
+    },
+    {
+      "prompt": "Caso: con dos mordazas en la mesa, el operario arranca el programa de la mordaza 1 y la herramienta va a la mordaza 2. ¿Qué es lo más probable?",
+      "options": [
+        "Está activo G55 en lugar de G54",
+        "El corrector H es el de otra herramienta",
+        "Falta G43 tras el cambio",
+        "El programa está en G91"
+      ],
+      "correct": 0,
+      "explanation": "Cambiar de cero de pieza desplaza todo el programa a la otra referencia."
+    },
+    {
+      "prompt": "Caso: activas G41 directamente en un G02 sobre el contorno y el control da alarma. ¿Por qué?",
+      "options": [
+        "Necesita un movimiento lineal de entrada",
+        "G41 solo funciona con G18",
+        "Falta cancelar antes el ciclo fijo",
+        "G41 exige avance en mm/rev"
+      ],
+      "correct": 0,
+      "explanation": "La compensación se activa en un tramo lineal fuera del contorno, para desplazarse el radio antes de tocar la pieza."
+    },
+    {
+      "prompt": "Caso: la primera ejecución real de un programa nuevo. ¿Cómo la configuras?",
+      "options": [
+        "Bloque a bloque y overrides reducidos",
+        "Ejecución continua al 100 %",
+        "Prueba en vacío con la pieza montada en Z0",
+        "Saltar el primer cambio de herramienta"
+      ],
+      "correct": 0,
+      "explanation": "Una línea cada vez, rápidos y avances reducidos, la mano cerca de la parada y la vista en la cota restante."
+    },
+    {
+      "prompt": "Caso: al refrentar en torno con `G96 S200` y sin G50, la máquina se acelera peligrosamente cerca del centro. ¿Qué falta?",
+      "options": [
+        "Un límite de rpm con G50 S…",
+        "Un avance por minuto con G98",
+        "La compensación de punta G42",
+        "Un ciclo de desbaste G71"
+      ],
+      "correct": 0,
+      "explanation": "Con Vc constante, las rpm tienden a infinito al acercarse a D = 0: G50 las limita."
+    },
+    {
+      "prompt": "Caso: una rosca M20×1,5 sale con el paso mal en las últimas pasadas porque las rpm cambiaban. ¿Qué error tiene el programa?",
+      "options": [
+        "Roscar en G96 en lugar de G97",
+        "Usar F1.5 como paso de rosca",
+        "Programar G76 en varias pasadas",
+        "Sincronizar el avance con el husillo"
+      ],
+      "correct": 0,
+      "explanation": "El roscado exige rpm constantes (G97) para que cada pasada entre en el mismo surco."
+    },
+    {
+      "prompt": "Caso: un chaflán a 45° sale con la cota desplazada aunque cilindros y caras están perfectos. ¿Qué falta?",
+      "options": [
+        "La compensación del radio de punta",
+        "El corrector de longitud G43",
+        "Un límite G50 de rpm",
+        "El sobremetal W en el G71"
+      ],
+      "correct": 0,
+      "explanation": "El radio de la plaquita solo afecta a chaflanes, conos y radios: hay que activar G41/G42 con radio y orientación."
+    },
+    {
+      "prompt": "Caso: en `G71 P10 Q20 U0.4 W0.1 F0.25` quieres dejar 0,3 mm por el radio para acabar. ¿Qué valor de U programas?",
+      "options": [
+        "U0.6",
+        "U0.3",
+        "U0.15",
+        "U1.2"
+      ],
+      "correct": 0,
+      "explanation": "El U del segundo bloque va en diámetro: 0,3 mm por el radio son 0,6 en diámetro."
+    },
+    {
+      "prompt": "Caso: un subprograma que baja en G91 recorre el contorno desplazado cada vez más. ¿Qué falta en él?",
+      "options": [
+        "Volver a G90 antes del contorno",
+        "Un M30 en lugar de M99",
+        "Un G43 antes de cada llamada",
+        "La llamada con G65"
+      ],
+      "correct": 0,
+      "explanation": "Si el contorno se ejecuta en incremental, sus cotas se suman a la posición de cada llamada."
+    },
+    {
+      "prompt": "Caso: una macro de círculo de taladros recibe `H0` por error. ¿Qué buena práctica evita un comportamiento imprevisto?",
+      "options": [
+        "Validar #11 y generar alarma con #3000",
+        "Usar variables #500 en lugar de #11",
+        "Cambiar WHILE por GOTO",
+        "Llamar a la macro con M98"
+      ],
+      "correct": 0,
+      "explanation": "Comprobar los argumentos al principio y parar con un mensaje claro."
+    },
+    {
+      "prompt": "Caso: el mismo detalle se repite a 0°, 120° y 240° alrededor de un centro. ¿Qué herramienta de programación encaja mejor?",
+      "options": [
+        "Subprograma con giro G68",
+        "Simetría G51.1",
+        "Cero local G52 por cada ángulo",
+        "Tres programas independientes"
+      ],
+      "correct": 0,
+      "explanation": "G68 gira el sistema de coordenadas: se programa el detalle una vez a 0°."
+    },
+    {
+      "prompt": "Caso: programas una pieza simétrica con G51.1 y la mitad espejada sale con peor acabado. ¿Por qué?",
+      "options": [
+        "La simetría convierte concordancia en oposición",
+        "G51.1 reduce el avance programado a la mitad",
+        "La simetría anula el corrector de longitud H",
+        "El espejo desactiva la refrigeración del husillo"
+      ],
+      "correct": 0,
+      "explanation": "La imagen especular invierte G02/G03 y G41/G42, y con ellos el sentido de fresado."
+    },
+    {
+      "prompt": "Caso: el CAM genera un desbaste con pasadas paralelas y la fresa rompe en las esquinas interiores. ¿Qué estrategia cambia el problema?",
+      "options": [
+        "Desbaste adaptativo con ae pequeño",
+        "Más profundidad y el mismo ae",
+        "Bajar la tolerancia del CAM",
+        "Cambiar a una fresa esférica"
+      ],
+      "correct": 0,
+      "explanation": "Las estrategias trocoidales mantienen constante el contacto y evitan los picos de carga en las esquinas."
+    },
+    {
+      "prompt": "Caso: tras pasar a un desbaste con ae = 10 % del diámetro, la herramienta se gasta antes aunque la carga es baja. ¿Qué ajuste falta?",
+      "options": [
+        "Subir fz por el adelgazamiento de viruta",
+        "Bajar la velocidad de corte a la mitad",
+        "Bajar fz para no romper la herramienta",
+        "Aumentar el ancho de corte ae al 50 %"
+      ],
+      "correct": 0,
+      "explanation": "Con ae pequeño la viruta real es mucho más fina que fz: el filo frota."
+    },
+    {
+      "prompt": "Caso: una pieza prismática tiene caras inclinadas a 30°. ¿Qué forma de 5 ejes es la más sencilla y rígida?",
+      "options": [
+        "3+2 con plano inclinado",
+        "5 ejes continuos con TCP",
+        "Un cuarto eje en continuo",
+        "Tres amarres en 3 ejes"
+      ],
+      "correct": 0,
+      "explanation": "Se orientan los rotativos, se bloquean y se mecaniza en 3 ejes sobre el plano inclinado."
+    },
+    {
+      "prompt": "Caso: en 5 ejes continuos la punta se separa de la superficie al girar el cabezal. ¿Qué función no está activa?",
+      "options": [
+        "El control del punto central (TCP)",
+        "La compensación de radio G41",
+        "El plano inclinado G68.2",
+        "El ciclo de taladrado G81"
+      ],
+      "correct": 0,
+      "explanation": "TCP (G43.4, TRAORI, M128) recalcula los lineales para que la punta siga la trayectoria."
+    },
+    {
+      "generator": "gcode-incremental",
+      "description": "Posición final con G90/G91 modal"
+    },
+    {
+      "generator": "arc-center",
+      "description": "Centro de un arco con I y J"
+    },
+    {
+      "generator": "work-offset",
+      "description": "Posición de máquina con el cero de pieza"
+    },
+    {
+      "generator": "wear-offset",
+      "description": "Corrección de desgaste de radio"
+    },
+    {
+      "generator": "lathe-css-rpm",
+      "description": "rpm con G96 y límite G50"
+    },
+    {
+      "generator": "bolt-circle",
+      "description": "Coordenada en un círculo de taladros"
+    }
+  ]
+}

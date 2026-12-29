@@ -1,0 +1,8 @@
+{
+  "slug": "industrial-automation",
+  "title": "Automatización Industrial",
+  "description": "PLCs, sensores, actuadores y protocolos que conectan la máquina con la planta.",
+  "icon": "chip",
+  "accent": "emerald",
+  "order": 3
+}

@@ -1,0 +1,8 @@
+{
+  "slug": "cnc-programming",
+  "title": "Programación CNC",
+  "description": "Escribe, interpreta y verifica programas de fresado y torneado con seguridad.",
+  "icon": "code",
+  "accent": "amber",
+  "order": 2
+}

@@ -1,0 +1,269 @@
+{
+  "title": "Evaluación: Automatización y control",
+  "description": "PLC, sensores, actuadores y protocolos.",
+  "passingScore": 70,
+  "timeLimitMinutes": 10,
+  "questions": [
+    {
+      "prompt": "¿Cuál es el orden del ciclo de scan de un PLC?",
+      "options": [
+        "Entradas → programa → salidas",
+        "Programa → entradas → salidas",
+        "Salidas → entradas → programa",
+        "Entradas → salidas → programa"
+      ],
+      "correct": 0,
+      "explanation": "El programa trabaja sobre la imagen de entradas leída al principio del ciclo."
+    },
+    {
+      "prompt": "¿Qué sensor detecta una pieza metálica sin contacto a pocos milímetros?",
+      "options": [
+        "Inductivo",
+        "Final de carrera",
+        "Termopar",
+        "Encóder"
+      ],
+      "correct": 0,
+      "explanation": "El inductivo detecta metal por variación de un campo magnético."
+    },
+    {
+      "prompt": "¿Qué ventaja tiene 4–20 mA frente a 0–20 mA?",
+      "options": [
+        "Detecta un cable roto (0 mA)",
+        "Ofrece bastante más resolución",
+        "Consume menos energía en campo",
+        "No necesita escalado en el PLC"
+      ],
+      "correct": 0,
+      "explanation": "Con cero vivo en 4 mA, una lectura de 0 mA es un fallo."
+    },
+    {
+      "prompt": "¿Qué conmuta la potencia de un motor trifásico desde una salida del PLC?",
+      "options": [
+        "Un contactor",
+        "Un encóder",
+        "Un sensor inductivo",
+        "Un final de carrera"
+      ],
+      "correct": 0,
+      "explanation": "La salida acciona la bobina del contactor, que conmuta el circuito de potencia."
+    },
+    {
+      "prompt": "¿Qué protocolo elegirías para sincronizar servos con ciclos inferiores a 1 ms?",
+      "options": [
+        "EtherCAT",
+        "MQTT",
+        "OPC UA",
+        "Modbus TCP"
+      ],
+      "correct": 0,
+      "explanation": "EtherCAT está pensado para control de movimiento determinista."
+    },
+    {
+      "prompt": "¿Qué estándar está pensado para leer datos de máquinas herramienta CNC?",
+      "options": [
+        "MTConnect",
+        "Modbus RTU",
+        "HART",
+        "Sparkplug B"
+      ],
+      "correct": 0,
+      "explanation": "Define un vocabulario común para ejecución, alarmas, ejes y contadores."
+    },
+    {
+      "prompt": "¿Por qué la parada de emergencia no se programa en la lógica estándar del PLC?",
+      "options": [
+        "Exige hardware certificado (ISO 13849)",
+        "El PLC estándar no tiene entradas",
+        "La seta funciona sin electricidad",
+        "Lo prohíbe expresamente ISA-95"
+      ],
+      "correct": 0,
+      "explanation": "Se usan relés o PLC de seguridad; la lógica estándar solo lee su estado."
+    },
+    {
+      "prompt": "¿Qué lenguaje IEC 61131-3 se parece a un esquema eléctrico de relés?",
+      "options": [
+        "Ladder (LD)",
+        "Texto estructurado (ST)",
+        "SFC",
+        "C++"
+      ],
+      "correct": 0,
+      "explanation": "El diagrama de contactos imita los esquemas de relés."
+    },
+    {
+      "prompt": "¿Qué aporta OPC UA frente a Modbus?",
+      "options": [
+        "Modelo de información y seguridad",
+        "Ciclos de microsegundos para servos",
+        "Control directo de los ejes del CNC",
+        "Que ya no hace falta un PLC"
+      ],
+      "correct": 0,
+      "explanation": "OPC UA describe tipos y relaciones e incluye cifrado y certificados."
+    },
+    {
+      "prompt": "¿Qué controla un variador de frecuencia?",
+      "options": [
+        "La velocidad de un motor asíncrono",
+        "La posición de un eje con regla",
+        "La seguridad de la puerta",
+        "El ciclo de scan del PLC"
+      ],
+      "correct": 0,
+      "explanation": "Varía frecuencia y tensión para regular la velocidad de bombas, cintas o ventiladores."
+    },
+    {
+      "prompt": "En ISA-95, ¿en qué nivel está el MES?",
+      "options": [
+        "Nivel 3",
+        "Nivel 1",
+        "Nivel 2",
+        "Nivel 4"
+      ],
+      "correct": 0,
+      "explanation": "0 proceso, 1 sensores, 2 control/SCADA, 3 MES, 4 ERP."
+    },
+    {
+      "prompt": "¿Qué sensor detecta casi cualquier material, incluidos líquidos?",
+      "options": [
+        "Capacitivo",
+        "Inductivo",
+        "Encóder",
+        "Termopar"
+      ],
+      "correct": 0,
+      "explanation": "El capacitivo responde a cambios de constante dieléctrica."
+    },
+    {
+      "prompt": "¿Qué gobierna el PMC (PLC) de una máquina CNC?",
+      "options": [
+        "Puertas, refrigerante y cambiador",
+        "La interpolación de los ejes",
+        "El cálculo de trayectorias CAM",
+        "La red MQTT de la planta"
+      ],
+      "correct": 0,
+      "explanation": "El CNC interpola; el PMC gestiona lo que rodea al mecanizado."
+    },
+    {
+      "generator": "ma-scaling",
+      "description": "Escalado de una señal 4–20 mA"
+    },
+    {
+      "generator": "scan-time",
+      "description": "Peor tiempo de respuesta de un PLC"
+    },
+    {
+      "prompt": "En ladder, dos contactos en paralelo equivalen a…",
+      "options": [
+        "una O lógica",
+        "una Y lógica",
+        "una negación",
+        "un temporizador"
+      ],
+      "correct": 0,
+      "explanation": "Basta con que la corriente pase por una de las dos ramas."
+    },
+    {
+      "prompt": "¿Cuándo deja pasar la corriente un contacto NC del programa?",
+      "options": [
+        "Cuando su variable vale 0",
+        "Cuando su variable vale 1",
+        "Solo en el primer ciclo",
+        "Cuando la bobina está activa"
+      ],
+      "correct": 0,
+      "explanation": "NC es una condición «si vale 0», independiente de cómo esté cableado el botón."
+    },
+    {
+      "prompt": "El motor se para al soltar MARCHA. ¿Qué falta en el escalón?",
+      "options": [
+        "El contacto de enclavamiento",
+        "Un contacto NC de MARCHA",
+        "Un temporizador TOF",
+        "Otra bobina de MOTOR"
+      ],
+      "correct": 0,
+      "explanation": "Un contacto del propio MOTOR en paralelo con MARCHA mantiene el escalón al soltar el pulsador."
+    },
+    {
+      "prompt": "¿Por qué el pulsador de paro se cablea normalmente cerrado?",
+      "options": [
+        "Un cable roto también para la máquina",
+        "Así consume menos corriente",
+        "Porque el PLC no lee contactos NA",
+        "Para que la marcha tenga prioridad"
+      ],
+      "correct": 0,
+      "explanation": "Con el paro NC, la entrada cae a 0 al pulsar y también si se corta el cable: fallo seguro."
+    },
+    {
+      "prompt": "Se pulsan MARCHA y PARO a la vez en el circuito marcha-paro clásico. ¿Qué ocurre?",
+      "options": [
+        "El motor para: PARO tiene prioridad",
+        "El motor arranca: gana MARCHA",
+        "El PLC entra en fallo",
+        "Depende del orden de pulsación"
+      ],
+      "correct": 0,
+      "explanation": "PARO está en serie con las dos ramas: si se abre, corta el escalón entero."
+    },
+    {
+      "prompt": "¿Qué hace un temporizador TON?",
+      "options": [
+        "Activa Q tras PT con la entrada activa",
+        "Mantiene Q PT segundos tras caer la entrada",
+        "Da un pulso fijo de duración PT",
+        "Cuenta flancos hasta llegar a PT"
+      ],
+      "correct": 0,
+      "explanation": "Retardo a la conexión: si la entrada cae antes de PT, se reinicia."
+    },
+    {
+      "prompt": "¿Por qué un contador CTU cuenta flancos de subida y no el nivel?",
+      "options": [
+        "Una pieza contaría en cada ciclo",
+        "Los flancos se leen más rápido",
+        "El nivel no llega a la imagen",
+        "Por exigencia de la norma ISA-95"
+      ],
+      "correct": 0,
+      "explanation": "Mientras la pieza está delante del sensor, la entrada vale 1 durante muchos ciclos."
+    },
+    {
+      "prompt": "Un sensor está activo, pero su entrada vale 0 en la tabla del PLC. ¿Dónde buscas?",
+      "options": [
+        "Cableado, sensor o tarjeta de entradas",
+        "En la lógica del escalón afectado",
+        "En el temporizador de la bomba",
+        "En la bobina de la salida"
+      ],
+      "correct": 0,
+      "explanation": "Si la señal no llega a la imagen de proceso, el problema está antes del programa."
+    },
+    {
+      "prompt": "Un escalón tiene la bobina a 1, pero la válvula no se mueve. ¿Qué revisas primero?",
+      "options": [
+        "Relé, fusible o la propia válvula",
+        "El contacto de marcha del escalón",
+        "La tabla de entradas del PLC",
+        "El tiempo de ciclo del programa"
+      ],
+      "correct": 0,
+      "explanation": "La orden sale del PLC: el fallo está entre la salida y el actuador."
+    },
+    {
+      "prompt": "Durante un ciclo de scan cambia una entrada justo después de leerla. ¿Cuándo la ve el programa?",
+      "options": [
+        "En el ciclo siguiente",
+        "En el escalón siguiente",
+        "Inmediatamente",
+        "Nunca, si no hay filtro"
+      ],
+      "correct": 0,
+      "explanation": "El programa trabaja sobre la imagen leída al principio del ciclo."
+    }
+  ]
+}

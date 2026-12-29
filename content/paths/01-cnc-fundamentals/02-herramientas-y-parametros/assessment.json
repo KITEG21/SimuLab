@@ -1,0 +1,145 @@
+{
+  "title": "Evaluación: Herramientas y parámetros",
+  "description": "Materiales, fórmulas de corte, vida útil y G-code.",
+  "passingScore": 70,
+  "timeLimitMinutes": 10,
+  "questions": [
+    {
+      "prompt": "Si cambias a una fresa del doble de diámetro manteniendo la Vc, las rpm…",
+      "options": [
+        "se reducen a la mitad",
+        "se duplican",
+        "no cambian",
+        "se reducen a la cuarta parte"
+      ],
+      "correct": 0,
+      "explanation": "n es inversamente proporcional a D."
+    },
+    {
+      "prompt": "¿Qué diferencia al metal duro del acero rápido (HSS)?",
+      "options": [
+        "Admite mucha más Vc pero es más frágil",
+        "Es más tenaz y bastante más barato",
+        "Solo sirve para machos de roscar",
+        "Pierde dureza a menor temperatura"
+      ],
+      "correct": 0,
+      "explanation": "El metal duro conserva la dureza en caliente; a cambio es frágil y necesita rigidez."
+    },
+    {
+      "prompt": "Tras `T2 M06`, ¿qué debe programarse antes de bajar en Z hacia la pieza?",
+      "options": [
+        "G43 H2",
+        "G41 D2",
+        "G49 H2",
+        "G28 Z0"
+      ],
+      "correct": 0,
+      "explanation": "Sin G43 el control no compensa la longitud de la nueva herramienta."
+    },
+    {
+      "prompt": "¿Por qué es peligroso escribir `X10` sin punto decimal en muchos Fanuc?",
+      "options": [
+        "Puede leerse como 0,010 mm",
+        "El control lo lee en pulgadas",
+        "El control ignora ese bloque",
+        "Activa el modo incremental"
+      ],
+      "correct": 0,
+      "explanation": "Sin punto, muchos Fanuc usan la unidad mínima (0,001 mm). Escribe siempre `X10.`."
+    },
+    {
+      "prompt": "¿Qué caracteriza al fresado en concordancia?",
+      "options": [
+        "La viruta empieza gruesa y acaba fina",
+        "La viruta empieza fina y el filo roza",
+        "La herramienta gira al revés de lo normal",
+        "Solo puede programarse con G42 activo"
+      ],
+      "correct": 0,
+      "explanation": "El filo entra con el máximo espesor y sale sin rozar; con M03, G41 da concordancia."
+    },
+    {
+      "prompt": "¿Qué señal suele indicar que una herramienta está gastada?",
+      "options": [
+        "Sube la vibración y la carga del husillo",
+        "Baja la temperatura de la zona de corte",
+        "El acabado mejora pieza tras pieza",
+        "Las rpm del husillo suben solas"
+      ],
+      "correct": 0,
+      "explanation": "El desgaste aumenta fuerzas, vibración y temperatura, y empeora acabado y cotas."
+    },
+    {
+      "prompt": "Para reducir el tiempo de ciclo cuidando la vida de la herramienta, ¿qué conviene subir primero?",
+      "options": [
+        "El avance, hasta el límite de acabado",
+        "La velocidad de corte, hasta el máximo",
+        "La profundidad, sin mirar la potencia",
+        "Nada: el ciclo depende solo del CAM"
+      ],
+      "correct": 0,
+      "explanation": "Por Taylor extendido la vida cae con V⁴ pero solo con f²: el avance es más barato en vida; lo limita la rugosidad."
+    },
+    {
+      "prompt": "Al subir el avance, la rugosidad Ra…",
+      "options": [
+        "crece con el cuadrado del avance",
+        "baja porque se corta más rápido",
+        "no cambia: solo depende de la Vc",
+        "crece solo si la herramienta es HSS"
+      ],
+      "correct": 0,
+      "explanation": "En torneado Ra ≈ f²/(32·r): doblar el avance cuadruplica la rugosidad teórica."
+    },
+    {
+      "prompt": "¿Qué recubrimiento se asocia al mecanizado de aluminio por su baja adherencia?",
+      "options": [
+        "DLC",
+        "TiAlN",
+        "TiN",
+        "Ninguno"
+      ],
+      "correct": 0,
+      "explanation": "DLC reduce el filo recrecido en aluminio; TiAlN funciona bien en acero en seco."
+    },
+    {
+      "prompt": "¿Por qué en aluminio se usan fresas de 2 o 3 filos?",
+      "options": [
+        "Para dejar más hueco a la viruta",
+        "Porque admiten menos Vc que las de 4",
+        "Porque así no hace falta refrigerante",
+        "Porque el aluminio exige corte en oposición"
+      ],
+      "correct": 0,
+      "explanation": "El aluminio genera mucha viruta: menos filos dejan más espacio para evacuarla."
+    },
+    {
+      "prompt": "¿Qué códigos son modales?",
+      "options": [
+        "G01, G90 y F",
+        "M06 y M30",
+        "T1 y M06",
+        "Solo los M"
+      ],
+      "correct": 0,
+      "explanation": "G00/G01, G90/G91, F y S siguen activos hasta que otro código los cambia."
+    },
+    {
+      "generator": "rpm",
+      "description": "Velocidad del husillo a partir de Vc y diámetro"
+    },
+    {
+      "generator": "table-feed",
+      "description": "Avance de mesa a partir de rpm, dientes y fz"
+    },
+    {
+      "generator": "limited-vc",
+      "description": "Velocidad de corte real cuando la máquina limita las rpm"
+    },
+    {
+      "generator": "taylor",
+      "description": "Vida de la herramienta tras subir la velocidad de corte"
+    }
+  ]
+}

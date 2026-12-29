@@ -1,0 +1,145 @@
+{
+  "title": "Evaluación: Fábrica conectada",
+  "description": "MQTT, telemetría, alarmas y OEE.",
+  "passingScore": 70,
+  "timeLimitMinutes": 10,
+  "questions": [
+    {
+      "prompt": "¿Qué fórmula corresponde al OEE?",
+      "options": [
+        "Disponibilidad × Rendimiento × Calidad",
+        "Disponibilidad + Rendimiento + Calidad",
+        "Piezas buenas / Tiempo planificado",
+        "Media de disponibilidad, rendimiento y calidad"
+      ],
+      "correct": 0,
+      "explanation": "Es el producto: basta con que un factor caiga para hundirlo."
+    },
+    {
+      "prompt": "En MQTT, ¿qué componente distribuye los mensajes?",
+      "options": [
+        "El broker",
+        "El suscriptor prioritario",
+        "El publicador",
+        "El PLC de la célula"
+      ],
+      "correct": 0,
+      "explanation": "Publicadores y suscriptores no se conocen; el broker reparte."
+    },
+    {
+      "prompt": "Con QoS 1, ¿qué debe hacer el consumidor de eventos de producción?",
+      "options": [
+        "Ser idempotente ante duplicados",
+        "Nada: QoS 1 entrega una sola vez",
+        "Confirmar cada mensaje dos veces",
+        "Descartar mensajes de más de 1 s"
+      ],
+      "correct": 0,
+      "explanation": "QoS 1 es «al menos una vez»: sin idempotencia, un duplicado sumaría piezas."
+    },
+    {
+      "prompt": "¿Qué tema recibe un suscriptor de `cnc/+/events`?",
+      "options": [
+        "cnc/mill-01/events",
+        "cnc/mill-01/telemetry/temp",
+        "cnc/events",
+        "plant/cnc/mill-01/events"
+      ],
+      "correct": 0,
+      "explanation": "+ coincide con exactamente un nivel."
+    },
+    {
+      "prompt": "Microparadas de 20 s que nadie registra, ¿qué factor reducen?",
+      "options": [
+        "Rendimiento",
+        "Disponibilidad",
+        "Calidad",
+        "Ninguno"
+      ],
+      "correct": 0,
+      "explanation": "Cuentan como tiempo operativo sin piezas."
+    },
+    {
+      "prompt": "Trabajar por debajo de la velocidad de corte de referencia es una pérdida de…",
+      "options": [
+        "rendimiento",
+        "disponibilidad",
+        "calidad",
+        "ninguna"
+      ],
+      "correct": 0,
+      "explanation": "Es la pérdida por velocidad reducida."
+    },
+    {
+      "prompt": "La vibración del husillo pasa de 1,1 a 3,2 mm/s RMS en una máquina pequeña. Según ISO 20816-1, ¿qué indica?",
+      "options": [
+        "Zona C: planificar intervención",
+        "Zona A: máquina recién revisada",
+        "Zona B: aceptable sin límite",
+        "Zona D: parada inmediata"
+      ],
+      "correct": 0,
+      "explanation": "Para máquinas pequeñas, la zona C va de 1,8 a 4,5 mm/s."
+    },
+    {
+      "prompt": "Según ISA-18.2, un mensaje que no requiere acción del operario…",
+      "options": [
+        "no debería ser una alarma",
+        "es una alarma de prioridad baja",
+        "debe ser una alarma crítica",
+        "debe repetirse hasta reconocerse"
+      ],
+      "correct": 0,
+      "explanation": "Una alarma exige una respuesta; los mensajes sin acción generan fatiga."
+    },
+    {
+      "prompt": "Una falta de material que detiene la máquina se clasifica como…",
+      "options": [
+        "parada no planificada",
+        "velocidad reducida",
+        "defecto de calidad",
+        "pérdida de arranque"
+      ],
+      "correct": 0,
+      "explanation": "Es tiempo parado sin planificar: pérdida de disponibilidad."
+    },
+    {
+      "prompt": "¿Qué publica el broker por un cliente que se desconecta sin avisar?",
+      "options": [
+        "Su testamento (last will)",
+        "Su último mensaje retenido",
+        "Un mensaje con QoS 2",
+        "Nada: no hay aviso"
+      ],
+      "correct": 0,
+      "explanation": "El testamento permite marcar la máquina como desconectada."
+    },
+    {
+      "prompt": "¿Qué tema coincide con `cnc/#`?",
+      "options": [
+        "cnc/mill-01/telemetry/temp",
+        "plant/cnc/mill-01/events",
+        "mill-01/cnc/telemetry",
+        "cncx/mill-01/events/raw"
+      ],
+      "correct": 0,
+      "explanation": "# coincide con todos los niveles restantes."
+    },
+    {
+      "generator": "availability",
+      "description": "Disponibilidad con paradas planificadas y no planificadas"
+    },
+    {
+      "generator": "performance",
+      "description": "Rendimiento a partir del ciclo ideal"
+    },
+    {
+      "generator": "oee",
+      "description": "OEE a partir de los tres factores"
+    },
+    {
+      "generator": "quality",
+      "description": "Calidad a partir del scrap"
+    }
+  ]
+}

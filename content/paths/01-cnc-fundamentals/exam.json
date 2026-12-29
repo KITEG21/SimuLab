@@ -1,0 +1,253 @@
+{
+  "title": "Examen final: Fundamentos CNC",
+  "description": "Casos de taller que mezclan máquina, herramientas, parámetros de corte y calidad. Se desbloquea al superar las evaluaciones de los tres cursos.",
+  "passingScore": 75,
+  "timeLimitMinutes": 30,
+  "questionsPerAttempt": 12,
+  "questions": [
+    {
+      "prompt": "Caso: un operario va a cambiar las mordazas de una fresadora. Pulsa la parada de emergencia y mete las manos en la zona de trabajo. ¿Qué ha hecho mal?",
+      "options": [
+        "La seta no sustituye al bloqueo y etiquetado",
+        "Debía bajar antes el override de avance",
+        "Tenía que activar el modo bloque a bloque",
+        "Nada: la seta corta toda la energía"
+      ],
+      "correct": 0,
+      "explanation": "Para intervenir hay que aislar y bloquear cada fuente de energía (LOTO); la parada de emergencia no impide un rearme."
+    },
+    {
+      "prompt": "Caso: en una fresadora vertical con el cero en la cara superior, el programa manda la herramienta a Z−3. ¿Dónde está la punta?",
+      "options": [
+        "3 mm dentro del material",
+        "3 mm por encima de la pieza",
+        "En la cara superior de la pieza",
+        "Depende de si está en G91"
+      ],
+      "correct": 0,
+      "explanation": "Z+ aleja la herramienta de la pieza; con Z0 en la cara superior, cualquier Z negativa está dentro del material (en absoluto)."
+    },
+    {
+      "prompt": "Caso: tras un cambio de serie, la herramienta se queda 50 mm por encima de la pieza en todas las pasadas, pero la forma es correcta. ¿Causa más probable?",
+      "options": [
+        "Corrector de longitud o cero Z mal registrado",
+        "Velocidad de corte demasiado alta para el material",
+        "Programa ejecutado en G91 en lugar de en G90",
+        "Desgaste avanzado del filo de la herramienta"
+      ],
+      "correct": 0,
+      "explanation": "Un desplazamiento constante en Z con la forma intacta apunta a la referencia de longitud o al cero de pieza en Z."
+    },
+    {
+      "prompt": "Caso: un torno programado en diámetro pasa de X52 a X46 en una pasada. ¿Qué profundidad de corte da la plaquita?",
+      "options": [
+        "3 mm por el radio",
+        "6 mm por el radio",
+        "1,5 mm por el radio",
+        "46 mm por el radio"
+      ],
+      "correct": 0,
+      "explanation": "(52 − 46) / 2 = 3 mm: X es diámetro."
+    },
+    {
+      "prompt": "Caso: en acero, una fresa de HSS dura muy poco y sale azulada, mientras la de metal duro trabaja bien con los mismos datos. ¿Qué ocurre?",
+      "options": [
+        "La Vc supera lo que admite el HSS",
+        "El HSS es más frágil ante impactos",
+        "El metal duro necesita más avance",
+        "El refrigerante ataca al HSS"
+      ],
+      "correct": 0,
+      "explanation": "El HSS pierde dureza por encima de unos 550–600 °C; admite velocidades de corte mucho más bajas que el metal duro."
+    },
+    {
+      "prompt": "Caso: el ciclo es lento y quieres acortarlo sin perder vida de herramienta ni salirte del acabado del plano. ¿Por dónde empiezas?",
+      "options": [
+        "Subir el avance hasta el límite de Ra",
+        "Subir la Vc al máximo del catálogo",
+        "Duplicar la profundidad de pasada",
+        "Cambiar a una fresa de menos filos"
+      ],
+      "correct": 0,
+      "explanation": "Por Taylor extendido la vida cae mucho más con la velocidad que con el avance; el avance lo limita la rugosidad."
+    },
+    {
+      "prompt": "Caso: con f = 0,15 mm/rev el Ra medido es 1,0 µm y el plano pide Ra ≤ 1,6. ¿Puedes subir a f = 0,2?",
+      "options": [
+        "No: Ra subiría a unos 1,8 µm",
+        "Sí: Ra crece solo un 33 %",
+        "Sí: el avance no afecta a Ra",
+        "No: Ra se dispararía a 4 µm"
+      ],
+      "correct": 0,
+      "explanation": "Ra crece con f²: 1,0 · (0,2/0,15)² ≈ 1,78 µm, por encima de 1,6. Hay que quedarse por debajo de f ≈ 0,19."
+    },
+    {
+      "prompt": "Caso: en un lote de torneado exterior el diámetro crece 3 µm cada 20 piezas y se acerca al límite superior. ¿Qué haces sin parar la serie?",
+      "options": [
+        "Ajustar el corrector de desgaste en X",
+        "Cambiar el programa CNC",
+        "Bajar el override de avance al 50 %",
+        "Ampliar la tolerancia del plano"
+      ],
+      "correct": 0,
+      "explanation": "Es la deriva típica por desgaste: se compensa con el corrector de desgaste y, a su tiempo, se cambia la plaquita."
+    },
+    {
+      "prompt": "Caso: un proceso tiene Cp = 2,1 y Cpk = 0,9. ¿Qué acción mejora más el Cpk?",
+      "options": [
+        "Centrar la media corrigiendo el desgaste",
+        "Comprar un instrumento más preciso",
+        "Reducir la dispersión cambiando de máquina",
+        "Aumentar el muestreo de piezas"
+      ],
+      "correct": 0,
+      "explanation": "Cp alto con Cpk bajo: la dispersión cabe de sobra, pero la media está desplazada. Centrarla sube el Cpk hacia el Cp."
+    },
+    {
+      "prompt": "Caso: hay que controlar 12 ±0,01 mm en un diámetro. ¿Qué instrumento eliges según la regla 10:1?",
+      "options": [
+        "Micrómetro de 0,001 mm",
+        "Calibre digital de 0,01 mm",
+        "Calibre de 0,02 mm",
+        "Comparador de 0,01 mm"
+      ],
+      "correct": 0,
+      "explanation": "Tolerancia total 0,02 mm → resolución de 0,002 mm o mejor."
+    },
+    {
+      "prompt": "Caso: mides una pieza de acero de 300 mm recién salida de la máquina a 32 °C y da 12 µm más de la cota. ¿Qué haces?",
+      "options": [
+        "Esperar a que llegue a 20 °C y medir de nuevo",
+        "Corregir el programa en −12 µm para compensar",
+        "Rechazar la pieza por estar fuera de su cota",
+        "Cambiar a un instrumento con mejor resolución"
+      ],
+      "correct": 0,
+      "explanation": "Con α ≈ 11,5 µm/m·K, 300 mm a +12 °C crecen unos 41 µm: la medida en caliente no es válida."
+    },
+    {
+      "prompt": "Caso: un eje g6 debe deslizar dentro de un agujero H7, pero monta con apriete. ¿Qué es lo primero que compruebas?",
+      "options": [
+        "Que ambos diámetros estén en su zona ISO",
+        "Que el material del eje sea el correcto",
+        "Que el plano diga H7/p6",
+        "Que la máquina esté en G90"
+      ],
+      "correct": 0,
+      "explanation": "H7/g6 siempre da juego si las dos piezas están en tolerancia: una de ellas está fuera."
+    },
+    {
+      "prompt": "Caso: dos operarios miden la misma pieza con el mismo micrómetro y difieren en 8 µm sobre una tolerancia de 20 µm. ¿Qué indica?",
+      "options": [
+        "El sistema de medida aporta demasiada variación",
+        "La pieza está claramente fuera de su tolerancia",
+        "El micrómetro no tiene resolución suficiente",
+        "La máquina no es capaz de mantener la cota"
+      ],
+      "correct": 0,
+      "explanation": "Es un problema de reproducibilidad: un estudio R&R lo cuantificaría antes de juzgar el proceso."
+    },
+    {
+      "prompt": "Caso: una fresa en aluminio deja virutas soldadas en el filo y el acabado empeora. ¿Qué cambio ayuda más?",
+      "options": [
+        "Herramienta de 2–3 filos con DLC",
+        "Más filos para repartir la carga",
+        "Recubrimiento TiAlN y corte en seco",
+        "Bajar la Vc a la mitad"
+      ],
+      "correct": 0,
+      "explanation": "Filo recrecido en aluminio: menos filos para evacuar viruta y un recubrimiento de baja adherencia."
+    },
+    {
+      "prompt": "Caso: al fresar con un husillo de bolas sin holgura, el acabado es mejor en un sentido de avance que en otro. ¿Qué sentido aprovechas?",
+      "options": [
+        "Concordancia: viruta gruesa a fina",
+        "Oposición: viruta fina a gruesa",
+        "Da igual con husillo de bolas",
+        "El que reduzca las rpm"
+      ],
+      "correct": 0,
+      "explanation": "En concordancia el filo no roza al entrar: mejor acabado y más vida. Con M03, G41 lo produce."
+    },
+    {
+      "prompt": "Caso: la máquina solo llega a 6000 rpm y la fresa de Ø6 pide Vc = 150 m/min. ¿Qué pasa?",
+      "options": [
+        "Trabajas a unos 113 m/min, por debajo",
+        "El control eleva las rpm a 7958",
+        "La Vc se mantiene y baja el avance",
+        "La máquina da alarma y para"
+      ],
+      "correct": 0,
+      "explanation": "n ideal ≈ 7958 rpm; limitada a 6000, Vc = π · 6 · 6000 / 1000 ≈ 113 m/min."
+    },
+    {
+      "prompt": "Caso: el programa está simulado y la primera pieza sale bien. ¿Qué falta antes de liberar la serie?",
+      "options": [
+        "Medir la primera pieza completa frente al plano",
+        "Repetir la simulación completa del programa",
+        "Subir los overrides al 120 % para la serie",
+        "Nada: si la pieza sale bien, ya está validada"
+      ],
+      "correct": 0,
+      "explanation": "«Sale bien» no basta: la inspección de primer artículo mide todas las características."
+    },
+    {
+      "prompt": "Caso: la vibración del husillo sube y la carga también, aunque los parámetros no han cambiado. ¿Qué es lo más probable?",
+      "options": [
+        "La herramienta se está desgastando",
+        "El material es más blando de lo previsto",
+        "La temperatura del taller ha bajado",
+        "El programa tiene un error de cota"
+      ],
+      "correct": 0,
+      "explanation": "Desgaste: más fuerzas, vibración, carga y temperatura, y peor acabado."
+    },
+    {
+      "prompt": "Caso: con metal duro (n = 0,25) subes la Vc un 20 % para acabar antes. ¿Qué pasa con la vida de la herramienta?",
+      "options": [
+        "Se queda en algo menos de la mitad",
+        "Baja un 20 %",
+        "Baja un 4 %",
+        "No cambia si el avance es el mismo"
+      ],
+      "correct": 0,
+      "explanation": "T ∝ Vc⁻⁴: 1,2⁻⁴ ≈ 0,48."
+    },
+    {
+      "prompt": "Caso: el plano indica una perpendicularidad de 0,02 mm entre dos caras, y el calibre da cotas correctas. ¿Está validada la pieza?",
+      "options": [
+        "No: la perpendicularidad se mide aparte",
+        "Sí: si las cotas cuadran, la forma también",
+        "Sí, si las cotas están centradas",
+        "No: hace falta repetir con el calibre"
+      ],
+      "correct": 0,
+      "explanation": "Las tolerancias geométricas controlan forma y orientación; necesitan su propio método (comparador, MMC)."
+    },
+    {
+      "generator": "rpm",
+      "description": "Velocidad del husillo a partir de Vc y diámetro"
+    },
+    {
+      "generator": "table-feed",
+      "description": "Avance de mesa"
+    },
+    {
+      "generator": "taylor",
+      "description": "Vida de la herramienta tras subir la Vc"
+    },
+    {
+      "generator": "cpk",
+      "description": "Capacidad de un proceso descentrado"
+    },
+    {
+      "generator": "lathe-depth",
+      "description": "Profundidad de corte en torno en diámetro"
+    },
+    {
+      "generator": "thermal",
+      "description": "Dilatación térmica al medir"
+    }
+  ]
+}
