@@ -95,7 +95,7 @@ export function SimulatorPage() {
         </section>
       ) : null}
 
-      <section className="grid gap-4 md:grid-cols-2">
+      <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <div className="panel p-5">
           <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold text-mist-100">
             <Target className="size-4 text-glow" /> Learning goals

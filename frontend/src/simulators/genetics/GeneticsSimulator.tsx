@@ -105,7 +105,7 @@ export function GeneticsSimulator() {
     <div className="space-y-4">
       <GuidePanel steps={guideSteps} scenarios={scenarios} onReset={reset} />
       <div className="space-y-4">
-        <div className="panel grid gap-5 p-5 @2xl:grid-cols-3">
+        <div className="panel grid gap-5 p-5 @2xl:grid-cols-3 grid-cols-1">
           <GenotypePicker label="Parent 1" value={parentA} genesInUse={genesInUse} onChange={setParentA} />
           <GenotypePicker label="Parent 2" value={parentB} genesInUse={genesInUse} onChange={setParentB} />
           <div className="space-y-3">
@@ -130,7 +130,7 @@ export function GeneticsSimulator() {
           </div>
         </div>
 
-        <div className="grid gap-4 @4xl:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 @4xl:grid-cols-2">
           <div className="panel overflow-x-auto p-5">
             <h3 className="mb-3 text-sm font-semibold text-mist-100">Punnett square</h3>
             <table className="border-separate border-spacing-1 text-center font-mono text-xs">

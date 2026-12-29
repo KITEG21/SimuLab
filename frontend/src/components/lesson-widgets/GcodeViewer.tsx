@@ -130,7 +130,7 @@ export function GcodeViewer({
               : 'Objective: fix the program until no warnings are left, without changing what it machines.'}
         </p>
       ) : null}
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <textarea
           aria-label="G-code program"
           spellCheck={false}

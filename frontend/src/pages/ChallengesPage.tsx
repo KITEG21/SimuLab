@@ -126,7 +126,7 @@ export function ChallengesPage() {
         }
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <MetricCard
           label="Challenges passed"
           value={`${passed}/${challenges.length}`}
@@ -156,7 +156,7 @@ export function ChallengesPage() {
 
       {result ? <AttemptResultCard result={result} onClose={() => setResult(null)} /> : null}
 
-      <div className="grid gap-4 lg:grid-cols-2 2xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 2xl:grid-cols-3">
         {challenges.map((challenge) => {
           const isSubmitting = submitChallenge.isPending && submitChallenge.variables === challenge.slug
           return (
@@ -351,7 +351,7 @@ function AttemptResultCard({ result, onClose }: { result: ChallengeSubmitResult;
         </div>
       </div>
 
-      <div className="grid gap-2 border-t border-white/[0.05] px-5 py-4 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-2 border-t border-white/[0.05] px-5 py-4 sm:grid-cols-2 xl:grid-cols-3">
         {result.criteria.map((criterion) => (
           <div
             key={criterion.metric}

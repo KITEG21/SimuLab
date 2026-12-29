@@ -146,7 +146,7 @@ export function AssessmentPage() {
       ) : assessment.questions.length === 0 ? (
         <EmptyState title="The assessment has no questions" />
       ) : (
-        <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_300px]">
+        <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_300px]">
           <div className="space-y-4">
             {assessment.questions.map((question, questionIndex) => {
               const selected = answers[question.id]

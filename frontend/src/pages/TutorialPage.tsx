@@ -53,7 +53,7 @@ export function TutorialPage() {
         description="Guided tours over the real screens: each area lights up and a bubble explains what it does and why it exists in a plant."
       />
 
-      <section className="panel grid gap-4 p-5 sm:grid-cols-3">
+      <section className="panel grid gap-4 p-5 sm:grid-cols-3 grid-cols-1">
         <div className="flex gap-3">
           <MousePointerClick className="mt-0.5 size-5 shrink-0 text-glow-soft" />
           <p className="text-sm text-mist-300">
@@ -77,7 +77,7 @@ export function TutorialPage() {
         </div>
       </section>
 
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         {cards.map(({ tour, icon: Icon, accent, route }) => {
           const done = completed.has(tour.id)
           const topics = tour.steps.filter((step) => step.target)

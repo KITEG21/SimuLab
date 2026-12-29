@@ -71,7 +71,7 @@ export function GuidePanel({
 
       {open ? (
         <div className="space-y-4 border-t border-white/[0.05] px-5 py-4">
-          <ol className="grid gap-2 @2xl:grid-cols-2">
+          <ol className="grid grid-cols-1 gap-2 @2xl:grid-cols-2">
             {steps.map((step, index) => {
               const done = isDone(step)
               const current = index === currentIndex

@@ -99,7 +99,7 @@ export function LabPage() {
 
       <LabLiveTest eventsTopicPattern={broker.eventsTopicPattern} embedded={embedded} />
 
-      <div data-tour="lab-metrics" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div data-tour="lab-metrics" className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <MetricCard
           label="Completed sessions"
           value={formatNumber(metrics.sessionsCompleted)}
@@ -127,7 +127,7 @@ export function LabPage() {
         />
       </div>
 
-      <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
         <div className="space-y-5">
           <section data-tour="lab-broker" className="panel overflow-hidden">
             <div className="flex items-center justify-between border-b border-white/[0.05] px-5 py-4">
@@ -141,7 +141,7 @@ export function LabPage() {
               <span className="chip border-white/10 bg-white/[0.03] text-mist-500">{broker.transport}</span>
             </div>
 
-            <div className="grid gap-4 p-5 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 p-5 md:grid-cols-2">
               <div>
                 <div className="flex items-center justify-between">
                   <p className="text-xs font-semibold uppercase tracking-[0.16em] text-mist-500">
@@ -190,7 +190,7 @@ export function LabPage() {
               <pre className="mt-2 overflow-x-auto rounded-xl border border-white/10 bg-ink-950/90 px-3.5 py-3 font-mono text-xs text-mist-300">
                 {subscribeCommand}
               </pre>
-              <div className="mt-3 grid gap-2 sm:grid-cols-2">
+              <div className="mt-3 grid gap-2 sm:grid-cols-2 grid-cols-1">
                 <StatRow label="Topic prefix" value={broker.topicPrefix} />
                 <StatRow label="Transport" value={broker.transport} />
               </div>
@@ -202,7 +202,7 @@ export function LabPage() {
               <p className="eyebrow">Pipeline</p>
               <h2 className="mt-1 text-lg font-semibold text-mist-50">From sensor to screen</h2>
             </div>
-            <div className="grid gap-3 p-5 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 p-5 md:grid-cols-2">
               {[
                 {
                   icon: <Cpu className="size-4" />,

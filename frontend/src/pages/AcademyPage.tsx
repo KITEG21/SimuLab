@@ -92,7 +92,7 @@ export function AcademyPage() {
           <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-mist-300">{categoryLabels[area]}</h2>
           <p className="mt-1 max-w-3xl text-sm text-mist-500">{areaDescriptions[area]}</p>
         </div>
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         {items.map((path, index) => {
           const Icon = pathIcons[path.icon] ?? Cog
           const accent = accents[path.accent] ?? accents.cyan

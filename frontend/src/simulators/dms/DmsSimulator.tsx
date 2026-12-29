@@ -391,7 +391,7 @@ function MesView({ state, dispatch }: { state: DmsState; dispatch: Dispatch }) {
   const freeMachines = state.machines.filter((m) => !m.orderId)
 
   return (
-    <div className="grid gap-4 @3xl:grid-cols-2">
+    <div className="grid grid-cols-1 gap-4 @3xl:grid-cols-2">
       <div data-tour="dms-orders" className="panel space-y-3 p-5">
         <h3 className="text-sm font-semibold text-mist-100">Work orders</h3>
         <ul className="space-y-3">
@@ -502,7 +502,7 @@ function MesView({ state, dispatch }: { state: DmsState; dispatch: Dispatch }) {
 
 function OeeView({ state }: { state: DmsState }) {
   return (
-    <div data-tour="dms-oee" className="grid gap-4 @2xl:grid-cols-2">
+    <div data-tour="dms-oee" className="grid grid-cols-1 gap-4 @2xl:grid-cols-2">
       {state.machines.map((machine) => {
         const metrics = computeOee(machine)
         return (

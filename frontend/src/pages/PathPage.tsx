@@ -36,7 +36,7 @@ export function PathPage() {
 
       <section className="panel flex flex-col items-start gap-6 p-6 sm:flex-row sm:items-center">
         <OeeGauge value={path.progressPercent} size={132} label="Path" sublabel={`${formatNumber(path.completedLessons)}/${formatNumber(path.lessonCount)}`} />
-        <div className="grid min-w-0 flex-1 gap-4 sm:grid-cols-3">
+        <div className="grid grid-cols-1 min-w-0 flex-1 gap-4 sm:grid-cols-3">
           <div>
             <p className="eyebrow">Lessons</p>
             <p className="mt-1 font-mono text-2xl font-semibold text-mist-50">

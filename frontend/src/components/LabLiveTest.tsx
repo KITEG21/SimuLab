@@ -157,7 +157,7 @@ export function LabLiveTest({ eventsTopicPattern, embedded = false }: { eventsTo
               )}
             </span>
           </div>
-          <ol className="grid gap-2 sm:grid-cols-5">
+          <ol className="grid grid-cols-1 gap-2 sm:grid-cols-5">
             {stages.map((stage, index) => {
               const Icon = stage.icon
               const skipped = embedded && stage.title === 'MQTT broker'
@@ -187,7 +187,7 @@ export function LabLiveTest({ eventsTopicPattern, embedded = false }: { eventsTo
         </div>
 
         {/* 3 · inspector */}
-        <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div data-tour="lab-events">
             <div className="mb-2 flex flex-wrap items-center gap-1.5">
               <span className="mr-1 text-xs text-mist-500">Live events ({events.length})</span>

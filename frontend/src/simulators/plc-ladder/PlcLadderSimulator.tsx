@@ -270,7 +270,7 @@ export function PlcLadderSimulator() {
   return (
     <div className="space-y-4">
       <GuidePanel steps={guideSteps} scenarios={scenarios} onReset={() => load(correctConfig, false)} />
-      <div className="grid gap-4 @3xl:grid-cols-[260px_1fr]">
+      <div className="grid grid-cols-1 gap-4 @3xl:grid-cols-[260px_1fr]">
         <div className="space-y-4">
           <div className="panel space-y-3 p-5">
             <p className="eyebrow">Machine panel</p>

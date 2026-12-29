@@ -98,7 +98,7 @@ export function PredatorPreySimulator() {
   return (
     <div className="space-y-4">
       <GuidePanel steps={guideSteps} scenarios={scenarios} onReset={reset} />
-      <div className="grid gap-4 @3xl:grid-cols-[280px_1fr]">
+      <div className="grid grid-cols-1 gap-4 @3xl:grid-cols-[280px_1fr]">
         <div className="panel space-y-4 p-5">
           <Slider label="Prey birth rate (α)" value={alpha} min={0.2} max={2} step={0.05} onChange={setAlpha} />
           <Slider label="Predation (β)" value={beta} min={0.02} max={0.3} step={0.01} onChange={setBeta} />

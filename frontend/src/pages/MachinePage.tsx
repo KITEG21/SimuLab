@@ -402,7 +402,7 @@ export function MachinePage() {
 
         <div className="space-y-3">
           <p className="text-xs font-semibold text-mist-300">Cutting parameters (% of the catalogue nominal value)</p>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <PctPicker label="Cutting speed (Vc)" value={cuttingSpeedPct} onChange={setCuttingSpeedPct} />
             <PctPicker label="Feed (f)" value={feedPct} onChange={setFeedPct} />
           </div>
@@ -467,7 +467,7 @@ export function MachinePage() {
 
         {showAdvanced ? (
       <>
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
               <div>
                 <label htmlFor="target-count" className="mb-2 block text-xs font-semibold text-mist-300">
                   Target parts
@@ -530,7 +530,7 @@ export function MachinePage() {
 
             <div>
               <p className="mb-2 text-xs font-semibold text-mist-300">Fault profile</p>
-              <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
                 {faultProfiles.map((profile) => {
                   const selected = faultProfile === profile.value
                   return (
@@ -840,7 +840,7 @@ export function MachinePage() {
             </div>
           ) : null}
         </div>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {session.status === 'Paused' ? (
             <button
               type="button"
@@ -888,7 +888,7 @@ export function MachinePage() {
         ) : null}
       </div>
       {oee ? (
-        <div className="grid gap-6 p-5 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-center">
+        <div className="grid grid-cols-1 gap-6 p-5 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-center">
           <OeeGauge value={oee.oeePct} size={150} label="OEE" sublabel={machine.code} />
           <div className="space-y-4">
             <OeeFactorBar
@@ -1033,7 +1033,7 @@ export function MachinePage() {
       </div>
 
       {role === 'operator' ? (
-        <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_340px]">
           <div className="space-y-5">
             <div data-tour="machine-steps">
               <MachineSteps phase={phase} />
@@ -1060,7 +1060,7 @@ export function MachinePage() {
       ) : null}
 
       {role === 'supervisor' ? (
-        <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_340px]">
           <div className="space-y-5">
             <div data-tour="oee-panel">{oeePanel}</div>
             <section data-tour="loss-pareto" className="panel p-5">
@@ -1077,7 +1077,7 @@ export function MachinePage() {
       ) : null}
 
       {role === 'engineer' ? (
-        <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_340px]">
           <div className="space-y-5">
             <div data-tour="telemetry">{telemetryPanel}</div>
             <div data-tour="event-flow">{eventsPanel}</div>

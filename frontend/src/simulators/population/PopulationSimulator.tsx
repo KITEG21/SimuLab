@@ -78,7 +78,7 @@ export function PopulationSimulator() {
   return (
     <div className="space-y-4">
       <GuidePanel steps={guideSteps} scenarios={scenarios} onReset={reset} />
-      <div className="grid gap-4 @3xl:grid-cols-[280px_1fr]">
+      <div className="grid grid-cols-1 gap-4 @3xl:grid-cols-[280px_1fr]">
         <div className="panel space-y-4 p-5">
           <Slider label="Growth rate (r)" value={r} min={0.05} max={3} step={0.05} onChange={setR} />
           <Slider label="Carrying capacity (K)" value={k} min={100} max={5000} step={100} onChange={setK} />

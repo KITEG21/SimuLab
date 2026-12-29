@@ -88,7 +88,7 @@ export function EnzymeSimulator() {
   return (
     <div className="space-y-4">
       <GuidePanel steps={guideSteps} scenarios={scenarios} onReset={reset} />
-      <div className="grid gap-4 @3xl:grid-cols-[280px_1fr]">
+      <div className="grid grid-cols-1 gap-4 @3xl:grid-cols-[280px_1fr]">
         <div className="panel space-y-4 p-5">
           <Slider label="Vmax (µmol/min)" value={vmax} min={20} max={200} step={5} onChange={setVmax} />
           <Slider label="Km (µM)" value={km} min={2} max={100} step={1} onChange={setKm} />
@@ -133,7 +133,7 @@ export function EnzymeSimulator() {
               </LineChart>
             </ResponsiveContainer>
           </div>
-          <div className="grid gap-3 @xl:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 @xl:grid-cols-3">
             <div className="panel p-4">
               <p className="text-xs uppercase tracking-wider text-mist-500">Rate at [S] = {substrate} µM</p>
               <p className="font-mono text-xl text-mist-50">{vControl.toFixed(1)}</p>

@@ -135,7 +135,7 @@ export function CuttingCalculator() {
         ))}
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-4">
         <NumberField label="Vc" unit="m/min" value={vc} onChange={setVc} />
         <NumberField
           label={operation === 'turning' ? 'Workpiece diameter D' : operation === 'drilling' ? 'Drill diameter D' : 'Cutter diameter D'}
@@ -158,7 +158,7 @@ export function CuttingCalculator() {
         {operation === 'turning' ? <NumberField label="ap" unit="mm" value={ap} step={0.5} onChange={setAp} /> : null}
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
           <p className="text-xs uppercase tracking-wider text-mist-500">Spindle speed</p>
           <p className="font-mono text-xl text-mist-50">{Math.round(limited)} rpm</p>

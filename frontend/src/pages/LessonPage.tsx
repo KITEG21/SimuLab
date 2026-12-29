@@ -99,7 +99,7 @@ export function LessonPage() {
         </Link>
       </nav>
 
-      <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_320px]">
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_320px]">
         <article className="panel overflow-hidden">
           <header className="border-b border-white/[0.05] px-6 py-6">
             <div className="flex flex-wrap items-center gap-2 text-xs text-mist-500">

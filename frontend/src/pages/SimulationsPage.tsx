@@ -107,7 +107,7 @@ export function SimulationsPage() {
         }
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <MetricCard label="Total sessions" value={formatNumber(sessions.length)} icon={<Timer className="size-4" />} />
         <MetricCard
           label="Completed"
@@ -129,7 +129,7 @@ export function SimulationsPage() {
         />
       </div>
 
-      <div className="grid gap-5 xl:grid-cols-[320px_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-[320px_minmax(0,1fr)]">
         <section className="panel h-fit overflow-hidden">
           <div className="border-b border-white/[0.05] px-5 py-4">
             <p className="eyebrow">Orders</p>
@@ -229,12 +229,12 @@ export function SimulationsPage() {
                 ) : null}
               </div>
 
-              <div className="grid gap-6 p-5 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-center">
+              <div className="grid grid-cols-1 gap-6 p-5 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-center">
                 <div className="flex justify-center">
                   <OeeGauge value={oee.oeePct} size={168} label="OEE" sublabel={session.machineCode} />
                 </div>
                 <div className="space-y-4">
-                  <div className="grid gap-2 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                     <StatRow label="Target" value={`${formatNumber(session.targetCount)} parts`} />
                     <StatRow label="Produced" value={formatNumber(session.totalCount)} />
                     <StatRow label="Good" value={formatNumber(session.goodCount)} accent="text-emerald-300" />
@@ -269,7 +269,7 @@ export function SimulationsPage() {
                 </div>
               </div>
 
-              <div className="grid gap-4 border-t border-white/[0.05] p-5 sm:grid-cols-3">
+              <div className="grid grid-cols-1 gap-4 border-t border-white/[0.05] p-5 sm:grid-cols-3">
                 <OeeFactorBar label="Availability" value={oee.availabilityPct} />
                 <OeeFactorBar label="Performance" value={oee.performancePct} />
                 <OeeFactorBar label="Quality" value={oee.qualityPct} />
@@ -279,7 +279,7 @@ export function SimulationsPage() {
             <section className="panel p-5">
               <p className="eyebrow">Calculation</p>
               <h2 className="mt-1 text-sm font-semibold text-mist-100">OEE inputs</h2>
-              <div className="mt-3 grid gap-2 sm:grid-cols-2">
+              <div className="mt-3 grid gap-2 sm:grid-cols-2 grid-cols-1">
                 <StatRow label="Planned production time" value={formatDuration(oee.plannedProductionSeconds)} />
                 <StatRow label="Operating time" value={formatDuration(oee.operatingSeconds)} />
                 <StatRow label="Ideal cycle" value={`${formatNumber(oee.idealCycleTimeSeconds, 1)} s`} />

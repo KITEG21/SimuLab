@@ -88,7 +88,7 @@ export function ProgressView({
         }
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <MetricCard
           label="Lessons"
           value={`${academy.completedLessons}/${academy.totalLessons}`}
@@ -118,7 +118,7 @@ export function ProgressView({
         />
       </div>
 
-      <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
         <div className="space-y-5">
           <section className="panel p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -134,7 +134,7 @@ export function ProgressView({
               </span>
             </div>
             <ProgressBar value={levelProgress} tone="amber" className="mt-3" showLabel />
-            <div className="mt-4 grid gap-3 border-t border-white/[0.05] pt-3 sm:grid-cols-3">
+            <div className="mt-4 grid gap-3 border-t border-white/[0.05] pt-3 sm:grid-cols-3 grid-cols-1">
               <SmallStat label="Simulations" value={formatNumber(progress.simulationsTotal)} />
               <SmallStat label="Completed" value={formatNumber(progress.simulationsCompleted)} />
               <SmallStat label="Best quality" value={`${progress.bestQualityPct.toFixed(1)}%`} />

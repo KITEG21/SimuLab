@@ -95,7 +95,7 @@ export function BatchResult({ sessionId, onDismiss }: { sessionId: string; onDis
           </button>
         </div>
       </div>
-      <div className="grid gap-5 p-5 sm:grid-cols-[auto_1fr] sm:items-center">
+      <div className="grid grid-cols-1 gap-5 p-5 sm:grid-cols-[auto_1fr] sm:items-center">
         <OeeGauge value={oee.oeePct} size={120} label="OEE" />
         <div className="space-y-3">
           <OeeFactorBar label="Availability" value={oee.availabilityPct} />

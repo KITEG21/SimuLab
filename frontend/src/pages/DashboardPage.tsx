@@ -73,7 +73,7 @@ export function DashboardPage() {
         }
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <MetricCard
           label="Record OEE"
           value={formatPercent(dashboard.bestOeePct, 1)}
@@ -104,7 +104,7 @@ export function DashboardPage() {
         />
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
         <div className="space-y-4 xl:col-span-2">
           <section className="panel overflow-hidden">
             <div className="flex items-start justify-between gap-4 border-b border-white/[0.05] px-5 py-4">
@@ -170,7 +170,7 @@ export function DashboardPage() {
                 <StatusPill status={dashboard.activeSession.status} />
               </div>
 
-              <div className="mt-5 grid gap-4 sm:grid-cols-[1fr_auto] sm:items-center">
+              <div className="mt-5 grid gap-4 sm:grid-cols-[1fr_auto] sm:items-center grid-cols-1">
                 <div>
                   <div className="mb-2 flex items-center justify-between text-xs">
                     <span className="text-mist-500">Batch progress</span>
@@ -230,7 +230,7 @@ export function DashboardPage() {
                 See the catalogue
               </Link>
             </div>
-            <div className="grid gap-2 p-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-2 p-4 sm:grid-cols-2">
               {simulators
                 .filter((simulator) => simulator.status === 'available')
                 .map((simulator) => {
