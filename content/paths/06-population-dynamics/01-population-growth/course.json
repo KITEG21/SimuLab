@@ -1,8 +1,8 @@
 {
   "slug": "population-growth",
-  "title": "Crecimiento poblacional",
-  "description": "De la curva exponencial a la curva en S.",
+  "title": "Population growth",
+  "description": "From the exponential curve to the S-curve.",
   "order": 1,
   "estimatedMinutes": 25,
-  "level": "Principiante"
+  "level": "Beginner"
 }

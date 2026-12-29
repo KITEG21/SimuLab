@@ -1,40 +1,40 @@
 ---
 slug: exponential-vs-logistic
-title: Exponencial frente a logístico
-summary: Qué ocurre cuando los recursos se acaban.
+title: Exponential versus logistic
+summary: What happens when resources run out.
 order: 1
 minutes: 8
 ---
 
-## Dos modelos de crecimiento
+## Two growth models
 
-Sin límites, una población crece de forma **exponencial**: `N(t+1) = N(t) · (1 + r)`. Con recursos limitados aparece la **capacidad de carga K** y el modelo **logístico**:
+With no limits, a population grows **exponentially**: `N(t+1) = N(t) · (1 + r)`. With limited resources the **carrying capacity K** appears, and with it the **logistic** model:
 
 ```text
 N(t+1) = N(t) + r · N(t) · (1 − N(t) / K)
 ```
 
-El factor `(1 − N/K)` frena el crecimiento al acercarse a K: cuando N es pequeño vale casi 1 y el crecimiento es prácticamente exponencial; cuando N se acerca a K tiende a 0 y la población se estabiliza.
+The factor `(1 − N/K)` slows growth as the population approaches K: when N is small it is almost 1 and growth is practically exponential; when N approaches K it tends to 0 and the population levels off.
 
-### Por qué importa
+### Why it matters
 
-El crecimiento exponencial describe bien una colonia de bacterias recién sembrada en una placa o una especie invasora sin competidores, pero solo durante un tiempo: tarde o temprano el alimento, el espacio o los residuos limitan el crecimiento. La capacidad de carga K resume todos esos límites en un número.
+Exponential growth describes a bacterial colony freshly seeded on a plate or an invasive species with no competitors well, but only for a while: sooner or later food, space or waste limit the growth. The carrying capacity K sums up all those limits in a single number.
 
-Un detalle que suele sorprender: en el modelo exponencial con r = 0,1 una población se duplica cada ~7 generaciones (1,1⁷ ≈ 1,95). Por eso las curvas parecen planas al principio y luego "explotan".
+A detail that often surprises: in the exponential model with r = 0.1 a population doubles roughly every 7 generations (1.1⁷ ≈ 1.95). That is why the curves look flat at first and then "explode".
 
 ```widget
 exercise
-question: Una población de 200 individuos crece de forma exponencial con r = 0,1. ¿Cuántos habrá tras 3 generaciones?
+question: A population of 200 individuals grows exponentially with r = 0.1. How many will there be after 3 generations?
 answer: 266.2
 tolerance: 1
-unit: individuos
+unit: individuals
 hint: N(t) = N₀ · (1 + r)ᵗ.
-solution: 200 · 1,1³ = 200 · 1,331 = 266,2.
+solution: 200 · 1.1³ = 200 · 1.331 = 266.2.
 ```
 
-### Experimenta
+### Experiment
 
-Usa los controles y responde: ¿cuándo se separan las dos curvas? ¿Qué valor alcanza la población logística?
+Use the controls and answer: when do the two curves part ways? What value does the logistic population reach?
 
 ```widget
 simulator

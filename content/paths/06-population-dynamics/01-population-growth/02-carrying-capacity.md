@@ -1,32 +1,32 @@
 ---
 slug: carrying-capacity
-title: Capacidad de carga y oscilaciones
-summary: Cuando r es demasiado grande el sistema no se estabiliza.
+title: Carrying capacity and oscillations
+summary: When r is too large the system does not settle.
 order: 2
 minutes: 8
 ---
 
-## K y r: dos parámetros, dos efectos
+## K and r: two parameters, two effects
 
-- **K** fija el valor al que tiende la población.
-- **r** determina la rapidez del crecimiento.
+- **K** sets the value the population tends towards.
+- **r** determines how fast it grows.
 
-### Predice antes de simular
+### Predict before you simulate
 
-1. Duplica K: ¿cambia el tiempo en llegar al equilibrio? ¿Y el valor final?
-2. Baja N₀ a 1: ¿cuántas generaciones tarda la fase de arranque?
-3. Sube r por encima de 1: ¿qué pasa con la curva alrededor de K?
+1. Double K: does the time to reach equilibrium change? And the final value?
+2. Lower N₀ to 1: how many generations does the start-up phase take?
+3. Raise r above 1: what happens to the curve around K?
 
-En el modelo discreto la población se acerca a K sin oscilar si r < 1; con 1 < r < 2 sobrepasa K y oscila de forma amortiguada; por encima de 2 alterna entre dos valores y, a partir de r ≈ 2,57, el comportamiento se vuelve caótico: pequeñas diferencias en N₀ dan trayectorias completamente distintas. Puedes explorarlo con el simulador (r llega hasta 3) y el escenario «Caos». En poblaciones reales, los retardos de reproducción producen efectos parecidos.
+In the discrete model the population approaches K without oscillating if r < 1; with 1 < r < 2 it overshoots K and oscillates with damping; above 2 it alternates between two values and, from r ≈ 2.57, the behaviour becomes chaotic: small differences in N₀ give completely different trajectories. You can explore this with the simulator (r goes up to 3) and the “Chaos” scenario. In real populations, reproduction delays produce similar effects.
 
-El crecimiento por generación (`r · N · (1 − N/K)`) es máximo cuando N = K/2: es el punto de inflexión de la curva en S. Es el principio del "rendimiento máximo sostenible" en pesquerías: extraer justo lo que crece cuando la población está en K/2.
+Growth per generation (`r · N · (1 − N/K)`) is largest when N = K/2: that is the inflection point of the S-curve. It is the principle behind the "maximum sustainable yield" in fisheries: harvest exactly what grows while the population is at K/2.
 
 ```widget
 exercise
-question: Con r = 0,5 y K = 1000, ¿cuánto crece la población en una generación si N = 500?
+question: With r = 0.5 and K = 1000, how much does the population grow in one generation if N = 500?
 answer: 125
 tolerance: 0
-unit: individuos
+unit: individuals
 hint: ΔN = r · N · (1 − N/K).
-solution: 0,5 · 500 · (1 − 0,5) = 125. Es el máximo posible con esos r y K.
+solution: 0.5 · 500 · (1 − 0.5) = 125. It is the largest possible growth with that r and K.
 ```

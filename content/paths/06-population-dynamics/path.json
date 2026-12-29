@@ -1,7 +1,7 @@
 {
   "slug": "population-dynamics",
-  "title": "Dinámica de poblaciones",
-  "description": "Modelos matemáticos del crecimiento de poblaciones y del papel de los recursos limitados.",
+  "title": "Population dynamics",
+  "description": "Mathematical models of population growth and the role of limited resources.",
   "icon": "leaf",
   "accent": "emerald",
   "order": 6

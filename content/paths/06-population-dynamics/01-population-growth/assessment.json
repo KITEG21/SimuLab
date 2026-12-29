@@ -1,55 +1,55 @@
 {
-  "title": "Evaluación: Crecimiento poblacional",
-  "description": "Interpreta las curvas exponencial y logística.",
+  "title": "Assessment: Population growth",
+  "description": "Interpret the exponential and logistic curves.",
   "passingScore": 70,
   "timeLimitMinutes": 10,
   "questions": [
     {
-      "prompt": "¿Qué representa K en el modelo logístico?",
+      "prompt": "What does K represent in the logistic model?",
       "options": [
-        "La capacidad de carga",
-        "La tasa de crecimiento",
-        "La población inicial",
-        "Las generaciones"
+        "The carrying capacity",
+        "The growth rate",
+        "The initial population",
+        "The generations"
       ],
       "correct": 0,
-      "explanation": "K es la población máxima que el entorno puede sostener."
+      "explanation": "K is the largest population the environment can sustain."
     },
     {
-      "prompt": "Con N = K, ¿cuánto vale el crecimiento neto?",
+      "prompt": "With N = K, what is the net growth?",
       "options": [
-        "Cero",
-        "Máximo",
-        "Negativo",
-        "Igual a r"
+        "Zero",
+        "Maximum",
+        "Negative",
+        "Equal to r"
       ],
       "correct": 0,
-      "explanation": "El factor (1 − N/K) se anula."
+      "explanation": "The factor (1 − N/K) becomes zero."
     },
     {
-      "prompt": "¿Qué forma tiene la curva logística?",
+      "prompt": "What shape does the logistic curve have?",
       "options": [
-        "En S",
-        "Recta",
-        "Parábola",
-        "Exponencial"
+        "S-shaped",
+        "Straight",
+        "Parabolic",
+        "Exponential"
       ],
       "correct": 0,
-      "explanation": "Crece despacio, acelera y frena al acercarse a K."
+      "explanation": "It grows slowly, speeds up and slows down as it nears K."
     },
     {
-      "prompt": "En el modelo logístico discreto, ¿qué ocurre con 1 < r < 2?",
+      "prompt": "In the discrete logistic model, what happens with 1 < r < 2?",
       "options": [
-        "Oscila amortiguada alrededor de K",
-        "La población se extingue enseguida",
-        "La población crece sin ningún límite",
-        "La capacidad de carga K aumenta"
+        "Damped oscillation around K",
+        "The population dies out right away",
+        "The population grows without any limit",
+        "The carrying capacity K increases"
       ],
       "correct": 0,
-      "explanation": "Con r < 1 no oscila; entre 1 y 2 oscila amortiguada; por encima de 2 aparecen ciclos y caos."
+      "explanation": "With r < 1 it does not oscillate; between 1 and 2 it oscillates with damping; above 2 cycles and chaos appear."
     },
     {
-      "prompt": "¿Con qué tamaño de población es máximo el crecimiento por generación?",
+      "prompt": "At what population size is growth per generation largest?",
       "options": [
         "N = K/2",
         "N = K",
@@ -57,43 +57,43 @@
         "N = 2K"
       ],
       "correct": 0,
-      "explanation": "r · N · (1 − N/K) tiene su máximo en K/2."
+      "explanation": "r · N · (1 − N/K) peaks at K/2."
     },
     {
-      "prompt": "Si N supera K, la generación siguiente…",
+      "prompt": "If N exceeds K, the next generation…",
       "options": [
-        "baja",
-        "sube",
-        "no cambia",
-        "se duplica"
+        "drops",
+        "rises",
+        "stays the same",
+        "doubles"
       ],
       "correct": 0,
-      "explanation": "(1 − N/K) es negativo: la población decrece hacia K."
+      "explanation": "(1 − N/K) is negative: the population decreases towards K."
     },
     {
-      "prompt": "Duplicas K partiendo de una población muy pequeña. ¿Qué cambia sobre todo?",
+      "prompt": "You double K starting from a very small population. What changes most?",
       "options": [
-        "El valor de equilibrio",
-        "El crecimiento inicial",
-        "La tasa r",
-        "Nada"
+        "The equilibrium value",
+        "The initial growth",
+        "The rate r",
+        "Nothing"
       ],
       "correct": 0,
-      "explanation": "Con N mucho menor que K, el crecimiento inicial ≈ r·N no depende de K."
+      "explanation": "With N much smaller than K, the initial growth ≈ r·N does not depend on K."
     },
     {
-      "prompt": "¿Qué ocurre en el modelo discreto con r ≈ 2,3?",
+      "prompt": "What happens in the discrete model with r ≈ 2.3?",
       "options": [
-        "Alterna entre dos valores",
-        "Se estabiliza sin oscilar",
-        "Se extingue de inmediato",
-        "Crece sin límite"
+        "It alternates between two values",
+        "It settles without oscillating",
+        "It dies out immediately",
+        "It grows without limit"
       ],
       "correct": 0,
-      "explanation": "Entre 2 y ≈2,45 la población alterna entre dos valores (ciclo de periodo 2)."
+      "explanation": "Between 2 and ≈2.45 the population alternates between two values (a period-2 cycle)."
     },
     {
-      "prompt": "¿Qué factor frena el crecimiento logístico?",
+      "prompt": "Which factor slows logistic growth?",
       "options": [
         "(1 − N/K)",
         "(1 + r)",
@@ -101,59 +101,59 @@
         "r · t"
       ],
       "correct": 0,
-      "explanation": "Se acerca a cero al acercarse N a K."
+      "explanation": "It approaches zero as N approaches K."
     },
     {
-      "prompt": "¿Qué supone el modelo exponencial sobre los recursos?",
+      "prompt": "What does the exponential model assume about resources?",
       "options": [
-        "Que son ilimitados",
-        "Que se agotan en K",
-        "Que oscilan",
-        "Que no importan para r"
+        "That they are unlimited",
+        "That they run out at K",
+        "That they oscillate",
+        "That they do not matter for r"
       ],
       "correct": 0,
-      "explanation": "Sin límite de recursos la población crece en proporción a su tamaño."
+      "explanation": "With no resource limit the population grows in proportion to its size."
     },
     {
-      "prompt": "Una población arranca con N₀ = 1. ¿Qué se observa al principio?",
+      "prompt": "A population starts with N₀ = 1. What is seen at the beginning?",
       "options": [
-        "Una fase lenta de arranque",
-        "Un salto inmediato hasta K",
-        "Oscilaciones fuertes",
-        "Un descenso hasta cero"
+        "A slow start-up phase",
+        "An immediate jump up to K",
+        "Strong oscillations",
+        "A decline down to zero"
       ],
       "correct": 0,
-      "explanation": "Con pocos individuos el crecimiento absoluto es pequeño hasta que la población despega."
+      "explanation": "With few individuals the absolute growth is small until the population takes off."
     },
     {
-      "prompt": "¿Qué produce, en poblaciones reales, efectos parecidos a las oscilaciones del modelo discreto?",
+      "prompt": "In real populations, what produces effects similar to the discrete model's oscillations?",
       "options": [
-        "Los retardos de reproducción",
-        "Una K infinita",
-        "Un r igual a cero",
-        "La ausencia de depredadores"
+        "Reproduction delays",
+        "An infinite K",
+        "An r of zero",
+        "The absence of predators"
       ],
       "correct": 0,
-      "explanation": "La respuesta con retraso hace que la población sobrepase el equilibrio."
+      "explanation": "A delayed response makes the population overshoot the equilibrium."
     },
     {
-      "prompt": "¿En qué punto de la curva en S el crecimiento es más rápido?",
+      "prompt": "At which point of the S-curve is growth fastest?",
       "options": [
-        "En el punto de inflexión",
-        "Al principio, con N₀",
-        "Al final, cerca de K",
-        "Igual en toda la curva"
+        "At the inflection point",
+        "At the start, with N₀",
+        "At the end, close to K",
+        "The same along the curve"
       ],
       "correct": 0,
-      "explanation": "En N = K/2, el punto de inflexión."
+      "explanation": "At N = K/2, the inflection point."
     },
     {
       "generator": "exp-growth",
-      "description": "Crecimiento exponencial durante varias generaciones"
+      "description": "Exponential growth over several generations"
     },
     {
       "generator": "logistic-step",
-      "description": "Crecimiento logístico en una generación"
+      "description": "Logistic growth in one generation"
     }
   ]
 }
