@@ -35,7 +35,7 @@ public sealed class ContentRulesTests
     public void Invalid_content_is_reported_with_the_file_that_breaks_it()
     {
         var dir = Path.Combine(Path.GetTempPath(), $"content-{Guid.NewGuid():N}");
-        var course = Path.Combine(dir, "paths", "01-test", "01-curso");
+        var course = Path.Combine(dir, "paths", "01-test", "01-course");
         Directory.CreateDirectory(course);
         File.WriteAllText(Path.Combine(dir, "paths", "01-test", "path.json"), "{ \"slug\": \"test\", \"title\": \"Test\", \"order\": 1 }");
         File.WriteAllText(Path.Combine(course, "course.json"), "{ \"slug\": \"curso\", \"title\": \"Curso\", \"order\": 1 }");

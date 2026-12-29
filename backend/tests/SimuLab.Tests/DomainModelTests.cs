@@ -121,7 +121,7 @@ public sealed class DomainModelTests
     {
         var criteria = new[]
         {
-            ChallengeCriterion.AtLeast("TotalCount", 40, "40 piezas"),
+            ChallengeCriterion.AtLeast("TotalCount", 40, "40 parts"),
             ChallengeCriterion.AtLeast("QualityPct", 97, "Calidad"),
             ChallengeCriterion.AtLeast("Profile:quality-drift", 1, "Perfil")
         };

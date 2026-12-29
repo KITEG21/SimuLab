@@ -86,7 +86,7 @@ public sealed class EventIngestionService : IEventIngestionService
         {
             if (await _db.MachineEvents.AnyAsync(e => e.EventId == envelope.EventId, cancellationToken))
             {
-                return new IngestionResult(IngestionOutcome.Duplicate, "Evento duplicado ignorado.", envelope.SessionId);
+                return new IngestionResult(IngestionOutcome.Duplicate, "Duplicate event ignored.", envelope.SessionId);
             }
 
             var machine = await _db.Machines
@@ -182,7 +182,7 @@ public sealed class EventIngestionService : IEventIngestionService
         catch (DbUpdateException ex) when (IsUniqueViolation(ex))
         {
             _logger.LogDebug("Duplicate simulation event {EventId} ignored by unique index.", envelope.EventId);
-            return new IngestionResult(IngestionOutcome.Duplicate, "Evento duplicado ignorado.", envelope.SessionId);
+            return new IngestionResult(IngestionOutcome.Duplicate, "Duplicate event ignored.", envelope.SessionId);
         }
         finally
         {

@@ -134,7 +134,7 @@ function Ladder({ program, state, activeRung }: { program: Rung[]; state: PlcSta
     y += rung.branches.length * ROW + 50
   }
   return (
-    <svg viewBox={`0 0 ${WIDTH} ${y}`} className="h-auto w-full" role="img" aria-label="Programa ladder">
+    <svg viewBox={`0 0 ${WIDTH} ${y}`} className="h-auto w-full" role="img" aria-label="Ladder program">
       <line x1={20} y1={18} x2={20} y2={y - 16} stroke="#e7edf7" strokeWidth={3} />
       <line x1={WIDTH - 20} y1={18} x2={WIDTH - 20} y2={y - 16} stroke="#e7edf7" strokeWidth={3} />
       {program.map((rung, i) => (
@@ -284,7 +284,7 @@ export function PlcLadderSimulator() {
           </div>
 
           <div className="panel space-y-3 p-5">
-            <p className="eyebrow">Programa</p>
+            <p className="eyebrow">Program</p>
             <Toggle label="Latch branch" checked={config.holdBranch} onChange={(value) => setConfig({ ...config, holdBranch: value })}>
               MOTOR contact in parallel with START
             </Toggle>

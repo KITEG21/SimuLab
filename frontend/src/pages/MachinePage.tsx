@@ -165,7 +165,7 @@ export function MachinePage() {
     canClassify: downtime.canClassify,
   }))
   // Like a real MES, reason entry is mandatory for the batch this operator launched here; older history (seed
-  // data, other people's runs) shows up as "Sin clasificar" for the supervisor instead of blocking work.
+  // data, other people's runs) shows up as "Unclassified" for the supervisor instead of blocking work.
   // The batch id is remembered per machine so reloading the page does not skip the rule.
   const lastBatchKey = `simulab.last-batch.${machineId}`
   const [lastBatch, setLastBatch] = useState(() => ({ machineId, sessionId: readStored(lastBatchKey) }))

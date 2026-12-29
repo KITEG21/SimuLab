@@ -164,7 +164,7 @@ public sealed class SimulationService : ISimulationService
 
         if (plannedMinutes is < 1 or > 480)
         {
-            throw new DomainException("El tiempo planificado debe estar entre 1 y 480 minutos.");
+            throw new DomainException("The planned time must be between 1 and 480 minutes.");
         }
 
         faultProfile = string.IsNullOrWhiteSpace(faultProfile) ? "none" : faultProfile.Trim().ToLowerInvariant();
@@ -399,7 +399,7 @@ public sealed class SimulationService : ISimulationService
             await _realtime.PublishAsync("OeeUpdated", OeeNotification.From(session.Machine, session.Id, finalOee, now), session.UserId, cancellationToken);
         }
 
-        return new CommandResult(session, finalOee, $"Comando '{command}' aplicado (estado anterior: {previous}).");
+        return new CommandResult(session, finalOee, $"Command '{command}' applied (previous state: {previous}).");
     }
 
     public async Task<ResetResult> ResetMachineAsync(Guid userId, Guid machineId, CancellationToken cancellationToken = default)
@@ -442,7 +442,7 @@ public sealed class SimulationService : ISimulationService
         await ClearActiveAlarmsAsync(machineId, userId, now, cancellationToken);
         await _db.SaveChangesAsync(cancellationToken);
 
-        return new ResetResult(sessionId, MachineOperationalState.Idle.ToString(), "Reset completado.");
+        return new ResetResult(sessionId, MachineOperationalState.Idle.ToString(), "Reset completed.");
     }
 
     public async Task<IReadOnlyList<MachineEvent>> GetEventsAsync(Guid machineId, Guid userId, int take, CancellationToken cancellationToken = default)

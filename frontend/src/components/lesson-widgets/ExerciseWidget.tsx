@@ -22,7 +22,7 @@ export function ExerciseWidget({
   const [checking, setChecking] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  if (!spec) return <p className="text-sm text-amber-300">Ejercicio mal definido.</p>
+  if (!spec) return <p className="text-sm text-amber-300">Malformed exercise.</p>
 
   async function submit(event: FormEvent) {
     event.preventDefault()

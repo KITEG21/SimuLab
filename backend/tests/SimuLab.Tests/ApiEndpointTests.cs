@@ -74,7 +74,7 @@ public sealed class ApiEndpointTests : IClassFixture<TestingWebAppFactory>
         var lesson = await db.Lessons.FirstAsync(l => l.Slug == "cutting-parameters");
         var original = lesson.ContentMarkdown;
         Assert.Contains("```widget", original);
-        lesson.ContentMarkdown = "contenido antiguo";
+        lesson.ContentMarkdown = "old content";
         db.LearningPaths.Remove(await db.LearningPaths.FirstAsync(p => p.Slug == "population-dynamics"));
         await db.SaveChangesAsync();
 

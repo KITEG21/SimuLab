@@ -114,7 +114,7 @@ export function GuidePanel({
             <div className="flex flex-wrap items-center gap-2">
               {scenarios.length > 0 ? (
                 <span className="mr-1 flex items-center gap-1.5 text-xs text-mist-500">
-                  <Sparkles className="size-3.5" /> Escenarios:
+                  <Sparkles className="size-3.5" /> Scenarios:
                 </span>
               ) : null}
               {scenarios.map((scenario) => (
@@ -130,7 +130,7 @@ export function GuidePanel({
               ))}
               {onReset ? (
                 <button type="button" className="btn-ghost ml-auto px-3 py-1.5 text-xs" onClick={onReset}>
-                  <RotateCcw className="size-3.5" /> Restablecer
+                  <RotateCcw className="size-3.5" /> Reset
                 </button>
               ) : null}
             </div>

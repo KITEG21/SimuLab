@@ -164,7 +164,7 @@ export function createInitialState(seed = 7): DmsState {
       total: 0,
       good: 0,
     })),
-    log: [{ t: 0, level: 'info', message: 'Sistema DMS iniciado.' }],
+    log: [{ t: 0, level: 'info', message: 'DMS system started.' }],
   }
 }
 
